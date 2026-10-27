@@ -1,0 +1,115 @@
+import type { Metadata } from "next";
+import { Marcellus, Plus_Jakarta_Sans, Noto_Serif_Devanagari } from "next/font/google";
+import "./globals.css";
+import { CartProvider } from "@/context/CartContext";
+
+const marcellus = Marcellus({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-marcellus",
+  display: "swap",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const notoDevanagari = Noto_Serif_Devanagari({
+  weight: ["400", "600", "700"],
+  subsets: ["devanagari"],
+  variable: "--font-devanagari",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://vedatirth.com"),
+  title: {
+    default: "VedaTirth Seva — Sacred Temple Prasad Delivery & Online Vedic Puja Booking",
+    template: "%s | VedaTirth Seva",
+  },
+  description:
+    "Receive authentic, sanctified Mahaprasad directly from Kashi Vishwanath, Ayodhya Ram Lalla, and Vrindavan Banke Bihari. 100% pure satvik, vacuum-sealed with Gangajal & sacred Kalava delivered to your doorstep across India.",
+  keywords: [
+    "Online Prasad Delivery",
+    "VedaTirth Seva",
+    "Kashi Vishwanath Prasad",
+    "Ayodhya Ram Mandir Prasad",
+    "Banke Bihari Prasad Vrindavan",
+    "Online Puja Booking",
+    "Tirth Prasad Home Delivery",
+    "Sankalp Puja",
+    "Holy Blessings India",
+    "Devotional Offerings Delivery",
+  ],
+  authors: [{ name: "VedaTirth Seva Platform" }],
+  creator: "VedaTirth",
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "https://vedatirth.com",
+    siteName: "VedaTirth Seva - Sacred Temple Prasad",
+    title: "VedaTirth Seva — Sacred Temple Prasad Delivery & Online Vedic Puja Booking",
+    description:
+      "Direct from Holy Temples: Kashi, Ayodhya & Vrindavan to your home with Purity & Freshness Guarantee.",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "VedaTirth Seva Sacred Temple Prasad Delivery",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "VedaTirth Seva — Sacred Temple Prasad Delivery",
+    description: "Receive sanctified Mahaprasad from Kashi, Ayodhya & Vrindavan at your doorstep.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html
+      lang="en"
+      className={`${marcellus.variable} ${plusJakarta.variable} ${notoDevanagari.variable}`}
+    >
+      <head>
+        <link rel="icon" href="/favicon.ico" />
+        {/* Structured Data: Organization & Schema */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "ReligiousOrganization",
+              name: "VedaTirth Seva",
+              url: "https://vedatirth.com",
+              logo: "https://vedatirth.com/logo.png",
+              description:
+                "Authentic temple prasad delivery from Kashi Vishwanath, Ayodhya Ram Mandir, and Vrindavan with Vedic online puja booking.",
+              areaServed: "India",
+              contactPoint: {
+                "@type": "ContactPoint",
+                telephone: "+91-1800-833-2847",
+                contactType: "Devotee Helpline",
+              },
+            }),
+          }}
+        />
+      </head>
+      <body className="min-h-screen flex flex-col bg-[#FDFBF7] text-[#261612] antialiased font-sans selection:bg-[#FF6F00]/20 selection:text-[#BF360C]">
+        <CartProvider>{children}</CartProvider>
+      </body>
+    </html>
+  );
+}

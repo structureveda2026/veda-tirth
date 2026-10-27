@@ -1,0 +1,193 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { ACTIVE_PUJAS, UPCOMING_PUJAS, PujaPreviewItem } from "@/data/tirthData";
+import { useCart } from "@/context/CartContext";
+import {
+  Sparkles,
+  Clock,
+  Video,
+  CheckCircle2,
+  Flame,
+  ArrowRight,
+  ShieldCheck,
+  Package,
+} from "lucide-react";
+import { TrishulIcon, BowArrowIcon, PeacockFeatherIcon, DiyaIcon } from "@/components/icons/VedicIcons";
+
+export default function PujaPreviewSection() {
+  const { openPujaBooking } = useCart();
+  const pujas = ACTIVE_PUJAS || UPCOMING_PUJAS;
+
+  const getDhamIcon = (dest: string) => {
+    if (dest === "kashi") return <TrishulIcon className="w-4 h-4 text-amber-300" />;
+    if (dest === "ayodhya") return <BowArrowIcon className="w-4 h-4 text-amber-300" />;
+    return <PeacockFeatherIcon className="w-4 h-4 text-amber-300" />;
+  };
+
+  return (
+    <section id="puja-services" className="pt-6 sm:pt-8 pb-8 sm:pb-10 bg-gradient-to-b from-[#FFFDF9] via-[#FAF5EB] to-[#FFFDF9] border-t border-amber-200/70 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8 space-y-2">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-wider border border-emerald-300 shadow-xs">
+            <span className="w-2 h-2 rounded-full bg-emerald-600 animate-ping" />
+            <Flame className="w-3.5 h-3.5 text-[#E65100]" />
+            लाइव ऑनलाइन पूजा एवं व्यक्तिगत संकल्प सेवा
+          </div>
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#261612]">
+            Online Vedic Puja & Gotra Sankalp Booking
+          </h2>
+          <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
+            Participate remotely in authentic Vedic rituals conducted by registered temple Pandits.
+            Chanted personally with your family <strong>Name & Gotra</strong>. Receive <strong>WhatsApp video darshan</strong> and consecrated prasad box delivered to your home.
+          </p>
+        </div>
+
+        {/* 3 Featured Active Live Pujas */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {pujas.map((puja) => (
+            <div
+              key={puja.id}
+              className="group relative bg-white rounded-3xl overflow-hidden border-2 border-amber-200/70 hover:border-[#D4AF37] shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col justify-between"
+            >
+              {/* Puja Image */}
+              <div className="relative h-56 overflow-hidden">
+                <img
+                  src={puja.image}
+                  alt={puja.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+
+                {/* Tag on image */}
+                <div className="absolute top-3.5 left-3.5">
+                  <span className="text-[11px] font-bold bg-[#7A1B1B] text-amber-100 px-3 py-1 rounded-full shadow flex items-center gap-1.5 border border-[#D4AF37]/50">
+                    {getDhamIcon(puja.destination)}
+                    <span>{puja.tag}</span>
+                  </span>
+                </div>
+
+                <div className="absolute top-3.5 right-3.5 bg-black/60 backdrop-blur-md text-white text-[11px] font-semibold px-2.5 py-1 rounded-full flex items-center gap-1 border border-white/20">
+                  <Clock className="w-3 h-3 text-amber-300" /> {puja.duration}
+                </div>
+
+                <div className="absolute bottom-3 left-4 right-4 text-white">
+                  <p className="font-serif text-lg font-bold leading-snug">
+                    {puja.title}
+                  </p>
+                  <p className="font-devanagari text-xs text-amber-300 font-medium">
+                    {puja.hindiTitle}
+                  </p>
+                </div>
+              </div>
+
+              {/* Puja Body */}
+              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
+                <div className="space-y-3">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#7A1B1B]">
+                    <span>Holy Shrine:</span>
+                    <strong className="text-stone-800">{puja.temple}</strong>
+                  </div>
+
+                  <p className="text-xs text-stone-600 leading-relaxed">
+                    {puja.description}
+                  </p>
+
+                  {/* Puja Inclusions List */}
+                  <div className="space-y-2 pt-2 border-t border-amber-100/60">
+                    <div className="flex items-center gap-2 text-xs text-stone-700">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#E65100] flex-shrink-0" />
+                      <span>Online Sankalp or In-Person Temple Visit</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-xs text-stone-700">
+                      <Video className="w-3.5 h-3.5 text-[#E65100] flex-shrink-0" />
+                      <span>WhatsApp Video Proof / VIP Entry Assistance</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-xs text-stone-700">
+                      <Package className="w-3.5 h-3.5 text-[#E65100] flex-shrink-0" />
+                      <span>Consecrated Temple Prasad Included</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Pricing & Active Booking Buttons */}
+                <div className="pt-4 border-t border-amber-100 flex flex-col gap-3">
+                  <div className="flex items-center justify-between text-xs">
+                    <div>
+                      <span className="text-[10px] text-stone-500 uppercase tracking-wider block font-semibold">
+                        Online Puja
+                      </span>
+                      <span className="text-lg font-black text-[#E65100]">
+                        ₹{puja.onlinePrice || puja.startingPrice}
+                      </span>
+                    </div>
+                    <div className="text-right">
+                      <span className="text-[10px] text-stone-500 uppercase tracking-wider block font-semibold">
+                        In-Person Dham Visit
+                      </span>
+                      <span className="text-lg font-black text-[#7A1B1B]">
+                        ₹{puja.inPersonPrice || Math.round(puja.startingPrice * 1.6)}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2">
+                    <Link
+                      href={`/puja-booking?puja=${puja.id}&mode=online`}
+                      className="inline-flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 px-3 rounded-xl bg-orange-50 hover:bg-orange-100 text-[#E65100] border border-[#E65100]/40 transition active:scale-95 cursor-pointer shadow-xs text-center"
+                    >
+                      <Video className="w-3.5 h-3.5" />
+                      <span>Book Online</span>
+                    </Link>
+                    <Link
+                      href={`/puja-booking?puja=${puja.id}&mode=in-person`}
+                      className="inline-flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#7A1B1B] to-[#961F1F] hover:from-[#581010] hover:to-[#7A1B1B] text-amber-100 shadow-md transition active:scale-95 cursor-pointer text-center"
+                    >
+                      <ShieldCheck className="w-3.5 h-3.5 text-amber-300" />
+                      <span>Book In-Person</span>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Reassurance Banner */}
+        <div className="mt-8 bg-white rounded-2xl p-4 sm:p-5 border border-[#D4AF37]/50 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-amber-100 text-[#7A1B1B] flex items-center justify-center flex-shrink-0">
+              <ShieldCheck className="w-5 h-5 text-[#7A1B1B]" />
+            </div>
+            <div>
+              <p className="text-xs sm:text-sm font-bold text-stone-900">
+                100% Vedic Pandit Authentication Guarantee
+              </p>
+              <p className="text-[11px] text-stone-500">
+                All rituals are performed by certified traditional acharyas adhering strictly to Shastras and temple customs.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2.5 w-full sm:w-auto">
+            <button
+              onClick={() => openPujaBooking()}
+              className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-[#7A1B1B] hover:bg-[#581010] text-amber-100 text-xs font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer shadow-sm"
+            >
+              <DiyaIcon className="w-3.5 h-3.5 text-amber-200" />
+              <span>Book Quick Puja</span>
+            </button>
+            <Link
+              href="/puja-booking"
+              className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-[#7A1B1B] text-xs font-bold border border-amber-300 transition flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+            >
+              <span>Full Booking Page</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
