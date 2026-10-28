@@ -197,3 +197,55 @@ input[type="reset"]:disabled {
   flex: 1;
   background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.5), transparent);
 }
+
+/* ==========================================================================
+   ANIMATED MOVING GRADIENT BORDER RING
+   ========================================================================== */
+@keyframes spin-border-gradient {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-gradient {
+  animation: spin-border-gradient 5s linear infinite;
+}
+
+.animated-border-ring {
+  position: absolute;
+  inset: -150%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    #D4AF37 60deg,
+    #FF6F00 120deg,
+    #FFD700 180deg,
+    #E65100 240deg,
+    #D4AF37 300deg,
+    transparent 360deg
+  );
+  animation: spin-border-gradient 5s linear infinite;
+  will-change: transform;
+}
+
+.animated-border-glow {
+  position: absolute;
+  inset: -150%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    #D4AF37 60deg,
+    #FF6F00 120deg,
+    #FFD700 180deg,
+    #E65100 240deg,
+    #D4AF37 300deg,
+    transparent 360deg
+  );
+  animation: spin-border-gradient 5s linear infinite;
+  filter: blur(16px);
+  opacity: 0.65;
+  will-change: transform;
+}

@@ -67,7 +67,7 @@ export default function Navbar() {
   return (
     <header ref={navRef} className="sticky top-0 z-50 w-full shadow-md bg-[#FFFDF9]">
       {/* 1. Auspicious Top Announcement Bar */}
-      <div className="bg-gradient-to-r from-[#5E1212] via-[#7A1B1B] to-[#5E1212] text-amber-100 text-xs py-2 px-3 sm:px-6 border-b border-[#D4AF37]/40">
+      <div className="bg-gradient-to-r from-[#5E1212] via-[#7A1B1B] to-[#5E1212] text-amber-100 text-xs py-1 sm:py-1.5 px-3 sm:px-6 border-b border-[#D4AF37]/40">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
           <div className="flex items-center space-x-2 overflow-hidden min-w-0 flex-1 relative">
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-bold bg-[#D4AF37] text-[#480D0D] flex-shrink-0 shadow-xs z-10">
@@ -104,24 +104,24 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* 2. Main Navigation Bar */}
+      {/* 2. Main Navigation Bar (Compact Height) */}
       <nav className="bg-[#FFFDF9]/95 backdrop-blur-md border-b border-[#D4AF37]/25 relative">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-18 sm:h-20">
+          <div className="flex items-center justify-between h-14 sm:h-16">
             {/* Logo */}
             <div className="flex items-center">
-              <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group cursor-pointer">
-                <div className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-[#E65100] via-[#FF6F00] to-[#D4AF37] flex items-center justify-center shadow-md shadow-orange-900/20 ring-2 ring-[#D4AF37]/60 group-hover:scale-105 transition-transform flex-shrink-0">
-                  <KalashIcon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+              <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group cursor-pointer">
+                <div className="relative w-8 h-8 sm:w-9.5 sm:h-9.5 rounded-full bg-gradient-to-br from-[#E65100] via-[#FF6F00] to-[#D4AF37] flex items-center justify-center shadow-md shadow-orange-900/20 ring-2 ring-[#D4AF37]/60 group-hover:scale-105 transition-transform flex-shrink-0">
+                  <KalashIcon className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-white" />
                 </div>
                 <div className="flex flex-col min-w-0">
-                  <span className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-[#261612] flex items-center gap-1.5 leading-none">
+                  <span className="font-serif text-lg sm:text-xl font-bold tracking-tight text-[#261612] flex items-center gap-1.5 leading-none">
                     <span>Veda<span className="text-[#E65100]">Tirth</span></span>
-                    <span className="text-[10px] font-sans font-semibold tracking-wider uppercase px-1.5 py-0.5 rounded bg-amber-100 text-[#7A1B1B] border border-[#D4AF37]/50 hidden sm:inline-block">
+                    <span className="text-[9px] font-sans font-semibold tracking-wider uppercase px-1.5 py-0.2 rounded bg-amber-100 text-[#7A1B1B] border border-[#D4AF37]/50 hidden sm:inline-block">
                       VedaTirth Seva
                     </span>
                   </span>
-                  <span className="text-[10px] sm:text-[11px] font-medium text-stone-500 tracking-wide truncate mt-0.5 hidden xs:block">
+                  <span className="text-[9px] sm:text-[10px] font-medium text-stone-500 tracking-wide truncate mt-0.5 hidden xs:block">
                     Sacred Temple Prasad & Vedic Puja
                   </span>
                 </div>
