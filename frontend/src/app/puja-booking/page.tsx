@@ -9,7 +9,6 @@ import CartDrawer from "@/components/CartDrawer";
 import TrackOrderModal from "@/components/TrackOrderModal";
 import CheckoutModal from "@/components/CheckoutModal";
 import ProductDetailModal from "@/components/ProductDetailModal";
-import MobileStickyBar from "@/components/MobileStickyBar";
 import { ACTIVE_PUJAS, PujaPreviewItem } from "@/data/tirthData";
 import {
   Sparkles,

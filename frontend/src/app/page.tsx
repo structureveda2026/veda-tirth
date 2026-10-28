@@ -8,6 +8,7 @@ import PrasadCatalog from "@/components/PrasadCatalog";
 import PavitraProcessTimeline from "@/components/PavitraProcessTimeline";
 import PujaPreviewSection from "@/components/PujaPreviewSection";
 import DevoteeReviews from "@/components/DevoteeReviews";
+import VedicTrustAndFaqSection from "@/components/VedicTrustAndFaqSection";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
 import ProductDetailModal from "@/components/ProductDetailModal";
@@ -48,7 +49,10 @@ export default function Home() {
       {/* 7. Devotee Reviews & Blessed Family Experiences */}
       <DevoteeReviews />
 
-      {/* 8. Sacred Vedic Footer */}
+      {/* 8. Sanctity Assurance & Devotee FAQ Accordion */}
+      <VedicTrustAndFaqSection />
+
+      {/* 9. Sacred Vedic Footer */}
       <VedicFooter />
 
       {/* 9. Interactive Drawers & Modals */}

@@ -1,127 +1,131 @@
 "use client";
 
 import React from "react";
-import { Flame, ShieldCheck, Truck, HeartHandshake, Sparkles, CheckCircle2 } from "lucide-react";
+import { Flame, ShieldCheck, Truck, HeartHandshake, Sparkles, CheckCircle2, Award, Lock } from "lucide-react";
 
 export default function PavitraProcessTimeline() {
   const steps = [
     {
       step: "01",
-      title: "Sanctum Consecration",
-      hindiTitle: "मंदिर अर्पण एवं संकल्प",
-      desc: "Sacred offerings are consecrated at the temple altar during morning Mangala/Shringar Aarti by authorized temple priests with your family Sankalp.",
+      title: "Altar Consecration",
+      hindiTitle: "गर्भ गृह अर्पण एवं संकल्प",
+      desc: "Sacred offerings are consecrated at the deity's lotus feet during morning Mangala Aarti by registered temple priests with your family Sankalp.",
       icon: Flame,
-      color: "from-amber-600 to-orange-600",
+      color: "from-amber-600 via-orange-600 to-amber-700",
     },
     {
       step: "02",
-      title: "Hygienic Vacuum Sealing",
-      hindiTitle: "खाद्य-सुरक्षित वैक्यूम पैकिंग",
-      desc: "Fresh sweets are packed in airtight, food-grade vacuum trays with holy Gangajal vial, pure Bhasma, Belpatra, and energized Raksha Sutra.",
+      title: "Pure Desi Ghee & FSSAI",
+      hindiTitle: "100% शुद्ध देसी घी प्रमाण",
+      desc: "Handcrafted using traditional satvik recipes in pure Desi Cow Ghee with zero preservatives, verified under food-grade laboratory standards.",
       icon: ShieldCheck,
-      color: "from-orange-600 to-yellow-600",
+      color: "from-orange-600 via-amber-600 to-yellow-600",
     },
     {
       step: "03",
-      title: "Express Sealed Transit",
-      hindiTitle: "सुरक्षित एक्सप्रेस परिवहन",
-      desc: "Dispatched within 24 hours in tamper-evident sealed outer cartons via express courier partners with live SMS & WhatsApp tracking.",
-      icon: Truck,
-      color: "from-teal-600 to-emerald-700",
+      title: "Vacuum Sealed Freshness",
+      hindiTitle: "स्वर्ण डिब्बा सील्ड पैकिंग",
+      desc: "Sealed in gold-embossed presentation boxes with oxygen absorbers, consecrated Holy Gangajal crystal vial, and energized sacred Raksha Sutra.",
+      icon: Lock,
+      color: "from-teal-600 to-emerald-800",
     },
     {
       step: "04",
-      title: "Auspicious Home Delivery",
+      title: "Tamper-Proof Handover",
       hindiTitle: "घर पर महाप्रसाद का पावन आगमन",
-      desc: "Receive divine blessings directly at your door. Devotee opens the box and places offerings at the home pooja mandir altar.",
+      desc: "Express food-safe transit with live WhatsApp tracking. Devotee opens the consecrated seal and places offerings directly at the home altar.",
       icon: HeartHandshake,
-      color: "from-red-700 to-amber-700",
+      color: "from-[#7A1B1B] via-[#8B0000] to-[#581010]",
     },
   ];
 
   return (
-    <section id="how-it-works" className="pt-6 sm:pt-8 pb-8 sm:pb-10 bg-[#FDFBF7] relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="how-it-works" className="pt-8 sm:pt-12 pb-10 sm:pb-14 bg-gradient-to-b from-[#F5ECE0] via-[#FDFBF7] to-[#FAF6EE] relative overflow-hidden border-t border-[#D4AF37]/30">
+      {/* Background Sacred Dot Grid */}
+      <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:24px_24px]" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8 space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100 text-[#7A1B1B] text-xs font-bold uppercase tracking-wider border border-[#D4AF37]/50">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 space-y-2.5">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-100 to-orange-100 text-[#7A1B1B] text-xs font-bold uppercase tracking-wider border border-[#D4AF37]">
             <Sparkles className="w-3.5 h-3.5 text-[#E65100]" />
-            Sanctity & Trust Protocol • पवित्रता प्रमाण
+            Sanctity & Trust Protocol • पवित्रता एवं शुद्धता प्रमाण
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#261612]">
-            How Temple Prasad Reaches Your Doorstep
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#261612]">
+            How Sacred Prasad Reaches <span className="gold-foil-text font-black">Your Home Altar</span>
           </h2>
-          <p className="text-stone-600 text-sm sm:text-base">
-            Every step is monitored under strict Vedic purity and FSSAI hygiene guidelines to ensure 100% sacred authenticity.
+          <p className="text-stone-600 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+            Every step is monitored under strict Vedic Agamas and FSSAI hygiene standards to ensure 100% sacred authenticity and zero transit degradation.
           </p>
         </div>
 
         {/* 4 Step Timeline Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 relative">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 relative">
           {steps.map((item, idx) => {
             const Icon = item.icon;
             return (
               <div
                 key={idx}
-                className="relative bg-white rounded-3xl p-4 sm:p-6 border-2 border-stone-200/80 hover:border-[#D4AF37] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+                className="relative bg-white rounded-3xl p-5 sm:p-6 border-2 border-[#D4AF37]/40 hover:border-[#D4AF37] shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col justify-between group"
               >
-                {/* Step Number Watermark */}
-                <span className="absolute top-4 right-5 text-4xl font-black text-amber-100/70 font-serif group-hover:text-amber-200 transition-colors">
+                {/* Step Number Gold Watermark */}
+                <span className="absolute top-4 right-5 text-4xl sm:text-5xl font-black text-amber-200/50 font-serif group-hover:text-amber-300/80 transition-colors">
                   {item.step}
                 </span>
 
                 <div className="space-y-4 relative z-10">
                   <div
-                    className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${item.color} text-white flex items-center justify-center shadow-md shadow-orange-900/15 group-hover:scale-110 transition-transform`}
+                    className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${item.color} text-white flex items-center justify-center shadow-lg shadow-orange-950/20 group-hover:scale-110 transition-transform`}
                   >
-                    <Icon className="w-6 h-6" />
+                    <Icon className="w-6 h-6 text-amber-100" />
                   </div>
 
                   <div className="space-y-1">
-                    <h3 className="font-serif text-lg font-bold text-stone-900 group-hover:text-[#E65100] transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="font-devanagari text-xs font-semibold text-[#7A1B1B]">
+                    <p className="font-devanagari text-xs font-bold text-[#8B0000]">
                       {item.hindiTitle}
                     </p>
+                    <h3 className="font-serif text-lg font-bold text-stone-900 leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-stone-600 leading-relaxed pt-1">
+                      {item.desc}
+                    </p>
                   </div>
-
-                  <p className="text-xs text-stone-600 leading-relaxed">
-                    {item.desc}
-                  </p>
                 </div>
 
-                <div className="pt-4 mt-4 border-t border-stone-100 flex items-center gap-1.5 text-[11px] font-bold text-emerald-700">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>Strict Purity Verified</span>
+                <div className="pt-4 border-t border-amber-100 mt-4 flex items-center gap-1.5 text-[11px] font-bold text-emerald-800">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
+                  <span>100% Strict Protocol</span>
                 </div>
               </div>
             );
           })}
         </div>
 
-        {/* Freshness & Quality Promise Banner */}
-        <div className="mt-8 sm:mt-12 rounded-3xl bg-gradient-to-r from-[#7A1B1B] via-[#8B0000] to-[#581010] p-4 sm:p-8 text-amber-50 shadow-xl border border-[#D4AF37]/40 flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6">
-          <div className="space-y-2 text-center md:text-left">
-            <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider">
-              Devotee Protection Guarantee
-            </span>
-            <h3 className="font-serif text-lg sm:text-2xl font-bold text-white">
-              Zero Spoilage & Damaged Box Replacement Guarantee
-            </h3>
-            <p className="text-xs sm:text-sm text-amber-100/90 max-w-2xl leading-relaxed">
-              If your prasad box arrives delayed or damaged during transit, we dispatch an immediate fresh consecrated box or issue a 100% refund without questions.
-            </p>
+        {/* Bottom Purity Assurance Bar */}
+        <div className="mt-8 sm:mt-10 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#FAF6EE] via-white to-[#FAF6EE] border border-[#D4AF37]/50 shadow-sm flex flex-wrap items-center justify-around gap-4 text-center">
+          <div className="flex items-center gap-2 text-xs font-bold text-stone-800">
+            <Award className="w-4 h-4 text-[#D4AF37]" />
+            <span>FSSAI Certified Satvik Kitchens</span>
           </div>
-          <div className="w-full md:w-auto flex-shrink-0">
-            <a
-              href="#prasad-store"
-              className="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-[#D4AF37] hover:bg-[#B8860B] text-[#480D0D] font-bold px-5 sm:px-6 py-3 rounded-xl text-xs sm:text-sm shadow-md transition text-center"
-            >
-              Order With Confidence (निश्चिंत होकर मँगवाएं)
-            </a>
+          <div className="hidden sm:block text-amber-300">|</div>
+          <div className="flex items-center gap-2 text-xs font-bold text-stone-800">
+            <Lock className="w-4 h-4 text-[#E65100]" />
+            <span>Gold Vacuum-Sealed Containers</span>
+          </div>
+          <div className="hidden sm:block text-amber-300">|</div>
+          <div className="flex items-center gap-2 text-xs font-bold text-stone-800">
+            <Truck className="w-4 h-4 text-teal-700" />
+            <span>Bluedart & Speed Post Express Transit</span>
+          </div>
+          <div className="hidden sm:block text-amber-300">|</div>
+          <div className="flex items-center gap-2 text-xs font-bold text-stone-800">
+            <ShieldCheck className="w-4 h-4 text-[#7A1B1B]" />
+            <span>100% Money-Back Sanctity Guarantee</span>
           </div>
         </div>
+
       </div>
     </section>
   );

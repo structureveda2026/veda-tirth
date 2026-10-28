@@ -13,13 +13,14 @@ import {
   Check,
   Flame,
   ArrowRight,
-  Filter,
+  Package,
 } from "lucide-react";
 import {
   TrishulIcon,
   BowArrowIcon,
   PeacockFeatherIcon,
   KalashIcon,
+  DiyaIcon,
 } from "@/components/icons/VedicIcons";
 
 interface PrasadCatalogProps {
@@ -56,45 +57,46 @@ export default function PrasadCatalog({
   };
 
   return (
-    <section id="prasad-store" className="pt-6 sm:pt-8 pb-8 sm:pb-10 bg-[#FFFDF9] border-t border-amber-200/50">
+    <section id="prasad-store" className="pt-8 sm:pt-12 pb-12 sm:pb-16 bg-[#FFFDF9] border-t border-[#D4AF37]/40 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
         {/* Header & Filter Controls */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-6 gap-4">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100/80 text-[#7A1B1B] text-xs font-bold uppercase tracking-wider border border-[#D4AF37]/50">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-5 border-b border-amber-200/60 pb-6">
+          <div className="space-y-2.5">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-100 to-orange-100 text-[#7A1B1B] text-xs font-bold uppercase tracking-wider border border-[#D4AF37]">
               <Flame className="w-3.5 h-3.5 text-[#E65100]" />
-              Sacred Prasad Offerings • सिद्ध महाप्रसाद
+              Sacred Prasad Offerings • सिद्ध महाप्रसाद भण्डार
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#261612]">
-              Consecrated Tirth Prasad Store
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#261612]">
+              Consecrated <span className="gold-foil-text font-black">Tirth Prasad</span> Store
             </h2>
-            <p className="text-stone-600 text-sm max-w-xl">
-              Hygienically prepared, consecrated with Vedic mantras, and sealed in tamper-evident food-grade golden boxes.
+            <p className="text-stone-600 text-sm sm:text-base max-w-xl leading-relaxed">
+              Hygienically prepared in pure Desi Cow Ghee, consecrated with Vedic mantras at the altar, and vacuum-sealed in gold-embossed presentation boxes.
             </p>
           </div>
 
-          {/* Filter Pills - Always in One Single Row */}
+          {/* Filter Pills - Responsive Scrollable Bar */}
           <div className="overflow-x-auto no-scrollbar pb-1">
-            <div className="flex flex-nowrap items-center gap-1.5 sm:gap-2 p-1.5 bg-[#F8F2E4] rounded-2xl border border-[#D4AF37]/40 min-w-max">
+            <div className="flex flex-nowrap items-center gap-1.5 sm:gap-2 p-1.5 bg-[#FAF4E6] rounded-2xl border-2 border-[#D4AF37]/50 min-w-max shadow-sm">
               <button
                 type="button"
                 onClick={() => handleTabChange("all")}
-                className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex-shrink-0 cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex-shrink-0 cursor-pointer ${
                   activeTab === "all"
-                    ? "bg-[#E65100] text-white shadow-md shadow-orange-900/20"
-                    : "text-stone-700 hover:text-stone-900 hover:bg-amber-100/60"
+                    ? "bg-gradient-to-r from-[#7A1B1B] to-[#961F1F] text-amber-100 shadow-md ring-1 ring-[#D4AF37]"
+                    : "text-stone-700 hover:text-[#7A1B1B] hover:bg-white/80"
                 }`}
               >
                 <KalashIcon className="w-3.5 h-3.5" />
-                <span>All Offerings (सभी)</span>
+                <span>All Offerings ({PRASAD_PRODUCTS.length})</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleTabChange("kashi")}
-                className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex-shrink-0 cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex-shrink-0 cursor-pointer ${
                   activeTab === "kashi"
-                    ? "bg-[#E65100] text-white shadow-md shadow-orange-900/20"
-                    : "text-stone-700 hover:text-stone-900 hover:bg-amber-100/60"
+                    ? "bg-gradient-to-r from-[#7A1B1B] to-[#961F1F] text-amber-100 shadow-md ring-1 ring-[#D4AF37]"
+                    : "text-stone-700 hover:text-[#7A1B1B] hover:bg-white/80"
                 }`}
               >
                 <TrishulIcon className="w-3.5 h-3.5 text-amber-300" />
@@ -103,91 +105,96 @@ export default function PrasadCatalog({
               <button
                 type="button"
                 onClick={() => handleTabChange("ayodhya")}
-                className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex-shrink-0 cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex-shrink-0 cursor-pointer ${
                   activeTab === "ayodhya"
-                    ? "bg-[#E65100] text-white shadow-md shadow-orange-900/20"
-                    : "text-stone-700 hover:text-stone-900 hover:bg-amber-100/60"
+                    ? "bg-gradient-to-r from-[#7A1B1B] to-[#961F1F] text-amber-100 shadow-md ring-1 ring-[#D4AF37]"
+                    : "text-stone-700 hover:text-[#7A1B1B] hover:bg-white/80"
                 }`}
               >
                 <BowArrowIcon className="w-3.5 h-3.5 text-amber-300" />
-                <span>Ayodhya Dham</span>
+                <span>Ayodhya Ram Mandir</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleTabChange("vrindavan")}
-                className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex-shrink-0 cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex-shrink-0 cursor-pointer ${
                   activeTab === "vrindavan"
-                    ? "bg-[#E65100] text-white shadow-md shadow-orange-900/20"
-                    : "text-stone-700 hover:text-stone-900 hover:bg-amber-100/60"
+                    ? "bg-gradient-to-r from-[#7A1B1B] to-[#961F1F] text-amber-100 shadow-md ring-1 ring-[#D4AF37]"
+                    : "text-stone-700 hover:text-[#7A1B1B] hover:bg-white/80"
                 }`}
               >
                 <PeacockFeatherIcon className="w-3.5 h-3.5 text-amber-300" />
-                <span>Vrindavan & Mathura</span>
+                <span>Vrindavan Banke Bihari</span>
               </button>
             </div>
           </div>
         </div>
 
-        {/* Product Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
+        {/* Product Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {filteredProducts.map((product) => {
-            const isJustAdded = addedAnimationId === product.id;
-
+            const isAdded = addedAnimationId === product.id;
             return (
               <div
                 key={product.id}
-                id={`prasad-${product.id}`}
-                className="group relative bg-white rounded-3xl overflow-hidden border border-stone-200/90 hover:border-[#D4AF37] transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between"
+                id={`prasad-${product.slug || product.id}`}
+                className="group relative bg-white rounded-3xl overflow-hidden border-2 border-stone-200/90 hover:border-[#D4AF37] transition-all duration-300 shadow-md hover:shadow-2xl flex flex-col justify-between"
               >
-                {/* Top Badge Overlay */}
-                <div className="relative h-64 overflow-hidden bg-stone-100">
+                {/* Top Image Overlay */}
+                <div className="relative h-64 sm:h-72 overflow-hidden bg-stone-100">
                   <img
                     src={product.images[0]}
                     alt={product.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
 
                   {/* Badges on Image */}
-                  <div className="absolute top-3 left-3 flex flex-col gap-1.5">
+                  <div className="absolute top-3.5 left-3.5 flex flex-col gap-1.5 z-10">
                     {product.badge && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold bg-[#D4AF37] text-[#480D0D] px-2.5 py-0.5 rounded-full shadow-md">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold bg-[#D4AF37] text-[#480D0D] px-3 py-0.5 rounded-full shadow-md">
                         <Sparkles className="w-3 h-3" /> {product.badge}
                       </span>
                     )}
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold bg-emerald-800/90 text-white px-2.5 py-0.5 rounded-full backdrop-blur-sm">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold bg-emerald-900/90 text-emerald-100 px-2.5 py-0.5 rounded-full backdrop-blur-sm border border-emerald-400/30">
                       <ShieldCheck className="w-3 h-3 text-emerald-300" /> 100% Mandir Sourced
                     </span>
                   </div>
 
                   {/* Rating Pill */}
-                  <div className="absolute top-3 right-3 bg-black/60 backdrop-blur-md text-amber-300 text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 border border-amber-300/30">
+                  <div className="absolute top-3.5 right-3.5 bg-black/65 backdrop-blur-md text-amber-300 text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1 border border-amber-300/40 shadow-sm z-10">
                     <Star className="w-3.5 h-3.5 fill-amber-300" />
                     <span>{product.rating}</span>
                     <span className="text-stone-300 font-normal">({product.reviewCount})</span>
                   </div>
 
                   {/* Bottom Image Overlay: Weight & Shelf Life */}
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-xs">
-                    <span className="bg-black/50 backdrop-blur-sm px-2 py-0.5 rounded">
+                  <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-white text-xs z-10">
+                    <span className="bg-black/60 backdrop-blur-sm px-2.5 py-0.5 rounded-lg font-medium border border-white/20">
                       Net: {product.packageWeight}
                     </span>
-                    <span className="bg-black/50 backdrop-blur-sm px-2 py-0.5 rounded flex items-center gap-1">
+                    <span className="bg-black/60 backdrop-blur-sm px-2.5 py-0.5 rounded-lg flex items-center gap-1 font-medium border border-white/20">
                       <Clock className="w-3 h-3 text-amber-300" /> {product.shelfLifeDays} Days Freshness
                     </span>
                   </div>
                 </div>
 
                 {/* Card Body */}
-                <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
-                  <div className="space-y-2">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#7A1B1B]">
-                      {product.templeName}
-                    </p>
+                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#7A1B1B]">
+                        {product.templeName}
+                      </p>
+                      <span className="text-[10px] font-bold bg-amber-100 text-[#7A1B1B] px-2 py-0.5 rounded">
+                        FSSAI Pure Satvik
+                      </span>
+                    </div>
+
                     <h3 className="font-serif text-lg sm:text-xl font-bold text-stone-900 group-hover:text-[#E65100] transition-colors leading-snug">
                       {product.name}
                     </h3>
-                    <p className="font-devanagari text-xs font-semibold text-[#8B0000]">
+                    <p className="font-devanagari text-xs font-bold text-[#8B0000]">
                       {product.hindiName}
                     </p>
                     <p className="text-xs text-stone-600 line-clamp-2 leading-relaxed">
@@ -195,17 +202,18 @@ export default function PrasadCatalog({
                     </p>
 
                     {/* Sacred Inclusions Checklist Preview */}
-                    <div className="pt-2 space-y-1.5">
-                      <p className="text-[11px] font-bold text-stone-700 uppercase tracking-wider">
-                        Included in Sacred Thali:
+                    <div className="pt-2 space-y-1.5 border-t border-amber-100">
+                      <p className="text-[11px] font-bold text-stone-700 uppercase tracking-wider flex items-center gap-1">
+                        <Package className="w-3.5 h-3.5 text-[#D4AF37]" />
+                        <span>Consecrated Box Inclusions:</span>
                       </p>
                       <div className="space-y-1">
                         {product.inclusions.slice(0, 3).map((inc, i) => (
                           <div
                             key={i}
-                            className="flex items-center gap-1.5 text-xs text-stone-700 bg-amber-50/60 px-2 py-1 rounded-md"
+                            className="flex items-center gap-2 text-xs text-stone-800 bg-amber-50/70 px-2.5 py-1 rounded-md border border-amber-200/50"
                           >
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#E65100]" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#E65100] flex-shrink-0" />
                             <span className="truncate font-medium">{inc.title}</span>
                           </div>
                         ))}
@@ -214,53 +222,59 @@ export default function PrasadCatalog({
                   </div>
 
                   {/* Pricing & CTA */}
-                  <div className="pt-4 border-t border-stone-100 space-y-3">
+                  <div className="pt-4 border-t border-amber-100 space-y-3">
                     <div className="flex items-baseline justify-between">
                       <div>
-                        <span className="text-[11px] text-stone-500 block">Dakshina / Seva Value</span>
-                        <div className="flex flex-wrap items-baseline gap-1.5 sm:gap-2">
-                          <span className="text-xl sm:text-2xl font-black text-[#E65100]">
+                        <span className="text-[10px] text-stone-500 font-semibold block uppercase">Dakshina Value</span>
+                        <div className="flex flex-wrap items-baseline gap-2">
+                          <span className="text-2xl font-black text-[#E65100]">
                             ₹{product.price}
                           </span>
                           <span className="text-xs text-stone-400 line-through">
                             ₹{product.originalPrice}
                           </span>
-                          <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded">
+                          <span className="text-[11px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                             Save ₹{product.originalPrice - product.price}
                           </span>
                         </div>
                       </div>
                       <button
+                        type="button"
                         onClick={() => setSelectedProductForDetail(product)}
-                        className="text-xs font-semibold text-[#7A1B1B] hover:text-[#E65100] flex items-center gap-1 underline underline-offset-2 p-1"
+                        className="text-xs font-bold text-[#7A1B1B] hover:text-[#E65100] flex items-center gap-1 underline underline-offset-2 p-1 cursor-pointer"
                       >
-                        <Eye className="w-3.5 h-3.5" /> View Details
+                        <Eye className="w-3.5 h-3.5" /> Details
                       </button>
                     </div>
 
                     {/* Action Buttons */}
                     <div className="grid grid-cols-2 gap-2">
                       <button
+                        type="button"
                         onClick={() => setSelectedProductForDetail(product)}
-                        className="w-full inline-flex items-center justify-center gap-1 bg-amber-50 hover:bg-amber-100 text-[#7A1B1B] text-xs font-bold py-2.5 px-3 rounded-xl border border-amber-200 transition"
+                        className="w-full inline-flex items-center justify-center gap-1 bg-amber-50 hover:bg-amber-100 text-[#7A1B1B] text-xs font-bold py-2.5 px-3 rounded-xl border border-[#D4AF37] transition cursor-pointer"
                       >
                         Box Inclusions
                       </button>
+
                       <button
+                        type="button"
                         onClick={() => handleAddToCart(product)}
-                        className={`w-full inline-flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 px-3 rounded-xl transition-all shadow-md active:scale-95 ${
-                          isJustAdded
+                        className={`w-full inline-flex items-center justify-center gap-1.5 font-bold text-xs py-2.5 px-3 rounded-xl shadow-md transition-all active:scale-95 cursor-pointer ${
+                          isAdded
                             ? "bg-emerald-700 text-white"
-                            : "bg-[#E65100] hover:bg-[#BF360C] text-white shadow-orange-900/15"
+                            : "btn-gold-luxury text-white ring-1 ring-[#D4AF37]/50"
                         }`}
                       >
-                        {isJustAdded ? (
+                        {isAdded ? (
                           <>
-                            <Check className="w-4 h-4" /> Added!
+                            <Check className="w-4 h-4 text-white" />
+                            <span>Added!</span>
                           </>
                         ) : (
                           <>
-                            <ShoppingBag className="w-4 h-4" /> Add to Thali
+                            <ShoppingBag className="w-4 h-4 text-amber-200" />
+                            <span>Add to Thali</span>
                           </>
                         )}
                       </button>
