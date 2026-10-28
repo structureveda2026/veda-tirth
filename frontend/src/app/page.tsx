@@ -20,7 +20,7 @@ export default function Home() {
   const [selectedDestination, setSelectedDestination] = useState<string>("all");
 
   return (
-    <main className="min-h-screen flex flex-col pb-16 lg:pb-0">
+    <main className="min-h-screen flex flex-col pb-24 lg:pb-0">
       {/* 1. Header & Navigation */}
       <Navbar />
 

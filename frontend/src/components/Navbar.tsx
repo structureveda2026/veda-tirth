@@ -59,7 +59,7 @@ export default function Navbar() {
   }, [mobileMenuOpen]);
 
   return (
-    <header ref={navRef} className="sticky top-0 z-40 w-full shadow-md bg-[#FFFDF9]">
+    <header ref={navRef} className="sticky top-0 z-50 w-full shadow-md bg-[#FFFDF9]">
       {/* 1. Auspicious Top Announcement Bar */}
       <div className="bg-gradient-to-r from-[#5E1212] via-[#7A1B1B] to-[#5E1212] text-amber-100 text-xs py-2 px-3 sm:px-6 border-b border-[#D4AF37]/40">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
@@ -422,10 +422,10 @@ export default function Navbar() {
               {/* Mobile Menu Toggle Button */}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden p-2 rounded-xl text-stone-800 hover:text-stone-900 hover:bg-amber-100/60 transition focus:outline-none focus:ring-2 focus:ring-[#E65100] cursor-pointer"
+                className="lg:hidden inline-flex items-center justify-center p-2 rounded-xl text-stone-800 hover:text-stone-900 bg-amber-50/80 hover:bg-amber-100 border border-[#D4AF37]/40 transition focus:outline-none focus:ring-2 focus:ring-[#E65100] cursor-pointer"
                 aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               >
-                {mobileMenuOpen ? <X className="w-6 h-6 text-[#7A1B1B]" /> : <Menu className="w-6 h-6" />}
+                {mobileMenuOpen ? <X className="w-6 h-6 text-[#7A1B1B]" /> : <Menu className="w-6 h-6 text-[#7A1B1B]" />}
               </button>
             </div>
           </div>
