@@ -129,7 +129,7 @@ export default function PrasadCatalog({
         </div>
 
         {/* Product Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
           {filteredProducts.map((product) => {
             const isJustAdded = addedAnimationId === product.id;
 
@@ -179,12 +179,12 @@ export default function PrasadCatalog({
                 </div>
 
                 {/* Card Body */}
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+                <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-2">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-[#7A1B1B]">
                       {product.templeName}
                     </p>
-                    <h3 className="font-serif text-xl font-bold text-stone-900 group-hover:text-[#E65100] transition-colors leading-snug">
+                    <h3 className="font-serif text-lg sm:text-xl font-bold text-stone-900 group-hover:text-[#E65100] transition-colors leading-snug">
                       {product.name}
                     </h3>
                     <p className="font-devanagari text-xs font-semibold text-[#8B0000]">
@@ -218,8 +218,8 @@ export default function PrasadCatalog({
                     <div className="flex items-baseline justify-between">
                       <div>
                         <span className="text-[11px] text-stone-500 block">Dakshina / Seva Value</span>
-                        <div className="flex items-baseline gap-2">
-                          <span className="text-2xl font-black text-[#E65100]">
+                        <div className="flex flex-wrap items-baseline gap-1.5 sm:gap-2">
+                          <span className="text-xl sm:text-2xl font-black text-[#E65100]">
                             ₹{product.price}
                           </span>
                           <span className="text-xs text-stone-400 line-through">

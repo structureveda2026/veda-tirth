@@ -57,13 +57,13 @@ export default function PavitraProcessTimeline() {
         </div>
 
         {/* 4 Step Timeline Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 relative">
           {steps.map((item, idx) => {
             const Icon = item.icon;
             return (
               <div
                 key={idx}
-                className="relative bg-white rounded-3xl p-6 border-2 border-stone-200/80 hover:border-[#D4AF37] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+                className="relative bg-white rounded-3xl p-4 sm:p-6 border-2 border-stone-200/80 hover:border-[#D4AF37] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
               >
                 {/* Step Number Watermark */}
                 <span className="absolute top-4 right-5 text-4xl font-black text-amber-100/70 font-serif group-hover:text-amber-200 transition-colors">
@@ -101,22 +101,22 @@ export default function PavitraProcessTimeline() {
         </div>
 
         {/* Freshness & Quality Promise Banner */}
-        <div className="mt-12 rounded-3xl bg-gradient-to-r from-[#7A1B1B] via-[#8B0000] to-[#581010] p-6 sm:p-8 text-amber-50 shadow-xl border border-[#D4AF37]/40 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="mt-8 sm:mt-12 rounded-3xl bg-gradient-to-r from-[#7A1B1B] via-[#8B0000] to-[#581010] p-4 sm:p-8 text-amber-50 shadow-xl border border-[#D4AF37]/40 flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6">
           <div className="space-y-2 text-center md:text-left">
             <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-wider">
               Devotee Protection Guarantee
             </span>
-            <h3 className="font-serif text-xl sm:text-2xl font-bold text-white">
+            <h3 className="font-serif text-lg sm:text-2xl font-bold text-white">
               Zero Spoilage & Damaged Box Replacement Guarantee
             </h3>
             <p className="text-xs sm:text-sm text-amber-100/90 max-w-2xl leading-relaxed">
               If your prasad box arrives delayed or damaged during transit, we dispatch an immediate fresh consecrated box or issue a 100% refund without questions.
             </p>
           </div>
-          <div className="flex-shrink-0">
+          <div className="w-full md:w-auto flex-shrink-0">
             <a
               href="#prasad-store"
-              className="inline-flex items-center gap-2 bg-[#D4AF37] hover:bg-[#B8860B] text-[#480D0D] font-bold px-6 py-3 rounded-xl text-xs sm:text-sm shadow-md transition whitespace-nowrap"
+              className="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-[#D4AF37] hover:bg-[#B8860B] text-[#480D0D] font-bold px-5 sm:px-6 py-3 rounded-xl text-xs sm:text-sm shadow-md transition text-center"
             >
               Order With Confidence (निश्चिंत होकर मँगवाएं)
             </a>

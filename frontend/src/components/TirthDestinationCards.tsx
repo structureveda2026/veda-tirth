@@ -37,7 +37,7 @@ export default function TirthDestinationCards({
         </div>
 
         {/* 3 Destination Grid Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
           {DESTINATIONS.map((dest) => {
             const isSelected = activeFilter === dest.id;
             return (
@@ -51,7 +51,7 @@ export default function TirthDestinationCards({
                 }`}
               >
                 {/* Destination Hero Image with Gradient */}
-                <div className="relative h-56 overflow-hidden">
+                <div className="relative h-48 sm:h-56 overflow-hidden">
                   <img
                     src={dest.heroImage}
                     alt={dest.name}
@@ -85,7 +85,7 @@ export default function TirthDestinationCards({
                 </div>
 
                 {/* Card Body */}
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+                <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-3">
                     <div className="flex items-center gap-2 text-xs font-semibold text-[#7A1B1B]">
                       <MapPin className="w-3.5 h-3.5 text-[#E65100]" />

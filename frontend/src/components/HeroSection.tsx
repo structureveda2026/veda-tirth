@@ -167,16 +167,16 @@ export default function HeroSection() {
           {/* Left Column: Headlines, Delivery Verification, and Trust Metrics */}
           <div className="lg:col-span-7 space-y-4 sm:space-y-5 text-center lg:text-left">
             {/* Top Auspicious Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-100/90 to-orange-100/90 border border-[#D4AF37] shadow-xs">
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-100/90 to-orange-100/90 border border-[#D4AF37] shadow-xs max-w-full">
               <span className="w-2 h-2 rounded-full bg-[#E65100] animate-ping flex-shrink-0" />
               <DiyaIcon className="w-3.5 h-3.5 text-[#E65100] flex-shrink-0" />
-              <span className="text-xs font-bold text-[#7A1B1B] uppercase tracking-wide">
+              <span className="text-[10px] xs:text-[11px] sm:text-xs font-bold text-[#7A1B1B] uppercase tracking-wide leading-tight">
                 100% Mandir Sourced • पवित्र तीर्थ सेवा • FSSAI Certified
               </span>
             </div>
 
             {/* Main Headline with Royal Temple Typography */}
-            <h1 className="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight text-[#261612] leading-[1.16]">
+            <h1 className="font-serif text-2xl xs:text-3xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight text-[#261612] leading-[1.18]">
               Receive Sacred{" "}
               <span className="relative inline-block text-[#E65100]">
                 Temple Prasad
@@ -187,7 +187,7 @@ export default function HeroSection() {
 
             {/* Hindi Shlok / Blessings Banner */}
             <div className="py-0.5">
-              <p className="font-devanagari text-lg sm:text-xl font-bold text-[#7A1B1B] leading-relaxed">
+              <p className="font-devanagari text-base sm:text-xl font-bold text-[#7A1B1B] leading-relaxed">
                 "घर बैठे प्राप्त करें काशी, अयोध्या एवं वृन्दावन धाम का सिद्ध महाप्रसाद एवं लाइव पूजा संकल्प"
               </p>
             </div>
@@ -279,10 +279,10 @@ export default function HeroSection() {
             </div>
 
             {/* Quick Action CTA Buttons */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-1">
+            <div className="flex flex-col xs:flex-row items-stretch xs:items-center justify-center lg:justify-start gap-2.5 sm:gap-3.5 pt-1">
               <a
                 href="#prasad-store"
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-[#E65100] via-[#FF6F00] to-[#E65100] hover:from-[#BF360C] hover:to-[#E65100] text-white font-bold px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl shadow-lg shadow-orange-900/20 hover:scale-[1.02] transition-all text-sm sm:text-base ring-1 ring-[#D4AF37]/60 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#E65100] via-[#FF6F00] to-[#E65100] hover:from-[#BF360C] hover:to-[#E65100] text-white font-bold px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl shadow-lg shadow-orange-900/20 hover:scale-[1.02] transition-all text-xs xs:text-sm sm:text-base ring-1 ring-[#D4AF37]/60 cursor-pointer text-center"
               >
                 <Sparkles className="w-4 h-4 text-amber-200" />
                 <span>Order Sacred Prasad</span>
@@ -290,7 +290,7 @@ export default function HeroSection() {
 
               <Link
                 href="/puja-booking"
-                className="inline-flex items-center gap-2 bg-amber-50 hover:bg-amber-100 text-[#7A1B1B] font-bold px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl border border-[#D4AF37] transition text-sm shadow-xs cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 bg-amber-50 hover:bg-amber-100 text-[#7A1B1B] font-bold px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl border border-[#D4AF37] transition text-xs xs:text-sm shadow-xs cursor-pointer text-center"
               >
                 <Flame className="w-4 h-4 text-[#E65100]" />
                 <span>Book Live Puja</span>
@@ -298,18 +298,18 @@ export default function HeroSection() {
             </div>
 
             {/* Trust Mini Metrics */}
-            <div className="grid grid-cols-3 gap-3 pt-3 border-t border-amber-200/70 max-w-lg mx-auto lg:mx-0">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-3 border-t border-amber-200/70 max-w-lg mx-auto lg:mx-0">
               <div className="text-center lg:text-left">
-                <p className="text-xl sm:text-2xl font-black text-[#7A1B1B]">50,000+</p>
-                <p className="text-[11px] sm:text-xs font-medium text-stone-600">Devotees Blessed</p>
+                <p className="text-lg xs:text-xl sm:text-2xl font-black text-[#7A1B1B]">50,000+</p>
+                <p className="text-[10px] xs:text-[11px] sm:text-xs font-medium text-stone-600">Devotees Blessed</p>
               </div>
-              <div className="text-center lg:text-left border-x border-amber-200/90 px-2">
-                <p className="text-xl sm:text-2xl font-black text-[#7A1B1B]">100% Satvik</p>
-                <p className="text-[11px] sm:text-xs font-medium text-stone-600">Pure Ghee & FSSAI</p>
+              <div className="text-center lg:text-left border-x border-amber-200/90 px-1 sm:px-2">
+                <p className="text-lg xs:text-xl sm:text-2xl font-black text-[#7A1B1B]">100% Satvik</p>
+                <p className="text-[10px] xs:text-[11px] sm:text-xs font-medium text-stone-600">Pure Ghee & FSSAI</p>
               </div>
               <div className="text-center lg:text-left">
-                <p className="text-xl sm:text-2xl font-black text-[#7A1B1B]">4.98 ★</p>
-                <p className="text-[11px] sm:text-xs font-medium text-stone-600">Devotee Reverence</p>
+                <p className="text-lg xs:text-xl sm:text-2xl font-black text-[#7A1B1B]">4.98 ★</p>
+                <p className="text-[10px] xs:text-[11px] sm:text-xs font-medium text-stone-600">Devotee Reverence</p>
               </div>
             </div>
           </div>

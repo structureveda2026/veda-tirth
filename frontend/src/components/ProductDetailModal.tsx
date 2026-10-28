@@ -37,33 +37,33 @@ export default function ProductDetailModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
-      <div className="relative bg-[#FFFDF9] rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border-2 border-[#D4AF37] my-8 max-h-[90vh] flex flex-col">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-6 animate-in fade-in duration-200">
+      <div className="relative bg-[#FFFDF9] rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border-2 border-[#D4AF37] my-3 sm:my-8 max-h-[94vh] sm:max-h-[90vh] flex flex-col">
         {/* Header with Close */}
-        <div className="p-4 sm:p-5 bg-gradient-to-r from-[#7A1B1B] via-[#8B0000] to-[#7A1B1B] text-amber-100 flex items-center justify-between border-b border-[#D4AF37]/50">
+        <div className="p-3.5 sm:p-5 bg-gradient-to-r from-[#7A1B1B] via-[#8B0000] to-[#7A1B1B] text-amber-100 flex items-center justify-between border-b border-[#D4AF37]/50">
           <div className="flex items-center gap-2">
             <span className="w-7 h-7 rounded-full bg-[#D4AF37] text-[#480D0D] font-bold flex items-center justify-center text-xs">
               ॐ
             </span>
             <div>
-              <p className="text-xs font-bold text-amber-200 uppercase tracking-wider">
+              <p className="text-[10px] sm:text-xs font-bold text-amber-200 uppercase tracking-wider">
                 Temple Sanctified Prasad Details
               </p>
-              <h3 className="font-serif text-lg font-bold text-white">
+              <h3 className="font-serif text-base sm:text-lg font-bold text-white">
                 {product.name}
               </h3>
             </div>
           </div>
           <button
             onClick={() => setSelectedProductForDetail(null)}
-            className="p-1.5 rounded-full hover:bg-white/10 text-amber-200 hover:text-white transition"
+            className="p-1.5 rounded-full hover:bg-white/10 text-amber-200 hover:text-white transition cursor-pointer"
           >
-            <X className="w-6 h-6" />
+            <X className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
         </div>
 
         {/* Modal Scrollable Body */}
-        <div className="p-6 overflow-y-auto space-y-6 flex-1">
+        <div className="p-4 sm:p-6 overflow-y-auto space-y-5 sm:space-y-6 flex-1">
           {/* Main Info Row */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
             <div className="md:col-span-5 rounded-2xl overflow-hidden relative shadow-md">

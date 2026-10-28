@@ -42,8 +42,8 @@ export default function CartDrawer() {
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="w-screen max-w-md bg-[#FFFDF9] shadow-2xl border-l-2 border-[#D4AF37] flex flex-col">
+      <div className="absolute inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
+        <div className="w-screen max-w-full sm:max-w-md bg-[#FFFDF9] shadow-2xl border-l-2 border-[#D4AF37] flex flex-col h-full">
           {/* Drawer Header */}
           <div className="p-4 sm:p-5 bg-gradient-to-r from-[#7A1B1B] via-[#8B0000] to-[#7A1B1B] text-amber-100 flex items-center justify-between border-b border-[#D4AF37]/50">
             <div className="flex items-center gap-2">

@@ -149,8 +149,8 @@ export default function TrackOrderModal() {
       }}
     >
       {/* Slide-out Drawer from Right - Exactly like Add to Thali / CartDrawer */}
-      <div className="absolute inset-y-0 right-0 max-w-full flex pl-6 sm:pl-10">
-        <div className="w-screen max-w-lg lg:max-w-xl bg-[#FFFDF9] shadow-2xl border-l-2 border-[#D4AF37] flex flex-col h-full overflow-hidden animate-in slide-in-from-right duration-300">
+      <div className="absolute inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
+        <div className="w-screen max-w-full sm:max-w-lg lg:max-w-xl bg-[#FFFDF9] shadow-2xl border-l-2 border-[#D4AF37] flex flex-col h-full overflow-hidden animate-in slide-in-from-right duration-300">
           
           {/* Drawer Header with Royal Temple Aesthetics */}
           <div className="p-4 sm:p-5 bg-gradient-to-r from-[#7A1B1B] via-[#8B0000] to-[#581010] text-amber-100 flex items-center justify-between border-b-2 border-[#D4AF37] shadow-md flex-shrink-0">

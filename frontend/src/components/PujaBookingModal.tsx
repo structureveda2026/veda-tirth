@@ -116,11 +116,11 @@ export default function PujaBookingModal() {
       }}
     >
       {/* Slide-out Left Workspace Panel on Laptop/Desktop (No centered modal popup!) */}
-      <div className="absolute inset-y-0 left-0 max-w-full flex pr-4 sm:pr-10 lg:pr-16">
-        <div className="w-screen max-w-2xl lg:max-w-3xl xl:max-w-4xl bg-[#FFFDF9] shadow-2xl border-r-2 border-[#D4AF37] flex flex-col h-full overflow-hidden animate-in slide-in-from-left duration-300">
+      <div className="absolute inset-y-0 left-0 max-w-full flex pr-0 sm:pr-10 lg:pr-16">
+        <div className="w-screen max-w-full sm:max-w-2xl lg:max-w-3xl xl:max-w-4xl bg-[#FFFDF9] shadow-2xl border-r-2 border-[#D4AF37] flex flex-col h-full overflow-hidden animate-in slide-in-from-left duration-300">
           
           {/* Header Banner - Fixed at Top with Royal Maroon & Gold Gradient */}
-          <div className="flex-shrink-0 relative bg-gradient-to-r from-[#7A1B1B] via-[#8B0000] to-[#581010] p-4 sm:p-5 md:p-6 text-white border-b-2 border-[#D4AF37] shadow-md">
+          <div className="flex-shrink-0 relative bg-gradient-to-r from-[#7A1B1B] via-[#8B0000] to-[#581010] p-3.5 sm:p-5 md:p-6 text-white border-b-2 border-[#D4AF37] shadow-md">
             {/* Prominent Circular Close Button */}
             <button
               type="button"
@@ -227,7 +227,7 @@ export default function PujaBookingModal() {
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleBooking} className="p-5 sm:p-7 md:p-8 space-y-6">
+              <form onSubmit={handleBooking} className="p-4 sm:p-7 md:p-8 space-y-5 sm:space-y-6">
                 
                 {/* Puja Mode Selector: Online vs In-Person */}
                 <div className="space-y-2.5">
@@ -293,38 +293,38 @@ export default function PujaBookingModal() {
                 </div>
 
                 {/* Mode Specific Inclusions Highlight */}
-                <div className="grid grid-cols-3 gap-3 bg-gradient-to-r from-amber-50/80 to-orange-50/80 p-3.5 rounded-2xl border border-amber-200/70 text-center">
-                  <div className="flex flex-col items-center gap-1">
+                <div className="grid grid-cols-3 gap-1.5 sm:gap-3 bg-gradient-to-r from-amber-50/80 to-orange-50/80 p-2 sm:p-3.5 rounded-2xl border border-amber-200/70 text-center">
+                  <div className="flex flex-col items-center gap-0.5 sm:gap-1">
                     {pujaMode === "online" ? (
                       <>
-                        <Video className="w-4 h-4 text-[#E65100]" />
-                        <span className="text-xs font-bold text-stone-800">Live Video Sankalp</span>
-                        <span className="text-[10px] text-stone-500">Sent on WhatsApp</span>
+                        <Video className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#E65100]" />
+                        <span className="text-[11px] sm:text-xs font-bold text-stone-800 leading-tight">Live Video</span>
+                        <span className="text-[9px] sm:text-[10px] text-stone-500">On WhatsApp</span>
                       </>
                     ) : (
                       <>
-                        <User className="w-4 h-4 text-[#7A1B1B]" />
-                        <span className="text-xs font-bold text-stone-800">Personal Pandit Ji</span>
-                        <span className="text-[10px] text-stone-500">Assists You at Dham</span>
+                        <User className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#7A1B1B]" />
+                        <span className="text-[11px] sm:text-xs font-bold text-stone-800 leading-tight">Pandit Ji</span>
+                        <span className="text-[9px] sm:text-[10px] text-stone-500">At Mandir</span>
                       </>
                     )}
                   </div>
-                  <div className="flex flex-col items-center gap-1 border-x border-amber-300/60">
-                    <ShieldCheck className="w-4 h-4 text-[#7A1B1B]" />
-                    <span className="text-xs font-bold text-stone-800">
+                  <div className="flex flex-col items-center gap-0.5 sm:gap-1 border-x border-amber-300/60">
+                    <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#7A1B1B]" />
+                    <span className="text-[11px] sm:text-xs font-bold text-stone-800 leading-tight">
                       {pujaMode === "online" ? "Vedic Pandits" : "VIP Darshan"}
                     </span>
-                    <span className="text-[10px] text-stone-500">
-                      {pujaMode === "online" ? "Temple Matha Certified" : "Priority Sanctum Entry"}
+                    <span className="text-[9px] sm:text-[10px] text-stone-500">
+                      {pujaMode === "online" ? "Certified" : "Sanctum Entry"}
                     </span>
                   </div>
-                  <div className="flex flex-col items-center gap-1">
-                    <Package className="w-4 h-4 text-[#E65100]" />
-                    <span className="text-xs font-bold text-stone-800">
-                      {pujaMode === "online" ? "Prasad Delivered" : "In-Hand Thali"}
+                  <div className="flex flex-col items-center gap-0.5 sm:gap-1">
+                    <Package className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#E65100]" />
+                    <span className="text-[11px] sm:text-xs font-bold text-stone-800 leading-tight">
+                      {pujaMode === "online" ? "Prasad Box" : "In-Hand Thali"}
                     </span>
-                    <span className="text-[10px] text-stone-500">
-                      {pujaMode === "online" ? "Express Home Shipped" : "Consecrated Offering"}
+                    <span className="text-[9px] sm:text-[10px] text-stone-500">
+                      {pujaMode === "online" ? "Home Shipped" : "Consecrated"}
                     </span>
                   </div>
                 </div>

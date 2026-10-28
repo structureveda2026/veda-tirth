@@ -123,7 +123,7 @@ function PujaBookingContent() {
                 <span>Verified Vedic Temple Sankalp Seva • 100% Mandir Authenticated</span>
               </div>
 
-              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-amber-100 tracking-tight leading-tight">
+              <h1 className="font-serif text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-bold text-amber-100 tracking-tight leading-tight">
                 {currentPuja.title}
               </h1>
 
@@ -134,7 +134,7 @@ function PujaBookingContent() {
             </div>
 
             {/* Puja Switcher Pills */}
-            <div className="bg-amber-950/60 p-2 rounded-2xl border border-[#D4AF37]/40 flex flex-col sm:flex-row gap-2">
+            <div className="overflow-x-auto no-scrollbar bg-amber-950/60 p-1.5 sm:p-2 rounded-2xl border border-[#D4AF37]/40 flex flex-nowrap sm:flex-row gap-1.5 sm:gap-2 max-w-full">
               {ACTIVE_PUJAS.map((puja, idx) => (
                 <button
                   key={puja.id}
@@ -142,7 +142,7 @@ function PujaBookingContent() {
                     setSelectedPujaIndex(idx);
                     setIsSuccess(false);
                   }}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer ${
+                  className={`px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 sm:gap-2 cursor-pointer flex-shrink-0 whitespace-nowrap ${
                     selectedPujaIndex === idx
                       ? "bg-[#D4AF37] text-[#480D0D] shadow-md scale-102"
                       : "text-amber-200 hover:text-white hover:bg-white/10"
@@ -158,7 +158,7 @@ function PujaBookingContent() {
       </motion.div>
 
       {/* Main Two-Column Booking Experience */}
-      <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 w-full">
+      <main className="flex-1 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-12 pb-24 lg:pb-12 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Left Column (7 Cols): The Complete Dedicated Puja Booking Form */}
@@ -412,7 +412,7 @@ function PujaBookingContent() {
                           Personal Priest Included
                         </span>
                       </div>
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+                      <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 pt-1">
                         {[
                           "1 Devotee (एकल दर्शन)",
                           "2 Devotees (दंपति दर्शन)",

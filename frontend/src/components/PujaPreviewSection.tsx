@@ -46,7 +46,7 @@ export default function PujaPreviewSection() {
         </div>
 
         {/* 3 Featured Active Live Pujas */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
           {pujas.map((puja) => (
             <div
               key={puja.id}
@@ -84,7 +84,7 @@ export default function PujaPreviewSection() {
               </div>
 
               {/* Puja Body */}
-              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
                 <div className="space-y-3">
                   <div className="flex items-center gap-1.5 text-xs font-semibold text-[#7A1B1B]">
                     <span>Holy Shrine:</span>
@@ -170,17 +170,17 @@ export default function PujaPreviewSection() {
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2.5 w-full sm:w-auto">
+          <div className="flex flex-col xs:flex-row items-stretch xs:items-center gap-2.5 w-full sm:w-auto">
             <button
               onClick={() => openPujaBooking()}
-              className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-[#7A1B1B] hover:bg-[#581010] text-amber-100 text-xs font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer shadow-sm"
+              className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-[#7A1B1B] hover:bg-[#581010] text-amber-100 text-xs font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer shadow-sm text-center"
             >
               <DiyaIcon className="w-3.5 h-3.5 text-amber-200" />
               <span>Book Quick Puja</span>
             </button>
             <Link
               href="/puja-booking"
-              className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-[#7A1B1B] text-xs font-bold border border-amber-300 transition flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+              className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-[#7A1B1B] text-xs font-bold border border-amber-300 transition flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer text-center"
             >
               <span>Full Booking Page</span>
               <ArrowRight className="w-3.5 h-3.5" />

@@ -80,33 +80,33 @@ export default function CheckoutModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
-      <div className="relative bg-[#FFFDF9] rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border-2 border-[#D4AF37] my-6 max-h-[92vh] flex flex-col">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/65 backdrop-blur-sm flex items-center justify-center p-2 sm:p-6 animate-in fade-in duration-200">
+      <div className="relative bg-[#FFFDF9] rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border-2 border-[#D4AF37] my-2 sm:my-6 max-h-[96vh] sm:max-h-[92vh] flex flex-col">
         {/* Modal Header */}
-        <div className="p-4 sm:p-5 bg-gradient-to-r from-[#7A1B1B] via-[#8B0000] to-[#7A1B1B] text-amber-100 flex items-center justify-between border-b border-[#D4AF37]/50">
+        <div className="p-3.5 sm:p-5 bg-gradient-to-r from-[#7A1B1B] via-[#8B0000] to-[#7A1B1B] text-amber-100 flex items-center justify-between border-b border-[#D4AF37]/50">
           <div className="flex items-center gap-2">
             <span className="w-7 h-7 rounded-full bg-[#D4AF37] text-[#480D0D] font-bold flex items-center justify-center text-xs">
               ॐ
             </span>
             <div>
-              <p className="text-xs font-bold text-amber-200 uppercase tracking-wider">
+              <p className="text-[10px] sm:text-xs font-bold text-amber-200 uppercase tracking-wider">
                 Sacred Offering Checkout
               </p>
-              <h3 className="font-serif text-lg font-bold text-white">
+              <h3 className="font-serif text-base sm:text-lg font-bold text-white">
                 Devotee Sankalp & Shipping Address (संकल्प व पता)
               </h3>
             </div>
           </div>
           <button
             onClick={() => setIsCheckoutOpen(false)}
-            className="p-1 rounded-full hover:bg-white/10 text-amber-200 hover:text-white transition"
+            className="p-1 rounded-full hover:bg-white/10 text-amber-200 hover:text-white transition cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Modal Scrollable Content */}
-        <form onSubmit={handleCompleteOrder} className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
+        <form onSubmit={handleCompleteOrder} className="flex-1 overflow-y-auto p-3.5 sm:p-6 space-y-5 sm:space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Left 7 Columns: Form fields */}
             <div className="lg:col-span-7 space-y-5">

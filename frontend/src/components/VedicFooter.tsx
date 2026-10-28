@@ -77,18 +77,18 @@ export default function VedicFooter() {
               <span>Pranam! You are enrolled in the VedaTirth Devotee Satsang.</span>
             </div>
           ) : (
-            <form onSubmit={handleSubscribe} className="flex w-full lg:w-auto max-w-md gap-2">
+            <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row w-full lg:w-auto max-w-md gap-2">
               <input
                 type="email"
                 required
                 value={newsletterEmail}
                 onChange={(e) => setNewsletterEmail(e.target.value)}
                 placeholder="Enter your email for Tithi updates"
-                className="flex-1 px-4 py-2.5 rounded-xl bg-black/40 border border-[#D4AF37]/50 text-xs text-amber-100 placeholder-amber-200/40 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+                className="w-full sm:flex-1 px-4 py-2.5 rounded-xl bg-black/40 border border-[#D4AF37]/50 text-xs text-amber-100 placeholder-amber-200/40 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
               />
               <button
                 type="submit"
-                className="bg-gradient-to-r from-[#E65100] to-[#FF6F00] hover:from-[#BF360C] hover:to-[#E65100] text-white px-5 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap shadow-md"
+                className="w-full sm:w-auto bg-gradient-to-r from-[#E65100] to-[#FF6F00] hover:from-[#BF360C] hover:to-[#E65100] text-white px-5 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap shadow-md cursor-pointer"
               >
                 <span>Subscribe</span>
                 <ArrowRight className="w-3.5 h-3.5" />

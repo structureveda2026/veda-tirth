@@ -52,11 +52,11 @@ export default function DevoteeReviews() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
           {reviews.map((rev, idx) => (
             <div
               key={idx}
-              className="bg-white p-6 rounded-3xl border border-stone-200 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between space-y-4"
+              className="bg-white p-4 sm:p-6 rounded-3xl border border-stone-200 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between space-y-4"
             >
               <div className="space-y-3">
                 {/* Rating & Date */}
