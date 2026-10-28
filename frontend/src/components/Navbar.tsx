@@ -69,14 +69,17 @@ export default function Navbar() {
       {/* 1. Auspicious Top Announcement Bar */}
       <div className="bg-gradient-to-r from-[#5E1212] via-[#7A1B1B] to-[#5E1212] text-amber-100 text-xs py-2 px-3 sm:px-6 border-b border-[#D4AF37]/40">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
-          <div className="flex items-center space-x-2 overflow-hidden min-w-0">
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-bold bg-[#D4AF37] text-[#480D0D] flex-shrink-0">
+          <div className="flex items-center space-x-2 overflow-hidden min-w-0 flex-1 relative">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-bold bg-[#D4AF37] text-[#480D0D] flex-shrink-0 shadow-xs z-10">
               <DiyaIcon className="w-3 h-3 text-[#480D0D]" />
               Special Notice
             </span>
-            <p className="truncate font-medium text-amber-50 text-[11px] sm:text-xs">
-              ✨ Sacred Holy Gangajal & Raksha Sutra included with every Prasad • 100% Mandir Sourced & Vacuum Packed
-            </p>
+            <div className="overflow-hidden flex-1 relative py-0.5">
+              <div className="animate-marquee-continuous whitespace-nowrap font-medium text-amber-50 text-[11px] sm:text-xs inline-flex items-center gap-8">
+                <span>✨ Sacred Holy Gangajal & Raksha Sutra included with every Prasad • 100% Mandir Sourced & Vacuum Packed • Express Delivery Across India</span>
+                <span aria-hidden="true">✨ Sacred Holy Gangajal & Raksha Sutra included with every Prasad • 100% Mandir Sourced & Vacuum Packed • Express Delivery Across India</span>
+              </div>
+            </div>
           </div>
 
           <div className="hidden md:flex items-center space-x-4 text-xs text-amber-200 flex-shrink-0">

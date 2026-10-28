@@ -620,7 +620,6 @@ function PujaBookingContent() {
       <TrackOrderModal />
       <ProductDetailModal />
       <CheckoutModal />
-      <MobileStickyBar />
     </div>
   );
 }

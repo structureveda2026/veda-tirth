@@ -110,3 +110,25 @@ input[type="reset"]:disabled {
 .gold-border-glow {
   box-shadow: 0 0 25px -4px rgba(212, 175, 55, 0.2);
 }
+
+/* Continuous Announcement Ticker Marquee */
+@keyframes marquee-ticker {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-continuous {
+  display: inline-flex;
+  white-space: nowrap;
+  will-change: transform;
+  animation: marquee-ticker 24s linear infinite;
+}
+
+.animate-marquee-continuous:hover,
+.animate-marquee-continuous:active {
+  animation-play-state: paused;
+}
