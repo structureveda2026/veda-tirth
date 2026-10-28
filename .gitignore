@@ -38,3 +38,6 @@ Thumbs.db
 
 # Turbopack & Typescript
 *.tsbuildinfo
+
+.vercel
+.env*
