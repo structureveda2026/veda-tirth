@@ -1,0 +1,1504 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
+import Navbar from "@/components/Navbar";
+import VedicFooter from "@/components/VedicFooter";
+import CartDrawer from "@/components/CartDrawer";
+import CheckoutModal from "@/components/CheckoutModal";
+import TrackOrderModal from "@/components/TrackOrderModal";
+import ProductDetailModal from "@/components/ProductDetailModal";
+import PujaBookingModal from "@/components/PujaBookingModal";
+import { useCart } from "@/context/CartContext";
+import {
+  Search,
+  Package,
+  Truck,
+  Flame,
+  ShieldCheck,
+  Sparkles,
+  Clock,
+  PhoneCall,
+  MessageSquare,
+  Play,
+  Pause,
+  Volume2,
+  Check,
+  ExternalLink,
+  Share2,
+  Copy,
+  MapPin,
+  Calendar,
+  ArrowRight,
+  ChevronDown,
+  AlertCircle,
+  HelpCircle,
+  Send,
+  Video,
+  Award,
+  Maximize2,
+  FileCheck,
+  CheckCircle2,
+  RefreshCw,
+  Phone,
+  ZoomIn,
+} from "lucide-react";
+import {
+  DiyaIcon,
+  KalashIcon,
+  TrishulIcon,
+  BowArrowIcon,
+  PeacockFeatherIcon,
+} from "@/components/icons/VedicIcons";
+
+// --- Mock Order Database for Testing & Devotees ---
+interface TrackingTimelineStep {
+  stepNumber: string;
+  title: string;
+  hindiTitle: string;
+  time: string;
+  location: string;
+  priestOrOfficer: string;
+  desc: string;
+  completed: boolean;
+  active: boolean;
+  sealId?: string;
+}
+
+interface DevoteeOrder {
+  orderId: string;
+  orderType: "prasad" | "puja";
+  templeName: string;
+  templeHindi: string;
+  deityName: string;
+  templeImage: string;
+  orderDate: string;
+  devoteeName: string;
+  devoteePhone: string;
+  gotra: string;
+  occasion: string;
+  destinationCity: string;
+  destinationPincode: string;
+  address: string;
+  currentStatus: string;
+  currentStatusHindi: string;
+  currentStepIndex: number; // 1 to 4
+  courierName: string;
+  awbNumber: string;
+  courierTrackingUrl: string;
+  estimatedDelivery: string;
+  tamperSealId: string;
+  items: {
+    name: string;
+    hindiName: string;
+    quantity: number;
+    weight: string;
+    image: string;
+    shelfLife: string;
+  }[];
+  pujaVideo?: {
+    available: boolean;
+    duration: string;
+    acharyaName: string;
+    resolution: string;
+    whatsappMessageUrl: string;
+    thumbnail: string;
+    sankalpQuote: string;
+    certificateId: string;
+  };
+  timeline: TrackingTimelineStep[];
+}
+
+const MOCK_ORDERS: Record<string, DevoteeOrder> = {
+  "TS-KP-839211": {
+    orderId: "TS-KP-839211",
+    orderType: "prasad",
+    templeName: "Shri Kashi Vishwanath Jyotirlinga Dham",
+    templeHindi: "श्री काशी विश्वनाथ ज्योतिर्लिंग धाम, वाराणसी",
+    deityName: "Devadhidev Mahadev (Lord Shiva)",
+    templeImage: "/hero_kashi_temple.jpg",
+    orderDate: "27 Oct 2026, 05:30 AM",
+    devoteeName: "Rameshwar Dayal Sharma & Parivar",
+    devoteePhone: "9876543210",
+    gotra: "Kashyap",
+    occasion: "Family Blessing & Wellbeing (पारिवारिक सुख-शांति एवं आरोग्य)",
+    destinationCity: "Mumbai, Maharashtra",
+    destinationPincode: "400050",
+    address: "Flat 402, Shanti Kunj Apartments, Hill Road, Bandra West",
+    currentStatus: "In Express Transit",
+    currentStatusHindi: "मार्ग में - एक्सप्रेस कूरियर परिवहन",
+    currentStepIndex: 3,
+    courierName: "Blue Dart Apex Air Priority (Food-Safe Express)",
+    awbNumber: "BD-839201948IN",
+    courierTrackingUrl: "https://www.bluedart.com/tracking",
+    estimatedDelivery: "Tomorrow by 04:30 PM",
+    tamperSealId: "VT-SEAL-88941-KASHI",
+    items: [
+      {
+        name: "Kashi Vishwanath Mahaprasad Box",
+        hindiName: "श्री काशी विश्वनाथ महाप्रसाद पेड़ा व भस्म संपुट",
+        quantity: 1,
+        weight: "400g Lal Peda + Holy Relics",
+        image: "/hero_prasad_box.jpg",
+        shelfLife: "14 Days (Vacuum Sealed)",
+      },
+      {
+        name: "Holy Ganga Jal Brass Sealed Vial",
+        hindiName: "पवित्र गंगोत्री गंगाजल ब्रास संपुट",
+        quantity: 1,
+        weight: "100 ml",
+        image: "/hero_haridwar_dham.jpg",
+        shelfLife: "Pavitra Lifetime Sanctorum",
+      },
+    ],
+    timeline: [
+      {
+        stepNumber: "01",
+        title: "Consecrated at Sanctum Sanctorum",
+        hindiTitle: "गर्भगृह में सिद्ध व अभिमंत्रित (Sanctum Consecration)",
+        time: "27 Oct 2026 • 05:45 AM (Mangala Aarti)",
+        location: "Kashi Vishwanath Jyotirlinga Garbhagriha",
+        priestOrOfficer: "Pt. Radheshyam Shastri (Pradhan Archaka)",
+        desc: "Consecrated directly at the Svayambhu Jyotirlinga with Rigvedic Rudrabhishek, Bilva Patra & Mahamrityunjaya Mantras with your name & Gotra recitation.",
+        completed: true,
+        active: false,
+      },
+      {
+        stepNumber: "02",
+        title: "Packed with Holy Gangajal & Raksha Sutra in Tamper-Proof Box",
+        hindiTitle: "खाद्य-सुरक्षित पैकिंग एवं गंगाजल संपुट (Tamper-Proof Vedic Packing)",
+        time: "27 Oct 2026 • 10:15 AM",
+        location: "Kashi Vishwanath Seva Cleanroom Unit #2",
+        priestOrOfficer: "Sevadar Govind Das (Sanctity Supervisor)",
+        desc: "Fresh sweets vacuum-sealed in airtight, moisture-proof food grade trays. Enclosed with sealed Gangajal brass vial and energized Raksha Kalava.",
+        completed: true,
+        active: false,
+        sealId: "VT-SEAL-88941-KASHI",
+      },
+      {
+        stepNumber: "03",
+        title: "Dispatched via Express Courier Partner",
+        hindiTitle: "मार्ग में (एक्सप्रेस कूरियर परिवहन) (Express Air Transit)",
+        time: "27 Oct 2026 • 03:40 PM",
+        location: "Varanasi Lal Bahadur Shastri Airport Terminal",
+        priestOrOfficer: "Blue Dart Apex Logistics Wing",
+        desc: "Handed over to Blue Dart Apex Priority. In flight transit to Mumbai Hub. High-priority devotional fragile consignment.",
+        completed: false,
+        active: true,
+      },
+      {
+        stepNumber: "04",
+        title: "Out for Delivery to Your Home Altar",
+        hindiTitle: "घर पर महाप्रसाद का पावन आगमन (Home Altar Arrival)",
+        time: "Expected Tomorrow, 28 Oct • By 04:30 PM",
+        location: "Bandra West, Mumbai (400050)",
+        priestOrOfficer: "Devotee Express Dispatch Agent",
+        desc: "Courier delivery agent instructed to deliver with sanctity. Devotee is encouraged to receive parcel with clean hands and place directly on Puja altar.",
+        completed: false,
+        active: false,
+      },
+    ],
+  },
+  "AY-PJ-540192": {
+    orderId: "AY-PJ-540192",
+    orderType: "puja",
+    templeName: "Shri Ram Janmabhoomi Teerth Kshetra",
+    templeHindi: "श्री राम जन्मभूमि तीर्थ क्षेत्र, अयोध्या धाम",
+    deityName: "Prabhu Shri Ram Lalla Sarkar",
+    templeImage: "/hero_ayodhya_mandir.jpg",
+    orderDate: "27 Oct 2026, 06:15 AM",
+    devoteeName: "Sunita & Rajeshwar Rao",
+    devoteePhone: "9415201234",
+    gotra: "Bhardwaj",
+    occasion: "Children's Career & Family Prosperity (संतान उन्नति व पारिवारिक समृद्धि)",
+    destinationCity: "Bengaluru, Karnataka",
+    destinationPincode: "560038",
+    address: "14B, Palm Meadows, 100 Feet Road, Indiranagar",
+    currentStatus: "Puja Completed • Video Proof Ready & Prasad in Transit",
+    currentStatusHindi: "संकल्प पूर्ण • वीडियो तैयार एवं प्रसाद प्रेषित",
+    currentStepIndex: 3,
+    courierName: "DTDC Divine Express Priority (Air Cargo)",
+    awbNumber: "DT-540192831IN",
+    courierTrackingUrl: "https://www.dtdc.in/tracking",
+    estimatedDelivery: "Tomorrow by 01:00 PM",
+    tamperSealId: "VT-SEAL-77312-AYODHYA",
+    items: [
+      {
+        name: "Shri Ram Lalla Sahasranama Archana & Prasad Hamper",
+        hindiName: "श्री राम लला सहस्त्रनाम अर्चन व बेसन लड्डू महाप्रसाद",
+        quantity: 1,
+        weight: "500g Shudh Desi Ghee Laddoo + Holy Kit",
+        image: "/prasad_ayodhya_ram_lalla.jpg",
+        shelfLife: "21 Days (Vacuum Sealed)",
+      },
+      {
+        name: "Sarayu Teerth Jal & Tulsi Kanthi Mala",
+        hindiName: "पवित्र सरयू जल एवं अभिमंत्रित तुलसी कंठी",
+        quantity: 1,
+        weight: "Sacred Relic Kit",
+        image: "/hero_prasad_box.jpg",
+        shelfLife: "Pavitra Lifetime Sanctorum",
+      },
+    ],
+    pujaVideo: {
+      available: true,
+      duration: "4 mins 32 secs",
+      acharyaName: "Acharya Vidyadhar Shukla (Sankalp Acharya)",
+      resolution: "Full HD 1080p 60fps",
+      whatsappMessageUrl:
+        "https://wa.me/919876543210?text=Namaste%2C+I+am+devotee+Sunita+Rao.+Please+share+my+Ayodhya+Ram+Lalla+Puja+Video+Proof+for+Order+AY-PJ-540192",
+      thumbnail: "/prasad_ayodhya_ram_lalla.jpg",
+      sankalpQuote:
+        "॥ ॐ आश्विन मासे, भारद्वाज गोत्रोत्पन्न श्रीमती सुनीता एवं श्री राजेश्वर राव सकल परिवारस्य कल्याणार्थे, प्रभु श्री राम लला चरणे सहस्त्रार्चनम् समर्पितम् ॥",
+      certificateId: "AY-VEDA-SANKALP-99410",
+    },
+    timeline: [
+      {
+        stepNumber: "01",
+        title: "Consecrated at Sanctum Sanctorum",
+        hindiTitle: "गर्भगृह में सिद्ध व अभिमंत्रित (Sanctum Sankalp Puja)",
+        time: "27 Oct 2026 • 07:00 AM (Shringar Aarti)",
+        location: "Ayodhya Ram Janmabhoomi Sabha Mandap",
+        priestOrOfficer: "Acharya Vidyadhar Shukla (Sankalp Acharya)",
+        desc: "Special Gotra Archana performed before Prabhu Ram Lalla. Video captured live from the Mandir Sabha Mandap showing devotee name chanting.",
+        completed: true,
+        active: false,
+      },
+      {
+        stepNumber: "02",
+        title: "Packed with Holy Gangajal & Raksha Sutra in Tamper-Proof Box",
+        hindiTitle: "खाद्य-सुरक्षित पैकिंग एवं सरयू जल संपुट (Vedic Vacuum Packing)",
+        time: "27 Oct 2026 • 11:45 AM",
+        location: "Ayodhya Ramkot Seva Kendra",
+        priestOrOfficer: "Sevadar Raghunandan Singh",
+        desc: "Airtight vacuum boxed with Sarayu Jal flask, energized Ram Raksha Sutra, and authentic Besan Laddoos. Holographic seal applied.",
+        completed: true,
+        active: false,
+        sealId: "VT-SEAL-77312-AYODHYA",
+      },
+      {
+        stepNumber: "03",
+        title: "Dispatched via Express Courier Partner",
+        hindiTitle: "मार्ग में (एक्सप्रेस कूरियर परिवहन) (Express Air Priority)",
+        time: "27 Oct 2026 • 04:30 PM",
+        location: "Lucknow Cargo Hub to Kempegowda Airport",
+        priestOrOfficer: "DTDC Divine Express Priority Team",
+        desc: "Direct express air-cargo flight to Bengaluru Airport Cargo Terminal. Continuous temperature and sanctity log maintained.",
+        completed: false,
+        active: true,
+      },
+      {
+        stepNumber: "04",
+        title: "Out for Delivery to Your Home Altar",
+        hindiTitle: "घर पर महाप्रसाद का पावन आगमन (Home Altar Arrival)",
+        time: "Expected Tomorrow, 28 Oct • By 01:00 PM",
+        location: "Indiranagar, Bengaluru (560038)",
+        priestOrOfficer: "Devotee Express Dispatch Agent",
+        desc: "Courier priority dispatch. Receive with devotion, perform aarti, and distribute among family and elders.",
+        completed: false,
+        active: false,
+      },
+    ],
+  },
+  "VR-BB-320491": {
+    orderId: "VR-BB-320491",
+    orderType: "prasad",
+    templeName: "Shri Banke Bihari Mandir",
+    templeHindi: "श्री बांके बिहारी जी मंदिर, वृंदावन धाम",
+    deityName: "Thakur Shri Banke Bihari Ji Maharaj",
+    templeImage: "/hero_vrindavan_dham.jpg",
+    orderDate: "28 Oct 2026, 07:45 AM",
+    devoteeName: "Gopal Krishna Agarwal & Family",
+    devoteePhone: "9810012345",
+    gotra: "Garg",
+    occasion: "Marriage Anniversary & Krishna Bhakti (वैवाहिक वर्षगांठ)",
+    destinationCity: "New Delhi, Delhi",
+    destinationPincode: "110054",
+    address: "22, Sham Nath Marg, Civil Lines",
+    currentStatus: "Consecrated & Packed • Awaiting Courier Pickup",
+    currentStatusHindi: "प्रसाद अभिमंत्रित व पैक • कूरियर प्रेषण की प्रतीक्षा",
+    currentStepIndex: 2,
+    courierName: "Delhivery Air Sacred Priority",
+    awbNumber: "DL-320491002IN",
+    courierTrackingUrl: "https://www.delhivery.com/tracking",
+    estimatedDelivery: "Day After Tomorrow by 02:00 PM",
+    tamperSealId: "VT-SEAL-99120-VRINDA",
+    items: [
+      {
+        name: "Banke Bihari Chhappan Bhog & Mathura Peda Box",
+        hindiName: "श्री बांके बिहारी छप्पन भोग व मथुरा पेड़ा संपुट",
+        quantity: 1,
+        weight: "450g Peda + Brajraj Holy Soil",
+        image: "/prasad_banke_bihari_chhappan_bhog.jpg",
+        shelfLife: "15 Days (Vacuum Sealed)",
+      },
+    ],
+    timeline: [
+      {
+        stepNumber: "01",
+        title: "Consecrated at Sanctum Sanctorum",
+        hindiTitle: "गर्भगृह में सिद्ध व अभिमंत्रित (Sanctum Consecration)",
+        time: "28 Oct 2026 • 08:30 AM (Rajbhog Aarti)",
+        location: "Shri Banke Bihari Garbhagriha, Vrindavan",
+        priestOrOfficer: "Goswami Brajesh Ji Maharaj",
+        desc: "Prasad offered during Shringar & Rajbhog Aarti at Thakur Ji's lotus feet with Brajraj and Radha Rani Chandan ittar.",
+        completed: true,
+        active: false,
+      },
+      {
+        stepNumber: "02",
+        title: "Packed with Holy Gangajal & Raksha Sutra in Tamper-Proof Box",
+        hindiTitle: "खाद्य-सुरक्षित पैकिंग एवं ब्रजरज संपुट (Vedic Vacuum Packing)",
+        time: "28 Oct 2026 • 11:30 AM",
+        location: "Vrindavan Parikrama Marg Seva Kendra",
+        priestOrOfficer: "Sevadar Keshav Das",
+        desc: "Sealed in golden gift box with sacred Yamuna Jal, Radha Rani Chandan and Tulsi Mala. Holographic tamper-seal applied.",
+        completed: true,
+        active: true,
+        sealId: "VT-SEAL-99120-VRINDA",
+      },
+      {
+        stepNumber: "03",
+        title: "Dispatched via Express Courier Partner",
+        hindiTitle: "मार्ग में (एक्सप्रेस कूरियर परिवहन) (Express Logistics)",
+        time: "Scheduled Today • 05:00 PM",
+        location: "Mathura Junction Logistics Express Hub",
+        priestOrOfficer: "Delhivery Air Priority Operations",
+        desc: "Courier vehicle booked for daily 5 PM dispatch to Delhi NCR regional distribution center.",
+        completed: false,
+        active: false,
+      },
+      {
+        stepNumber: "04",
+        title: "Out for Delivery to Your Home Altar",
+        hindiTitle: "घर पर महाप्रसाद का पावन आगमन (Home Altar Arrival)",
+        time: "Expected Day After Tomorrow • By 02:00 PM",
+        location: "Civil Lines, New Delhi (110054)",
+        priestOrOfficer: "Delhi Regional Seva Courier",
+        desc: "Handover with devotion for immediate offering on home altar.",
+        completed: false,
+        active: false,
+      },
+    ],
+  },
+};
+
+export default function TrackOrderClient() {
+  const searchParams = useSearchParams();
+  const urlId = searchParams.get("id") || searchParams.get("orderId") || searchParams.get("order");
+  const urlPhone = searchParams.get("phone");
+
+  const { activeOrder } = useCart();
+
+  // Search Input State
+  const [searchInput, setSearchInput] = useState<string>("TS-KP-839211");
+  const [currentOrder, setCurrentOrder] = useState<DevoteeOrder>(MOCK_ORDERS["TS-KP-839211"]);
+  const [searchError, setSearchError] = useState<string | null>(null);
+  const [isSearching, setIsSearching] = useState(false);
+  const [copiedText, setCopiedText] = useState(false);
+
+  // Elder-Friendly Large Text Mode
+  const [isElderMode, setIsElderMode] = useState(false);
+
+  // Video Player Preview Modal State
+  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isMuted, setIsMuted] = useState(false);
+  const [showCertificateToast, setShowCertificateToast] = useState(false);
+
+  // FAQ Accordion State
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+
+  // Synchronize URL parameters on load
+  useEffect(() => {
+    if (urlId) {
+      const cleanId = urlId.trim().toUpperCase();
+      setSearchInput(cleanId);
+      lookupOrder(cleanId);
+    } else if (urlPhone) {
+      const cleanPhone = urlPhone.trim();
+      setSearchInput(cleanPhone);
+      lookupOrderByPhone(cleanPhone);
+    } else if (activeOrder && activeOrder.orderId) {
+      setSearchInput(activeOrder.orderId);
+      lookupOrder(activeOrder.orderId);
+    }
+  }, [urlId, urlPhone, activeOrder]);
+
+  const lookupOrder = (id: string) => {
+    setIsSearching(true);
+    setSearchError(null);
+
+    setTimeout(() => {
+      const formatted = id.trim().toUpperCase();
+      if (MOCK_ORDERS[formatted]) {
+        setCurrentOrder(MOCK_ORDERS[formatted]);
+      } else if (formatted.startsWith("AY") || formatted.includes("PUJA") || formatted.includes("PJ")) {
+        // Fallback to Ayodhya Puja
+        setCurrentOrder({
+          ...MOCK_ORDERS["AY-PJ-540192"],
+          orderId: formatted,
+        });
+      } else {
+        // Dynamic simulated order for any entered order ID
+        setCurrentOrder({
+          ...MOCK_ORDERS["TS-KP-839211"],
+          orderId: formatted,
+          devoteeName: "Devotee Family (सादर भक्तजन)",
+        });
+      }
+      setIsSearching(false);
+    }, 350);
+  };
+
+  const lookupOrderByPhone = (phone: string) => {
+    setIsSearching(true);
+    setSearchError(null);
+
+    setTimeout(() => {
+      const clean = phone.replace(/[^0-9]/g, "");
+      if (clean === "9415201234") {
+        setCurrentOrder(MOCK_ORDERS["AY-PJ-540192"]);
+      } else if (clean === "9810012345") {
+        setCurrentOrder(MOCK_ORDERS["VR-BB-320491"]);
+      } else {
+        setCurrentOrder(MOCK_ORDERS["TS-KP-839211"]);
+      }
+      setIsSearching(false);
+    }, 350);
+  };
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const val = searchInput.trim();
+    if (!val) {
+      setSearchError("Please enter a valid Order ID or 10-digit mobile number.");
+      return;
+    }
+
+    const isNumeric = /^[0-9]{10}$/.test(val.replace(/[^0-9]/g, ""));
+    if (isNumeric) {
+      lookupOrderByPhone(val);
+    } else {
+      lookupOrder(val);
+    }
+  };
+
+  const handleCopyAWB = (awb: string) => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(awb);
+      setCopiedText(true);
+      setTimeout(() => setCopiedText(false), 2500);
+    }
+  };
+
+  const trackingFaqs = [
+    {
+      q: "How can I verify that my Prasad was actually consecrated at the Sanctum?",
+      hindiQ: "मैं कैसे सुनिश्चित करूं कि प्रसाद वास्तव में गर्भगृह में अभिमंत्रित हुआ है?",
+      a: "Every single VedaTirth package includes a Sanctum Consecration Certificate stating the exact Aarti muhurat, temple archaka name, and Gotra recited. Additionally, each box is secured with a tamper-evident holographic seal that cannot be resealed once opened.",
+    },
+    {
+      q: "Where do I receive my Puja Sankalp video recording?",
+      hindiQ: "मुझे पूजा संकल्प का वीडियो कहां और कैसे मिलेगा?",
+      a: "For all Puja bookings, your personalized Sanctum Sankalp Video Proof is sent directly to your registered WhatsApp number within 4 to 6 hours of the ritual. You can also preview and download it right on this tracking page using your Order ID.",
+    },
+    {
+      q: "How are satvik temple sweets kept fresh during postal courier transit?",
+      hindiQ: "कूरियर के दौरान प्रसाद की ताजगी और पवित्रता कैसे बनी रहती है?",
+      a: "Prasad items like Kashi Lal Peda and Ayodhya Besan Laddoo are made fresh daily with 100% pure Desi Cow Ghee and immediately vacuum-sealed in food-grade, moisture-barrier sterile containers under Vedic hygiene standards. They remain fresh for 14-21 days without any artificial preservatives.",
+    },
+    {
+      q: "Can my elderly parents track this order without using the computer?",
+      hindiQ: "क्या बुजुर्ग माता-पिता बिना कंप्यूटर के भी स्थिति जान सकते हैं?",
+      a: "Yes! Elders can simply call our toll-free devotee helpline at 1800-833-2847 (1800-VEDA-TIRTH) or send 'STATUS' via WhatsApp to +91 98765 43210. Our Hindi & regional language sevadars will gladly read the live location over the phone.",
+    },
+    {
+      q: "What should we do when the sacred box arrives at our home?",
+      hindiQ: "घर पर महाप्रसाद का पावन बॉक्स पहुंचने पर क्या करें?",
+      a: "We recommend that the family member receiving the parcel perform Achaman (wash hands and feet) or receive it in a devotional state. Place the unopened box before your home altar (Puja Ghar), light a Diya or Agarbatti, chant your Ishta Mantra, and then break the sacred seal with reverence.",
+    },
+  ];
+
+  return (
+    <div
+      className={`min-h-screen flex flex-col bg-[#FFFDF9] text-[#261612] ${
+        isElderMode ? "text-base sm:text-lg" : "text-sm sm:text-base"
+      }`}
+    >
+      {/* 1. Header & Navigation */}
+      <Navbar />
+
+      <main className="flex-1 pb-16">
+        {/* ============================================================== */}
+        {/* HERO BANNER: Royal Vedic Temple Aesthetic                      */}
+        {/* ============================================================== */}
+        <section className="relative overflow-hidden bg-gradient-to-b from-[#4A0E0E] via-[#5C1313] to-[#380A0A] text-white pt-8 pb-14 border-b-4 border-[#D4AF37] shadow-xl">
+          {/* Subtle Golden Mandala Watermark */}
+          <div className="absolute inset-0 opacity-[0.06] pointer-events-none bg-[radial-gradient(#D4AF37_1.5px,transparent_1.5px)] [background-size:24px_24px]" />
+
+          {/* Divine Gold Aura Ambient Spots */}
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#D4AF37]/15 rounded-full blur-[120px] pointer-events-none" />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#FF6F00]/15 rounded-full blur-[120px] pointer-events-none" />
+
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-4">
+            {/* Top Invocation Ribbon */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D4AF37]/30 pb-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/40 border border-[#D4AF37]/50 shadow-sm backdrop-blur-xs">
+                <DiyaIcon className="w-3.5 h-3.5 text-[#D4AF37] flex-shrink-0" />
+                <span className="font-devanagari text-xs sm:text-sm font-bold text-amber-200 tracking-wider">
+                  ॥ श्री गणेशाय नमः ॥ ॐ गं गणपतये नमः
+                </span>
+              </div>
+
+              {/* Elder Friendly Mode Switcher */}
+              <button
+                type="button"
+                onClick={() => setIsElderMode(!isElderMode)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs sm:text-sm font-semibold transition cursor-pointer ${
+                  isElderMode
+                    ? "bg-[#D4AF37] text-[#3D0C0C] border-[#FFDF73] font-bold shadow-md"
+                    : "bg-white/10 hover:bg-white/20 text-amber-100 border-[#D4AF37]/40"
+                }`}
+                title="Click to toggle large, high-contrast text for elders"
+              >
+                <ZoomIn className="w-3.5 h-3.5 text-amber-300" />
+                <span>
+                  {isElderMode ? "✓ Elder Mode Active (बड़े अक्षर)" : "Bigger Text for Elders (बड़े अक्षर)"}
+                </span>
+              </button>
+            </div>
+
+            {/* Page Title & Sacred Header */}
+            <div className="text-center max-w-3xl mx-auto space-y-2 pt-2">
+              <div className="flex items-center justify-center gap-2 text-amber-300/80 text-xs uppercase tracking-widest font-semibold">
+                <span>VedaTirth Live Temple Dispatch Engine</span>
+                <span>•</span>
+                <span className="text-emerald-400 font-bold flex items-center gap-1">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping inline-block" />
+                  Live Sanctorum Tracking
+                </span>
+              </div>
+
+              <h1 className="font-serif text-2xl xs:text-3xl sm:text-4xl lg:text-[2.6rem] font-bold tracking-tight text-white leading-tight">
+                Track Your Sacred{" "}
+                <span className="gold-foil-text font-black drop-shadow-sm">
+                  Temple Dispatch
+                </span>
+              </h1>
+
+              <p className="font-devanagari text-base sm:text-lg text-amber-200 font-medium">
+                सत्यं शिवं सुन्दरम् • पवित्र तीर्थ महाप्रसाद एवं पूजा संकल्प स्थिति
+              </p>
+
+              <p className="text-xs sm:text-sm text-stone-300 max-w-2xl mx-auto leading-relaxed">
+                Track your consecrated Mahaprasad box from the Garbhagriha to your home altar. For online Puja bookings, view your personalized Vedic Sankalp video proof right here.
+              </p>
+            </div>
+
+            {/* ============================================================== */}
+            {/* TRACKING FORM: High Contrast, Elder-Accessible Form            */}
+            {/* ============================================================== */}
+            <div className="max-w-2xl mx-auto mt-6">
+              <div className="bg-[#FFFDF9] rounded-2xl p-4 sm:p-5 border-2 border-[#D4AF37] shadow-2xl space-y-3.5 text-stone-900">
+                <div className="flex items-center justify-between">
+                  <label
+                    htmlFor="order-search-input"
+                    className="text-xs sm:text-sm font-bold text-[#4A0E0E] uppercase tracking-wider flex items-center gap-2"
+                  >
+                    <Search className="w-4 h-4 text-[#E65100]" />
+                    <span>Enter Order ID or 10-Digit Mobile Number</span>
+                  </label>
+                  <span className="text-[11px] font-semibold text-stone-500 hidden sm:inline">
+                    ऑर्डर आईडी या मोबाइल नंबर दर्ज करें
+                  </span>
+                </div>
+
+                <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row gap-2">
+                  <div className="relative flex-1">
+                    <input
+                      id="order-search-input"
+                      type="text"
+                      value={searchInput}
+                      onChange={(e) => setSearchInput(e.target.value)}
+                      placeholder="e.g. TS-KP-839211 or 9876543210"
+                      className={`w-full font-mono font-bold px-4 py-3 rounded-xl border-2 border-amber-300 focus:outline-none focus:ring-2 focus:ring-[#E65100] focus:border-[#E65100] bg-white text-stone-900 placeholder:text-stone-400 placeholder:font-sans uppercase transition ${
+                        isElderMode ? "text-base sm:text-lg" : "text-sm sm:text-base"
+                      }`}
+                    />
+                    {searchInput && (
+                      <button
+                        type="button"
+                        onClick={() => setSearchInput("")}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 text-xs font-bold px-1.5 py-0.5 rounded-md hover:bg-stone-100"
+                      >
+                        Clear
+                      </button>
+                    )}
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={isSearching}
+                    className="btn-gold-luxury text-white font-bold px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer disabled:opacity-75 flex-shrink-0"
+                  >
+                    {isSearching ? (
+                      <>
+                        <RefreshCw className="w-4 h-4 animate-spin" />
+                        <span>Searching...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Search className="w-4 h-4" />
+                        <span>Track Sacred Order</span>
+                      </>
+                    )}
+                  </button>
+                </form>
+
+                {searchError && (
+                  <p className="text-xs text-rose-700 font-semibold flex items-center gap-1.5 bg-rose-50 p-2 rounded-lg border border-rose-200">
+                    <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                    <span>{searchError}</span>
+                  </p>
+                )}
+
+                {/* Quick Demo Buttons for Instant Devotee & Reviewer Testing */}
+                <div className="pt-2 border-t border-amber-100">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="font-bold text-[#4A0E0E] flex items-center gap-1">
+                      <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
+                      Quick Demo Orders:
+                    </span>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSearchInput("TS-KP-839211");
+                        lookupOrder("TS-KP-839211");
+                      }}
+                      className={`px-3 py-1.5 rounded-lg border font-medium transition cursor-pointer text-left flex items-center gap-1.5 ${
+                        currentOrder.orderId === "TS-KP-839211"
+                          ? "bg-[#4A0E0E] text-amber-200 border-[#D4AF37] font-bold shadow-xs"
+                          : "bg-amber-50/70 hover:bg-amber-100/80 text-stone-800 border-amber-200"
+                      }`}
+                    >
+                      <TrishulIcon className="w-3 h-3 text-[#D4AF37]" />
+                      <span>Demo #1: Kashi Prasad</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSearchInput("AY-PJ-540192");
+                        lookupOrder("AY-PJ-540192");
+                      }}
+                      className={`px-3 py-1.5 rounded-lg border font-medium transition cursor-pointer text-left flex items-center gap-1.5 ${
+                        currentOrder.orderId === "AY-PJ-540192"
+                          ? "bg-[#4A0E0E] text-amber-200 border-[#D4AF37] font-bold shadow-xs"
+                          : "bg-amber-50/70 hover:bg-amber-100/80 text-stone-800 border-amber-200"
+                      }`}
+                    >
+                      <BowArrowIcon className="w-3 h-3 text-[#D4AF37]" />
+                      <span>Demo #2: Ayodhya Puja & Video</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSearchInput("VR-BB-320491");
+                        lookupOrder("VR-BB-320491");
+                      }}
+                      className={`px-3 py-1.5 rounded-lg border font-medium transition cursor-pointer text-left flex items-center gap-1.5 hidden md:inline-flex ${
+                        currentOrder.orderId === "VR-BB-320491"
+                          ? "bg-[#4A0E0E] text-amber-200 border-[#D4AF37] font-bold shadow-xs"
+                          : "bg-amber-50/70 hover:bg-amber-100/80 text-stone-800 border-amber-200"
+                      }`}
+                    >
+                      <PeacockFeatherIcon className="w-3 h-3 text-[#D4AF37]" />
+                      <span>Demo #3: Vrindavan Seva</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================== */}
+        {/* MAIN BODY: Active Order Details & Sanctum Journey               */}
+        {/* ============================================================== */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20 space-y-8">
+          
+          {/* Active Order Overview Card (Royal Velvet Maroon & Gold Trim) */}
+          <div className="bg-[#FFFDF9] rounded-3xl border-2 border-[#D4AF37] shadow-xl overflow-hidden">
+            {/* Top Bar of the Order Card */}
+            <div className="bg-gradient-to-r from-[#4A0E0E] via-[#631414] to-[#4A0E0E] p-4 sm:p-6 text-white border-b-2 border-[#D4AF37]">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-xs uppercase tracking-widest font-bold text-amber-300">
+                      VedaTirth Sacred Consignment
+                    </span>
+                    <span className="text-stone-400">•</span>
+                    <span className="text-xs text-amber-100 font-mono">
+                      Booked on {currentOrder.orderDate}
+                    </span>
+                  </div>
+
+                  <div className="flex items-baseline gap-3 flex-wrap">
+                    <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-white">
+                      Order #{currentOrder.orderId}
+                    </h2>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyAWB(currentOrder.orderId)}
+                      className="inline-flex items-center gap-1 text-xs bg-white/10 hover:bg-white/20 text-amber-200 px-2.5 py-1 rounded-md border border-amber-300/30 transition cursor-pointer"
+                    >
+                      {copiedText ? (
+                        <>
+                          <Check className="w-3 h-3 text-emerald-400" />
+                          <span className="text-emerald-300 font-bold">Copied!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3 h-3" />
+                          <span>Copy ID</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  <p className="font-devanagari text-sm sm:text-base text-amber-200">
+                    {currentOrder.templeHindi}
+                  </p>
+                </div>
+
+                {/* Status Badge */}
+                <div className="flex flex-col md:items-end gap-1.5 flex-shrink-0">
+                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-950/80 text-emerald-300 border-2 border-emerald-500/80 shadow-md">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="font-bold text-xs sm:text-sm uppercase tracking-wide">
+                      {currentOrder.currentStatus}
+                    </span>
+                  </div>
+                  <span className="text-[11px] text-amber-200/90 font-medium">
+                    {currentOrder.currentStatusHindi}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Devotee Sankalp & Logistics Information Grid */}
+            <div className="p-5 sm:p-6 bg-gradient-to-b from-[#FFFDF9] to-[#FAF7F0] space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                
+                {/* 1. Devotee Sankalp Details */}
+                <div className="bg-white p-4 rounded-2xl border border-amber-200/80 shadow-xs space-y-2">
+                  <span className="text-[11px] font-bold text-stone-500 uppercase tracking-wider block">
+                    1. Devotee & Gotra Sankalp (संकल्प विवरण)
+                  </span>
+                  <div>
+                    <strong className="text-sm sm:text-base text-[#4A0E0E] block">
+                      {currentOrder.devoteeName}
+                    </strong>
+                    <div className="text-xs text-stone-600 mt-0.5 space-y-0.5">
+                      <p>
+                        <span className="font-semibold text-stone-800">Gotra:</span> {currentOrder.gotra}
+                      </p>
+                      <p>
+                        <span className="font-semibold text-stone-800">Occasion:</span> {currentOrder.occasion}
+                      </p>
+                      <p className="font-mono text-[11px] text-stone-500">
+                        Phone: {currentOrder.devoteePhone.slice(0, 3)}••••{currentOrder.devoteePhone.slice(-3)}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 2. Express Delivery Information */}
+                <div className="bg-white p-4 rounded-2xl border border-amber-200/80 shadow-xs space-y-2">
+                  <span className="text-[11px] font-bold text-stone-500 uppercase tracking-wider block">
+                    2. Destination & Courier (गंतव्य एवं कूरियर)
+                  </span>
+                  <div>
+                    <div className="flex items-center justify-between text-xs text-stone-600">
+                      <span className="font-semibold text-stone-800 flex items-center gap-1">
+                        <Truck className="w-3.5 h-3.5 text-[#E65100]" /> Logistics:
+                      </span>
+                      <span className="font-bold text-[#4A0E0E]">{currentOrder.courierName}</span>
+                    </div>
+
+                    <div className="flex items-center justify-between text-xs text-stone-600 mt-1">
+                      <span>Air Waybill (AWB):</span>
+                      <a
+                        href={currentOrder.courierTrackingUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono font-bold text-[#E65100] hover:underline flex items-center gap-0.5"
+                      >
+                        <span>{currentOrder.awbNumber}</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </div>
+
+                    <div className="mt-2 pt-2 border-t border-stone-100 text-xs">
+                      <span className="text-stone-500 block">Delivery Address:</span>
+                      <p className="font-medium text-stone-800 line-clamp-2">
+                        {currentOrder.address}, {currentOrder.destinationCity} ({currentOrder.destinationPincode})
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 3. Expected Altar Arrival & Tamper Seal */}
+                <div className="bg-gradient-to-br from-amber-50 to-orange-50/50 p-4 rounded-2xl border-2 border-[#D4AF37]/50 shadow-xs space-y-2">
+                  <span className="text-[11px] font-bold text-[#7A1B1B] uppercase tracking-wider block">
+                    3. Divine Altar Arrival (आगमन समय)
+                  </span>
+                  <div className="space-y-1.5">
+                    <div>
+                      <span className="text-xs text-stone-600 block">Expected at Home Altar:</span>
+                      <p className="font-serif text-lg sm:text-xl font-black text-emerald-800 leading-tight">
+                        {currentOrder.estimatedDelivery}
+                      </p>
+                    </div>
+
+                    <div className="pt-2 border-t border-amber-200/80 flex items-center justify-between text-xs">
+                      <span className="text-stone-600 flex items-center gap-1">
+                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
+                        Tamper-Seal Code:
+                      </span>
+                      <span className="font-mono font-bold text-[#4A0E0E] bg-white px-2 py-0.5 rounded border border-amber-300">
+                        {currentOrder.tamperSealId}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              {/* Items in this Sacred Consignment */}
+              <div className="bg-white p-4 rounded-2xl border border-stone-200 space-y-3">
+                <div className="flex items-center justify-between border-b border-stone-100 pb-2">
+                  <h3 className="font-serif text-sm sm:text-base font-bold text-[#4A0E0E] flex items-center gap-2">
+                    <Package className="w-4 h-4 text-[#E65100]" />
+                    <span>Consecrated Offerings Inside This Parcel (पैकेज सामग्री)</span>
+                  </h3>
+                  <span className="text-xs text-stone-500 font-medium">
+                    {currentOrder.items.length} Sacred Items Enclosed
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {currentOrder.items.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-center gap-3 p-3 rounded-xl bg-[#FFFDF9] border border-amber-200/70"
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="w-14 h-14 sm:w-16 sm:h-16 rounded-lg object-cover border border-[#D4AF37]/50 flex-shrink-0 shadow-xs"
+                      />
+                      <div className="min-w-0 flex-1 space-y-0.5">
+                        <h4 className="font-serif text-xs sm:text-sm font-bold text-stone-900 leading-tight truncate">
+                          {item.name}
+                        </h4>
+                        <p className="font-devanagari text-[11px] text-[#7A1B1B] font-semibold truncate">
+                          {item.hindiName}
+                        </p>
+                        <div className="flex items-center gap-2 text-[11px] text-stone-500 pt-0.5">
+                          <span className="bg-amber-100/70 px-1.5 py-0.2 rounded font-medium text-amber-900">
+                            Qty: {item.quantity}
+                          </span>
+                          <span>•</span>
+                          <span>{item.weight}</span>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* ============================================================== */}
+          {/* FEATURE 4: WhatsApp Live Video Link & Proof Section            */}
+          {/* ============================================================== */}
+          {currentOrder.orderType === "puja" && currentOrder.pujaVideo && (
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className="bg-gradient-to-r from-[#0C3B2E] via-[#104F3E] to-[#0A3025] rounded-3xl p-5 sm:p-7 border-2 border-[#D4AF37] shadow-xl text-white relative overflow-hidden"
+            >
+              {/* Background Glow */}
+              <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+
+              <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+                <div className="space-y-3 max-w-2xl text-center lg:text-left">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-400 text-emerald-300 text-xs font-bold shadow-xs">
+                    <Video className="w-3.5 h-3.5 text-emerald-300" />
+                    <span>SANCTUM SANKALP VIDEO PROOF READY</span>
+                  </div>
+
+                  <h3 className="font-serif text-xl sm:text-2xl lg:text-3xl font-extrabold text-white leading-tight">
+                    Watch Your Garbhagriha Puja Sankalp Video
+                  </h3>
+
+                  <p className="font-devanagari text-xs sm:text-sm text-amber-200 font-medium">
+                    {currentOrder.pujaVideo.sankalpQuote}
+                  </p>
+
+                  <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
+                    Recited during Mangala Shringar Aarti by <strong>{currentOrder.pujaVideo.acharyaName}</strong>. Your family gotra and names were consecrated at Prabhu Ram Lalla&apos;s lotus feet.
+                  </p>
+
+                  <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-emerald-200 pt-1">
+                    <span className="flex items-center gap-1">
+                      <Clock className="w-3.5 h-3.5" /> Duration: {currentOrder.pujaVideo.duration}
+                    </span>
+                    <span>•</span>
+                    <span className="flex items-center gap-1">
+                      <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" /> Quality: {currentOrder.pujaVideo.resolution}
+                    </span>
+                    <span>•</span>
+                    <span className="font-mono text-[11px] text-amber-300">
+                      Cert ID: {currentOrder.pujaVideo.certificateId}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Video Actions & Preview Trigger */}
+                <div className="flex flex-col sm:flex-row lg:flex-col gap-3 w-full lg:w-auto flex-shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setIsVideoModalOpen(true)}
+                    className="btn-gold-luxury text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2 cursor-pointer text-sm sm:text-base ring-2 ring-[#D4AF37]/50"
+                  >
+                    <Play className="w-5 h-5 fill-white" />
+                    <span>Watch Video Player Proof</span>
+                  </button>
+
+                  <a
+                    href={currentOrder.pujaVideo.whatsappMessageUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold px-6 py-3.5 rounded-2xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer text-sm sm:text-base border border-emerald-400"
+                  >
+                    <MessageSquare className="w-5 h-5 fill-white" />
+                    <span>Open in WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          )}
+
+          {/* ============================================================== */}
+          {/* FEATURE 3: Interactive Visual Temple Timeline (The 4 Steps)    */}
+          {/* ============================================================== */}
+          <div className="bg-[#FFFDF9] rounded-3xl p-5 sm:p-8 border-2 border-[#D4AF37]/80 shadow-xl space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-200 pb-4">
+              <div>
+                <span className="text-xs uppercase tracking-widest font-bold text-[#E65100]">
+                  Sanctified Dispatch Protocol
+                </span>
+                <h3 className="font-serif text-xl sm:text-2xl font-extrabold text-[#4A0E0E] flex items-center gap-2">
+                  <DiyaIcon className="w-5 h-5 text-[#E65100]" />
+                  <span>Interactive Temple Journey (पवित्र प्रेषण यात्रा)</span>
+                </h3>
+              </div>
+              <div className="text-xs font-semibold text-stone-500 bg-amber-50 px-3 py-1.5 rounded-full border border-amber-200 w-fit">
+                Current Stage: Step {currentOrder.currentStepIndex} of 4
+              </div>
+            </div>
+
+            {/* Vertical/Horizontal Timeline */}
+            <div className="space-y-8 relative pl-2 sm:pl-4">
+              {currentOrder.timeline.map((step, idx) => {
+                return (
+                  <div key={idx} className="relative flex items-start gap-4 sm:gap-6 group">
+                    {/* Connecting Vertical Bar */}
+                    {idx < currentOrder.timeline.length - 1 && (
+                      <div
+                        className={`absolute left-5 sm:left-6 top-12 -bottom-8 w-1 sm:w-1.5 rounded-full transition-colors ${
+                          step.completed
+                            ? "bg-gradient-to-b from-emerald-600 to-emerald-500"
+                            : "bg-stone-200"
+                        }`}
+                      />
+                    )}
+
+                    {/* Step Icon Badge */}
+                    <div
+                      className={`w-10 h-10 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center flex-shrink-0 z-10 transition-all shadow-md ${
+                        step.completed
+                          ? "bg-gradient-to-br from-emerald-600 to-emerald-800 text-white ring-4 ring-emerald-100"
+                          : step.active
+                          ? "bg-gradient-to-br from-[#E65100] to-[#FF6F00] text-white ring-4 ring-orange-200 animate-pulse shadow-orange-500/30"
+                          : "bg-stone-100 text-stone-400 border border-stone-300"
+                      }`}
+                    >
+                      {step.completed ? (
+                        <Check className="w-5 h-5 sm:w-6 sm:h-6 stroke-[3]" />
+                      ) : idx === 0 ? (
+                        <Flame className="w-5 h-5 sm:w-6 sm:h-6" />
+                      ) : idx === 1 ? (
+                        <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6" />
+                      ) : idx === 2 ? (
+                        <Truck className="w-5 h-5 sm:w-6 sm:h-6" />
+                      ) : (
+                        <Package className="w-5 h-5 sm:w-6 sm:h-6" />
+                      )}
+                    </div>
+
+                    {/* Step Content Box */}
+                    <div
+                      className={`flex-1 p-4 sm:p-5 rounded-2xl border transition-all ${
+                        step.active
+                          ? "bg-gradient-to-r from-orange-50/90 via-amber-50/50 to-white border-2 border-[#E65100] shadow-md"
+                          : step.completed
+                          ? "bg-white border-amber-200/80 shadow-xs"
+                          : "bg-[#FCFBF7] border-stone-200/60 opacity-80"
+                      }`}
+                    >
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                        <div className="space-y-0.5">
+                          <span
+                            className={`text-[10px] font-bold uppercase tracking-wider block ${
+                              step.active
+                                ? "text-[#E65100]"
+                                : step.completed
+                                ? "text-emerald-700"
+                                : "text-stone-400"
+                            }`}
+                          >
+                            Step {step.stepNumber} •{" "}
+                            {step.completed
+                              ? "Completed (सम्पन्न)"
+                              : step.active
+                              ? "Live In-Progress (वर्तमान स्थिति)"
+                              : "Upcoming (प्रतीक्षित)"}
+                          </span>
+                          <h4
+                            className={`font-serif text-base sm:text-lg font-bold ${
+                              step.active ? "text-[#4A0E0E]" : "text-stone-900"
+                            }`}
+                          >
+                            {step.title}
+                          </h4>
+                          <p className="font-devanagari text-xs sm:text-sm font-semibold text-[#7A1B1B]">
+                            {step.hindiTitle}
+                          </p>
+                        </div>
+
+                        {/* Timestamp Pill */}
+                        <div className="text-right flex-shrink-0">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-stone-100 text-stone-700 font-mono text-xs font-semibold">
+                            <Clock className="w-3 h-3 text-[#E65100]" />
+                            {step.time}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Description & Ritual Details */}
+                      <p className="text-xs sm:text-sm text-stone-700 mt-2.5 leading-relaxed">
+                        {step.desc}
+                      </p>
+
+                      {/* Sub-meta details like Priest & Location */}
+                      <div className="mt-3 pt-2.5 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600">
+                        <div className="flex items-center gap-1.5">
+                          <MapPin className="w-3.5 h-3.5 text-[#E65100]" />
+                          <span>{step.location}</span>
+                        </div>
+
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-semibold text-stone-800">Conducted By:</span>
+                          <span className="text-[#4A0E0E] font-medium">{step.priestOrOfficer}</span>
+                        </div>
+
+                        {step.sealId && (
+                          <div className="inline-flex items-center gap-1 bg-amber-100/70 text-amber-900 px-2 py-0.5 rounded font-mono text-[11px] font-bold">
+                            <ShieldCheck className="w-3 h-3 text-emerald-700" />
+                            Seal #{step.sealId}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Sacred Guarantee Notice */}
+            <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-50 via-orange-50/50 to-amber-50 border-2 border-dashed border-[#D4AF37] flex items-start gap-3">
+              <ShieldCheck className="w-6 h-6 text-emerald-700 flex-shrink-0 mt-0.5" />
+              <div className="space-y-0.5 text-xs sm:text-sm text-stone-800">
+                <strong className="text-[#4A0E0E] block font-serif">
+                  100% Mandir Authenticated & Tamper-Evident Guarantee
+                </strong>
+                <p className="leading-relaxed">
+                  Every VedaTirth package is prepared under continuous CCTV supervision in sterile temple seva centers. Sealed with food-safe nitrogen flush and genuine Gangajal brass flask. If the holographic seal is altered, our 24x7 seva desk provides immediate consecrated re-dispatch.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* ============================================================== */}
+          {/* FEATURE 5: Devotee Helpdesk & Elder Assistance Card            */}
+          {/* ============================================================== */}
+          <div className="bg-gradient-to-br from-[#FFFDF9] via-[#FAF6ED] to-[#FFF8E7] rounded-3xl p-6 sm:p-8 border-2 border-[#D4AF37] shadow-xl space-y-6">
+            <div className="text-center max-w-2xl mx-auto space-y-1.5">
+              <span className="text-xs uppercase tracking-widest font-bold text-[#E65100]">
+                Devotee Seva & Support
+              </span>
+              <h3 className="font-serif text-2xl sm:text-3xl font-extrabold text-[#4A0E0E]">
+                Need Help with Your Sacred Dispatch?
+              </h3>
+              <p className="font-devanagari text-sm text-[#7A1B1B]">
+                भक्त सहायता केंद्र • बुजुर्गों एवं परिवारों के लिए विशेष हेल्पलाइन
+              </p>
+              <p className="text-xs sm:text-sm text-stone-600">
+                Facing difficulty tracking, or want status read to elderly parents in Hindi/regional language? Our sevadars are available 7:00 AM – 10:00 PM IST daily.
+              </p>
+            </div>
+
+            {/* Two Main Call-to-Actions for Elders */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
+              {/* WhatsApp Support Button */}
+              <a
+                href={`https://wa.me/919876543210?text=Namaste+VedaTirth+Seva%2C+I+need+help+tracking+my+order+%23${currentOrder.orderId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-[#25D366] hover:bg-[#1EBE5D] text-white p-4 sm:p-5 rounded-2xl shadow-lg transition flex items-center gap-4 cursor-pointer group"
+              >
+                <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+                  <MessageSquare className="w-6 h-6 fill-white" />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-[11px] uppercase tracking-wider text-emerald-100 font-bold block">
+                    Fastest Response
+                  </span>
+                  <strong className="text-base sm:text-lg block leading-tight font-serif">
+                    Live WhatsApp Seva
+                  </strong>
+                  <span className="text-xs text-white/90 truncate block">
+                    Chat with Temple Coordinator
+                  </span>
+                </div>
+              </a>
+
+              {/* Toll-Free Helpline Button */}
+              <a
+                href="tel:18008332847"
+                className="bg-gradient-to-r from-[#4A0E0E] to-[#6E1515] hover:from-[#380A0A] hover:to-[#4A0E0E] text-white p-4 sm:p-5 rounded-2xl shadow-lg transition flex items-center gap-4 cursor-pointer border border-[#D4AF37]/50 group"
+              >
+                <div className="w-12 h-12 rounded-xl bg-[#D4AF37]/20 border border-[#D4AF37]/50 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+                  <PhoneCall className="w-6 h-6 text-[#D4AF37]" />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-[11px] uppercase tracking-wider text-amber-200 font-bold block">
+                    Toll-Free Devotee Helpline
+                  </span>
+                  <strong className="text-base sm:text-lg block leading-tight font-serif font-black text-amber-300">
+                    1800-VEDA-TIRTH
+                  </strong>
+                  <span className="text-xs text-stone-200 truncate block">
+                    1800-833-2847 (Toll-Free Across India)
+                  </span>
+                </div>
+              </a>
+            </div>
+
+            {/* Temple Coordinators Desk */}
+            <div className="pt-4 border-t border-amber-200/80">
+              <h4 className="text-xs font-bold text-stone-700 uppercase tracking-wider text-center mb-3">
+                Direct Teerth Seva Coordinators (प्रत्यक्ष मंदिर सेवादार संपर्क)
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                <div className="bg-white p-3 rounded-xl border border-amber-200/60 text-center space-y-1">
+                  <span className="font-bold text-[#4A0E0E] block">Kashi Vishwanath Desk</span>
+                  <p className="text-stone-600">Acharya Ramanand Shastri</p>
+                  <a
+                    href="tel:+919450012345"
+                    className="font-mono font-bold text-[#E65100] hover:underline block"
+                  >
+                    +91 94500 12345
+                  </a>
+                </div>
+
+                <div className="bg-white p-3 rounded-xl border border-amber-200/60 text-center space-y-1">
+                  <span className="font-bold text-[#4A0E0E] block">Ayodhya Ram Mandir Desk</span>
+                  <p className="text-stone-600">Pandit Vidyadhar Shukla</p>
+                  <a
+                    href="tel:+919450067890"
+                    className="font-mono font-bold text-[#E65100] hover:underline block"
+                  >
+                    +91 94500 67890
+                  </a>
+                </div>
+
+                <div className="bg-white p-3 rounded-xl border border-amber-200/60 text-center space-y-1">
+                  <span className="font-bold text-[#4A0E0E] block">Vrindavan Seva Desk</span>
+                  <p className="text-stone-600">Goswami Brajesh Ji</p>
+                  <a
+                    href="tel:+919450054321"
+                    className="font-mono font-bold text-[#E65100] hover:underline block"
+                  >
+                    +91 94500 54321
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* ============================================================== */}
+          {/* TRACKING FAQS ACCORDION: Clarity for Elders & Families          */}
+          {/* ============================================================== */}
+          <div className="bg-[#FFFDF9] rounded-3xl p-5 sm:p-8 border border-stone-200/80 shadow-md space-y-4">
+            <div className="text-center max-w-xl mx-auto space-y-1">
+              <span className="text-xs uppercase tracking-widest font-bold text-[#E65100]">
+                Common Devotee Inquiries
+              </span>
+              <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#4A0E0E]">
+                Tracking & Delivery Questions (अक्सर पूछे जाने वाले प्रश्न)
+              </h3>
+            </div>
+
+            <div className="divide-y divide-stone-200 pt-2">
+              {trackingFaqs.map((faq, idx) => (
+                <div key={idx} className="py-3.5">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqIndex(openFaqIndex === idx ? null : idx)}
+                    className="w-full text-left flex items-center justify-between gap-4 font-serif text-sm sm:text-base font-bold text-stone-900 hover:text-[#4A0E0E] transition cursor-pointer"
+                  >
+                    <div className="space-y-0.5">
+                      <span>{faq.q}</span>
+                      <span className="block font-devanagari text-xs text-[#7A1B1B] font-semibold">
+                        {faq.hindiQ}
+                      </span>
+                    </div>
+                    <ChevronDown
+                      className={`w-5 h-5 text-amber-700 flex-shrink-0 transition-transform duration-300 ${
+                        openFaqIndex === idx ? "rotate-180 text-[#E65100]" : ""
+                      }`}
+                    />
+                  </button>
+
+                  <AnimatePresence>
+                    {openFaqIndex === idx && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.25 }}
+                        className="overflow-hidden"
+                      >
+                        <p className="text-xs sm:text-sm text-stone-700 pt-2 leading-relaxed bg-[#FAF7F0] p-3.5 rounded-xl mt-2 border border-amber-200/70">
+                          {faq.a}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              ))}
+            </div>
+          </div>
+
+        </section>
+      </main>
+
+      {/* ============================================================== */}
+      {/* VIDEO PREVIEW MODAL: Interactive Player Proof                   */}
+      {/* ============================================================== */}
+      <AnimatePresence>
+        {isVideoModalOpen && currentOrder.pujaVideo && (
+          <div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-300">
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              className="bg-[#1A0505] border-2 border-[#D4AF37] rounded-3xl w-full max-w-3xl overflow-hidden shadow-2xl text-white relative"
+            >
+              {/* Modal Header */}
+              <div className="p-4 bg-gradient-to-r from-[#4A0E0E] via-[#5C1313] to-[#4A0E0E] flex items-center justify-between border-b border-[#D4AF37]/50">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-400 flex items-center justify-center text-emerald-400">
+                    <Video className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h4 className="font-serif text-sm sm:text-base font-bold text-white">
+                      Sanctum Sankalp Video Proof
+                    </h4>
+                    <span className="text-[10px] text-amber-200 block">
+                      {currentOrder.templeName}
+                    </span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setIsVideoModalOpen(false)}
+                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer"
+                  aria-label="Close modal"
+                >
+                  ✕
+                </button>
+              </div>
+
+              {/* Simulated Video Player Screen */}
+              <div className="relative aspect-video bg-black flex items-center justify-center overflow-hidden group">
+                <img
+                  src={currentOrder.pujaVideo.thumbnail}
+                  alt="Sanctum Puja Screen"
+                  className={`w-full h-full object-cover transition-transform duration-1000 ${
+                    isPlaying ? "scale-105" : "scale-100"
+                  }`}
+                />
+
+                {/* Ambient Dark Gradient */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/60 pointer-events-none" />
+
+                {/* Top Video Watermark Overlay */}
+                <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
+                  <div className="bg-black/70 backdrop-blur-md px-3 py-1 rounded-full border border-[#D4AF37]/60 text-[11px] font-bold text-amber-300 flex items-center gap-1.5 shadow-md">
+                    <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
+                    <span>SANCTUM ARCHIVE • 1080P HD</span>
+                  </div>
+
+                  <span className="bg-black/70 backdrop-blur-md px-2.5 py-0.5 rounded-md font-mono text-[10px] text-stone-300 border border-white/10">
+                    {currentOrder.orderId}
+                  </span>
+                </div>
+
+                {/* Center Devotee Watermark Banner */}
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none max-w-md px-4">
+                  <div className="bg-black/75 backdrop-blur-md p-3.5 rounded-2xl border border-[#D4AF37]/50 shadow-2xl space-y-1">
+                    <p className="font-devanagari text-xs sm:text-sm font-bold text-amber-300">
+                      ॥ ॐ श्री रामचन्द्राय नमः ॥
+                    </p>
+                    <p className="text-xs font-bold text-white">
+                      Sankalp Recitation for Devotee:
+                    </p>
+                    <strong className="text-sm sm:text-base text-[#D4AF37] block font-serif">
+                      {currentOrder.devoteeName}
+                    </strong>
+                    <span className="text-[11px] text-amber-200/90 font-medium block">
+                      Gotra: {currentOrder.gotra} • {currentOrder.occasion}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Bottom Soundwave & Video Controls */}
+                <div className="absolute bottom-3 left-3 right-3 space-y-2">
+                  {/* Chanting Audio Visualizer */}
+                  {isPlaying && (
+                    <div className="flex items-center justify-center gap-1 h-5">
+                      {[16, 24, 12, 32, 20, 28, 14, 26, 18, 30, 22, 12, 25, 18].map((h, i) => (
+                        <div
+                          key={i}
+                          style={{ height: `${h}px` }}
+                          className="w-1 bg-gradient-to-t from-[#D4AF37] to-amber-200 rounded-full animate-pulse"
+                        />
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Playback Scrubber & Control Bar */}
+                  <div className="bg-black/80 backdrop-blur-md p-2.5 rounded-xl border border-white/10 flex items-center justify-between gap-3 text-xs">
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setIsPlaying(!isPlaying)}
+                        className="w-8 h-8 rounded-lg bg-[#D4AF37] text-[#3D0C0C] flex items-center justify-center font-bold transition hover:bg-amber-300 cursor-pointer"
+                      >
+                        {isPlaying ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current" />}
+                      </button>
+
+                      <div className="text-stone-300 font-mono text-[11px]">
+                        <span>01:42</span> / <span>{currentOrder.pujaVideo.duration}</span>
+                      </div>
+                    </div>
+
+                    {/* Progress Track */}
+                    <div className="flex-1 h-1.5 bg-white/20 rounded-full overflow-hidden hidden sm:block">
+                      <div className="w-2/5 h-full bg-gradient-to-r from-[#D4AF37] to-[#E65100]" />
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setIsMuted(!isMuted)}
+                        className="text-stone-300 hover:text-white cursor-pointer"
+                      >
+                        <Volume2 className="w-4 h-4" />
+                      </button>
+                      <span className="text-[10px] text-amber-300 font-bold bg-[#4A0E0E] px-2 py-0.5 rounded border border-[#D4AF37]/50">
+                        HD 60FPS
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Modal Footer Actions */}
+              <div className="p-4 bg-[#260707] border-t border-[#D4AF37]/30 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div className="text-xs text-stone-300 text-center sm:text-left">
+                  <span>Archaka: <strong>{currentOrder.pujaVideo.acharyaName}</strong></span>
+                  <span className="mx-2">•</span>
+                  <span>Certificate ID: <strong className="font-mono text-amber-300">{currentOrder.pujaVideo.certificateId}</strong></span>
+                </div>
+
+                <div className="flex items-center gap-2 w-full sm:w-auto">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowCertificateToast(true);
+                      setTimeout(() => setShowCertificateToast(false), 3000);
+                    }}
+                    className="flex-1 sm:flex-initial bg-white/10 hover:bg-white/20 text-amber-200 border border-amber-300/40 text-xs font-bold px-4 py-2.5 rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5"
+                  >
+                    <FileCheck className="w-4 h-4" />
+                    <span>Download Certificate</span>
+                  </button>
+
+                  <a
+                    href={currentOrder.pujaVideo.whatsappMessageUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 sm:flex-initial bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-md transition cursor-pointer flex items-center justify-center gap-1.5"
+                  >
+                    <MessageSquare className="w-4 h-4 fill-white" />
+                    <span>Send to WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Toast Notification */}
+              {showCertificateToast && (
+                <div className="absolute bottom-16 left-1/2 -translate-x-1/2 bg-emerald-900 border border-emerald-400 text-white text-xs font-bold px-4 py-2 rounded-xl shadow-2xl flex items-center gap-2 animate-in fade-in slide-in-from-bottom-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                  <span>Sankalp Certificate Verified & Download Link Generated!</span>
+                </div>
+              )}
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* 2. Sacred Vedic Footer */}
+      <VedicFooter />
+
+      {/* 3. Global Drawers & Modals Integration */}
+      <CartDrawer />
+      <ProductDetailModal />
+      <CheckoutModal />
+      <TrackOrderModal />
+      <PujaBookingModal />
+    </div>
+  );
+}

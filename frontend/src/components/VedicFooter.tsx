@@ -135,49 +135,49 @@ export default function VedicFooter() {
             </h4>
             <ul className="space-y-2.5 text-xs text-amber-100/75">
               <li>
-                <a
-                  href="#tirth-kashi"
+                <Link
+                  href="/prasad"
                   className="hover:text-[#D4AF37] transition flex items-center gap-2 group"
                 >
                   <TrishulIcon className="w-3.5 h-3.5 text-amber-400 group-hover:scale-110 transition flex-shrink-0" />
                   <span>Kashi Vishwanath Mahaprasad</span>
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#tirth-ayodhya"
+                <Link
+                  href="/prasad"
                   className="hover:text-[#D4AF37] transition flex items-center gap-2 group"
                 >
                   <BowArrowIcon className="w-3.5 h-3.5 text-orange-400 group-hover:scale-110 transition flex-shrink-0" />
                   <span>Ayodhya Ram Lalla Besan Laddoo</span>
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#tirth-vrindavan"
+                <Link
+                  href="/prasad"
                   className="hover:text-[#D4AF37] transition flex items-center gap-2 group"
                 >
                   <PeacockFeatherIcon className="w-3.5 h-3.5 text-emerald-400 group-hover:scale-110 transition flex-shrink-0" />
                   <span>Banke Bihari Mathura Peda</span>
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#tirth-ayodhya"
+                <Link
+                  href="/prasad"
                   className="hover:text-[#D4AF37] transition flex items-center gap-2 group"
                 >
                   <BajrangFlagIcon className="w-3.5 h-3.5 text-amber-400 group-hover:scale-110 transition flex-shrink-0" />
                   <span>Hanuman Garhi Sindoor & Laddoo</span>
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#tirth-kashi"
+                <Link
+                  href="/prasad"
                   className="hover:text-[#D4AF37] transition flex items-center gap-2 group"
                 >
                   <AnnapurnaGrainIcon className="w-3.5 h-3.5 text-yellow-400 group-hover:scale-110 transition flex-shrink-0" />
                   <span>Maa Annapurna Akshat Seva Box</span>
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -190,49 +190,49 @@ export default function VedicFooter() {
             </h4>
             <ul className="space-y-2.5 text-xs text-amber-100/75">
               <li>
-                <a
-                  href="#puja-services"
+                <Link
+                  href="/puja-booking?puja=rudrabhishek-kashi"
                   className="hover:text-[#D4AF37] transition flex items-center gap-2 group"
                 >
                   <TrishulIcon className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
                   <span>Maha Rudrabhishek (Kashi)</span>
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#puja-services"
+                <Link
+                  href="/puja-booking?puja=ram-lalla-archana"
                   className="hover:text-[#D4AF37] transition flex items-center gap-2 group"
                 >
                   <BowArrowIcon className="w-3.5 h-3.5 text-orange-400 flex-shrink-0" />
                   <span>Ram Lalla Sahasranama (Ayodhya)</span>
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#puja-services"
+                <Link
+                  href="/puja-booking?puja=banke-bihari-chhappan-bhog-seva"
                   className="hover:text-[#D4AF37] transition flex items-center gap-2 group"
                 >
                   <PeacockFeatherIcon className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
                   <span>Banke Bihari Shringar & Bhog (Vrindavan)</span>
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#puja-services"
+                <Link
+                  href="/puja-booking"
                   className="hover:text-[#D4AF37] transition flex items-center gap-2 group"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-[#D4AF37] flex-shrink-0" />
                   <span>Personalized Gotra & Video Sankalp</span>
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#how-it-works"
+                <Link
+                  href="/sanctity"
                   className="hover:text-[#D4AF37] transition flex items-center gap-2 group"
                 >
                   <Droplets className="w-3.5 h-3.5 text-teal-400 flex-shrink-0" />
                   <span>5-Stage Pavitra Quality Guarantee</span>
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -310,13 +310,17 @@ export default function VedicFooter() {
               © 2026 VedaTirth Seva Platform. Consecrated with Devotion across Bharat.
             </p>
             <div className="flex items-center gap-4 text-amber-200/80 flex-wrap justify-center">
-              <a href="#prasad-store" className="hover:underline">Privacy Policy</a>
+              <Link href="/prasad" className="hover:underline">Prasad Store</Link>
               <span>•</span>
-              <a href="#prasad-store" className="hover:underline">Terms of Seva</a>
+              <Link href="/puja-booking" className="hover:underline">Puja Booking</Link>
               <span>•</span>
-              <a href="#how-it-works" className="hover:underline">Freshness Guarantee</a>
+              <Link href="/tirthas" className="hover:underline">Holy Tirthas</Link>
               <span>•</span>
-              <a href="#how-it-works" className="hover:underline">Refund & Packaging Standards</a>
+              <Link href="/sanctity" className="hover:underline">Sanctity Guarantee</Link>
+              <span>•</span>
+              <Link href="/track-order" className="hover:underline">Track Order</Link>
+              <span>•</span>
+              <Link href="/support" className="hover:underline">Devotee Support</Link>
             </div>
           </div>
         </div>

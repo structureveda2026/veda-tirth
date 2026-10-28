@@ -230,15 +230,15 @@ export default function Navbar() {
                     </a>
 
                     <div className="pt-2 border-t border-amber-100">
-                      <a
-                        href="#prasad-store"
+                      <Link
+                        href="/prasad"
                         onClick={() => setDesktopDropdown(null)}
                         className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50 text-xs font-bold text-[#E65100] hover:bg-amber-100 transition border border-[#D4AF37]/30"
                       >
                         <ShoppingBag className="w-3.5 h-3.5" />
-                        <span>View All 12+ Tirth Prasad Offerings</span>
+                        <span>View All 12+ Consecrated Prasad Offerings</span>
                         <ArrowRight className="w-3.5 h-3.5" />
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 )}
@@ -354,14 +354,14 @@ export default function Navbar() {
                     </div>
 
                     <div className="pt-2 border-t border-amber-100 flex items-center gap-2">
-                      <a
-                        href="#puja-services"
+                      <Link
+                        href="/puja-booking"
                         onClick={() => setDesktopDropdown(null)}
                         className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-gradient-to-r from-red-50 to-orange-50 text-[11px] font-bold text-[#7A1B1B] hover:bg-red-100 transition border border-red-200 cursor-pointer"
                       >
                         <Flame className="w-3.5 h-3.5 text-[#E65100]" />
                         <span>All Pujas</span>
-                      </a>
+                      </Link>
                       <Link
                         href="/puja-booking"
                         onClick={() => setDesktopDropdown(null)}
@@ -375,43 +375,51 @@ export default function Navbar() {
                 )}
               </div>
 
-              {/* Menu 3: Sanctity & Quality Assurance */}
-              <a
-                href="#how-it-works"
-                className="px-3.5 py-2 rounded-lg hover:text-[#E65100] hover:bg-amber-50/60 transition cursor-pointer"
+              {/* Menu 3: Sacred Tirth Dhaams */}
+              <Link
+                href="/tirthas"
+                className="px-3 py-2 rounded-lg hover:text-[#E65100] hover:bg-amber-50/60 transition cursor-pointer"
+              >
+                Holy Tirthas
+              </Link>
+
+              {/* Menu 4: Sanctity & Quality Assurance */}
+              <Link
+                href="/sanctity"
+                className="px-3 py-2 rounded-lg hover:text-[#E65100] hover:bg-amber-50/60 transition cursor-pointer"
               >
                 Sanctity Guarantee
-              </a>
+              </Link>
 
-              {/* Menu 4: Devotee Reviews */}
-              <a
-                href="#reviews"
-                className="px-3.5 py-2 rounded-lg hover:text-[#E65100] hover:bg-amber-50/60 transition cursor-pointer"
+              {/* Menu 5: Devotee Support */}
+              <Link
+                href="/support"
+                className="px-3 py-2 rounded-lg hover:text-[#E65100] hover:bg-amber-50/60 transition cursor-pointer"
               >
-                Devotee Reviews
-              </a>
+                Support & Helpdesk
+              </Link>
             </div>
 
             {/* Right Action Buttons */}
             <div className="flex items-center space-x-2 sm:space-x-3">
               {/* Quick Book Puja (Desktop) */}
-              <button
-                onClick={() => openPujaBooking()}
+              <Link
+                href="/puja-booking"
                 className="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-[#7A1B1B] bg-gradient-to-r from-amber-100 to-amber-50 hover:bg-amber-200 border border-[#D4AF37] rounded-xl transition shadow-xs cursor-pointer"
               >
                 <Flame className="w-3.5 h-3.5 text-[#E65100]" />
                 Book Puja
-              </button>
+              </Link>
 
               {/* Track Order Button */}
-              <button
-                onClick={() => setIsTrackOrderOpen(true)}
+              <Link
+                href="/track-order"
                 className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#7A1B1B] bg-amber-50 hover:bg-amber-100 border border-[#D4AF37]/50 rounded-xl transition cursor-pointer"
               >
                 <Clock className="w-3.5 h-3.5 text-[#E65100]" />
                 <span className="hidden md:inline">Track Order</span>
                 <span className="md:hidden">Track</span>
-              </button>
+              </Link>
 
               {/* Cart / Thali Button */}
               <button
@@ -535,14 +543,14 @@ export default function Navbar() {
                         </div>
                       </a>
 
-                      <a
-                        href="#prasad-store"
+                      <Link
+                        href="/prasad"
                         onClick={() => setMobileMenuOpen(false)}
                         className="flex items-center gap-2 p-2 rounded-lg text-xs font-bold text-[#E65100] bg-orange-50/60"
                       >
                         <ShoppingBag className="w-4 h-4 text-[#E65100]" />
-                        <span>View All Tirth Prasad Offerings →</span>
-                      </a>
+                        <span>View All Consecrated Prasad Offerings →</span>
+                      </Link>
                     </div>
                   )}
                 </div>
@@ -566,17 +574,9 @@ export default function Navbar() {
 
                   {mobilePujaOpen && (
                     <div className="mt-1.5 pl-3 space-y-1.5 border-l-2 border-amber-200">
-                      <div
-                        onClick={() => {
-                          setMobileMenuOpen(false);
-                          openPujaBooking({
-                            id: "rudrabhishek-kashi",
-                            title: "Maha Rudrabhishek with Ganga Jal & Bilva Patra",
-                            destination: "kashi",
-                            temple: "Shri Kashi Vishwanath Dham",
-                            startingPrice: 2100,
-                          });
-                        }}
+                      <Link
+                        href="/puja-booking?puja=rudrabhishek-kashi"
+                        onClick={() => setMobileMenuOpen(false)}
                         className="flex items-center gap-2.5 p-2 rounded-lg text-xs font-semibold text-stone-700 hover:bg-amber-100/60 cursor-pointer"
                       >
                         <TrishulIcon className="w-4 h-4 text-[#7A1B1B]" />
@@ -584,19 +584,11 @@ export default function Navbar() {
                           <p className="font-serif">Maha Rudrabhishek (Kashi)</p>
                           <p className="text-[10px] text-emerald-700 font-medium">₹2100 • Video Sankalp</p>
                         </div>
-                      </div>
+                      </Link>
 
-                      <div
-                        onClick={() => {
-                          setMobileMenuOpen(false);
-                          openPujaBooking({
-                            id: "ram-lalla-archana",
-                            title: "Shri Ram Lalla Sahasranama Archana & Pushpanjali",
-                            destination: "ayodhya",
-                            temple: "Shri Ram Janmabhoomi Mandir",
-                            startingPrice: 1501,
-                          });
-                        }}
+                      <Link
+                        href="/puja-booking?puja=ram-lalla-archana"
+                        onClick={() => setMobileMenuOpen(false)}
                         className="flex items-center gap-2.5 p-2 rounded-lg text-xs font-semibold text-stone-700 hover:bg-amber-100/60 cursor-pointer"
                       >
                         <BowArrowIcon className="w-4 h-4 text-[#E65100]" />
@@ -604,19 +596,11 @@ export default function Navbar() {
                           <p className="font-serif">Ram Lalla Sahasranama (Ayodhya)</p>
                           <p className="text-[10px] text-emerald-700 font-medium">₹1501 • Video Darshan</p>
                         </div>
-                      </div>
+                      </Link>
 
-                      <div
-                        onClick={() => {
-                          setMobileMenuOpen(false);
-                          openPujaBooking({
-                            id: "banke-bihari-chhappan-bhog-seva",
-                            title: "Thakur Banke Bihari Chhappan Bhog & Shringar Seva",
-                            destination: "vrindavan",
-                            temple: "Shri Banke Bihari Ji Mandir",
-                            startingPrice: 3100,
-                          });
-                        }}
+                      <Link
+                        href="/puja-booking?puja=banke-bihari-chhappan-bhog-seva"
+                        onClick={() => setMobileMenuOpen(false)}
                         className="flex items-center gap-2.5 p-2 rounded-lg text-xs font-semibold text-stone-700 hover:bg-amber-100/60 cursor-pointer"
                       >
                         <PeacockFeatherIcon className="w-4 h-4 text-emerald-800" />
@@ -624,30 +608,54 @@ export default function Navbar() {
                           <p className="font-serif">Banke Bihari Shringar (Vrindavan)</p>
                           <p className="text-[10px] text-emerald-700 font-medium">₹3100 • Daily Rajbhog Darshan</p>
                         </div>
-                      </div>
+                      </Link>
 
-                      <a
-                        href="#puja-services"
+                      <Link
+                        href="/puja-booking"
                         onClick={() => setMobileMenuOpen(false)}
                         className="flex items-center gap-2 p-2 rounded-lg text-xs font-bold text-[#7A1B1B] bg-red-50/60 cursor-pointer"
                       >
                         <Flame className="w-4 h-4 text-[#E65100]" />
                         <span>View All Puja Services →</span>
-                      </a>
+                      </Link>
                     </div>
                   )}
                 </div>
 
+                {/* Direct Link: Holy Tirthas */}
+                <div className="pt-3">
+                  <Link
+                    href="/tirthas"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center gap-2 py-2 text-sm font-bold text-stone-800 hover:text-[#E65100] cursor-pointer"
+                  >
+                    <KalashIcon className="w-4 h-4 text-[#E65100]" />
+                    <span>Sacred Tirth Dhaams</span>
+                  </Link>
+                </div>
+
                 {/* Direct Link: Pavitra Guarantee */}
                 <div className="pt-3">
-                  <a
-                    href="#how-it-works"
+                  <Link
+                    href="/sanctity"
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex items-center gap-2 py-2 text-sm font-bold text-stone-800 hover:text-[#E65100] cursor-pointer"
                   >
                     <ShieldCheck className="w-4 h-4 text-emerald-700" />
-                    <span>Sanctity & Packaging Guarantee</span>
-                  </a>
+                    <span>Sanctity & Purity Guarantee</span>
+                  </Link>
+                </div>
+
+                {/* Direct Link: Support & Helpdesk */}
+                <div className="pt-3">
+                  <Link
+                    href="/support"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center gap-2 py-2 text-sm font-bold text-stone-800 hover:text-[#E65100] cursor-pointer"
+                  >
+                    <PhoneCall className="w-4 h-4 text-[#D4AF37]" />
+                    <span>Devotee Support & Seva</span>
+                  </Link>
                 </div>
 
                 {/* Direct Link: Devotee Reviews */}
@@ -665,27 +673,23 @@ export default function Navbar() {
 
               {/* Drawer Footer Actions */}
               <div className="p-4 bg-amber-50/70 border-t border-amber-200/80 space-y-2.5">
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    setIsTrackOrderOpen(true);
-                  }}
+                <Link
+                  href="/track-order"
+                  onClick={() => setMobileMenuOpen(false)}
                   className="w-full py-2.5 px-4 rounded-xl bg-white border border-[#D4AF37] text-xs font-bold text-[#7A1B1B] shadow-xs hover:bg-amber-50 transition flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Clock className="w-4 h-4 text-[#E65100]" />
-                  <span>Track Order</span>
-                </button>
+                  <span>Track Order Status</span>
+                </Link>
 
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    openPujaBooking();
-                  }}
+                <Link
+                  href="/puja-booking"
+                  onClick={() => setMobileMenuOpen(false)}
                   className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#E65100] to-[#FF6F00] text-white text-xs font-bold shadow-md hover:brightness-105 transition flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Flame className="w-4 h-4 text-amber-200" />
                   <span>Book Vedic Puja</span>
-                </button>
+                </Link>
 
                 <div className="pt-2 flex items-center justify-between text-xs text-stone-600 border-t border-amber-200/50">
                   <span className="flex items-center gap-1 font-semibold text-[#7A1B1B]">

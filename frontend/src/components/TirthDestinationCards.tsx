@@ -19,6 +19,7 @@ const TEMPLE_AARTI_SCHEDULES: Record<string, string> = {
   kashi: "Mangala Aarti 04:00 AM • Shayan Aarti 10:30 PM",
   ayodhya: "Shringar Aarti 06:30 AM • Sandhya Aarti 07:30 PM",
   vrindavan: "Rajbhog Aarti 11:30 AM • Shayan Darshan 08:30 PM",
+  haridwar: "Maha Ganga Aarti 06:30 PM • Snan Darshan 05:00 AM",
 };
 
 export default function TirthDestinationCards({
@@ -46,8 +47,8 @@ export default function TirthDestinationCards({
           </p>
         </div>
 
-        {/* 3 Royal Destination Gateways */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        {/* 4 Royal Destination Gateways */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-6">
           {DESTINATIONS.map((dest) => {
             const isSelected = activeFilter === dest.id;
             const aartiSchedule = TEMPLE_AARTI_SCHEDULES[dest.id] || "Conducted Daily by Temple Priests";

@@ -349,52 +349,53 @@ export default function HeroSection() {
                 ))}
               </div>
 
-              {/* Royal Temple Arch Framing Card with Rotating Gradient Border Ring */}
-              <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden p-[2.5px] sm:p-[3px] shadow-2xl">
-                {/* Moving Gradient Border Ring */}
-                <div className="animated-border-glow pointer-events-none" />
-                <div className="animated-border-ring pointer-events-none" />
-
-                {/* Inner Card Content */}
-                <div className="relative z-10 rounded-[14px] sm:rounded-[22px] overflow-hidden bg-gradient-to-b from-[#2D0A0A] to-[#170404] p-2 sm:p-2.5">
-                  {/* Temple Card Header - Compact */}
-                  <div className="flex items-center justify-between pb-1.5 px-1 border-b border-[#D4AF37]/40">
-                    <div className="flex items-center gap-1.5 min-w-0">
-                      <div className="w-7 h-7 rounded-full bg-amber-500/20 border border-[#D4AF37] text-amber-300 font-bold flex items-center justify-center flex-shrink-0 shadow-inner">
-                        {activeDham.icon}
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-[10px] font-bold text-[#D4AF37] tracking-wider uppercase truncate">
-                          {activeDham.hindiName}
-                        </p>
-                        <p className="text-xs sm:text-sm font-serif font-bold text-white truncate">
-                          {activeDham.name}
-                        </p>
-                      </div>
+              {/* Royal Temple Arch Framing Card */}
+              <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-b from-[#2D0A0A] to-[#170404] border-2 border-[#D4AF37]/60 shadow-2xl p-2 sm:p-2.5">
+                
+                {/* Temple Card Header - Compact */}
+                <div className="flex items-center justify-between pb-1.5 px-1 border-b border-[#D4AF37]/40">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <div className="w-7 h-7 rounded-full bg-amber-500/20 border border-[#D4AF37] text-amber-300 font-bold flex items-center justify-center flex-shrink-0 shadow-inner">
+                      {activeDham.icon}
                     </div>
-                    <span className="text-[9px] font-extrabold bg-[#D4AF37] text-[#3D0C0C] px-2 py-0.5 rounded-full shadow-md flex-shrink-0">
-                      ✨ Consecrated Daily
-                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-bold text-[#D4AF37] tracking-wider uppercase truncate">
+                        {activeDham.hindiName}
+                      </p>
+                      <p className="text-xs sm:text-sm font-serif font-bold text-white truncate">
+                        {activeDham.name}
+                      </p>
+                    </div>
                   </div>
+                  <span className="text-[9px] font-extrabold bg-[#D4AF37] text-[#3D0C0C] px-2 py-0.5 rounded-full shadow-md flex-shrink-0">
+                    ✨ Consecrated Daily
+                  </span>
+                </div>
 
-                  {/* Majestic High-Resolution Temple Visual */}
-                  <div className="relative h-56 sm:h-64 rounded-xl overflow-hidden mt-1.5 group shadow-xl">
+                {/* Majestic Image Visual with Dedicated Rotating Gradient Border Ring */}
+                <div className="relative rounded-2xl overflow-hidden p-[2.5px] sm:p-[3px] mt-1.5 shadow-2xl">
+                  {/* Moving / Rotating Gradient Border Ring Directly On Image Border */}
+                  <div className="animated-border-glow pointer-events-none" />
+                  <div className="animated-border-ring pointer-events-none" />
+
+                  {/* Inner Image Container */}
+                  <div className="relative z-10 h-56 sm:h-64 rounded-[13px] sm:rounded-[14px] overflow-hidden group shadow-inner">
                     <img
                       src={activeDham.image}
                       alt={activeDham.alt}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                     />
                     
-                    {/* Inner Border Glow */}
-                    <div className="absolute inset-0 rounded-xl ring-1 ring-inset ring-[#D4AF37]/50 pointer-events-none" />
+                    {/* Inner Golden Rim */}
+                    <div className="absolute inset-0 rounded-[13px] sm:rounded-[14px] ring-1 ring-inset ring-[#D4AF37]/40 pointer-events-none" />
 
                     {/* Top Floating Badges */}
-                    <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 bg-black/70 backdrop-blur-md px-2 py-0.5 rounded-full border border-emerald-500/60 text-[9px] sm:text-[10px] font-bold text-emerald-300 shadow-md">
+                    <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 bg-black/75 backdrop-blur-md px-2 py-0.5 rounded-full border border-emerald-500/60 text-[9px] sm:text-[10px] font-bold text-emerald-300 shadow-md">
                       <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                       <span>SANCTUM LIVE</span>
                     </div>
 
-                    <div className="absolute top-2.5 right-2.5 flex items-center gap-1 bg-black/70 backdrop-blur-md px-2 py-0.5 rounded-full border border-[#D4AF37]/60 text-[9px] sm:text-[10px] font-bold text-amber-300 shadow-md">
+                    <div className="absolute top-2.5 right-2.5 flex items-center gap-1 bg-black/75 backdrop-blur-md px-2 py-0.5 rounded-full border border-[#D4AF37]/60 text-[9px] sm:text-[10px] font-bold text-amber-300 shadow-md">
                       <Sparkles className="w-3 h-3 text-[#D4AF37]" />
                       <span>Aarti Consecrated</span>
                     </div>
@@ -411,6 +412,7 @@ export default function HeroSection() {
                       </div>
                     </div>
                   </div>
+                </div>
 
                   {/* 4 Inclusions Pill Grid */}
                   <div className="p-2 sm:p-2.5 bg-black/40 rounded-xl border border-[#D4AF37]/30 mt-2 space-y-1.5">
@@ -454,13 +456,12 @@ export default function HeroSection() {
 
                   </div>
                 </div>
+
               </div>
-
             </div>
-          </div>
 
+          </div>
         </div>
-      </div>
     </section>
   );
 }

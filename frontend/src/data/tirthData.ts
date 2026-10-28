@@ -3,7 +3,7 @@ export interface PrasadItem {
   name: string;
   hindiName: string;
   slug: string;
-  destination: "kashi" | "ayodhya" | "vrindavan";
+  destination: "kashi" | "ayodhya" | "vrindavan" | "haridwar";
   templeName: string;
   hindiTempleName: string;
   shortDesc: string;
@@ -27,7 +27,7 @@ export interface PrasadItem {
 }
 
 export interface DestinationInfo {
-  id: "kashi" | "ayodhya" | "vrindavan";
+  id: "kashi" | "ayodhya" | "vrindavan" | "haridwar";
   name: string;
   hindiName: string;
   mantra: string;
@@ -45,7 +45,7 @@ export interface PujaPreviewItem {
   id: string;
   title: string;
   hindiTitle: string;
-  destination: "kashi" | "ayodhya" | "vrindavan";
+  destination: "kashi" | "ayodhya" | "vrindavan" | "haridwar";
   temple: string;
   duration: string;
   description: string;
@@ -102,6 +102,21 @@ export const DESTINATIONS: DestinationInfo[] = [
     pilgrimCountYearly: "40M+",
     colorTheme: "from-emerald-700 via-teal-600 to-amber-700",
     iconName: "Flower2",
+  },
+  {
+    id: "haridwar",
+    name: "Haridwar & Rishikesh",
+    hindiName: "श्री हरिद्वार एवं ऋषिकेश धाम",
+    mantra: "हर हर गंगे • नमामि गंगे",
+    tagline: "Devbhumi Ganga Dwar & Yoga Kshetra",
+    description:
+      "The sacred threshold where Maa Ganga descends from the Himalayas. Receive consecrated Har Ki Pauri Brahma Kund Gangajal, Mansa Devi Raksha Sutra, and Chandi Devi dry prasad blessed during the evening Maha Aarti.",
+    mainDeity: "Maa Ganga & Devadhidev Mahadev",
+    heroImage: "/hero_haridwar_dham.jpg",
+    templesCount: 1800,
+    pilgrimCountYearly: "45M+",
+    colorTheme: "from-teal-800 via-cyan-700 to-amber-800",
+    iconName: "Waves",
   },
 ];
 
@@ -422,6 +437,62 @@ export const PRASAD_PRODUCTS: PrasadItem[] = [
     sourcingDetails:
       "Authorized daily collection by registered Sevait priests of Radha Vallabh Mandir.",
   },
+  {
+    id: "haridwar-brahma-kund-gangajal-prasad",
+    name: "Har Ki Pauri Brahma Kund Gangajal & Chandi Devi Prasad",
+    hindiName: "श्री हरिद्वार ब्रह्मकुंड गंगाजल एवं चंडी देवी महाप्रसाद",
+    slug: "haridwar-brahma-kund-gangajal-prasad",
+    destination: "haridwar",
+    templeName: "Har Ki Pauri & Maa Chandi Devi Mandir, Haridwar",
+    hindiTempleName: "हर की पौड़ी एवं माँ चंडी देवी मंदिर, हरिद्वार",
+    shortDesc:
+      "Sacred offering from the sanctum of Devbhumi Haridwar. Includes pure Har Ki Pauri Brahma Kund Gangajal in consecrated copper flask, Chandi Devi Khoya peda, Mansa Devi Raksha Sutra, and Himalayan dhoop.",
+    longDesc:
+      "Experience the purifying surge of Devbhumi Haridwar right in your daily pooja. Directly sourced during the world-renowned evening Ganga Aarti at Har Ki Pauri, each set includes holy Ganga jal sealed at Brahma Kund, alongside consecrated shakti offerings from Siddh Peeth Mansa Devi and Chandi Devi.",
+    price: 499,
+    originalPrice: 699,
+    rating: 4.96,
+    reviewCount: 840,
+    inStock: true,
+    shelfLifeDays: 21,
+    packageWeight: "450 grams",
+    badge: "Moksha Dhara • देवभूमि कृपा",
+    images: [
+      "/hero_haridwar_dham.jpg",
+      "/hero_prasad_box.jpg",
+    ],
+    inclusions: [
+      {
+        icon: "Droplets",
+        title: "Brahma Kund Holy Gangajal (100ml)",
+        desc: "Untouched purest Ganga water collected from Har Ki Pauri sanctum during Amrit Vela.",
+      },
+      {
+        icon: "Candy",
+        title: "Chandi Devi Siddh Peda (200g)",
+        desc: "Pure milk khoya sweet sanctified at the hilltop Siddh Peeth temple.",
+      },
+      {
+        icon: "Ribbon",
+        title: "Mansa Devi Raksha Sutra & Sindoor",
+        desc: "Blessed orange vermillion and sacred protective thread for family well-being.",
+      },
+      {
+        icon: "Sparkles",
+        title: "Haridwar Ganga Aarti Chandan & Itra",
+        desc: "Fragrant Himalayan sandalwood paste and natural roll-on itra offered in aarti.",
+      },
+      {
+        icon: "CircleDot",
+        title: "Panchmukhi Rudraksha Bead",
+        desc: "Natural consecrated 5-Mukhi Rudraksha dipped in Himalayan Ganga jal.",
+      },
+    ],
+    spiritualSignificance:
+      "Cleanses ancestral and karmic impurities, bestows inner tranquility, and shields the home from negative planetary influences.",
+    sourcingDetails:
+      "Direct daily collection by verified temple sevaks at Har Ki Pauri and authorized shrine board kitchens.",
+  },
 ];
 
 export const ACTIVE_PUJAS: PujaPreviewItem[] = [
@@ -472,6 +543,22 @@ export const ACTIVE_PUJAS: PujaPreviewItem[] = [
     includesPrasad: true,
     image: "/hero_vrindavan_dham.jpg",
     tag: "Supreme Devotion",
+  },
+  {
+    id: "ganga-aarti-sankalp-haridwar",
+    title: "Maha Ganga Aarti Sankalp & Navagraha Shanti Seva",
+    hindiTitle: "हर की पौड़ी महा गंगा आरती एवं नवग्रह शांति संकल्प",
+    destination: "haridwar",
+    temple: "Har Ki Pauri Ghat, Haridwar",
+    duration: "45-60 Mins",
+    description:
+      "Participate in the world-renowned Har Ki Pauri evening Maha Ganga Aarti with personalized family Gotra Sankalp and deepdaan. Watch live via WhatsApp video call and receive consecrated Gangajal & prasad at home.",
+    startingPrice: 1800,
+    onlinePrice: 1800,
+    inPersonPrice: 3100,
+    includesPrasad: true,
+    image: "/hero_haridwar_dham.jpg",
+    tag: "Devbhumi Moksha",
   },
 ];
 
