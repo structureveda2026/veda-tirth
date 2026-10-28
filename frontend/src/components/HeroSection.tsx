@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 import {
@@ -11,8 +11,9 @@ import {
   ArrowRight,
   Flame,
   Star,
-  PackageCheck,
-  Droplets,
+  Check,
+  Clock,
+  Video,
   Award,
 } from "lucide-react";
 import {
@@ -21,6 +22,7 @@ import {
   PeacockFeatherIcon,
   KalashIcon,
   DiyaIcon,
+  BajrangFlagIcon,
 } from "@/components/icons/VedicIcons";
 
 interface DhamShowcase {
@@ -37,98 +39,93 @@ interface DhamShowcase {
   offeringName: string;
   inclusions: string[];
   ctaLink: string;
-  themeColor: string;
   icon: React.ReactNode;
 }
 
 const DHAM_SHOWCASES: DhamShowcase[] = [
   {
-    id: "box",
-    name: "Royal Mahaprasad Hamper",
-    hindiName: "शाही महाप्रसाद थाली",
-    mantra: "ॐ नमो भगवते वासुदेवाय",
-    deity: "All Holy Tirthas",
-    tagline: "Golden Silk Embossed Presentation Box",
-    image: "/hero_prasad_box.jpg",
-    alt: "Royal Temple Prasad Box with Diya, Gangajal & Sweets",
-    price: 551,
-    originalPrice: 751,
-    offeringName: "Consecrated Temple Mahaprasad Box",
-    inclusions: [
-      "Pure Desi Ghee Banarasi Peda",
-      "Holy Gangajal Crystal Vial (50ml)",
-      "Sacred Raksha Sutra & Kalava",
-      "Energized Bhasma & Belpatra",
-    ],
-    ctaLink: "#prasad-store",
-    themeColor: "from-amber-700 to-amber-900",
-    icon: <DiyaIcon className="w-4 h-4 text-amber-300" />,
-  },
-  {
     id: "kashi",
     name: "Shri Kashi Vishwanath Dham",
-    hindiName: "श्री काशी विश्वनाथ ज्योतिर्लिंग",
-    mantra: "हर हर महादेव • ॐ नमः शिवाय",
-    deity: "Lord Shiva (Mahadev)",
-    tagline: "Sacred Moksha Dhara of Holy Maa Ganga",
+    hindiName: "श्री काशी विश्वनाथ ज्योतिर्लिंग • वाराणसी",
+    mantra: "॥ ॐ नमः शिवाय • हर हर महादेव ॥",
+    deity: "Mahadev Lord Shiva",
+    tagline: "Sacred Moksha Dhara & Daily Bhasma Aarti Sanctum",
     image: "/hero_kashi_temple.jpg",
     alt: "Kashi Vishwanath Temple and Grand Ganga Aarti at Night",
     price: 551,
     originalPrice: 751,
     offeringName: "Kashi Vishwanath Jyotirlinga Mahaprasad",
     inclusions: [
-      "Sanctified Banarasi Lal Peda",
-      "Bhasma Aarti Sacred Vibhuti",
-      "Ganga Jal from Brahmavart Ghat",
-      "Blessed Bilva Patra & Rudraksha",
+      "Pure Desi Ghee Lal Peda",
+      "Holy Gangajal Crystal Vial (50ml)",
+      "Kashi Bhasma & Sanctified Belpatra",
+      "Sacred Raksha Kalava & Rudraksha",
     ],
     ctaLink: "#prasad-store",
-    themeColor: "from-amber-800 to-orange-950",
     icon: <TrishulIcon className="w-4 h-4 text-amber-300" />,
   },
   {
     id: "ayodhya",
-    name: "Shri Ayodhya Dham (Ram Lalla)",
-    hindiName: "श्री अयोध्या धाम (राम लला)",
-    mantra: "सियावर रामचंद्र की जय • जय श्री राम",
+    name: "Shri Ayodhya Ram Janmabhoomi",
+    hindiName: "श्री अयोध्या धाम • प्रभु राम लला",
+    mantra: "॥ सियावर रामचंद्र की जय • जय श्री राम ॥",
     deity: "Prabhu Shri Ram Lalla",
-    tagline: "Divine Janmabhoomi on the Sacred Sarayu",
-    image: "/prasad_ayodhya_ram_lalla.jpg",
-    alt: "Ayodhya Ram Mandir Consecrated Besan Laddoo & Sacred Sarayu Jal",
+    tagline: "Divine Janmabhoomi Consecrated on the Holy Sarayu",
+    image: "/hero_ayodhya_mandir.jpg",
+    alt: "Ayodhya Ram Mandir Sanctum & Sacred Sarayu River",
     price: 501,
     originalPrice: 701,
     offeringName: "Ayodhya Ram Mandir Consecrated Prasad",
     inclusions: [
       "Pure Desi Ghee Besan Laddoo",
-      "Sacred Sarayu Jal Holy Vial",
+      "Pavitra Sarayu Jal Holy Vial",
       "Ram Lalla Charan Paduka Replica",
-      "Pavitra Tulsi Mala & Angavastram",
+      "Sanctified Tulsi Mala & Angavastram",
     ],
     ctaLink: "#prasad-store",
-    themeColor: "from-orange-700 to-amber-900",
     icon: <BowArrowIcon className="w-4 h-4 text-amber-300" />,
   },
   {
     id: "vrindavan",
-    name: "Shri Vrindavan (Banke Bihari)",
-    hindiName: "श्री वृन्दावन धाम (बांके बिहारी)",
-    mantra: "राधे राधे • श्री कुंज बिहारी",
-    deity: "Thakur Shri Banke Bihari Ji",
-    tagline: "Divine Leela Sthali of Sweet Devotion",
-    image: "/prasad_banke_bihari_chhappan_bhog.jpg",
-    alt: "Banke Bihari Chhappan Bhog Mathura Peda & Sacred Brajraj Chandan",
+    name: "Shri Banke Bihari Mandir",
+    hindiName: "श्री वृन्दावन धाम • ठाकुर बांके बिहारी",
+    mantra: "॥ राधे राधे • श्री कुंज बिहारी श्री हरिदास ॥",
+    deity: "Thakur Banke Bihari Ji",
+    tagline: "Sacred Leela Sthali of Sweet Radha-Krishna Bhakti",
+    image: "/hero_vrindavan_dham.jpg",
+    alt: "Vrindavan Banke Bihari Mandir & Yamuna Ghats",
     price: 451,
     originalPrice: 651,
     offeringName: "Banke Bihari Chhappan Bhog & Mathura Peda",
     inclusions: [
       "Authentic Mathura Kheer Peda",
-      "Sacred Brajraj Holy Dust & Chandan",
-      "Yamuna Jal Sacred Vial",
+      "Sacred Brajraj Holy Sand & Chandan",
+      "Pavitra Yamuna Jal Sacred Vial",
       "Consecrated Peacock Feather Keepsake",
     ],
     ctaLink: "#prasad-store",
-    themeColor: "from-emerald-800 to-teal-950",
     icon: <PeacockFeatherIcon className="w-4 h-4 text-amber-300" />,
+  },
+  {
+    id: "box",
+    name: "Royal Mahaprasad Hamper",
+    hindiName: "शाही महाप्रसाद थाली • सर्व तीर्थ",
+    mantra: "॥ ॐ नमो भगवते वासुदेवाय ॥",
+    deity: "All Holy Tirthas",
+    tagline: "Golden Silk Presentation Box with Brass Diya & Gangajal",
+    image: "/hero_prasad_box.jpg",
+    alt: "Royal Temple Prasad Box with Diya, Gangajal & Sweets",
+    price: 551,
+    originalPrice: 751,
+    offeringName: "Royal Consecrated Mahaprasad Box",
+    inclusions: [
+      "Pure Desi Ghee Banarasi Peda (250g)",
+      "Holy Gangajal Crystal Vial (50ml)",
+      "Sacred Raksha Sutra & Kalava",
+      "Pure Brass Akhand Diya & Kumkum",
+    ],
+    ctaLink: "#prasad-store",
+    icon: <DiyaIcon className="w-4 h-4 text-amber-300" />,
   },
 ];
 
@@ -137,6 +134,14 @@ export default function HeroSection() {
     useCart();
   const [pinInput, setPinInput] = useState(pincode);
   const [activeDhamIndex, setActiveDhamIndex] = useState(0);
+
+  // Auto rotate Dham every 6 seconds if user is idle
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveDhamIndex((prev) => (prev + 1) % DHAM_SHOWCASES.length);
+    }, 7000);
+    return () => clearInterval(timer);
+  }, []);
 
   const activeDham = DHAM_SHOWCASES[activeDhamIndex];
 
@@ -151,273 +156,291 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FAF6EE] to-[#F5ECE0] pt-4 sm:pt-6 pb-10 sm:pb-14 border-b-2 border-[#D4AF37]/40">
+    <section className="relative overflow-hidden bg-radial-[at_50%_0%] from-[#4A0E0E] via-[#350A0A] to-[#1F0505] text-white pt-6 sm:pt-10 pb-12 sm:pb-16 border-b-2 border-[#D4AF37] shadow-2xl">
       {/* Background Sacred Yantra / Mandala Watermark */}
       <div className="absolute inset-0 opacity-[0.045] pointer-events-none bg-[radial-gradient(#D4AF37_1.5px,transparent_1.5px)] [background-size:28px_28px]" />
 
-      {/* Royal Subtle Aura Glows */}
-      <div className="absolute -top-40 -left-40 w-[500px] h-[500px] bg-[#E65100]/10 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute top-1/4 -right-40 w-[500px] h-[500px] bg-[#D4AF37]/15 rounded-full blur-[120px] pointer-events-none" />
+      {/* Royal Subtle Golden & Saffron Aura Glows */}
+      <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#D4AF37]/15 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/3 -left-32 w-[450px] h-[450px] bg-[#E65100]/15 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 -right-32 w-[450px] h-[450px] bg-[#D4AF37]/10 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        {/* Top Auspicious Inscription Pill */}
+        <div className="text-center mb-6 sm:mb-8">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/50 border border-[#D4AF37]/70 shadow-lg backdrop-blur-md">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping flex-shrink-0" />
+            <DiyaIcon className="w-3.5 h-3.5 text-[#D4AF37] flex-shrink-0" />
+            <span className="text-[10px] xs:text-[11px] sm:text-xs font-bold text-amber-200 uppercase tracking-widest">
+              पवित्र तीर्थ सेवा • 100% Mandir Authenticated • Dispatched Daily
+            </span>
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
-          {/* Left Column: Royal Typography, Headlines, Pincode Engine & Social Proof */}
+          {/* Left Column: Royal Headline, Devanagari Invocation, CTAs & Delivery Verification */}
           <div className="lg:col-span-7 space-y-5 text-center lg:text-left">
             
-            {/* Top Auspicious Pill Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#581010] via-[#7A1B1B] to-[#581010] border border-[#D4AF37] shadow-md max-w-full">
-              <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-ping flex-shrink-0" />
-              <DiyaIcon className="w-3.5 h-3.5 text-[#D4AF37] flex-shrink-0" />
-              <span className="text-[10px] xs:text-[11px] sm:text-xs font-bold text-amber-100 uppercase tracking-wider truncate">
-                100% Mandir Sourced • पवित्र तीर्थ सेवा • FSSAI Grade-A Certified
-              </span>
-            </div>
-
-            {/* Main Headline with Royal Marcellus Serif Typography */}
-            <h1 className="font-serif text-3xl xs:text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-[#261612] leading-[1.14]">
-              Divine Temple Blessings &{" "}
+            {/* Main Headline */}
+            <h1 className="font-serif text-3xl xs:text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-white leading-[1.12]">
+              Receive Sacred Mandir Blessings &{" "}
               <span className="relative inline-block">
-                <span className="gold-foil-text font-black">Sacred Prasad</span>
-                <span className="absolute left-0 -bottom-1.5 w-full h-[4px] bg-gradient-to-r from-[#D4AF37] via-[#FF6F00] to-transparent rounded-full" />
+                <span className="gold-foil-text font-black">
+                  Consecrated Prasad
+                </span>
+                <span className="absolute left-0 -bottom-1 w-full h-[3px] bg-gradient-to-r from-[#D4AF37] via-[#FF6F00] to-transparent rounded-full" />
               </span>{" "}
-              Directly to Your Home Altar
+              at Your Home Altar
             </h1>
 
-            {/* Hindi Shlok / Blessings Banner with Velvet Gold Trim */}
-            <div className="p-3 sm:p-3.5 rounded-2xl bg-gradient-to-r from-amber-50/90 via-orange-50/80 to-amber-50/90 border border-[#D4AF37]/60 shadow-xs">
-              <p className="font-devanagari text-sm xs:text-base sm:text-lg font-bold text-[#7A1B1B] leading-relaxed">
-                "घर बैठे प्राप्त करें काशी, अयोध्या एवं वृन्दावन धाम का सिद्ध महाप्रसाद एवं लाइव पूजा संकल्प"
+            {/* Devanagari Sacred Shloka Ribbon */}
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-black/40 border border-[#D4AF37]/50 backdrop-blur-sm shadow-inner space-y-1">
+              <p className="font-devanagari text-sm xs:text-base sm:text-lg font-bold text-amber-300 tracking-wide leading-relaxed">
+                ॥ घर बैठे प्राप्त करें काशी, अयोध्या एवं वृन्दावन धाम का सिद्ध महाप्रसाद ॥
               </p>
-              <p className="text-[11px] sm:text-xs text-stone-600 font-serif italic mt-0.5">
-                Authentic sanctified prasad consecrated daily at sanctum sanctorum during morning Mangala Aarti.
+              <p className="text-xs sm:text-sm text-amber-100/80 font-serif italic leading-relaxed">
+                Consecrated directly at the sanctum sanctorum during morning Mangala Aarti. Delivered with sacred Ganga Jal, holy Bhasma, and Matha Trust certificate.
               </p>
             </div>
 
-            {/* Live Devotee Counter Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-300 text-xs font-semibold">
-              <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
-              <span>
-                <strong>1,480+ Devotees</strong> booked Sankalp this week across India
-              </span>
+            {/* Action Buttons */}
+            <div className="flex flex-col xs:flex-row items-stretch xs:items-center justify-center lg:justify-start gap-3.5 pt-1">
+              <a
+                href="#prasad-store"
+                className="btn-gold-luxury text-white font-extrabold px-7 sm:px-8 py-3.5 sm:py-4 rounded-xl shadow-2xl hover:scale-[1.02] transition-all text-xs xs:text-sm sm:text-base flex items-center justify-center gap-2.5 ring-2 ring-[#D4AF37]/60 cursor-pointer text-center"
+              >
+                <Sparkles className="w-4 h-4 text-amber-200" />
+                <span>Order Consecrated Prasad</span>
+                <ArrowRight className="w-4 h-4 text-amber-200" />
+              </a>
+
+              <Link
+                href="/puja-booking"
+                className="inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 text-amber-200 font-bold px-6 sm:px-7 py-3.5 sm:py-4 rounded-xl border border-[#D4AF37]/70 backdrop-blur-md transition-all text-xs xs:text-sm sm:text-base shadow-lg cursor-pointer text-center"
+              >
+                <Flame className="w-4 h-4 text-[#FF6F00]" />
+                <span>Book Live Vedic Puja</span>
+              </Link>
             </div>
 
-            {/* Devotee Pincode & Express Freshness Check Engine */}
-            <div className="bg-white/95 backdrop-blur-md p-4 sm:p-5 rounded-2xl shadow-xl shadow-amber-950/10 border-2 border-[#D4AF37]/60 max-w-xl mx-auto lg:mx-0">
-              <div className="flex items-center justify-between mb-2.5">
-                <span className="text-xs font-bold text-[#261612] flex items-center gap-1.5 uppercase tracking-wider">
-                  <MapPin className="w-4 h-4 text-[#E65100]" /> Check Delivery & Freshness Guarantee
+            {/* Sleek Pincode Freshness Check Strip */}
+            <div className="bg-black/45 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-[#D4AF37]/40 shadow-xl max-w-xl mx-auto lg:mx-0 space-y-2.5">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-bold text-amber-200 flex items-center gap-1.5 uppercase tracking-wider text-[11px] sm:text-xs">
+                  <MapPin className="w-4 h-4 text-[#D4AF37]" /> Check Delivery to Your City
                 </span>
-                <span className="text-[11px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded-full border border-emerald-300 flex items-center gap-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" /> Tamper-Proof Pack
+                <span className="text-[10px] sm:text-[11px] font-semibold text-emerald-400 flex items-center gap-1 bg-emerald-950/60 px-2 py-0.5 rounded-full border border-emerald-700">
+                  <ShieldCheck className="w-3 h-3 text-emerald-400" /> Tamper-Proof Sealed
                 </span>
               </div>
 
               <form onSubmit={handlePincodeSubmit} className="flex gap-2">
-                <div className="relative flex-1">
-                  <input
-                    type="text"
-                    maxLength={6}
-                    value={pinInput}
-                    onChange={(e) => setPinInput(e.target.value)}
-                    placeholder="Enter 6-digit delivery PIN Code (e.g. 221001, 110001)"
-                    className="w-full pl-3.5 pr-4 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#D4AF37] focus:border-[#E65100] text-sm font-semibold text-stone-800 bg-[#FCFBF7] shadow-inner"
-                  />
-                </div>
+                <input
+                  type="text"
+                  maxLength={6}
+                  value={pinInput}
+                  onChange={(e) => setPinInput(e.target.value)}
+                  placeholder="Enter 6-digit delivery PIN (e.g. 221001, 110001)"
+                  className="flex-1 px-3.5 py-2 rounded-xl border border-[#D4AF37]/40 focus:outline-none focus:ring-2 focus:ring-[#D4AF37] text-xs sm:text-sm font-semibold text-white bg-black/60 placeholder-amber-200/40"
+                />
                 <button
                   type="submit"
-                  className="btn-gold-luxury text-white px-5 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all flex items-center gap-1.5 whitespace-nowrap active:scale-95 cursor-pointer"
+                  className="bg-gradient-to-r from-[#D4AF37] to-[#B8860B] hover:from-[#E5C158] hover:to-[#D4AF37] text-[#3D0C0C] font-black px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm shadow-md transition-all flex items-center gap-1 whitespace-nowrap active:scale-95 cursor-pointer"
                 >
-                  Verify <ArrowRight className="w-3.5 h-3.5" />
+                  <span>Verify</span>
                 </button>
               </form>
 
-              {/* Quick Preset City Chips */}
-              <div className="mt-2.5 flex items-center gap-1.5 flex-wrap text-[11px] text-stone-500">
-                <span className="font-semibold text-stone-700">Quick Test:</span>
+              {/* Quick Preset Buttons */}
+              <div className="flex items-center gap-1.5 flex-wrap text-[10px] sm:text-[11px] text-amber-200/60">
+                <span className="font-semibold text-amber-200">Quick Test:</span>
                 <button
                   type="button"
                   onClick={() => setPresetPincode("221001")}
-                  className="px-2 py-0.5 rounded-md bg-amber-50 hover:bg-amber-100 text-stone-700 border border-amber-200 transition cursor-pointer font-medium"
+                  className="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-amber-200 border border-white/20 transition cursor-pointer"
                 >
                   Kashi 221001
                 </button>
                 <button
                   type="button"
                   onClick={() => setPresetPincode("224123")}
-                  className="px-2 py-0.5 rounded-md bg-amber-50 hover:bg-amber-100 text-stone-700 border border-amber-200 transition cursor-pointer font-medium"
+                  className="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-amber-200 border border-white/20 transition cursor-pointer"
                 >
                   Ayodhya 224123
                 </button>
                 <button
                   type="button"
                   onClick={() => setPresetPincode("110001")}
-                  className="px-2 py-0.5 rounded-md bg-amber-50 hover:bg-amber-100 text-stone-700 border border-amber-200 transition cursor-pointer font-medium"
+                  className="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-amber-200 border border-white/20 transition cursor-pointer"
                 >
                   Delhi 110001
                 </button>
                 <button
                   type="button"
                   onClick={() => setPresetPincode("400001")}
-                  className="px-2 py-0.5 rounded-md bg-amber-50 hover:bg-amber-100 text-stone-700 border border-amber-200 transition cursor-pointer font-medium"
+                  className="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-amber-200 border border-white/20 transition cursor-pointer"
                 >
                   Mumbai 400001
                 </button>
               </div>
 
-              {/* Pincode Result Feedback */}
+              {/* Result Pill */}
               {isServiceable && (
-                <div className="mt-3 flex items-start sm:items-center gap-2 text-xs font-semibold text-emerald-950 bg-emerald-50 p-2.5 rounded-xl border border-emerald-300 animate-in fade-in duration-200">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-700 flex-shrink-0 mt-0.5 sm:mt-0" />
+                <div className="flex items-center gap-2 text-xs font-bold text-emerald-300 bg-emerald-950/70 p-2 rounded-xl border border-emerald-600/60">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
                   <span>
-                    Serviceable for <strong>{pincodeCity}</strong>: Express dispatch in{" "}
-                    <span className="text-[#BF360C] font-black underline">
-                      {deliveryDays} Days
-                    </span>{" "}
-                    with vacuum-sealed freshness guarantee!
+                    Serviceable for <strong>{pincodeCity}</strong> • Guaranteed dispatch in{" "}
+                    <span className="text-[#FFB300] underline">{deliveryDays} Days</span>!
                   </span>
                 </div>
               )}
             </div>
 
-            {/* Quick Action CTA Buttons */}
-            <div className="flex flex-col xs:flex-row items-stretch xs:items-center justify-center lg:justify-start gap-3 pt-2">
-              <a
-                href="#prasad-store"
-                className="btn-gold-luxury text-white font-bold px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl shadow-xl hover:scale-[1.02] transition-all text-xs xs:text-sm sm:text-base flex items-center justify-center gap-2 ring-2 ring-[#D4AF37]/50 cursor-pointer text-center"
-              >
-                <Sparkles className="w-4 h-4 text-amber-200" />
-                <span>Order Consecrated Prasad</span>
-              </a>
-
-              <Link
-                href="/puja-booking"
-                className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-amber-50 via-white to-amber-50 hover:bg-amber-100 text-[#7A1B1B] font-bold px-6 sm:px-7 py-3.5 sm:py-4 rounded-xl border-2 border-[#D4AF37] transition text-xs xs:text-sm sm:text-base shadow-md cursor-pointer text-center"
-              >
-                <Flame className="w-4 h-4 text-[#E65100]" />
-                <span>Book Live Vedic Puja</span>
-              </Link>
-            </div>
-
-            {/* Trust Metrics Bar */}
-            <div className="grid grid-cols-4 gap-2 sm:gap-3 pt-4 border-t border-[#D4AF37]/40 max-w-xl mx-auto lg:mx-0">
+            {/* 4 Pillars Trust Metrics */}
+            <div className="grid grid-cols-4 gap-2 sm:gap-3 pt-3 border-t border-[#D4AF37]/30 max-w-xl mx-auto lg:mx-0">
               <div className="text-center lg:text-left">
-                <p className="text-base xs:text-lg sm:text-xl font-black text-[#7A1B1B]">50,000+</p>
-                <p className="text-[10px] sm:text-[11px] font-semibold text-stone-600">Devotees Blessed</p>
+                <p className="text-base xs:text-lg sm:text-xl font-black text-[#D4AF37]">50,000+</p>
+                <p className="text-[10px] sm:text-[11px] font-medium text-amber-200/70">Devotees Blessed</p>
               </div>
-              <div className="text-center lg:text-left border-l border-[#D4AF37]/40 pl-2">
-                <p className="text-base xs:text-lg sm:text-xl font-black text-[#7A1B1B]">100% Satvik</p>
-                <p className="text-[10px] sm:text-[11px] font-semibold text-stone-600">Desi Cow Ghee</p>
+              <div className="text-center lg:text-left border-l border-[#D4AF37]/30 pl-2">
+                <p className="text-base xs:text-lg sm:text-xl font-black text-[#D4AF37]">100% Satvik</p>
+                <p className="text-[10px] sm:text-[11px] font-medium text-amber-200/70">Desi Cow Ghee</p>
               </div>
-              <div className="text-center lg:text-left border-l border-[#D4AF37]/40 pl-2">
-                <p className="text-base xs:text-lg sm:text-xl font-black text-[#7A1B1B]">4.98 ★</p>
-                <p className="text-[10px] sm:text-[11px] font-semibold text-stone-600">Reverence Score</p>
+              <div className="text-center lg:text-left border-l border-[#D4AF37]/30 pl-2">
+                <p className="text-base xs:text-lg sm:text-xl font-black text-[#D4AF37]">4.98 ★</p>
+                <p className="text-[10px] sm:text-[11px] font-medium text-amber-200/70">Reverence Score</p>
               </div>
-              <div className="text-center lg:text-left border-l border-[#D4AF37]/40 pl-2">
-                <p className="text-base xs:text-lg sm:text-xl font-black text-[#7A1B1B]">30 Days</p>
-                <p className="text-[10px] sm:text-[11px] font-semibold text-stone-600">Vacuum Sealed</p>
+              <div className="text-center lg:text-left border-l border-[#D4AF37]/30 pl-2">
+                <p className="text-base xs:text-lg sm:text-xl font-black text-[#D4AF37]">30 Days</p>
+                <p className="text-[10px] sm:text-[11px] font-medium text-amber-200/70">Vacuum Freshness</p>
               </div>
             </div>
+
           </div>
 
-          {/* Right Column: Royal Temple Sanctum Showcase (Interactive) */}
-          <div className="lg:col-span-5 space-y-3">
+          {/* Right Column: Royal Temple Sanctuary Interactive Showcase */}
+          <div className="lg:col-span-5 space-y-3.5">
             <div className="relative mx-auto max-w-md lg:max-w-none">
               
-              {/* Dham Selector Tabs with Royal Gold Trim */}
-              <div className="flex items-center gap-1.5 p-1.5 bg-gradient-to-r from-amber-100/90 via-orange-100/90 to-amber-100/90 rounded-2xl border-2 border-[#D4AF37]/60 mb-3 shadow-md">
+              {/* Sacred Tirth Selector Tabs */}
+              <div className="flex items-center gap-1.5 p-1.5 bg-black/60 rounded-2xl border border-[#D4AF37]/60 mb-3 shadow-xl backdrop-blur-md">
                 {DHAM_SHOWCASES.map((dham, idx) => (
                   <button
                     key={dham.id}
                     onClick={() => setActiveDhamIndex(idx)}
-                    className={`flex-1 py-2 px-1 sm:px-2 rounded-xl text-[11px] sm:text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer ${
+                    className={`flex-1 py-2 px-1 sm:px-2 rounded-xl text-[11px] sm:text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap ${
                       activeDhamIndex === idx
-                        ? "bg-gradient-to-r from-[#7A1B1B] via-[#8B0000] to-[#581010] text-amber-100 shadow-md ring-1 ring-[#D4AF37]"
-                        : "text-stone-700 hover:text-[#7A1B1B] hover:bg-white/80"
+                        ? "bg-gradient-to-r from-[#D4AF37] to-[#B8860B] text-[#3D0C0C] font-extrabold shadow-lg scale-102"
+                        : "text-amber-200/70 hover:text-white hover:bg-white/10"
                     }`}
                   >
-                    <span>{dham.id === "box" ? "Hamper" : dham.id === "kashi" ? "Kashi" : dham.id === "ayodhya" ? "Ayodhya" : "Vrindavan"}</span>
+                    <span>
+                      {dham.id === "kashi"
+                        ? "Kashi"
+                        : dham.id === "ayodhya"
+                        ? "Ayodhya"
+                        : dham.id === "vrindavan"
+                        ? "Vrindavan"
+                        : "Hamper"}
+                    </span>
                   </button>
                 ))}
               </div>
 
-              {/* Featured Royal Offering Showcase Card */}
-              <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#7A1B1B] via-[#8B0000] to-[#480D0D] p-1.5 shadow-2xl ring-2 ring-[#D4AF37]">
-                <div className="bg-[#FFFDF9] rounded-[22px] overflow-hidden p-4 sm:p-5 space-y-3.5">
-                  
-                  {/* Card Header Badge */}
-                  <div className="flex items-center justify-between border-b border-amber-200/80 pb-3">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-9 h-9 rounded-full bg-gradient-to-br from-amber-100 to-orange-100 border border-[#D4AF37] text-[#7A1B1B] font-bold flex items-center justify-center flex-shrink-0 shadow-xs">
-                        {activeDham.icon}
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-[10px] font-extrabold text-[#7A1B1B] tracking-wider uppercase truncate">
-                          {activeDham.hindiName}
-                        </p>
-                        <p className="text-sm sm:text-base font-serif font-bold text-stone-900 truncate">
-                          {activeDham.name}
-                        </p>
-                      </div>
+              {/* Royal Temple Arch Framing Card */}
+              <div className="relative rounded-3xl overflow-hidden bg-gradient-to-b from-[#2D0A0A] to-[#170404] border-2 border-[#D4AF37] shadow-2xl ring-4 ring-[#D4AF37]/20 p-2 sm:p-2.5">
+                
+                {/* Temple Card Header */}
+                <div className="flex items-center justify-between pb-2.5 px-2 border-b border-[#D4AF37]/40">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <div className="w-8 h-8 rounded-full bg-amber-500/20 border border-[#D4AF37] text-amber-300 font-bold flex items-center justify-center flex-shrink-0 shadow-inner">
+                      {activeDham.icon}
                     </div>
-                    <span className="text-[10px] font-bold bg-[#D4AF37] text-[#480D0D] px-2.5 py-1 rounded-full shadow-xs flex-shrink-0">
-                      ✨ Daily Consecrated
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-bold text-[#D4AF37] tracking-wider uppercase truncate">
+                        {activeDham.hindiName}
+                      </p>
+                      <p className="text-sm sm:text-base font-serif font-bold text-white truncate">
+                        {activeDham.name}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="text-[10px] font-extrabold bg-[#D4AF37] text-[#3D0C0C] px-2.5 py-1 rounded-full shadow-md flex-shrink-0">
+                    ✨ Daily Consecrated
+                  </span>
+                </div>
+
+                {/* Majestic High-Resolution Temple Visual */}
+                <div className="relative h-64 sm:h-76 rounded-2xl overflow-hidden mt-2 group shadow-2xl">
+                  <img
+                    src={activeDham.image}
+                    alt={activeDham.alt}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  />
+                  
+                  {/* Subtle Inner Border Glow */}
+                  <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-[#D4AF37]/40 pointer-events-none" />
+
+                  {/* Top Floating Badges */}
+                  <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-full border border-emerald-500/60 text-[10px] font-bold text-emerald-300 shadow-md">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>SANCTUM LIVE</span>
+                  </div>
+
+                  <div className="absolute top-3 right-3 flex items-center gap-1 bg-black/70 backdrop-blur-md px-2.5 py-1 rounded-full border border-[#D4AF37]/60 text-[10px] font-bold text-amber-300 shadow-md">
+                    <Sparkles className="w-3 h-3 text-[#D4AF37]" />
+                    <span>Mangala Aarti Certified</span>
+                  </div>
+
+                  {/* Bottom Vignette with Mantra */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 to-transparent flex items-end p-4">
+                    <div className="text-white space-y-1 w-full">
+                      <p className="text-xs sm:text-sm font-devanagari text-amber-300 font-bold drop-shadow">
+                        {activeDham.mantra}
+                      </p>
+                      <p className="text-[11px] text-amber-100/90 font-medium line-clamp-1">
+                        {activeDham.tagline}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 4 Inclusions Pill Grid */}
+                <div className="p-3 bg-black/40 rounded-2xl border border-[#D4AF37]/30 mt-2.5 space-y-2">
+                  <div className="flex items-center justify-between text-[11px] font-bold text-amber-200">
+                    <span className="uppercase tracking-wider">Sanctified Inclusions in Hamper:</span>
+                    <span className="text-[10px] text-emerald-300 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-700">
+                      4 Holy Offerings
                     </span>
                   </div>
 
-                  {/* High Quality Hero Visual */}
-                  <div className="relative h-60 sm:h-72 rounded-2xl overflow-hidden group shadow-inner">
-                    <img
-                      src={activeDham.image}
-                      alt={activeDham.alt}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex items-end p-4">
-                      <div className="text-white space-y-1">
-                        <p className="text-xs font-devanagari text-amber-300 font-bold">
-                          "{activeDham.mantra}"
-                        </p>
-                        <p className="text-[11px] text-amber-100/90 font-medium line-clamp-1">
-                          {activeDham.tagline}
-                        </p>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {activeDham.inclusions.map((inc, i) => (
+                      <div
+                        key={i}
+                        className="flex items-center gap-1.5 text-[11px] text-amber-100/90 bg-white/5 px-2 py-1.5 rounded-lg border border-white/10 font-medium"
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] flex-shrink-0" />
+                        <span className="truncate">{inc}</span>
                       </div>
-                    </div>
+                    ))}
                   </div>
 
-                  {/* Inclusions 4-Item Grid */}
-                  <div className="space-y-1.5 pt-1">
-                    <p className="text-[11px] font-bold text-stone-700 uppercase tracking-wider flex items-center justify-between">
-                      <span>Included in Consecrated Hamper:</span>
-                      <span className="text-[10px] text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded font-semibold border border-emerald-200">
-                        4 Sacred Items
-                      </span>
-                    </p>
-                    <div className="grid grid-cols-2 gap-1.5">
-                      {activeDham.inclusions.map((inc, i) => (
-                        <div
-                          key={i}
-                          className="flex items-center gap-1.5 text-xs text-stone-800 bg-amber-50/80 px-2.5 py-1.5 rounded-lg border border-amber-200/60 font-medium"
-                        >
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#E65100] flex-shrink-0" />
-                          <span className="truncate">{inc}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Price & Direct Order CTA */}
-                  <div className="pt-3 border-t border-amber-200/80 flex items-center justify-between gap-3">
+                  {/* Dakshina & Direct Order Action */}
+                  <div className="pt-2.5 border-t border-[#D4AF37]/30 flex items-center justify-between gap-3">
                     <div>
-                      <span className="text-[10px] text-stone-500 font-semibold block uppercase">Dakshina</span>
+                      <span className="text-[9px] text-amber-200/60 font-semibold block uppercase">Dakshina</span>
                       <div className="flex items-baseline gap-1.5">
-                        <span className="text-2xl font-black text-[#E65100]">₹{activeDham.price}</span>
-                        <span className="text-xs text-stone-400 line-through">₹{activeDham.originalPrice}</span>
+                        <span className="text-2xl font-black text-[#D4AF37]">₹{activeDham.price}</span>
+                        <span className="text-xs text-amber-200/40 line-through">₹{activeDham.originalPrice}</span>
                       </div>
                     </div>
 
                     <a
                       href="#prasad-store"
-                      className="btn-gold-luxury text-white text-xs font-bold py-2.5 px-4 rounded-xl shadow-md hover:shadow-lg transition flex items-center gap-1.5 cursor-pointer"
+                      className="btn-gold-luxury text-white text-xs font-bold py-2.5 px-4 rounded-xl shadow-lg hover:shadow-xl transition flex items-center gap-1.5 cursor-pointer ring-1 ring-[#D4AF37]/50"
                     >
                       <span>Order This Hamper</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -425,6 +448,7 @@ export default function HeroSection() {
                   </div>
 
                 </div>
+
               </div>
 
             </div>
