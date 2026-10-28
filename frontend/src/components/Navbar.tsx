@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 import {
@@ -28,6 +29,11 @@ export default function Navbar() {
   const { totalItems, setIsCartOpen, setIsTrackOrderOpen, openPujaBooking } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [desktopDropdown, setDesktopDropdown] = useState<string | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Mobile Accordion state
   const [mobilePrasadOpen, setMobilePrasadOpen] = useState(true);
@@ -431,17 +437,20 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* 3. Mobile Slide-Over Navigation Drawer */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden fixed inset-0 z-50 flex">
-            {/* Backdrop */}
-            <div
-              className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
-              onClick={() => setMobileMenuOpen(false)}
-            />
+        {/* 3. Mobile Slide-Over Navigation Drawer (Portaled to document.body to avoid stacking context issues) */}
+        {mounted &&
+          mobileMenuOpen &&
+          typeof document !== "undefined" &&
+          createPortal(
+            <div className="lg:hidden fixed inset-0 z-[9999] flex">
+              {/* Backdrop */}
+              <div
+                className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
+                onClick={() => setMobileMenuOpen(false)}
+              />
 
-            {/* Slide-in Sheet */}
-            <div className="relative ml-auto w-full max-w-full sm:max-w-md bg-[#FFFDF9] h-full shadow-2xl flex flex-col z-10 border-l-2 border-[#D4AF37] overflow-y-auto">
+              {/* Slide-in Sheet */}
+              <div className="relative ml-auto w-full max-w-full sm:max-w-md bg-[#FFFDF9] h-full shadow-2xl flex flex-col z-10 border-l-2 border-[#D4AF37] overflow-y-auto">
               {/* Drawer Header */}
               <div className="flex items-center justify-between p-4 bg-gradient-to-r from-[#7A1B1B] via-[#8B0000] to-[#7A1B1B] text-white border-b-2 border-[#D4AF37]">
                 <div className="flex items-center gap-2.5">
@@ -688,7 +697,8 @@ export default function Navbar() {
                 </div>
               </div>
             </div>
-          </div>
+          </div>,
+          document.body
         )}
       </nav>
     </header>
