@@ -441,7 +441,7 @@ export default function Navbar() {
             />
 
             {/* Slide-in Sheet */}
-            <div className="relative ml-auto w-full max-w-sm sm:max-w-md bg-[#FFFDF9] h-full shadow-2xl flex flex-col z-10 border-l-2 border-[#D4AF37] overflow-y-auto">
+            <div className="relative ml-auto w-full max-w-full sm:max-w-md bg-[#FFFDF9] h-full shadow-2xl flex flex-col z-10 border-l-2 border-[#D4AF37] overflow-y-auto">
               {/* Drawer Header */}
               <div className="flex items-center justify-between p-4 bg-gradient-to-r from-[#7A1B1B] via-[#8B0000] to-[#7A1B1B] text-white border-b-2 border-[#D4AF37]">
                 <div className="flex items-center gap-2.5">
