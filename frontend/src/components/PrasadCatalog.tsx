@@ -57,8 +57,17 @@ export default function PrasadCatalog({
   };
 
   return (
-    <section id="prasad-store" className="pt-8 sm:pt-12 pb-12 sm:pb-16 bg-[#FFFDF9] border-t border-[#D4AF37]/40 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="prasad-store" className="pt-8 sm:pt-12 pb-12 sm:pb-16 bg-[#FAF6EE] border-t-2 border-[#D4AF37]/50 relative overflow-hidden">
+      {/* Sacred Consecrated Prasad Subtle Backdrop Banner */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div
+          className="w-full h-full bg-cover bg-center opacity-[0.08] scale-105"
+          style={{ backgroundImage: `url('/hero_prasad_box.jpg')` }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FAF6EE]/92 via-[#FFFDF9]/85 to-[#FAF6EE]/95" />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header & Filter Controls */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-5 border-b border-amber-200/60 pb-6">
@@ -67,7 +76,7 @@ export default function PrasadCatalog({
               <Flame className="w-3.5 h-3.5 text-[#E65100]" />
               Sacred Prasad Offerings • सिद्ध महाप्रसाद भण्डार
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#261612]">
+            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#261612] tracking-tight leading-snug">
               Consecrated <span className="gold-foil-text font-black">Tirth Prasad</span> Store
             </h2>
             <p className="text-stone-600 text-sm sm:text-base max-w-xl leading-relaxed">
@@ -134,6 +143,9 @@ export default function PrasadCatalog({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {filteredProducts.map((product) => {
             const isAdded = addedAnimationId === product.id;
+            const discountPercent = Math.round(
+              ((product.originalPrice - product.price) / product.originalPrice) * 100
+            );
             return (
               <div
                 key={product.id}
@@ -222,45 +234,47 @@ export default function PrasadCatalog({
                   </div>
 
                   {/* Pricing & CTA */}
-                  <div className="pt-4 border-t border-amber-100 space-y-3">
-                    <div className="flex items-baseline justify-between">
-                      <div>
-                        <span className="text-[10px] text-stone-500 font-semibold block uppercase">Dakshina Value</span>
-                        <div className="flex flex-wrap items-baseline gap-2">
-                          <span className="text-2xl font-black text-[#E65100]">
-                            ₹{product.price}
-                          </span>
-                          <span className="text-xs text-stone-400 line-through">
-                            ₹{product.originalPrice}
-                          </span>
-                          <span className="text-[11px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                            Save ₹{product.originalPrice - product.price}
-                          </span>
-                        </div>
+                  <div className="pt-3 border-t border-amber-100/80 space-y-3">
+                    {/* Top Row: Dakshina Label + Free Sanctum Delivery Badge */}
+                    <div className="flex items-center justify-between text-[11px]">
+                      <span className="font-bold text-stone-600 uppercase tracking-wider flex items-center gap-1">
+                        सेवा दक्षिणा • Dakshina
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-300">
+                        Free Sanctum Delivery
+                      </span>
+                    </div>
+
+                    {/* Price & Savings Row - Perfectly Aligned */}
+                    <div className="flex items-baseline justify-between gap-2 flex-wrap">
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-2xl sm:text-3xl font-black text-[#E65100]">
+                          ₹{product.price}
+                        </span>
+                        <span className="text-xs sm:text-sm text-stone-400 line-through font-semibold">
+                          ₹{product.originalPrice}
+                        </span>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedProductForDetail(product)}
-                        className="text-xs font-bold text-[#7A1B1B] hover:text-[#E65100] flex items-center gap-1 underline underline-offset-2 p-1 cursor-pointer"
-                      >
-                        <Eye className="w-3.5 h-3.5" /> Details
-                      </button>
+                      <span className="text-[11px] font-black text-emerald-800 bg-emerald-100/90 px-2.5 py-0.5 rounded-lg border border-emerald-300 shadow-xs">
+                        Save ₹{product.originalPrice - product.price} ({discountPercent}% OFF)
+                      </span>
                     </div>
 
                     {/* Action Buttons */}
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="grid grid-cols-2 gap-2 pt-1">
                       <button
                         type="button"
                         onClick={() => setSelectedProductForDetail(product)}
-                        className="w-full inline-flex items-center justify-center gap-1 bg-amber-50 hover:bg-amber-100 text-[#7A1B1B] text-xs font-bold py-2.5 px-3 rounded-xl border border-[#D4AF37] transition cursor-pointer"
+                        className="w-full inline-flex items-center justify-center gap-1 bg-amber-50 hover:bg-amber-100 text-[#7A1B1B] text-xs font-bold py-2.5 px-2.5 sm:px-3 rounded-xl border border-[#D4AF37] transition cursor-pointer min-h-[44px]"
                       >
-                        Box Inclusions
+                        <Eye className="w-3.5 h-3.5" />
+                        <span>Inclusions</span>
                       </button>
 
                       <button
                         type="button"
                         onClick={() => handleAddToCart(product)}
-                        className={`w-full inline-flex items-center justify-center gap-1.5 font-bold text-xs py-2.5 px-3 rounded-xl shadow-md transition-all active:scale-95 cursor-pointer ${
+                        className={`w-full inline-flex items-center justify-center gap-1.5 font-bold text-xs py-2.5 px-2.5 sm:px-3 rounded-xl shadow-md transition-all active:scale-95 cursor-pointer min-h-[44px] ${
                           isAdded
                             ? "bg-emerald-700 text-white"
                             : "btn-gold-luxury text-white ring-1 ring-[#D4AF37]/50"

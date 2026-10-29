@@ -442,7 +442,17 @@ export default function DevoteeSupportPage() {
       {/* ================================================================== */}
       {/* 1. ROYAL PAGE HEADER (MAJESTIC VEDIC BANNER) */}
       {/* ================================================================== */}
-      <section className="relative overflow-hidden bg-radial-[at_50%_0%] from-[#4A0E0E] via-[#350A0A] to-[#1F0505] text-white pt-8 sm:pt-12 pb-14 sm:pb-20 border-b-2 border-[#D4AF37] shadow-2xl">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#3D0A0A] via-[#2E0707] to-[#1C0404] text-white pt-6 sm:pt-9 pb-12 sm:pb-16 border-b-2 border-[#D4AF37] shadow-2xl">
+        {/* Authentic Devotee Seva Temple Background Banner - Vivid & Prominent */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <div 
+            className="w-full h-full bg-cover bg-center opacity-80 scale-105"
+            style={{ backgroundImage: `url('/hero_vrindavan_dham.jpg')` }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/35 to-black/75" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-black/60" />
+        </div>
+
         {/* Sacred Geometry Watermark Overlay */}
         <div className="absolute inset-0 opacity-[0.04] pointer-events-none bg-[radial-gradient(#D4AF37_1.5px,transparent_1.5px)] [background-size:26px_26px]" />
 
@@ -451,7 +461,7 @@ export default function DevoteeSupportPage() {
         <div className="absolute top-1/2 -left-28 w-[400px] h-[400px] bg-[#E65100]/15 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute bottom-0 -right-28 w-[400px] h-[400px] bg-[#D4AF37]/12 rounded-full blur-[120px] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-4 sm:space-y-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-3.5 sm:space-y-5">
           {/* Breadcrumb Navigation */}
           <nav className="flex items-center justify-center gap-2 text-xs font-medium text-amber-200/80">
             <Link href="/" className="hover:text-amber-300 transition flex items-center gap-1">
@@ -471,12 +481,12 @@ export default function DevoteeSupportPage() {
           </div>
 
           {/* Royal Headline */}
-          <div className="space-y-2 max-w-4xl mx-auto">
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          <div className="space-y-1.5 sm:space-y-2 max-w-4xl mx-auto">
+            <h1 className="font-serif text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
               ॥ देवो भव ॥ <br className="sm:hidden" />
               <span className="gold-foil-text">Dedicated Devotee Satsang</span> & Temple Helpdesk
             </h1>
-            <p className="text-sm sm:text-base lg:text-lg text-amber-100/90 font-serif max-w-2xl mx-auto leading-relaxed">
+            <p className="text-xs sm:text-sm md:text-base text-amber-100/90 font-serif max-w-2xl mx-auto leading-relaxed">
               We stand in humble seva of every devotee across Bharat and overseas. Speak with
               consecrated temple coordinators for personalized gotra assistance, daily Aarti tracking,
               or direct helpdesk resolution.
@@ -666,7 +676,7 @@ export default function DevoteeSupportPage() {
                   <p className="text-xs font-bold text-stone-500 uppercase tracking-wider">
                     Written Seva Inquiries
                   </p>
-                  <h3 className="font-serif text-2xl font-black text-[#261612] break-all">
+                  <h3 className="font-serif text-lg sm:text-xl lg:text-2xl font-black text-[#261612] break-all">
                     seva@vedatirth.org
                   </h3>
                   <p className="font-devanagari text-xs text-[#7A1B1B] font-bold mt-0.5">

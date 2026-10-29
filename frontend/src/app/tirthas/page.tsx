@@ -675,88 +675,99 @@ export default function TirthasPage() {
       </aside>
 
       {/* 3. Royal Page Header with Auspicious Vedic Invocation */}
-      <section className="relative pt-10 sm:pt-16 pb-12 sm:pb-20 bg-gradient-to-b from-[#4A0E0E] via-[#621414] to-[#7A1B1B] text-amber-50 overflow-hidden border-b-4 border-[#D4AF37]">
+      <section className="relative pt-6 sm:pt-10 pb-8 sm:pb-12 bg-black text-amber-50 overflow-hidden border-b-4 border-[#D4AF37]">
+        {/* Authentic Background Temple Banner - Vivid & Clear */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <div 
+            className="w-full h-full bg-cover bg-center opacity-85 scale-105"
+            style={{ backgroundImage: `url('/hero_haridwar_dham.jpg')` }}
+          />
+          {/* Clean Subtle Dark Vignette for Banner Visibility & Legibility */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/25 to-black/65" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.15)_0%,transparent_70%)]" />
+        </div>
+
         {/* Subtle Background Vedic Mandala Geometry */}
         <div className="absolute inset-0 opacity-[0.06] pointer-events-none bg-[radial-gradient(#D4AF37_1.5px,transparent_1.5px)] [background-size:28px_28px]" />
 
         {/* Ambient Divine Glow Diya Orbs */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-amber-500/15 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-3.5">
           {/* Mangalacharan Sacred Invocation Banner */}
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-4 py-2 rounded-full bg-[#2B0808]/90 border border-[#D4AF37]/70 text-amber-200 text-xs sm:text-sm font-semibold shadow-lg mx-auto">
-            <DiyaIcon className="w-4 h-4 text-[#D4AF37] animate-pulse" />
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-4 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-[#D4AF37]/80 text-amber-200 text-xs sm:text-sm font-semibold shadow-lg mx-auto">
+            <DiyaIcon className="w-3.5 h-3.5 text-[#D4AF37] animate-pulse" />
             <span className="font-devanagari tracking-wider font-bold text-[#D4AF37]">
               ॐ नमः शिवाय । सियावर रामचंद्र की जय । राधे राधे । हर हर गंगे
             </span>
-            <DiyaIcon className="w-4 h-4 text-[#D4AF37] animate-pulse" />
+            <DiyaIcon className="w-3.5 h-3.5 text-[#D4AF37] animate-pulse" />
           </div>
 
           {/* Majestic Royal Heading */}
-          <div className="space-y-3 max-w-4xl mx-auto">
-            <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+          <div className="space-y-1.5 sm:space-y-2 max-w-4xl mx-auto">
+            <h1 className="font-serif text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight drop-shadow-lg">
               Sacred Tirth Dhaams <br className="hidden sm:inline" />
-              <span className="bg-gradient-to-r from-amber-200 via-amber-300 to-[#D4AF37] bg-clip-text text-transparent font-black">
+              <span className="bg-gradient-to-r from-amber-200 via-amber-300 to-[#D4AF37] bg-clip-text text-transparent font-black drop-shadow-md">
                 of Holy Bharat
               </span>
             </h1>
-            <p className="font-devanagari text-lg sm:text-2xl text-amber-200 font-semibold tracking-wide">
+            <p className="font-devanagari text-xs sm:text-sm md:text-base text-amber-200 font-semibold tracking-wide drop-shadow-md">
               अखण्डमण्डलाकारं व्याप्तं येन चराचरम् । भारत के परम पावन महातीर्थ द्वार
             </p>
           </div>
 
-          <p className="max-w-3xl mx-auto text-sm sm:text-base text-amber-100/90 leading-relaxed font-sans">
+          <p className="max-w-2xl mx-auto text-xs sm:text-sm text-stone-100 leading-relaxed font-sans line-clamp-2 sm:line-clamp-none drop-shadow-sm font-medium">
             Journey through the primordial spiritual sanctuaries of Sanatana Dharma. Experience authentic daily
             sanctum Aarti schedules, direct temple-sourced prasad delivery with untouched holy Gangajal, and
             perform personal family Gotra Sankalp pujas directly at the deity's lotus feet.
           </p>
 
           {/* 4 Grand Pillars Summary Badges */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-5xl mx-auto pt-4 sm:pt-6">
-            <div className="bg-[#2B0808]/80 backdrop-blur-sm p-3.5 sm:p-4 rounded-2xl border border-[#D4AF37]/40 text-left space-y-1 hover:border-[#D4AF37] transition">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 max-w-5xl mx-auto pt-2 sm:pt-3">
+            <div className="bg-black/65 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-[#D4AF37]/50 text-left space-y-1 hover:border-[#D4AF37] shadow-lg transition">
               <div className="flex items-center gap-2 text-[#D4AF37]">
                 <TrishulIcon className="w-4 h-4" />
                 <span className="font-serif font-bold text-xs uppercase tracking-wider text-amber-200">
                   Kashi Vishwanath
                 </span>
               </div>
-              <p className="font-devanagari text-xs text-amber-100/80">
+              <p className="font-devanagari text-xs text-amber-100/90">
                 मोक्ष दायिनी गंगा धारा • ज्योतिर्लिंग
               </p>
             </div>
 
-            <div className="bg-[#2B0808]/80 backdrop-blur-sm p-3.5 sm:p-4 rounded-2xl border border-[#D4AF37]/40 text-left space-y-1 hover:border-[#D4AF37] transition">
+            <div className="bg-black/65 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-[#D4AF37]/50 text-left space-y-1 hover:border-[#D4AF37] shadow-lg transition">
               <div className="flex items-center gap-2 text-amber-300">
                 <BowArrowIcon className="w-4 h-4" />
                 <span className="font-serif font-bold text-xs uppercase tracking-wider text-amber-200">
                   Ayodhya Dham
                 </span>
               </div>
-              <p className="font-devanagari text-xs text-amber-100/80">
+              <p className="font-devanagari text-xs text-amber-100/90">
                 श्री राम लला जन्मभूमि • पावन सरयू
               </p>
             </div>
 
-            <div className="bg-[#2B0808]/80 backdrop-blur-sm p-3.5 sm:p-4 rounded-2xl border border-[#D4AF37]/40 text-left space-y-1 hover:border-[#D4AF37] transition">
+            <div className="bg-black/65 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-[#D4AF37]/50 text-left space-y-1 hover:border-[#D4AF37] shadow-lg transition">
               <div className="flex items-center gap-2 text-emerald-400">
                 <PeacockFeatherIcon className="w-4 h-4" />
                 <span className="font-serif font-bold text-xs uppercase tracking-wider text-amber-200">
                   Vrindavan Dham
                 </span>
               </div>
-              <p className="font-devanagari text-xs text-amber-100/80">
+              <p className="font-devanagari text-xs text-amber-100/90">
                 ठाकुर बांके बिहारी • छप्पन भोग
               </p>
             </div>
 
-            <div className="bg-[#2B0808]/80 backdrop-blur-sm p-3.5 sm:p-4 rounded-2xl border border-[#D4AF37]/40 text-left space-y-1 hover:border-[#D4AF37] transition">
+            <div className="bg-black/65 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-[#D4AF37]/50 text-left space-y-1 hover:border-[#D4AF37] shadow-lg transition">
               <div className="flex items-center gap-2 text-cyan-300">
                 <KalashIcon className="w-4 h-4" />
                 <span className="font-serif font-bold text-xs uppercase tracking-wider text-amber-200">
                   Haridwar Ganga Dwar
                 </span>
               </div>
-              <p className="font-devanagari text-xs text-amber-100/80">
+              <p className="font-devanagari text-xs text-amber-100/90">
                 हर की पौड़ी ब्रह्मकुंड • महा गंगा आरती
               </p>
             </div>

@@ -43,8 +43,8 @@ export default function PujaPreviewSection() {
             <Flame className="w-3.5 h-3.5 text-[#E65100]" />
             लाइव ऑनलाइन पूजा एवं व्यक्तिगत संकल्प सेवा
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#261612]">
-            Online Vedic Puja & <span className="gold-foil-text font-black">Gotra Sankalp</span> Booking
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#261612] tracking-tight">
+            Online Vedic Puja & <span className="text-[#8B1D1D] font-black underline decoration-[#D4AF37] decoration-2 underline-offset-6">Gotra Sankalp</span> Booking
           </h2>
           <p className="text-stone-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
             Participate remotely in authentic Vedic rituals conducted by registered temple Pandits.

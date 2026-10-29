@@ -38,6 +38,12 @@ import {
   SlidersHorizontal,
   BadgePercent,
   CheckCircle,
+  PhoneCall,
+  MessageSquare,
+  Gift,
+  Box,
+  Layers,
+  HelpCircle,
 } from "lucide-react";
 import {
   TrishulIcon,
@@ -75,7 +81,7 @@ const SCHEMA_JSON_LD = {
     {
       "@type": "ItemList",
       "name": "Consecrated Sacred Temple Prasad Catalog",
-      "description": "Authentic temple prasad from Kashi Vishwanath, Ayodhya Ram Mandir, and Vrindavan Banke Bihari with Gangajal & Raksha Sutra.",
+      "description": "Authentic temple prasad from Kashi Vishwanath, Ayodhya Ram Mandir, Vrindavan Banke Bihari, and Hanuman Garhi with Gangajal, Chandan, and Raksha Sutra.",
       "numberOfItems": PRASAD_PRODUCTS.length,
       "itemListElement": PRASAD_PRODUCTS.map((item, index) => ({
         "@type": "ListItem",
@@ -132,7 +138,7 @@ const SCHEMA_JSON_LD = {
           "name": "Can non-technical elders easily order their desired temple prasad?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, our interface is engineered with high-contrast dual Hindi-English labels, large buttons, and dedicated phone/WhatsApp ordering assistance for Indian elders."
+            "text": "Yes, our interface is engineered with high-contrast dual Hindi-English labels, large buttons, and dedicated phone and WhatsApp ordering assistance for Indian elders."
           }
         }
       ]
@@ -179,10 +185,62 @@ const DHAM_TABS = [
   },
   {
     id: "radha-vallabh",
-    label: "Radha Vallabh Ji",
+    label: "Radha Vallabh",
     hindiLabel: "श्री राधा वल्लभ",
     icon: DiyaIcon,
     count: PRASAD_PRODUCTS.filter((p) => p.id === "vrindavan-radha-vallabh-peda").length,
+  },
+];
+
+// Aashirwad Box Visual Unboxing Breakdown Elements
+const AASHIRWAD_BOX_ITEMS = [
+  {
+    id: "gangajal",
+    title: "Sanctified Holy Gangajal Vial",
+    hindiTitle: "पवित्र गंगाजल / सरयू जल",
+    spec: "50ml Hermetic Sealed Glass-Grade Vial",
+    description:
+      "Collected at sacred dawn ghats (Brahmavart Ghat / Ram Ki Paidi) and consecrated at the sanctum sanctorum during morning Aarti. 100% pure and sealed with a tamper-evident leakproof gold cap.",
+    badge: "100% Sanctum Consecrated",
+    icon: Droplets,
+    borderColor: "border-teal-400/50",
+    bgColor: "bg-teal-950/40 text-teal-200",
+  },
+  {
+    id: "bhasma",
+    title: "Consecrated Bhasma & Chandan",
+    hindiTitle: "सिद्ध भस्म, चन्दन एवं सिन्दूर",
+    spec: "Direct Deity Touch Blessings",
+    description:
+      "Sanctified Jyotirlinga Bhasma from Kashi Vishwanath, Hanuman Garhi Chola Sindoor, or Radha Rani Gopichandan. Auspicious for daily forehead tilak invoking divine grace and spiritual tranquility.",
+    badge: "Sanctum Vibhuti",
+    icon: Sparkles,
+    borderColor: "border-amber-400/50",
+    bgColor: "bg-amber-950/40 text-amber-200",
+  },
+  {
+    id: "kalava",
+    title: "Energized Raksha Kalava (Sutra)",
+    hindiTitle: "सिद्ध रक्षा सूत्र (मौली/कलावा)",
+    spec: "108 Vedic Mantras Chanted",
+    description:
+      "Handcrafted pure cotton sacred thread energized at the feet of the deity. Tied around the family's wrists for protective shielding, positive vibrations, and health longevity.",
+    badge: "Protective Shield",
+    icon: Scroll,
+    borderColor: "border-rose-400/50",
+    bgColor: "bg-rose-950/40 text-rose-200",
+  },
+  {
+    id: "sweets",
+    title: "Pure Desi Cow Ghee Sweets",
+    hindiTitle: "शुद्ध देसी गाय के घी का प्रसाद",
+    spec: "A2 Bilona Ghee • Vacuum Sealed",
+    description:
+      "Authentic Banarasi Lal Peda, Ayodhya Besan Laddoo, or Mathura Peda prepared strictly in pure cow ghee and khoya. Sealed with medical-grade nitrogen flush for 30-day untouched freshness.",
+    badge: "30-Day Sealed Fresh",
+    icon: Flame,
+    borderColor: "border-yellow-400/50",
+    bgColor: "bg-yellow-950/40 text-yellow-200",
   },
 ];
 
@@ -194,14 +252,14 @@ const PRASAD_FAQS = [
     a: "Every offering is procured strictly via authorized temple archakas and sevait families of Shri Kashi Vishwanath, Ayodhya Ram Janmabhoomi, Vrindavan Banke Bihari, and Hanuman Garhi. Sweets are consecrated during morning Mangala and Bhog Aartis, sealed with tamper-evident sacred hologram seals, and dispatched with an authorized temple trust blessing certificate.",
   },
   {
-    q: "How does the prasad stay fresh without artificial preservatives?",
+    q: "How does the prasad stay fresh for 30 days without artificial preservatives?",
     hindiQ: "बिना किसी केमिकल या परिरक्षक के प्रसाद 30 दिनों तक ताजा कैसे रहता है?",
-    a: "We use hospital-grade multi-layer oxygen-barrier vacuum sealing technology inside food-safe golden presentation boxes. Prepared strictly with 100% pure desi cow bilona ghee and natural khoya, the prasad retains sanctum freshness and authentic aroma for up to 30 days naturally.",
+    a: "We utilize hospital-grade multi-layer hermetic oxygen-barrier vacuum sealing inside food-safe golden presentation boxes. Prepared strictly with 100% pure desi cow bilona ghee and natural khoya, the prasad naturally retains sanctum freshness, soft texture, and authentic aroma for up to 30 days.",
   },
   {
-    q: "What sacred items are included in every Prasad Box?",
+    q: "What sacred items are included in every Aashirwad Box?",
     hindiQ: "प्रत्येक प्रसाद डिब्बे में कौन-कौन सी पावन वस्तुएं प्राप्त होती हैं?",
-    a: "Alongside the consecrated temple sweets, every box includes: (1) Certified 50ml sealed vial of Holy Gangajal or Sarayu/Yamuna Jal, (2) Sanctified Bhasma, Sindoor, or Radha Rani Chandan, (3) Energized Raksha Sutra (Kalava), and (4) Sacred deity token/Charan Paduka for your home altar.",
+    a: "Alongside the consecrated temple sweets, every box includes: (1) Certified 50ml sealed vial of Holy Gangajal or Sarayu/Yamuna Jal, (2) Sanctified Bhasma, Sindoor, or Radha Rani Chandan, (3) Energized Raksha Sutra (Kalava), and (4) Sacred deity token / Charan Paduka with a personalized Gotra Sankalp card.",
   },
   {
     q: "How does delivery work for remote towns and villages across India?",
@@ -211,12 +269,12 @@ const PRASAD_FAQS = [
   {
     q: "Can non-technical Indian elders easily order by phone or WhatsApp?",
     hindiQ: "क्या बुजुर्ग या फोन से अपरिचित श्रद्धालु फोन/व्हाट्सएप द्वारा ऑर्डर कर सकते हैं?",
-    a: "Absolutely! Devotees and elders can call or WhatsApp our dedicated Seva Helpline (+91 98765 43210). Our sevaks will record your family Gotra, preferred temple prasad, and address directly without requiring online payments.",
+    a: "Absolutely! Devotees and elders can call our Toll-Free Helpline (1800-889-VEDA) or WhatsApp our dedicated Seva team (+91 98765 43210). Our sevaks will record your family Gotra, preferred temple prasad, and address directly with zero online complications.",
   },
   {
     q: "Can this prasad be used for Graha Pravesh, Annaprashan, or Festivals?",
     hindiQ: "क्या यह प्रसाद गृह प्रवेश, जन्मदिन अथवा मांगलिक अवसरों के लिए मंगा सकते हैं?",
-    a: "Yes! Many devotees order our consecrated hampers for family festivals (Diwali, Janmashtami, Shivratri, Ram Navami), elder birthdays, Griha Pravesh, and corporate gifting. Custom Gotra blessing cards are included free of charge.",
+    a: "Yes! Thousands of devotees order our consecrated hampers for family festivals (Diwali, Janmashtami, Shivratri, Ram Navami), elder birthdays, Griha Pravesh, and sacred gifting. Custom Gotra blessing cards are included free of charge.",
   },
 ];
 
@@ -273,14 +331,16 @@ export default function PrasadPage() {
 
   // Filter States
   const [activeDhamTab, setActiveDhamTab] = useState<string>("all");
-  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [searchQuery, setSearchQuery] = useState<string>("" );
   const [selectedSweetType, setSelectedSweetType] = useState<string>("all");
   const [selectedPriceRange, setSelectedPriceRange] = useState<string>("all");
   const [sortBy, setSortBy] = useState<string>("featured");
 
   // Visual Animation & Feedback States
   const [addedProductId, setAddedProductId] = useState<string | null>(null);
+  const [lastAddedProductName, setLastAddedProductName] = useState<string | null>(null);
   const [activeFaqIndex, setActiveFaqIndex] = useState<number | null>(0);
+  const [activeUnboxingTab, setActiveUnboxingTab] = useState<string>("gangajal");
 
   // Filter & Search Logic
   const filteredProducts = useMemo(() => {
@@ -341,9 +401,13 @@ export default function PrasadPage() {
     if (e) e.stopPropagation();
     addToCart(product, 1);
     setAddedProductId(product.id);
+    setLastAddedProductName(product.name);
     setTimeout(() => {
       setAddedProductId(null);
-    }, 1800);
+    }, 2000);
+    setTimeout(() => {
+      setLastAddedProductName(null);
+    }, 4000);
   };
 
   const resetAllFilters = () => {
@@ -384,8 +448,8 @@ export default function PrasadPage() {
       {/* Global Navbar */}
       <Navbar />
 
-      {/* 1. Auspicious Top Sacred Mantra Ribbon */}
-      <div className="bg-gradient-to-r from-[#4A0E0E] via-[#651515] to-[#4A0E0E] text-amber-200 border-b border-[#D4AF37]/40 py-2 px-4 shadow-inner">
+      {/* 1. Auspicious Top Sacred Mantra Ribbon & Elder Hotline Quick Strip */}
+      <div className="bg-gradient-to-r from-[#4A0E0E] via-[#651515] to-[#4A0E0E] text-amber-200 border-b border-[#D4AF37]/40 py-2 px-3 sm:px-4 shadow-inner">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">
           {/* Breadcrumb Navigation */}
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-amber-200/80 text-[11px] sm:text-xs">
@@ -404,92 +468,270 @@ export default function PrasadPage() {
             <span>॥ अन्नं ब्रह्मेति व्यजानात् • अन्नाद्ध्येव खल्विमानि भूतानि जायन्ते ॥</span>
           </div>
 
-          {/* Live Delivery Dispatch Pill */}
-          <div className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/40 border border-[#D4AF37]/50 text-[11px] font-semibold text-amber-100">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            <span>Daily Sanctum Dispatch Active Across India</span>
+          {/* Elder Helpline & Daily Dispatch Pill */}
+          <div className="flex items-center gap-2">
+            <a
+              href="tel:18008898332"
+              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-[#D4AF37]/60 text-[11px] font-bold text-amber-100 transition"
+              title="Toll-Free Senior Devotee Helpline"
+            >
+              <PhoneCall className="w-3 h-3 text-amber-300 animate-bounce" />
+              <span>Toll-Free Seva: 1800-889-VEDA</span>
+            </a>
+            <div className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/40 border border-[#D4AF37]/50 text-[11px] font-semibold text-amber-100">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+              <span>19,000+ PIN Codes</span>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* 2. Royal Page Hero Header Section */}
-      <section className="relative bg-royal-maroon text-white pt-10 sm:pt-14 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#D4AF37] overflow-hidden">
+      {/* Floating Instant Thali Added Confirmation Notification */}
+      {lastAddedProductName && (
+        <aside
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-6 right-4 sm:right-8 z-50 bg-gradient-to-r from-[#2A0808] to-[#450C0C] text-amber-100 border-2 border-[#D4AF37] px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 animate-in fade-in slide-in-from-bottom-4 duration-300 max-w-sm"
+        >
+          <div className="w-9 h-9 rounded-full bg-emerald-500/20 border border-emerald-400 flex items-center justify-center flex-shrink-0">
+            <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+          </div>
+          <div className="text-xs">
+            <p className="font-bold text-amber-200">Added to Sacred Thali!</p>
+            <p className="text-[11px] text-stone-300 truncate max-w-[210px]">
+              {lastAddedProductName}
+            </p>
+          </div>
+          <span className="text-[10px] bg-[#D4AF37] text-[#3D0A0A] font-extrabold px-2 py-0.5 rounded-md ml-auto">
+            ॐ
+          </span>
+        </aside>
+      )}
+
+      {/* 2. Royal Page Hero Header Section (With Authentic Prasad Banner Background) */}
+      <section className="relative text-white pt-10 sm:pt-14 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#D4AF37] overflow-hidden">
+        {/* Sacred Consecrated Prasad Backdrop Banner - Ultra Clear & High Contrast */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <div
+            className="w-full h-full bg-cover bg-center opacity-80 scale-105"
+            style={{ backgroundImage: `url('/hero_prasad_box.jpg')` }}
+          />
+          {/* Dual Layer Dark Cinematic Scrim for 100% Crisp Text Readability */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-black/75" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-black/70" />
+        </div>
+
         {/* Subtle Decorative Golden Mandala Watermark */}
         <div className="absolute inset-0 opacity-[0.04] pointer-events-none bg-[radial-gradient(#D4AF37_1.5px,transparent_1.5px)] [background-size:28px_28px]" />
 
         <div className="max-w-7xl mx-auto relative z-10 space-y-6">
-          {/* Auspicious Badge */}
+          {/* Auspicious Trust Badges */}
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500/20 via-amber-400/30 to-amber-500/20 text-amber-200 text-xs sm:text-sm font-extrabold uppercase tracking-widest border border-[#D4AF37] shadow-lg">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/75 backdrop-blur-md text-amber-200 text-xs sm:text-sm font-extrabold uppercase tracking-widest border border-[#D4AF37] shadow-xl">
               <Flame className="w-4 h-4 text-[#FFB300]" />
               <span>100% Consecrated Temple Prasadam • सिद्ध महाप्रसाद</span>
               <OmIcon className="w-4 h-4 text-[#D4AF37]" />
             </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/60 text-emerald-300 text-xs font-bold">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/75 backdrop-blur-md border border-emerald-500/80 text-emerald-300 text-xs font-bold shadow-md">
               <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
-              <span>FSSAI Grade-A Satvik</span>
+              <span>FSSAI Grade-A Satvik Certified</span>
+            </div>
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/75 backdrop-blur-md border border-[#D4AF37]/80 text-amber-300 text-xs font-bold shadow-md">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <span>30-Day Freshness Guarantee</span>
             </div>
           </div>
 
-          {/* Majestic Dual Heading */}
-          <div className="text-center max-w-4xl mx-auto space-y-3">
-            <p className="font-devanagari text-lg sm:text-2xl font-bold text-amber-300 tracking-wide">
+          {/* Majestic Dual Heading: Main Title smoothly responsive without horizontal scrollbars */}
+          <div className="text-center max-w-5xl mx-auto space-y-3">
+            <p className="font-devanagari text-base sm:text-xl lg:text-2xl font-extrabold text-amber-300 tracking-wide drop-shadow-md">
               ॥ घर बैठे प्राप्त करें समस्त पावन धामों का नित्य आरती सिद्ध महाप्रसाद ॥
             </p>
-            <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight">
-              Sacred Temple <span className="gold-foil-text font-black">Prasad Catalog</span>
-            </h1>
-            <p className="text-stone-300 text-sm sm:text-base lg:text-lg leading-relaxed max-w-3xl mx-auto font-medium">
+
+            <div className="py-1 text-center">
+              <h1 className="font-serif text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight drop-shadow-2xl">
+                Consecrated Tirth <span className="gold-foil-text font-black">Prasad Store</span>
+              </h1>
+            </div>
+
+            <p className="text-amber-50 text-xs sm:text-base lg:text-lg leading-relaxed max-w-3xl mx-auto font-medium drop-shadow-md">
               Sanctified directly at the sanctum sanctorum of India's holiest dhams. Prepared strictly with{" "}
-              <strong className="text-amber-200">100% Pure Desi Cow Ghee</strong>, vacuum-sealed in gold-embossed
-              boxes with sealed <strong className="text-amber-200">Holy Gangajal</strong> and sacred{" "}
-              <strong className="text-amber-200">Raksha Sutra</strong>.
+              <strong className="text-amber-300 font-bold">100% Pure Desi Cow Ghee</strong>, hermetically sealed in golden
+              presentation boxes with sacred <strong className="text-amber-300 font-bold">Holy Gangajal</strong> and consecrated{" "}
+              <strong className="text-amber-300 font-bold">Raksha Kalava</strong>.
             </p>
           </div>
 
-          {/* 4 Royal Assurance Pillars Header Row */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 max-w-4xl mx-auto pt-4">
-            <div className="bg-black/40 backdrop-blur-md p-3 rounded-2xl border border-[#D4AF37]/40 text-center space-y-1">
-              <div className="w-8 h-8 rounded-full bg-amber-500/20 border border-[#D4AF37] text-amber-300 flex items-center justify-center mx-auto text-xs font-bold">
+          {/* 4 Royal Assurance Pillars Header Row - High Contrast Glass Cards */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 max-w-4xl mx-auto pt-3">
+            <div className="bg-black/65 backdrop-blur-md p-3.5 rounded-2xl border border-[#D4AF37]/60 text-center space-y-1 shadow-xl">
+              <div className="w-9 h-9 rounded-full bg-amber-500/20 border border-[#D4AF37] text-amber-300 flex items-center justify-center mx-auto text-sm font-bold shadow-inner">
                 ॐ
               </div>
-              <p className="text-xs sm:text-sm font-bold text-amber-200">100% Pure Cow Ghee</p>
-              <p className="text-[10px] sm:text-[11px] text-amber-100/70 font-devanagari">शुद्ध देसी गाय का घी</p>
+              <p className="text-xs sm:text-sm font-black text-amber-200">100% Pure Cow Ghee</p>
+              <p className="text-[11px] text-amber-100/90 font-devanagari font-semibold">शुद्ध देसी गाय का घी</p>
             </div>
 
-            <div className="bg-black/40 backdrop-blur-md p-3 rounded-2xl border border-[#D4AF37]/40 text-center space-y-1">
-              <div className="w-8 h-8 rounded-full bg-amber-500/20 border border-[#D4AF37] text-amber-300 flex items-center justify-center mx-auto text-xs font-bold">
+            <div className="bg-black/65 backdrop-blur-md p-3.5 rounded-2xl border border-[#D4AF37]/60 text-center space-y-1 shadow-xl">
+              <div className="w-9 h-9 rounded-full bg-amber-500/20 border border-[#D4AF37] text-amber-300 flex items-center justify-center mx-auto text-sm font-bold shadow-inner">
                 <Clock className="w-4 h-4 text-amber-300" />
               </div>
-              <p className="text-xs sm:text-sm font-bold text-amber-200">30-Day Freshness</p>
-              <p className="text-[10px] sm:text-[11px] text-amber-100/70 font-devanagari">निर्वात सीलबंद गारंटी</p>
+              <p className="text-xs sm:text-sm font-black text-amber-200">30-Day Sealed Fresh</p>
+              <p className="text-[11px] text-amber-100/90 font-devanagari font-semibold">निर्वात सीलबंद गारंटी</p>
             </div>
 
-            <div className="bg-black/40 backdrop-blur-md p-3 rounded-2xl border border-[#D4AF37]/40 text-center space-y-1">
-              <div className="w-8 h-8 rounded-full bg-amber-500/20 border border-[#D4AF37] text-amber-300 flex items-center justify-center mx-auto text-xs font-bold">
+            <div className="bg-black/65 backdrop-blur-md p-3.5 rounded-2xl border border-[#D4AF37]/60 text-center space-y-1 shadow-xl">
+              <div className="w-9 h-9 rounded-full bg-amber-500/20 border border-[#D4AF37] text-amber-300 flex items-center justify-center mx-auto text-sm font-bold shadow-inner">
                 <Droplets className="w-4 h-4 text-amber-300" />
               </div>
-              <p className="text-xs sm:text-sm font-bold text-amber-200">Gangajal & Kalava</p>
-              <p className="text-[10px] sm:text-[11px] text-amber-100/70 font-devanagari">पवित्र जल एवं रक्षा सूत्र</p>
+              <p className="text-xs sm:text-sm font-black text-amber-200">Gangajal & Kalava</p>
+              <p className="text-[11px] text-amber-100/90 font-devanagari font-semibold">पवित्र जल एवं रक्षा सूत्र</p>
             </div>
 
-            <div className="bg-black/40 backdrop-blur-md p-3 rounded-2xl border border-[#D4AF37]/40 text-center space-y-1">
-              <div className="w-8 h-8 rounded-full bg-amber-500/20 border border-[#D4AF37] text-amber-300 flex items-center justify-center mx-auto text-xs font-bold">
+            <div className="bg-black/65 backdrop-blur-md p-3.5 rounded-2xl border border-[#D4AF37]/60 text-center space-y-1 shadow-xl">
+              <div className="w-9 h-9 rounded-full bg-amber-500/20 border border-[#D4AF37] text-amber-300 flex items-center justify-center mx-auto text-sm font-bold shadow-inner">
                 <Truck className="w-4 h-4 text-amber-300" />
               </div>
-              <p className="text-xs sm:text-sm font-bold text-amber-200">Express Delivery</p>
-              <p className="text-[10px] sm:text-[11px] text-amber-100/70 font-devanagari">19,000+ पिनकोड कवरेज</p>
+              <p className="text-xs sm:text-sm font-black text-amber-200">Express Delivery</p>
+              <p className="text-[11px] text-amber-100/90 font-devanagari font-semibold">19,000+ पिनकोड कवरेज</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Dham Switcher Tabs Navigation */}
-      <section className="sticky top-[68px] z-40 bg-[#FAF4E6]/95 backdrop-blur-md border-b-2 border-[#D4AF37]/60 shadow-md">
+      {/* 3. AASHIRWAD BOX UNBOXING BREAKDOWN EXPERIENCE (Sri Mandir & Vama Benchmark) */}
+      <section className="bg-gradient-to-b from-[#2B0A0A] via-[#3B0E0E] to-[#240606] text-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#D4AF37] relative overflow-hidden">
+        {/* Subtle decorative glow */}
+        <div className="absolute top-0 right-1/4 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-1/4 w-80 h-80 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto relative z-10 space-y-8 sm:space-y-10">
+          {/* Section Header */}
+          <div className="text-center max-w-3xl mx-auto space-y-2.5">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-extrabold uppercase tracking-widest border border-[#D4AF37]">
+              <Gift className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <span>Sacred Unboxing Anatomy • पावन महाप्रसाद पेटी दर्शन</span>
+            </div>
+            <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
+              Inside The Sacred <span className="gold-foil-text font-black">Aashirwad Box™</span>
+            </h2>
+            <p className="text-stone-300 text-xs sm:text-sm md:text-base leading-relaxed">
+              Every consecrated hamper is hand-assembled with extreme Shastric purity. Here is the physical unboxing
+              breakdown of the sacred components delivered directly to your home pooja mandir.
+            </p>
+          </div>
+
+          {/* Interactive Unboxing Highlights Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            {AASHIRWAD_BOX_ITEMS.map((item) => {
+              const IconComp = item.icon;
+              const isSelected = activeUnboxingTab === item.id;
+              return (
+                <div
+                  key={item.id}
+                  onClick={() => setActiveUnboxingTab(item.id)}
+                  className={`p-5 rounded-2xl border-2 transition-all duration-300 cursor-pointer flex flex-col justify-between space-y-4 ${
+                    isSelected
+                      ? "bg-gradient-to-b from-black/80 to-amber-950/60 border-[#D4AF37] shadow-xl shadow-amber-900/30 scale-[1.02] ring-1 ring-[#D4AF37]"
+                      : "bg-black/40 hover:bg-black/60 border-stone-700/60 hover:border-[#D4AF37]/60"
+                  }`}
+                >
+                  <div className="space-y-3">
+                    {/* Top Pill & Icon */}
+                    <div className="flex items-center justify-between">
+                      <div className={`w-10 h-10 rounded-xl border flex items-center justify-center ${item.borderColor} ${item.bgColor}`}>
+                        <IconComp className="w-5 h-5" />
+                      </div>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#D4AF37] text-[#3D0A0A]">
+                        {item.badge}
+                      </span>
+                    </div>
+
+                    {/* Titles */}
+                    <div>
+                      <h3 className="font-serif text-base sm:text-lg font-bold text-amber-100">
+                        {item.title}
+                      </h3>
+                      <p className="font-devanagari text-xs text-amber-300 font-semibold mt-0.5">
+                        {item.hindiTitle}
+                      </p>
+                    </div>
+
+                    {/* Spec Tag */}
+                    <div className="inline-block px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-[11px] text-stone-300 font-medium">
+                      {item.spec}
+                    </div>
+
+                    {/* Description */}
+                    <p className="text-xs text-stone-300 leading-relaxed font-normal">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-amber-300 font-bold">
+                    <span>Authentic Sanctum Item</span>
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* 3-Tier Hermetic Packaging Anatomy Diagram Banner */}
+          <div className="bg-gradient-to-r from-amber-950/60 via-black/80 to-amber-950/60 p-4 sm:p-6 rounded-3xl border-2 border-[#D4AF37]/70 shadow-2xl">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center md:text-left divide-y md:divide-y-0 md:divide-x divide-[#D4AF37]/30">
+              {/* Layer 1 */}
+              <div className="p-3 sm:p-4 space-y-1.5">
+                <div className="flex items-center justify-center md:justify-start gap-2 text-amber-300 font-bold text-xs uppercase tracking-wider">
+                  <Box className="w-4 h-4 text-[#D4AF37]" />
+                  <span>Layer 1: Royal Rigid Box</span>
+                </div>
+                <h4 className="font-serif text-sm sm:text-base font-bold text-white">
+                  Gold-Foil Embossed Outer Box
+                </h4>
+                <p className="text-xs text-stone-300 leading-relaxed">
+                  Heavy rigid presentation box with gold-stamped Vedic motifs, auspicious Devanagari shlokas, and tamper-evident hologram seal.
+                </p>
+              </div>
+
+              {/* Layer 2 */}
+              <div className="p-3 sm:p-4 space-y-1.5">
+                <div className="flex items-center justify-center md:justify-start gap-2 text-amber-300 font-bold text-xs uppercase tracking-wider">
+                  <Layers className="w-4 h-4 text-[#D4AF37]" />
+                  <span>Layer 2: Hermetic Freshness Core</span>
+                </div>
+                <h4 className="font-serif text-sm sm:text-base font-bold text-white">
+                  Nitrogen Flush Vacuum Sealed
+                </h4>
+                <p className="text-xs text-stone-300 leading-relaxed">
+                  Hospital-grade food-safe barrier sealing with active oxygen scavengers that guarantees 30-day freshness with zero chemical preservatives.
+                </p>
+              </div>
+
+              {/* Layer 3 */}
+              <div className="p-3 sm:p-4 space-y-1.5">
+                <div className="flex items-center justify-center md:justify-start gap-2 text-amber-300 font-bold text-xs uppercase tracking-wider">
+                  <Sparkles className="w-4 h-4 text-[#D4AF37]" />
+                  <span>Layer 3: Sanctum Inclusions Tray</span>
+                </div>
+                <h4 className="font-serif text-sm sm:text-base font-bold text-white">
+                  Pooja Mandir Keepsakes
+                </h4>
+                <p className="text-xs text-stone-300 leading-relaxed">
+                  Cushioned velvet slots securely holding the holy Gangajal vial, consecrated Vibhuti, energised Kalava, and personalized Gotra card.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Dham Switcher Tabs Navigation (Elder-Friendly Large Tabs) */}
+      <section className="relative z-10 bg-[#FAF4E6] border-y-2 border-[#D4AF37]/70 shadow-sm my-2">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5">
           <div className="overflow-x-auto no-scrollbar">
             <div className="flex items-center gap-2 min-w-max">
-              <span className="text-xs font-bold text-stone-600 uppercase tracking-wider hidden lg:inline-flex items-center gap-1 mr-1">
+              <span className="text-xs font-bold text-stone-700 uppercase tracking-wider hidden lg:inline-flex items-center gap-1.5 mr-1">
                 <MandirIcon className="w-4 h-4 text-[#7A1B1B]" /> Select Dham:
               </span>
               {DHAM_TABS.map((tab) => {
@@ -503,7 +745,7 @@ export default function PrasadPage() {
                     className={`inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-xs cursor-pointer border ${
                       isActive
                         ? "bg-gradient-to-r from-[#7A1B1B] via-[#8B0000] to-[#7A1B1B] text-amber-100 border-[#D4AF37] shadow-md ring-1 ring-[#D4AF37]"
-                        : "bg-white text-stone-700 hover:text-[#7A1B1B] hover:bg-amber-50/80 border-stone-200"
+                        : "bg-white text-stone-800 hover:text-[#7A1B1B] hover:bg-amber-50/80 border-stone-300"
                     }`}
                   >
                     <IconComponent className={`w-4 h-4 ${isActive ? "text-amber-300" : "text-[#7A1B1B]"}`} />
@@ -517,7 +759,7 @@ export default function PrasadPage() {
                       className={`ml-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
                         isActive
                           ? "bg-[#D4AF37] text-[#480D0D]"
-                          : "bg-stone-100 text-stone-600"
+                          : "bg-stone-100 text-stone-700"
                       }`}
                     >
                       {tab.count}
@@ -530,7 +772,7 @@ export default function PrasadPage() {
         </div>
       </section>
 
-      {/* 4. Commercial-Grade Search, Filters & Sorting Bar */}
+      {/* 5. Elder-Friendly Search, Category Filters & Sorting Bar */}
       <section className="bg-[#FFFDF9] py-5 px-4 sm:px-6 lg:px-8 border-b border-amber-200/70">
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
@@ -548,22 +790,23 @@ export default function PrasadPage() {
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 text-xs font-bold p-1"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 text-xs font-bold p-1 cursor-pointer"
+                  title="Clear search"
                 >
                   ✕
                 </button>
               )}
             </div>
 
-            {/* Quick Filter Controls */}
+            {/* Quick Filter Controls with High Contrast */}
             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               {/* Sweet Category Filter */}
-              <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-[#D4AF37]/50 shadow-xs">
-                <span className="text-[11px] font-bold text-stone-500 pl-2 pr-1 hidden sm:inline">Type:</span>
+              <div className="flex items-center gap-1 bg-white p-1 rounded-xl border-2 border-[#D4AF37]/60 shadow-xs">
+                <span className="text-[11px] font-bold text-stone-600 pl-2 pr-1 hidden sm:inline">Type:</span>
                 <select
                   value={selectedSweetType}
                   onChange={(e) => setSelectedSweetType(e.target.value)}
-                  className="bg-transparent text-xs sm:text-sm font-semibold text-stone-800 pr-3 py-1.5 focus:outline-none cursor-pointer"
+                  className="bg-transparent text-xs sm:text-sm font-bold text-stone-800 pr-3 py-1.5 focus:outline-none cursor-pointer"
                 >
                   <option value="all">All Sweets & Offerings (समस्त प्रकार)</option>
                   <option value="laddoo">Desi Ghee Laddoos (देसी घी लड्डू)</option>
@@ -574,27 +817,27 @@ export default function PrasadPage() {
               </div>
 
               {/* Price Filter */}
-              <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-[#D4AF37]/50 shadow-xs">
-                <span className="text-[11px] font-bold text-stone-500 pl-2 pr-1 hidden sm:inline">Dakshina:</span>
+              <div className="flex items-center gap-1 bg-white p-1 rounded-xl border-2 border-[#D4AF37]/60 shadow-xs">
+                <span className="text-[11px] font-bold text-stone-600 pl-2 pr-1 hidden sm:inline">Dakshina:</span>
                 <select
                   value={selectedPriceRange}
                   onChange={(e) => setSelectedPriceRange(e.target.value)}
-                  className="bg-transparent text-xs sm:text-sm font-semibold text-stone-800 pr-3 py-1.5 focus:outline-none cursor-pointer"
+                  className="bg-transparent text-xs sm:text-sm font-bold text-stone-800 pr-3 py-1.5 focus:outline-none cursor-pointer"
                 >
                   <option value="all">All Prices (समस्त दक्षिणा)</option>
-                  <option value="under-500">Under ₹500 (₹500 से कम)</option>
+                  <option value="under-500">Under ₹500 (₹500 तक)</option>
                   <option value="501-550">₹501 to ₹550</option>
                   <option value="above-550">Above ₹550 (₹550 से अधिक)</option>
                 </select>
               </div>
 
               {/* Sort By */}
-              <div className="flex items-center gap-1 bg-white p-1 rounded-xl border border-[#D4AF37]/50 shadow-xs">
+              <div className="flex items-center gap-1 bg-white p-1 rounded-xl border-2 border-[#D4AF37]/60 shadow-xs">
                 <SlidersHorizontal className="w-3.5 h-3.5 text-[#7A1B1B] ml-2" />
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="bg-transparent text-xs sm:text-sm font-semibold text-stone-800 pr-3 py-1.5 focus:outline-none cursor-pointer"
+                  className="bg-transparent text-xs sm:text-sm font-bold text-stone-800 pr-3 py-1.5 focus:outline-none cursor-pointer"
                 >
                   <option value="featured">Featured (सर्वाधिक पूजित)</option>
                   <option value="price-low">Price: Low to High (कम से ज्यादा)</option>
@@ -608,13 +851,41 @@ export default function PrasadPage() {
                 <button
                   type="button"
                   onClick={resetAllFilters}
-                  className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold text-[#7A1B1B] bg-red-50 hover:bg-red-100 border border-red-200 transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-[#7A1B1B] bg-red-50 hover:bg-red-100 border border-red-300 transition cursor-pointer"
                 >
-                  <RefreshCw className="w-3 h-3" />
-                  <span>Reset Filters</span>
+                  <RefreshCw className="w-3.5 h-3.5" />
+                  <span>Reset All</span>
                 </button>
               )}
             </div>
+          </div>
+
+          {/* Quick-Tap Sweet Type Chips for Elders */}
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1">
+            <span className="text-[11px] font-bold text-stone-500 mr-1 uppercase">Quick Select:</span>
+            {[
+              { id: "all", label: "All Prasad • समस्त" },
+              { id: "laddoo", label: "Desi Ghee Laddoos • लड्डू" },
+              { id: "peda", label: "Banarasi & Mathura Peda • पेड़ा" },
+              { id: "bhog", label: "Chhappan Bhog • छप्पन भोग" },
+              { id: "akshat", label: "Maa Annapurna Akshat • अक्षत" },
+            ].map((chip) => {
+              const active = selectedSweetType === chip.id;
+              return (
+                <button
+                  key={chip.id}
+                  type="button"
+                  onClick={() => setSelectedSweetType(chip.id)}
+                  className={`px-3 py-1 rounded-lg text-xs font-bold transition whitespace-nowrap cursor-pointer border ${
+                    active
+                      ? "bg-[#7A1B1B] text-amber-100 border-[#7A1B1B] shadow-xs"
+                      : "bg-[#FAF4E6] text-stone-700 hover:bg-amber-100 border-amber-300/80"
+                  }`}
+                >
+                  {chip.label}
+                </button>
+              );
+            })}
           </div>
 
           {/* Results Summary & Delivery PIN info */}
@@ -641,8 +912,33 @@ export default function PrasadPage() {
         </div>
       </section>
 
-      {/* 5. Main Product Cards Grid Section */}
+      {/* 6. Main Product Cards Grid Section (With Single-Row Section Title Requirement) */}
       <section className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full flex-1">
+        {/* Section Heading */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8 border-b border-amber-200/80 pb-4">
+          <div>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-[#7A1B1B] text-xs font-bold border border-[#D4AF37] mb-2">
+              <OmIcon className="w-3.5 h-3.5 text-[#7A1B1B]" />
+              <span>Direct Temple Sanctum Offerings • साक्षात मन्दिर भोग</span>
+            </div>
+            <div>
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-black text-[#261612] tracking-tight">
+                Consecrated Prasad <span className="gold-foil-text font-black">Offerings</span>
+              </h2>
+            </div>
+            <p className="text-xs sm:text-sm text-stone-600 mt-1">
+              Select your holy tirth offering to receive daily morning Aarti blessings and consecrated relics.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <span className="text-xs text-stone-500 font-medium">All offerings certified:</span>
+            <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-300">
+              FSSAI Grade-A Satvik
+            </span>
+          </div>
+        </div>
+
         {filteredProducts.length === 0 ? (
           <div className="text-center py-16 bg-[#FAF6EE] rounded-3xl border-2 border-dashed border-[#D4AF37] p-8 space-y-4 max-w-lg mx-auto">
             <div className="w-16 h-16 rounded-full bg-amber-100 text-[#7A1B1B] flex items-center justify-center mx-auto text-2xl font-bold">
@@ -657,7 +953,7 @@ export default function PrasadPage() {
             <button
               type="button"
               onClick={resetAllFilters}
-              className="btn-gold-luxury text-white text-xs sm:text-sm font-bold px-6 py-2.5 rounded-xl shadow-md transition"
+              className="btn-gold-luxury text-white text-xs sm:text-sm font-bold px-6 py-2.5 rounded-xl shadow-md transition cursor-pointer"
             >
               Reset All Filters • सभी प्रसाद देखें
             </button>
@@ -730,9 +1026,9 @@ export default function PrasadPage() {
 
                       {/* Dual-Language Titles */}
                       <div>
-                        <h2 className="font-serif text-lg sm:text-xl font-bold text-[#261612] group-hover:text-[#7A1B1B] transition leading-snug">
+                        <h3 className="font-serif text-lg sm:text-xl font-bold text-[#261612] group-hover:text-[#7A1B1B] transition leading-snug">
                           {product.name}
-                        </h2>
+                        </h3>
                         <p className="font-devanagari text-sm font-bold text-[#7A1B1B] mt-0.5">
                           {product.hindiName}
                         </p>
@@ -764,55 +1060,58 @@ export default function PrasadPage() {
                       </div>
                     </div>
 
-                    {/* Pricing, Purity Tag & Action Buttons */}
-                    <div className="pt-3 border-t border-amber-200/80 space-y-3">
-                      {/* Pricing Row */}
-                      <div className="flex items-baseline justify-between">
-                        <div>
-                          <span className="text-[10px] font-bold text-stone-500 uppercase tracking-wider block">
-                            Dakshina • सेवा दक्षिणा
-                          </span>
-                          <div className="flex items-baseline gap-2">
-                            <span className="text-2xl sm:text-3xl font-black text-[#7A1B1B]">
-                              ₹{product.price}
-                            </span>
-                            <span className="text-xs sm:text-sm text-stone-400 line-through font-medium">
-                              ₹{product.originalPrice}
-                            </span>
-                            <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] sm:text-xs font-bold border border-emerald-300">
-                              {discountPercent}% OFF
-                            </span>
-                          </div>
-                        </div>
-
-                        <div className="text-right">
-                          <span className="inline-block text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                            Zero Hidden Charges
-                          </span>
-                        </div>
+                    {/* High-Contrast Pricing Row & Instant Action Button */}
+                    <div className="pt-3 border-t border-amber-100/80 space-y-3">
+                      {/* Top Row: Dakshina Label + Free Sanctum Delivery Badge */}
+                      <div className="flex items-center justify-between text-[11px]">
+                        <span className="font-bold text-stone-600 uppercase tracking-wider flex items-center gap-1">
+                          सेवा दक्षिणा • Dakshina
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-300">
+                          Free Sanctum Delivery
+                        </span>
                       </div>
 
-                      {/* Interactive Actions: Add to Sacred Thali & View Details */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {/* Primary: Add to Thali Button */}
+                      {/* Price & Savings Row - Perfectly Aligned */}
+                      <div className="flex items-baseline justify-between gap-2 flex-wrap">
+                        <div className="flex items-baseline gap-2">
+                          <span className="text-2xl sm:text-3xl font-black text-[#E65100]">
+                            ₹{product.price}
+                          </span>
+                          <span className="text-xs sm:text-sm text-stone-400 line-through font-semibold">
+                            ₹{product.originalPrice}
+                          </span>
+                        </div>
+                        <span className="text-[11px] font-black text-emerald-800 bg-emerald-100/90 px-2.5 py-0.5 rounded-lg border border-emerald-300 shadow-xs">
+                          Save ₹{product.originalPrice - product.price} ({discountPercent}% OFF)
+                        </span>
+                      </div>
+
+                      {/* Interactive Actions: Instant One-Click 'Add to Sacred Thali' & Details */}
+                      <div className="space-y-2">
+                        {/* Primary: Instant Action Add to Thali */}
                         <button
                           type="button"
                           onClick={(e) => handleAddToCart(product, e)}
-                          className={`w-full py-2.5 sm:py-3 px-3 rounded-xl font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 ${
+                          className={`w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95 ${
                             isAdded
-                              ? "bg-emerald-700 text-white shadow-emerald-700/30 ring-2 ring-emerald-500"
+                              ? "bg-emerald-700 text-white shadow-emerald-700/30 ring-2 ring-emerald-500 scale-[1.01]"
                               : "btn-gold-luxury text-white hover:shadow-lg ring-1 ring-[#D4AF37]"
                           }`}
                         >
                           {isAdded ? (
                             <>
-                              <Check className="w-4 h-4 text-emerald-200 animate-bounce" />
-                              <span>Thali Added! • जोड़ा गया</span>
+                              <CheckCircle2 className="w-4 h-4 text-emerald-200 animate-bounce" />
+                              <span className="font-extrabold tracking-wide">
+                                Added to Sacred Thali! • थाली में जोड़ा गया
+                              </span>
                             </>
                           ) : (
                             <>
                               <ShoppingBag className="w-4 h-4 text-amber-200 flex-shrink-0" />
-                              <span>Add to Sacred Thali</span>
+                              <span className="tracking-wide">
+                                Add to Sacred Thali • थाली में जोड़ें
+                              </span>
                             </>
                           )}
                         </button>
@@ -821,10 +1120,10 @@ export default function PrasadPage() {
                         <button
                           type="button"
                           onClick={() => setSelectedProductForDetail(product)}
-                          className="w-full py-2.5 sm:py-3 px-3 rounded-xl font-bold text-xs sm:text-sm bg-white hover:bg-amber-50 text-[#7A1B1B] border-2 border-[#D4AF37]/70 shadow-xs hover:border-[#7A1B1B] transition flex items-center justify-center gap-1.5 cursor-pointer"
+                          className="w-full py-2.5 px-3 rounded-xl font-bold text-xs bg-white hover:bg-amber-50 text-[#7A1B1B] border-2 border-[#D4AF37]/60 shadow-xs hover:border-[#7A1B1B] transition flex items-center justify-center gap-1.5 cursor-pointer"
                         >
                           <Eye className="w-3.5 h-3.5 text-[#7A1B1B]" />
-                          <span>Sanctum Details</span>
+                          <span>View Sanctum Details & Inclusions • विवरण</span>
                         </button>
                       </div>
                     </div>
@@ -836,8 +1135,49 @@ export default function PrasadPage() {
         )}
       </section>
 
-      {/* 6. Purity, Vedic Sanctity & Packaging Promise Banner */}
-      <section className="bg-gradient-to-b from-[#2D0A0A] via-[#3E0E0E] to-[#2D0A0A] text-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-t-2 border-b-2 border-[#D4AF37] relative overflow-hidden">
+      {/* 7. Dedicated Elder Assistance & Direct Telephone/WhatsApp Ordering Strip */}
+      <section className="bg-gradient-to-r from-[#5C1010] via-[#7A1B1B] to-[#5C1010] text-amber-100 py-8 px-4 sm:px-6 lg:px-8 border-t-2 border-b-2 border-[#D4AF37]">
+        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-4 text-center lg:text-left">
+            <div className="w-14 h-14 rounded-2xl bg-amber-500/20 border-2 border-[#D4AF37] flex items-center justify-center flex-shrink-0 text-[#D4AF37]">
+              <PhoneCall className="w-7 h-7 text-[#FFB300] animate-pulse" />
+            </div>
+            <div className="space-y-1">
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-500/50 text-[11px] font-bold">
+                Elder-Friendly Support • वरिष्ठ नागरिक सहायता
+              </span>
+              <h3 className="font-serif text-lg sm:text-2xl font-bold text-white">
+                Difficulty Ordering Online? Call or WhatsApp Our Sevaks
+              </h3>
+              <p className="text-xs sm:text-sm text-amber-200/90 max-w-2xl leading-relaxed">
+                Indian elders can directly connect with our temple sevaks. We will record your family Gotra, preferred prasad box, and doorstep delivery address with zero online payment complexity.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 flex-shrink-0">
+            <a
+              href="tel:18008898332"
+              className="btn-gold-luxury text-white font-black text-xs sm:text-sm px-5 py-3 rounded-xl shadow-lg flex items-center gap-2 whitespace-nowrap cursor-pointer hover:scale-105 transition"
+            >
+              <PhoneCall className="w-4 h-4 text-amber-200" />
+              <span>Toll-Free: 1800-889-VEDA</span>
+            </a>
+            <a
+              href="https://wa.me/919876543210?text=Pranam%20Sevaks%2C%20I%20would%20like%20to%20order%20sacred%20temple%20prasad."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs sm:text-sm px-5 py-3 rounded-xl shadow-lg border border-emerald-400 flex items-center gap-2 whitespace-nowrap cursor-pointer hover:scale-105 transition"
+            >
+              <MessageSquare className="w-4 h-4 text-emerald-100" />
+              <span>WhatsApp Seva Helpline</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Purity, Vedic Sanctity & Packaging Promise Banner */}
+      <section className="bg-gradient-to-b from-[#2D0A0A] via-[#3E0E0E] to-[#2D0A0A] text-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#D4AF37] relative overflow-hidden">
         {/* Subtle Diya Glow Watermark */}
         <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -878,7 +1218,7 @@ export default function PrasadPage() {
                 🍃
               </div>
               <h3 className="font-serif text-base sm:text-lg font-bold text-amber-200">
-                Zero Preservatives
+                30-Day Sealed Fresh
               </h3>
               <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
                 Hospital-grade multi-layer hermetic vacuum sealing preserves freshness and natural aroma for 30 days without chemicals.
@@ -923,7 +1263,7 @@ export default function PrasadPage() {
         </div>
       </section>
 
-      {/* 7. Dedicated Devotee Reviews Section */}
+      {/* 9. Dedicated Devotee Reviews Section */}
       <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-amber-200/80 pb-6">
           <div className="space-y-2">
@@ -985,7 +1325,7 @@ export default function PrasadPage() {
         </div>
       </section>
 
-      {/* 8. Prasad FAQs Accordion Section */}
+      {/* 10. Prasad FAQs Accordion Section */}
       <section className="bg-[#FAF6EE] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-t border-[#D4AF37]/40">
         <div className="max-w-4xl mx-auto space-y-8">
           <div className="text-center space-y-2">
@@ -1047,10 +1387,10 @@ export default function PrasadPage() {
               </p>
             </div>
             <a
-              href="tel:+919876543210"
+              href="tel:18008898332"
               className="btn-gold-luxury text-white font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md flex items-center gap-2 whitespace-nowrap cursor-pointer"
             >
-              <span>Call Seva Helpline: +91 98765 43210</span>
+              <span>Call Toll-Free: 1800-889-VEDA</span>
             </a>
           </div>
         </div>

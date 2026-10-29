@@ -151,7 +151,7 @@ export default function TirthDestinationCards({
                     </div>
                   </div>
 
-                  {/* Card Action Button with Golden Foil Touch */}
+                  {/* Card Action Button with Guaranteed High-Contrast Visible Text */}
                   <div className="pt-3 border-t border-amber-200/60">
                     <button
                       type="button"
@@ -162,10 +162,10 @@ export default function TirthDestinationCards({
                         const elem = document.getElementById("prasad-store");
                         if (elem) elem.scrollIntoView({ behavior: "smooth" });
                       }}
-                      className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-amber-50 via-white to-orange-50 hover:from-[#E65100] hover:to-[#BF360C] text-[#7A1B1B] hover:text-white font-bold text-xs py-3 px-4 rounded-xl border border-[#D4AF37] transition-all duration-300 shadow-xs group-hover:bg-[#E65100] group-hover:text-white cursor-pointer active:scale-98"
+                      className="w-full inline-flex items-center justify-center gap-2 bg-[#7A1B1B] hover:bg-[#E65100] text-white font-bold text-xs py-3 px-4 rounded-xl border-2 border-[#D4AF37] transition-all duration-200 shadow-md hover:shadow-lg cursor-pointer active:scale-98"
                     >
-                      <span>Explore Consecrated {dest.name} Offerings</span>
-                      <ArrowRight className="w-4 h-4 text-[#D4AF37] group-hover:text-white transition-colors" />
+                      <span className="text-white font-bold">Explore Consecrated {dest.name} Offerings</span>
+                      <ArrowRight className="w-4 h-4 text-amber-300 transition-transform" />
                     </button>
                   </div>
                 </div>

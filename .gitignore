@@ -29,6 +29,7 @@ pnpm-debug.log*
 .env.development
 .env.test
 .env.production
+.env*
 
 # Editor / OS
 .DS_Store
@@ -40,4 +41,15 @@ Thumbs.db
 *.tsbuildinfo
 
 .vercel
-.env*
+
+# AI, Agents & Assistant Generated Artifacts
+.gemini/
+.system_generated/
+.cursor/
+.claude/
+.antigravity/
+brain/
+scratch/
+*.jsonl
+*.transcript*
+subagents/

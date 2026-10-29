@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import PincodeDeliveryBar from "@/components/PincodeDeliveryBar";
 import TirthDestinationCards from "@/components/TirthDestinationCards";
 import PrasadCatalog from "@/components/PrasadCatalog";
 import PavitraProcessTimeline from "@/components/PavitraProcessTimeline";
@@ -25,37 +26,40 @@ export default function Home() {
       {/* 1. Header & Navigation */}
       <Navbar />
 
-      {/* 2. Hero Section with Live Pincode Freshness Engine */}
+      {/* 2. Hero Section - Grand Cinema Scale with Vivid Sacred Video */}
       <HeroSection />
 
-      {/* 3. Shop by Tirth Destinations (Kashi, Ayodhya, Vrindavan) */}
+      {/* 3. Live Pincode Freshness & Delivery Checker Bar */}
+      <PincodeDeliveryBar />
+
+      {/* 4. Shop by Tirth Destinations (Kashi, Ayodhya, Vrindavan) */}
       <TirthDestinationCards
         activeFilter={selectedDestination}
         onSelectDestination={(id) => setSelectedDestination(id)}
       />
 
-      {/* 4. Complete Sacred Prasad Catalog */}
+      {/* 5. Complete Sacred Prasad Catalog */}
       <PrasadCatalog
         selectedDestination={selectedDestination}
         onDestinationChange={(dest) => setSelectedDestination(dest)}
       />
 
-      {/* 5. Sanctity & Quality Assurance Timeline */}
+      {/* 6. Sanctity & Quality Assurance Timeline */}
       <PavitraProcessTimeline />
 
-      {/* 6. Online Puja Booking & Gotra Sankalp */}
+      {/* 7. Online Puja Booking & Gotra Sankalp */}
       <PujaPreviewSection />
 
-      {/* 7. Devotee Reviews & Blessed Family Experiences */}
+      {/* 8. Devotee Reviews & Blessed Family Experiences */}
       <DevoteeReviews />
 
-      {/* 8. Sanctity Assurance & Devotee FAQ Accordion */}
+      {/* 9. Sanctity Assurance & Devotee FAQ Accordion */}
       <VedicTrustAndFaqSection />
 
-      {/* 9. Sacred Vedic Footer */}
+      {/* 10. Sacred Vedic Footer */}
       <VedicFooter />
 
-      {/* 9. Interactive Drawers & Modals */}
+      {/* Interactive Drawers & Modals */}
       <CartDrawer />
       <ProductDetailModal />
       <CheckoutModal />

@@ -155,7 +155,18 @@ export default function SanctityClientView() {
         {/* ==================================================================
             1. ROYAL HERO BANNER & DEVANAGARI INVOCATION
             ================================================================== */}
-        <section className="relative overflow-hidden bg-radial-[at_50%_0%] from-[#4A0E0E] via-[#350A0A] to-[#1F0505] text-white pt-8 sm:pt-12 pb-16 sm:pb-24 border-b-2 border-[#D4AF37] shadow-2xl">
+        <section className="relative overflow-hidden bg-black text-white pt-6 sm:pt-10 pb-12 sm:pb-16 border-b-2 border-[#D4AF37] shadow-2xl">
+          {/* Authentic Sanctity Temple & Prasad Background Banner - Vivid & Clear */}
+          <div className="absolute inset-0 pointer-events-none overflow-hidden">
+            <div 
+              className="w-full h-full bg-cover bg-center opacity-85 scale-105"
+              style={{ backgroundImage: `url('/hero_kashi_temple.jpg')` }}
+            />
+            {/* Clean Subtle Dark Vignette for Banner Visibility & Legibility */}
+            <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/25 to-black/65" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.15)_0%,transparent_70%)]" />
+          </div>
+
           {/* Subtle Sacred Yantra Geometric Grid */}
           <div className="absolute inset-0 opacity-[0.045] pointer-events-none bg-[radial-gradient(#D4AF37_1.5px,transparent_1.5px)] [background-size:28px_28px]" />
 
@@ -164,7 +175,7 @@ export default function SanctityClientView() {
           <div className="absolute top-1/3 -left-32 w-[450px] h-[450px] bg-[#E65100]/15 rounded-full blur-[120px] pointer-events-none" />
           <div className="absolute bottom-0 -right-32 w-[450px] h-[450px] bg-[#D4AF37]/10 rounded-full blur-[120px] pointer-events-none" />
 
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6 sm:space-y-8">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-5 sm:space-y-6">
             
             {/* Breadcrumb Navigation */}
             <nav aria-label="Breadcrumb" className="flex items-center justify-center gap-2 text-xs text-amber-200/80">
@@ -176,8 +187,8 @@ export default function SanctityClientView() {
             </nav>
 
             {/* Sacred Inscription Crest */}
-            <div className="text-center space-y-3">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/60 border border-[#D4AF37]/80 shadow-xl backdrop-blur-md">
+            <div className="text-center space-y-2.5">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/65 border border-[#D4AF37]/80 shadow-xl backdrop-blur-md">
                 <DiyaIcon className="w-4 h-4 text-[#D4AF37] animate-pulse" />
                 <span className="font-devanagari text-xs sm:text-sm font-bold text-amber-300 tracking-widest">
                   ॥ पवित्रता परमो धर्मः ॥
@@ -188,7 +199,7 @@ export default function SanctityClientView() {
               </div>
 
               {/* Majestic Headline */}
-              <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.15] max-w-4xl mx-auto">
+              <h1 className="font-serif text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-[1.15] max-w-4xl mx-auto drop-shadow-lg">
                 Sanctity Guarantee &{" "}
                 <span className="relative inline-block">
                   <span className="gold-foil-text font-black">
@@ -198,44 +209,44 @@ export default function SanctityClientView() {
                 </span>
               </h1>
 
-              {/* Reverent Subtitle for Elderly Parents & Devotees */}
-              <p className="font-sans text-base sm:text-lg md:text-xl text-amber-100/90 max-w-3xl mx-auto leading-relaxed">
+              {/* Reverent Subtitle for Devotees */}
+              <p className="font-sans text-xs sm:text-sm md:text-base text-amber-100/95 max-w-3xl mx-auto leading-relaxed drop-shadow-sm font-medium">
                 Bridging sacred temple altars to your home with uncompromised Vedic sanctity. Every offering is consecrated at the sanctum sanctorum during morning Mangala Aarti, crafted in pure A2 Bilona cow ghee, and vacuum-sealed with holy Kashi Gangajal.
               </p>
             </div>
 
             {/* 4 Quick Assurance Badges */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 pt-4 max-w-4xl mx-auto">
-              <div className="bg-black/45 border border-[#D4AF37]/50 rounded-2xl p-3.5 text-center backdrop-blur-md shadow-lg flex flex-col items-center justify-center space-y-1">
+              <div className="bg-black/65 border border-[#D4AF37]/50 rounded-2xl p-3.5 text-center backdrop-blur-md shadow-lg flex flex-col items-center justify-center space-y-1">
                 <div className="w-8 h-8 rounded-full bg-amber-500/20 text-[#D4AF37] flex items-center justify-center mb-0.5">
                   <MandirIcon className="w-4 h-4" />
                 </div>
                 <p className="font-serif font-bold text-xs sm:text-sm text-white">100% Mandir Sourced</p>
-                <p className="text-[10px] text-amber-200/70">Sanctum Trusts Direct</p>
+                <p className="text-[10px] text-amber-200/80">Sanctum Trusts Direct</p>
               </div>
 
-              <div className="bg-black/45 border border-[#D4AF37]/50 rounded-2xl p-3.5 text-center backdrop-blur-md shadow-lg flex flex-col items-center justify-center space-y-1">
+              <div className="bg-black/65 border border-[#D4AF37]/50 rounded-2xl p-3.5 text-center backdrop-blur-md shadow-lg flex flex-col items-center justify-center space-y-1">
                 <div className="w-8 h-8 rounded-full bg-amber-500/20 text-[#D4AF37] flex items-center justify-center mb-0.5">
                   <Flame className="w-4 h-4" />
                 </div>
                 <p className="font-serif font-bold text-xs sm:text-sm text-white">A2 Bilona Cow Ghee</p>
-                <p className="text-[10px] text-amber-200/70">Zero Preservatives / Palm Oil</p>
+                <p className="text-[10px] text-amber-200/80">Zero Preservatives / Palm Oil</p>
               </div>
 
-              <div className="bg-black/45 border border-[#D4AF37]/50 rounded-2xl p-3.5 text-center backdrop-blur-md shadow-lg flex flex-col items-center justify-center space-y-1">
+              <div className="bg-black/65 border border-[#D4AF37]/50 rounded-2xl p-3.5 text-center backdrop-blur-md shadow-lg flex flex-col items-center justify-center space-y-1">
                 <div className="w-8 h-8 rounded-full bg-amber-500/20 text-[#D4AF37] flex items-center justify-center mb-0.5">
                   <Award className="w-4 h-4" />
                 </div>
                 <p className="font-serif font-bold text-xs sm:text-sm text-white">FSSAI & NABL Tested</p>
-                <p className="text-[10px] text-amber-200/70">Central Lic. #10024099000128</p>
+                <p className="text-[10px] text-amber-200/80">Central Lic. #10024099000128</p>
               </div>
 
-              <div className="bg-black/45 border border-[#D4AF37]/50 rounded-2xl p-3.5 text-center backdrop-blur-md shadow-lg flex flex-col items-center justify-center space-y-1">
+              <div className="bg-black/65 border border-[#D4AF37]/50 rounded-2xl p-3.5 text-center backdrop-blur-md shadow-lg flex flex-col items-center justify-center space-y-1">
                 <div className="w-8 h-8 rounded-full bg-amber-500/20 text-[#D4AF37] flex items-center justify-center mb-0.5">
                   <Video className="w-4 h-4" />
                 </div>
                 <p className="font-serif font-bold text-xs sm:text-sm text-white">WhatsApp Video Proof</p>
-                <p className="text-[10px] text-amber-200/70">1080p Gotra Recitation</p>
+                <p className="text-[10px] text-amber-200/80">1080p Gotra Recitation</p>
               </div>
             </div>
 

@@ -534,7 +534,17 @@ export default function TrackOrderClient() {
         {/* ============================================================== */}
         {/* HERO BANNER: Royal Vedic Temple Aesthetic                      */}
         {/* ============================================================== */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-[#4A0E0E] via-[#5C1313] to-[#380A0A] text-white pt-8 pb-14 border-b-4 border-[#D4AF37] shadow-xl">
+        <section className="relative overflow-hidden bg-gradient-to-b from-[#4A0E0E] via-[#380A0A] to-[#240606] text-white pt-6 pb-10 sm:pb-12 border-b-4 border-[#D4AF37] shadow-xl">
+          {/* Authentic Temple Dispatch Background Banner - Vivid & Clear */}
+          <div className="absolute inset-0 pointer-events-none overflow-hidden">
+            <div 
+              className="w-full h-full bg-cover bg-center opacity-80 scale-105"
+              style={{ backgroundImage: `url('/hero_prasad_box.jpg')` }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/35 to-black/75" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-black/60" />
+          </div>
+
           {/* Subtle Golden Mandala Watermark */}
           <div className="absolute inset-0 opacity-[0.06] pointer-events-none bg-[radial-gradient(#D4AF37_1.5px,transparent_1.5px)] [background-size:24px_24px]" />
 
@@ -571,7 +581,7 @@ export default function TrackOrderClient() {
             </div>
 
             {/* Page Title & Sacred Header */}
-            <div className="text-center max-w-3xl mx-auto space-y-2 pt-2">
+            <div className="text-center max-w-3xl mx-auto space-y-2 pt-1">
               <div className="flex items-center justify-center gap-2 text-amber-300/80 text-xs uppercase tracking-widest font-semibold">
                 <span>VedaTirth Live Temple Dispatch Engine</span>
                 <span>•</span>
@@ -581,14 +591,14 @@ export default function TrackOrderClient() {
                 </span>
               </div>
 
-              <h1 className="font-serif text-2xl xs:text-3xl sm:text-4xl lg:text-[2.6rem] font-bold tracking-tight text-white leading-tight">
+              <h1 className="font-serif text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight">
                 Track Your Sacred{" "}
                 <span className="gold-foil-text font-black drop-shadow-sm">
                   Temple Dispatch
                 </span>
               </h1>
 
-              <p className="font-devanagari text-base sm:text-lg text-amber-200 font-medium">
+              <p className="font-devanagari text-xs sm:text-sm md:text-base text-amber-200 font-medium">
                 सत्यं शिवं सुन्दरम् • पवित्र तीर्थ महाप्रसाद एवं पूजा संकल्प स्थिति
               </p>
 
