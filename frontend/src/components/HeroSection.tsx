@@ -23,26 +23,18 @@ export default function HeroSection() {
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
         <video
           ref={videoRef}
-          key={activeService}
           autoPlay
           loop
           muted
           playsInline
           preload="auto"
-          poster={activeService === "prasad" ? "/hero_pandit_puja_source.jpg" : "/hero_pandit_aarti_source.jpg"}
+          poster="/hero_pandit_puja_source.jpg"
           className="w-full h-full object-cover opacity-95 scale-100 transition-opacity duration-700"
         >
-          {activeService === "prasad" ? (
-            <>
-              <source src="/hero_pandit_mandir_puja.mp4" type="video/mp4" />
-              <source src="/hero_temple_video.mp4" type="video/mp4" />
-            </>
-          ) : (
-            <>
-              <source src="/hero_pandit_aarti_havan.mp4" type="video/mp4" />
-              <source src="/hero_havan_video.mp4" type="video/mp4" />
-            </>
-          )}
+          {/* Merged Continuous Video: Both Mandir Puja & Sacred Aarti Playing Back-to-Back */}
+          <source src="/hero_pandit_puja_merged.mp4" type="video/mp4" />
+          <source src="/hero_pandit_mandir_puja.mp4" type="video/mp4" />
+          <source src="/hero_pandit_aarti_havan.mp4" type="video/mp4" />
         </video>
         {/* Light cinematic overlay: vivid video while keeping sacred text crisp & readable */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-black/65 pointer-events-none" />
