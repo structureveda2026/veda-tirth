@@ -40,6 +40,13 @@ export default function Navbar() {
   const [mobilePrasadOpen, setMobilePrasadOpen] = useState(true);
   const [mobilePujaOpen, setMobilePujaOpen] = useState(false);
 
+  const closeMobileMenu = () => {
+    setMobileMenuOpen(false);
+    if (typeof document !== "undefined") {
+      document.body.style.overflow = "";
+    }
+  };
+
   // Close dropdown on outside click
   const navRef = useRef<HTMLDivElement>(null);
 
@@ -92,12 +99,12 @@ export default function Navbar() {
               <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" /> FSSAI Certified
             </span>
             <span className="hidden md:inline text-amber-400/40">|</span>
-            <button
-              onClick={() => setIsTrackOrderOpen(true)}
+            <Link
+              href="/track-order"
               className="hidden sm:flex hover:text-white transition items-center gap-1 underline underline-offset-2 font-medium cursor-pointer"
             >
               <Clock className="w-3.5 h-3.5 text-[#D4AF37]" /> Track Order
-            </button>
+            </Link>
             <span className="hidden md:inline text-amber-400/40">|</span>
             <a
               href="tel:18008332847"
@@ -492,9 +499,9 @@ export default function Navbar() {
 
                   {mobilePrasadOpen && (
                     <div className="mt-1.5 pl-3 space-y-1.5 border-l-2 border-amber-200">
-                      <a
-                        href="#tirth-kashi"
-                        onClick={() => setMobileMenuOpen(false)}
+                      <Link
+                        href="/#tirth-kashi"
+                        onClick={closeMobileMenu}
                         className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-lg text-xs font-semibold text-stone-700 hover:bg-amber-100/60"
                       >
                         <TrishulIcon className="w-4 h-4 text-[#7A1B1B]" />
@@ -502,11 +509,11 @@ export default function Navbar() {
                           <p className="font-serif">Shri Kashi Vishwanath Dham</p>
                           <p className="text-[10px] text-stone-500 font-normal">Banarasi Lal Peda & Ganga Jal</p>
                         </div>
-                      </a>
+                      </Link>
 
-                      <a
-                        href="#tirth-ayodhya"
-                        onClick={() => setMobileMenuOpen(false)}
+                      <Link
+                        href="/#tirth-ayodhya"
+                        onClick={closeMobileMenu}
                         className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-lg text-xs font-semibold text-stone-700 hover:bg-amber-100/60"
                       >
                         <BowArrowIcon className="w-4 h-4 text-[#E65100]" />
@@ -514,11 +521,11 @@ export default function Navbar() {
                           <p className="font-serif">Shri Ayodhya Dham (Ram Lalla)</p>
                           <p className="text-[10px] text-stone-500 font-normal">Besan Laddoo & Charan Paduka</p>
                         </div>
-                      </a>
+                      </Link>
 
-                      <a
-                        href="#tirth-vrindavan"
-                        onClick={() => setMobileMenuOpen(false)}
+                      <Link
+                        href="/#tirth-vrindavan"
+                        onClick={closeMobileMenu}
                         className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-lg text-xs font-semibold text-stone-700 hover:bg-amber-100/60"
                       >
                         <PeacockFeatherIcon className="w-4 h-4 text-emerald-700" />
@@ -526,11 +533,11 @@ export default function Navbar() {
                           <p className="font-serif">Shri Vrindavan Dham (Banke Bihari)</p>
                           <p className="text-[10px] text-stone-500 font-normal">Mathura Peda & Brajraj Chandan</p>
                         </div>
-                      </a>
+                      </Link>
 
                       <Link
                         href="/prasad"
-                        onClick={() => setMobileMenuOpen(false)}
+                        onClick={closeMobileMenu}
                         className="flex items-center gap-2 p-2.5 min-h-[44px] rounded-lg text-xs font-bold text-[#E65100] bg-orange-50/60"
                       >
                         <ShoppingBag className="w-4 h-4 text-[#E65100]" />
@@ -561,7 +568,7 @@ export default function Navbar() {
                     <div className="mt-1.5 pl-3 space-y-1.5 border-l-2 border-amber-200">
                       <Link
                         href="/puja-booking?puja=rudrabhishek-kashi"
-                        onClick={() => setMobileMenuOpen(false)}
+                        onClick={closeMobileMenu}
                         className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-lg text-xs font-semibold text-stone-700 hover:bg-amber-100/60 cursor-pointer"
                       >
                         <TrishulIcon className="w-4 h-4 text-[#7A1B1B]" />
@@ -573,7 +580,7 @@ export default function Navbar() {
 
                       <Link
                         href="/puja-booking?puja=ram-lalla-archana"
-                        onClick={() => setMobileMenuOpen(false)}
+                        onClick={closeMobileMenu}
                         className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-lg text-xs font-semibold text-stone-700 hover:bg-amber-100/60 cursor-pointer"
                       >
                         <BowArrowIcon className="w-4 h-4 text-[#E65100]" />
@@ -585,7 +592,7 @@ export default function Navbar() {
 
                       <Link
                         href="/puja-booking?puja=banke-bihari-chhappan-bhog-seva"
-                        onClick={() => setMobileMenuOpen(false)}
+                        onClick={closeMobileMenu}
                         className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-lg text-xs font-semibold text-stone-700 hover:bg-amber-100/60 cursor-pointer"
                       >
                         <PeacockFeatherIcon className="w-4 h-4 text-emerald-800" />
@@ -597,7 +604,7 @@ export default function Navbar() {
 
                       <Link
                         href="/puja-booking#all-pujas"
-                        onClick={() => setMobileMenuOpen(false)}
+                        onClick={closeMobileMenu}
                         className="flex items-center gap-2 p-2.5 min-h-[44px] rounded-lg text-xs font-bold text-[#7A1B1B] bg-red-50/60 cursor-pointer"
                       >
                         <Flame className="w-4 h-4 text-[#E65100]" />
@@ -611,7 +618,7 @@ export default function Navbar() {
                 <div className="pt-3">
                   <Link
                     href="/tirthas"
-                    onClick={() => setMobileMenuOpen(false)}
+                    onClick={closeMobileMenu}
                     className="flex items-center gap-2 py-3 min-h-[44px] text-sm font-bold text-stone-800 hover:text-[#E65100] cursor-pointer"
                   >
                     <KalashIcon className="w-4 h-4 text-[#E65100]" />
@@ -623,7 +630,7 @@ export default function Navbar() {
                 <div className="pt-3">
                   <Link
                     href="/sanctity"
-                    onClick={() => setMobileMenuOpen(false)}
+                    onClick={closeMobileMenu}
                     className="flex items-center gap-2 py-3 min-h-[44px] text-sm font-bold text-stone-800 hover:text-[#E65100] cursor-pointer"
                   >
                     <ShieldCheck className="w-4 h-4 text-emerald-700" />
@@ -635,7 +642,7 @@ export default function Navbar() {
                 <div className="pt-3">
                   <Link
                     href="/support"
-                    onClick={() => setMobileMenuOpen(false)}
+                    onClick={closeMobileMenu}
                     className="flex items-center gap-2 py-3 min-h-[44px] text-sm font-bold text-stone-800 hover:text-[#E65100] cursor-pointer"
                   >
                     <PhoneCall className="w-4 h-4 text-[#D4AF37]" />
@@ -645,14 +652,14 @@ export default function Navbar() {
 
                 {/* Direct Link: Devotee Reviews */}
                 <div className="pt-3">
-                  <a
-                    href="#reviews"
-                    onClick={() => setMobileMenuOpen(false)}
+                  <Link
+                    href="/#reviews"
+                    onClick={closeMobileMenu}
                     className="flex items-center gap-2 py-3 min-h-[44px] text-sm font-bold text-stone-800 hover:text-[#E65100] cursor-pointer"
                   >
                     <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
                     <span>Devotee Reviews</span>
-                  </a>
+                  </Link>
                 </div>
               </div>
 
@@ -660,7 +667,7 @@ export default function Navbar() {
               <div className="p-4 bg-amber-50/70 border-t border-amber-200/80 space-y-2.5">
                 <Link
                   href="/track-order"
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={closeMobileMenu}
                   className="w-full py-3 px-4 min-h-[46px] rounded-xl bg-white border border-[#D4AF37] text-xs font-bold text-[#7A1B1B] shadow-xs hover:bg-amber-50 transition flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Clock className="w-4 h-4 text-[#E65100]" />
@@ -669,7 +676,7 @@ export default function Navbar() {
 
                 <Link
                   href="/puja-booking#all-pujas"
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={closeMobileMenu}
                   className="w-full py-3 px-4 min-h-[46px] rounded-xl bg-gradient-to-r from-[#E65100] to-[#FF6F00] text-white text-xs font-bold shadow-md hover:brightness-105 transition flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Flame className="w-4 h-4 text-amber-200" />

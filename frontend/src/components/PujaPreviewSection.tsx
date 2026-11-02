@@ -178,14 +178,13 @@ export default function PujaPreviewSection() {
             </div>
           </div>
           <div className="flex flex-col xs:flex-row items-stretch xs:items-center gap-2.5 w-full sm:w-auto">
-            <button
-              type="button"
-              onClick={() => openPujaBooking()}
+            <Link
+              href="/puja-booking#all-pujas"
               className="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-[#7A1B1B] hover:bg-[#581010] text-amber-100 text-xs font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer shadow-md text-center border border-[#D4AF37]"
             >
               <DiyaIcon className="w-3.5 h-3.5 text-amber-200" />
-              <span>Quick Puja Drawer</span>
-            </button>
+              <span>Explore All Pujas</span>
+            </Link>
             <Link
               href="/puja-booking"
               className="btn-gold-luxury flex-1 sm:flex-initial px-5 py-3 rounded-xl text-white text-xs font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer text-center shadow-md"

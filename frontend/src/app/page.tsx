@@ -14,8 +14,6 @@ import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
 import ProductDetailModal from "@/components/ProductDetailModal";
 import CheckoutModal from "@/components/CheckoutModal";
-import TrackOrderModal from "@/components/TrackOrderModal";
-import PujaBookingModal from "@/components/PujaBookingModal";
 
 export default function Home() {
   const [selectedDestination, setSelectedDestination] = useState<string>("all");
@@ -58,12 +56,10 @@ export default function Home() {
       {/* 10. Sacred Vedic Footer */}
       <VedicFooter />
 
-      {/* Interactive Drawers & Modals */}
+      {/* Interactive Drawers */}
       <CartDrawer />
       <ProductDetailModal />
       <CheckoutModal />
-      <TrackOrderModal />
-      <PujaBookingModal />
     </main>
   );
 }

@@ -7,9 +7,7 @@ import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
 import CheckoutModal from "@/components/CheckoutModal";
-import TrackOrderModal from "@/components/TrackOrderModal";
 import ProductDetailModal from "@/components/ProductDetailModal";
-import PujaBookingModal from "@/components/PujaBookingModal";
 import DevoteeAccessibilityControl from "@/components/DevoteeAccessibilityControl";
 import { PRASAD_PRODUCTS, ACTIVE_PUJAS, PrasadItem, PujaPreviewItem } from "@/data/tirthData";
 import {
@@ -823,13 +821,13 @@ export default function TirthasPage() {
           </div>
 
           <div className="hidden sm:flex items-center gap-2 flex-shrink-0">
-            <button
-              onClick={() => openPujaBooking()}
+            <Link
+              href="/puja-booking"
               className="bg-gradient-to-r from-[#E65100] to-[#BF360C] hover:from-[#BF360C] hover:to-[#E65100] text-white text-xs font-bold py-2 px-3.5 rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer"
             >
               <Flame className="w-3.5 h-3.5 text-amber-200" />
               <span>Book Online Puja</span>
-            </button>
+            </Link>
           </div>
         </div>
       </div>
@@ -1186,13 +1184,13 @@ export default function TirthasPage() {
                             ₹{dhamPuja.startingPrice}
                           </p>
                         </div>
-                        <button
-                          onClick={() => openPujaBooking(dhamPuja, "online")}
+                        <Link
+                          href={`/puja-booking?puja=${dhamPuja.id}&mode=online`}
                           className="w-full sm:w-auto bg-gradient-to-r from-[#D4AF37] via-amber-300 to-[#D4AF37] hover:bg-amber-300 text-[#4A0E0E] font-bold text-xs sm:text-sm px-6 py-3 rounded-xl transition shadow-lg flex items-center justify-center gap-2 cursor-pointer"
                         >
                           <Flame className="w-4 h-4 text-[#4A0E0E]" />
                           <span>Book Puja Now</span>
-                        </button>
+                        </Link>
                       </div>
                     </div>
                   </div>
@@ -1491,13 +1489,13 @@ export default function TirthasPage() {
               <PhoneCall className="w-4 h-4 text-[#4A0E0E]" />
               <span>Call Toll-Free: 1800-VEDA-TIRTH (1800-833-2847)</span>
             </a>
-            <button
-              onClick={() => openPujaBooking()}
+            <Link
+              href="/puja-booking"
               className="bg-black/30 hover:bg-black/50 text-amber-200 border border-[#D4AF37]/60 font-semibold text-xs sm:text-sm py-3 px-5 rounded-xl transition flex items-center gap-2 cursor-pointer"
             >
               <Flame className="w-4 h-4 text-amber-400" />
               <span>Book Online Vedic Puja</span>
-            </button>
+            </Link>
           </div>
         </div>
       </section>
@@ -1505,12 +1503,10 @@ export default function TirthasPage() {
       {/* 10. Sacred Vedic Footer */}
       <VedicFooter />
 
-      {/* 11. Interactive Drawers & Modals Integration */}
+      {/* 11. Interactive Drawers */}
       <CartDrawer />
       <ProductDetailModal />
       <CheckoutModal />
-      <TrackOrderModal />
-      <PujaBookingModal />
     </main>
   );
 }

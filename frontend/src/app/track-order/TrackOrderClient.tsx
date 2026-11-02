@@ -7,9 +7,7 @@ import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
 import CheckoutModal from "@/components/CheckoutModal";
-import TrackOrderModal from "@/components/TrackOrderModal";
 import ProductDetailModal from "@/components/ProductDetailModal";
-import PujaBookingModal from "@/components/PujaBookingModal";
 import { useCart } from "@/context/CartContext";
 import {
   Search,
@@ -1502,12 +1500,10 @@ export default function TrackOrderClient() {
       {/* 2. Sacred Vedic Footer */}
       <VedicFooter />
 
-      {/* 3. Global Drawers & Modals Integration */}
+      {/* 3. Global Drawers Integration */}
       <CartDrawer />
       <ProductDetailModal />
       <CheckoutModal />
-      <TrackOrderModal />
-      <PujaBookingModal />
     </div>
   );
 }

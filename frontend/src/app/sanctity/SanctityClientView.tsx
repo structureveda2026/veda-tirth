@@ -7,9 +7,7 @@ import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
 import CheckoutModal from "@/components/CheckoutModal";
-import TrackOrderModal from "@/components/TrackOrderModal";
 import ProductDetailModal from "@/components/ProductDetailModal";
-import PujaBookingModal from "@/components/PujaBookingModal";
 import {
   ShieldCheck,
   CheckCircle2,
@@ -1140,13 +1138,13 @@ export default function SanctityClientView() {
                 <ArrowRight className="w-4 h-4 text-amber-200" />
               </Link>
 
-              <button
-                onClick={() => openPujaBooking()}
+              <Link
+                href="/puja-booking"
                 className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-amber-200 font-bold px-6 py-3.5 rounded-xl border border-[#D4AF37]/70 backdrop-blur-md transition-all text-sm shadow-lg cursor-pointer"
               >
                 <Flame className="w-4 h-4 text-[#FF6F00]" />
                 <span>Book Live Vedic Puja</span>
-              </button>
+              </Link>
             </div>
 
             {/* Devotee Assistance Strip */}
@@ -1252,12 +1250,10 @@ export default function SanctityClientView() {
         </div>
       )}
 
-      {/* Global Modals for Seamless Context Flow */}
+      {/* Global Drawers for Seamless Context Flow */}
       <CartDrawer />
       <ProductDetailModal />
       <CheckoutModal />
-      <TrackOrderModal />
-      <PujaBookingModal />
     </div>
   );
 }

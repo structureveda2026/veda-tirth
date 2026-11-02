@@ -6,9 +6,7 @@ import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
 import CheckoutModal from "@/components/CheckoutModal";
-import TrackOrderModal from "@/components/TrackOrderModal";
 import ProductDetailModal from "@/components/ProductDetailModal";
-import PujaBookingModal from "@/components/PujaBookingModal";
 import { useCart } from "@/context/CartContext";
 import { PRASAD_PRODUCTS, PrasadItem } from "@/data/tirthData";
 import {
@@ -1399,12 +1397,10 @@ export default function PrasadPage() {
       {/* Global Vedic Footer */}
       <VedicFooter />
 
-      {/* Interactive Modals & Drawers */}
+      {/* Interactive Drawers */}
       <CartDrawer />
       <CheckoutModal />
-      <TrackOrderModal />
       <ProductDetailModal />
-      <PujaBookingModal />
     </main>
   );
 }

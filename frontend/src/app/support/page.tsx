@@ -48,9 +48,7 @@ import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
 import CheckoutModal from "@/components/CheckoutModal";
-import TrackOrderModal from "@/components/TrackOrderModal";
 import ProductDetailModal from "@/components/ProductDetailModal";
-import PujaBookingModal from "@/components/PujaBookingModal";
 
 // ============================================================================
 // DATA STRUCTURES & DEFINITIONS
@@ -1438,12 +1436,10 @@ export default function DevoteeSupportPage() {
       {/* Global Sacred Vedic Footer */}
       <VedicFooter />
 
-      {/* Global Interactive Drawers & Modals */}
+      {/* Global Interactive Drawers */}
       <CartDrawer />
       <ProductDetailModal />
       <CheckoutModal />
-      <TrackOrderModal />
-      <PujaBookingModal />
     </main>
   );
 }

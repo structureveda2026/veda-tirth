@@ -95,22 +95,28 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
-  const [isTrackOrderOpen, setIsTrackOrderOpen] = useState(false);
+  const [isTrackOrderOpen, setIsTrackOrderOpenState] = useState(false);
+  const setIsTrackOrderOpen = (open: boolean) => {
+    if (open && typeof window !== "undefined") {
+      window.location.href = "/track-order";
+      return;
+    }
+    setIsTrackOrderOpenState(open);
+  };
   const [selectedProductForDetail, setSelectedProductForDetail] = useState<PrasadItem | null>(null);
   const [isPujaModalOpen, setIsPujaModalOpen] = useState(false);
   const [selectedPuja, setSelectedPuja] = useState<any | null>(null);
   const [initialPujaMode, setInitialPujaMode] = useState<"online" | "in-person">("online");
 
   const openPujaBooking = (puja?: any, mode?: "online" | "in-person") => {
-    if (puja) {
-      setSelectedPuja(puja);
-    } else if (!selectedPuja && ACTIVE_PUJAS.length > 0) {
-      setSelectedPuja(ACTIVE_PUJAS[0]);
+    const pujaId = puja?.id || (selectedPuja ? selectedPuja.id : (ACTIVE_PUJAS[0] ? ACTIVE_PUJAS[0].id : ""));
+    const selectedMode = mode || initialPujaMode || "online";
+    if (puja) setSelectedPuja(puja);
+    if (mode) setInitialPujaMode(mode);
+    if (typeof window !== "undefined") {
+      const query = pujaId ? `?puja=${encodeURIComponent(pujaId)}&mode=${encodeURIComponent(selectedMode)}` : "";
+      window.location.href = `/puja-booking${query}`;
     }
-    if (mode) {
-      setInitialPujaMode(mode);
-    }
-    setIsPujaModalOpen(true);
   };
 
   const [activeOrder, setActiveOrder] = useState<{

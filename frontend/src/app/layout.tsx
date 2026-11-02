@@ -3,7 +3,6 @@ import { Marcellus, Plus_Jakarta_Sans, Noto_Serif_Devanagari } from "next/font/g
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import LiveDevoteeActivityTicker from "@/components/LiveDevoteeActivityTicker";
-import MobileStickyBar from "@/components/MobileStickyBar";
 
 const marcellus = Marcellus({
   weight: "400",
@@ -125,11 +124,10 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-[#FDFBF7] text-[#261612] antialiased font-sans selection:bg-[#FF6F00]/20 selection:text-[#BF360C] pb-16 md:pb-0">
+      <body className="min-h-screen flex flex-col bg-[#FDFBF7] text-[#261612] antialiased font-sans selection:bg-[#FF6F00]/20 selection:text-[#BF360C]">
         <CartProvider>
           {children}
           <LiveDevoteeActivityTicker />
-          <MobileStickyBar />
         </CartProvider>
       </body>
     </html>

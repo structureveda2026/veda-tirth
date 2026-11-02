@@ -20,8 +20,8 @@ export default function HeroSection() {
 
   return (
     <section className="relative overflow-hidden bg-[#180404] text-white pt-4 sm:pt-6 md:pt-7 pb-6 sm:pb-8 md:pb-10 border-b-2 border-[#D4AF37] shadow-2xl">
-      {/* Real Spiritual Video Background: Real Human Pandit Performing Puja & Aarti in Mandir Sanctum */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
+      {/* Real Spiritual Video Background: Hidden on mobile to avoid 300% stretched crop; Active on tablet/desktop */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 hidden sm:block">
         <video
           ref={videoRef}
           autoPlay
@@ -131,6 +131,35 @@ export default function HeroSection() {
           <p className="text-[11px] sm:text-xs text-amber-100/90 font-serif italic leading-relaxed">
             Consecrated directly at the sanctum sanctorum during morning Mangala Aarti. Delivered with sacred Ganga Jal, holy Bhasma, and Matha Trust certificate.
           </p>
+        </div>
+
+        {/* Mobile Dedicated Video Player: Perfectly sized to mobile screen with live darshan badge */}
+        <div className="block sm:hidden relative w-full max-w-sm mx-auto rounded-2xl overflow-hidden border-2 border-[#D4AF37] shadow-2xl bg-black my-2.5">
+          <div className="relative aspect-video w-full overflow-hidden bg-stone-950">
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+              poster="/hero_pandit_puja_source.jpg"
+              className="w-full h-full object-cover"
+            >
+              <source src="/hero_pandit_puja_merged.mp4" type="video/mp4" />
+              <source src="/hero_pandit_mandir_puja.mp4" type="video/mp4" />
+              <source src="/hero_pandit_aarti_havan.mp4" type="video/mp4" />
+            </video>
+            {/* Live Indicator Pill */}
+            <div className="absolute top-2 left-2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/80 border border-[#D4AF37]/70 text-[10px] font-bold text-amber-200 shadow-md">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping inline-block" />
+              <span>प्रत्यक्ष मन्दिर आरती • Live Darshan</span>
+            </div>
+            {/* Sacred Bottom Ribbon */}
+            <div className="absolute bottom-1.5 inset-x-2 flex items-center justify-between text-[10px] px-2 py-0.5 rounded bg-black/75 border border-[#D4AF37]/40 text-amber-300 font-devanagari">
+              <span>{activeService === "prasad" ? "॥ सिद्ध महाप्रसाद भोग ॥" : "॥ प्रत्यक्ष वैदिक महापूजा ॥"}</span>
+              <span className="text-[9px] text-amber-100 font-sans font-semibold">100% Satvik</span>
+            </div>
+          </div>
         </div>
 
         {/* Primary Action Buttons - Stacked on Mobile, Side-by-side on sm+ */}

@@ -6,7 +6,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
-import TrackOrderModal from "@/components/TrackOrderModal";
 import CheckoutModal from "@/components/CheckoutModal";
 import ProductDetailModal from "@/components/ProductDetailModal";
 import { ACTIVE_PUJAS, PujaPreviewItem } from "@/data/tirthData";
@@ -1762,9 +1761,8 @@ function PujaBookingContent() {
 
       <VedicFooter />
 
-      {/* Global Interactive Drawers & Modals */}
+      {/* Global Interactive Drawers */}
       <CartDrawer />
-      <TrackOrderModal />
       <ProductDetailModal />
       <CheckoutModal />
     </div>
