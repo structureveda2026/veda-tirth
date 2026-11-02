@@ -24,6 +24,7 @@ import {
   KalashIcon,
   DiyaIcon,
 } from "@/components/icons/VedicIcons";
+import DevoteeAccessibilityControl from "@/components/DevoteeAccessibilityControl";
 
 export default function Navbar() {
   const { totalItems, setIsCartOpen, setIsTrackOrderOpen, openPujaBooking } = useCart();
@@ -82,21 +83,25 @@ export default function Navbar() {
             </div>
           </div>
 
-          <div className="hidden md:flex items-center space-x-4 text-xs text-amber-200 flex-shrink-0">
-            <span className="flex items-center gap-1.5 font-medium">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" /> FSSAI Certified Purity
+          <div className="flex items-center space-x-2 sm:space-x-3 text-xs text-amber-200 flex-shrink-0">
+            {/* Senior Devotee Accessibility & Temple Sound Toggle */}
+            <DevoteeAccessibilityControl />
+
+            <span className="hidden md:inline text-amber-400/40">|</span>
+            <span className="hidden lg:flex items-center gap-1.5 font-medium">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" /> FSSAI Certified
             </span>
-            <span className="text-amber-400/40">|</span>
+            <span className="hidden md:inline text-amber-400/40">|</span>
             <button
               onClick={() => setIsTrackOrderOpen(true)}
-              className="hover:text-white transition flex items-center gap-1 underline underline-offset-2 font-medium cursor-pointer"
+              className="hidden sm:flex hover:text-white transition items-center gap-1 underline underline-offset-2 font-medium cursor-pointer"
             >
               <Clock className="w-3.5 h-3.5 text-[#D4AF37]" /> Track Order
             </button>
-            <span className="text-amber-400/40">|</span>
+            <span className="hidden md:inline text-amber-400/40">|</span>
             <a
               href="tel:18008332847"
-              className="hover:text-white transition flex items-center gap-1 font-semibold text-amber-100"
+              className="hidden md:flex hover:text-white transition items-center gap-1 font-semibold text-amber-100"
             >
               <PhoneCall className="w-3.5 h-3.5 text-[#D4AF37]" /> 1800-VEDA-TIRTH
             </a>
@@ -456,6 +461,14 @@ export default function Navbar() {
                 >
                   <X className="w-5 h-5" />
                 </button>
+              </div>
+
+              {/* Devotee Temple Sound Toggle inside Mobile Drawer */}
+              <div className="p-3 bg-gradient-to-r from-[#4A0E0E] to-[#601414] border-b border-[#D4AF37]/50 flex items-center justify-between text-xs text-amber-200">
+                <span className="font-devanagari font-bold text-amber-200 text-xs">
+                  पवित्र मन्दिर घंटी ध्वनि:
+                </span>
+                <DevoteeAccessibilityControl />
               </div>
 
               {/* Navigation Items (Scrollable) */}

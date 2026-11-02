@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Marcellus, Plus_Jakarta_Sans, Noto_Serif_Devanagari } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
+import LiveDevoteeActivityTicker from "@/components/LiveDevoteeActivityTicker";
+import MobileStickyBar from "@/components/MobileStickyBar";
 
 const marcellus = Marcellus({
   weight: "400",
@@ -71,6 +73,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  alternates: {
+    canonical: "https://vedatirth.com",
+  },
 };
 
 export default function RootLayout({
@@ -85,30 +90,47 @@ export default function RootLayout({
     >
       <head>
         <link rel="icon" href="/favicon.ico" />
-        {/* Structured Data: Organization & Schema */}
+        {/* Structured Data: Organization & Website Schema */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "ReligiousOrganization",
-              name: "VedaTirth Seva",
-              url: "https://vedatirth.com",
-              logo: "https://vedatirth.com/logo.png",
-              description:
-                "Authentic temple prasad delivery from Kashi Vishwanath, Ayodhya Ram Mandir, and Vrindavan with Vedic online puja booking.",
-              areaServed: "India",
-              contactPoint: {
-                "@type": "ContactPoint",
-                telephone: "+91-1800-833-2847",
-                contactType: "Devotee Helpline",
+            __html: JSON.stringify([
+              {
+                "@context": "https://schema.org",
+                "@type": "ReligiousOrganization",
+                name: "VedaTirth Seva",
+                url: "https://vedatirth.com",
+                logo: "https://vedatirth.com/logo.png",
+                description:
+                  "Authentic temple prasad delivery from Kashi Vishwanath, Ayodhya Ram Mandir, and Vrindavan with Vedic online puja booking.",
+                areaServed: "India",
+                contactPoint: {
+                  "@type": "ContactPoint",
+                  telephone: "+91-1800-833-2847",
+                  contactType: "Devotee Helpline",
+                },
               },
-            }),
+              {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                name: "VedaTirth Seva",
+                url: "https://vedatirth.com",
+                potentialAction: {
+                  "@type": "SearchAction",
+                  target: "https://vedatirth.com/?search={search_term_string}",
+                  "query-input": "required name=search_term_string",
+                },
+              },
+            ]),
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-[#FDFBF7] text-[#261612] antialiased font-sans selection:bg-[#FF6F00]/20 selection:text-[#BF360C]">
-        <CartProvider>{children}</CartProvider>
+      <body className="min-h-screen flex flex-col bg-[#FDFBF7] text-[#261612] antialiased font-sans selection:bg-[#FF6F00]/20 selection:text-[#BF360C] pb-16 md:pb-0">
+        <CartProvider>
+          {children}
+          <LiveDevoteeActivityTicker />
+          <MobileStickyBar />
+        </CartProvider>
       </body>
     </html>
   );

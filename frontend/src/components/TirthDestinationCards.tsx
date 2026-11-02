@@ -9,6 +9,7 @@ import {
   PeacockFeatherIcon,
   DiyaIcon,
 } from "@/components/icons/VedicIcons";
+import { Button } from "@/components/ui/button";
 
 interface TirthDestinationCardsProps {
   onSelectDestination?: (id: string) => void;
@@ -151,10 +152,12 @@ export default function TirthDestinationCards({
                     </div>
                   </div>
 
-                  {/* Card Action Button with Guaranteed High-Contrast Visible Text */}
+                  {/* Card Action Button with shadcn Button */}
                   <div className="pt-3 border-t border-amber-200/60">
-                    <button
+                    <Button
                       type="button"
+                      variant="maroon"
+                      size="default"
                       onClick={() => {
                         if (onSelectDestination) {
                           onSelectDestination(dest.id);
@@ -162,11 +165,11 @@ export default function TirthDestinationCards({
                         const elem = document.getElementById("prasad-store");
                         if (elem) elem.scrollIntoView({ behavior: "smooth" });
                       }}
-                      className="w-full inline-flex items-center justify-center gap-2 bg-[#7A1B1B] hover:bg-[#E65100] text-white font-bold text-xs py-3 px-4 rounded-xl border-2 border-[#D4AF37] transition-all duration-200 shadow-md hover:shadow-lg cursor-pointer active:scale-98"
+                      className="w-full min-h-[44px]"
                     >
                       <span className="text-white font-bold">Explore Consecrated {dest.name} Offerings</span>
                       <ArrowRight className="w-4 h-4 text-amber-300 transition-transform" />
-                    </button>
+                    </Button>
                   </div>
                 </div>
               </div>

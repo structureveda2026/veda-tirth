@@ -29,6 +29,9 @@ import {
   DiyaIcon,
   KalashIcon,
 } from "@/components/icons/VedicIcons";
+import { triggerMarigoldShower } from "@/lib/vedicConfetti";
+import { playShankhChime } from "@/lib/vedicAudio";
+import { downloadSankalpCertificate } from "@/lib/certificateGenerator";
 
 export default function PujaBookingModal() {
   const { isPujaModalOpen, setIsPujaModalOpen, selectedPuja, initialPujaMode } = useCart();
@@ -84,6 +87,8 @@ export default function PujaBookingModal() {
     selectedPuja.inPersonPrice || Math.round((selectedPuja.startingPrice || 2100) * 1.6);
   const activePrice = pujaMode === "online" ? onlinePrice : inPersonPrice;
 
+  const [isDownloadingCert, setIsDownloadingCert] = useState(false);
+
   const handleBooking = (e: React.FormEvent) => {
     e.preventDefault();
     if (!devoteeName.trim() || !phone.trim()) return;
@@ -92,6 +97,34 @@ export default function PujaBookingModal() {
     const generatedId = `TS-${prefix}-${Math.floor(100000 + Math.random() * 900000)}`;
     setSankalpId(generatedId);
     setIsSuccess(true);
+
+    // Auspicious celebration: Flower petals & conch chime
+    if (typeof window !== "undefined") {
+      const soundPref = localStorage.getItem("vedatirth_sound");
+      if (soundPref !== "false") {
+        playShankhChime();
+      }
+      triggerMarigoldShower();
+    }
+  };
+
+  const handleDownloadCertificate = async () => {
+    try {
+      setIsDownloadingCert(true);
+      await downloadSankalpCertificate({
+        devoteeName,
+        gotra,
+        occasion: sankalpPurpose,
+        familyMembers,
+        templeName: selectedPuja.temple || "Shri Kashi Vishwanath Dham",
+        sankalpDate: preferredDate,
+        sankalpId: sankalpId || "TS-ON-849201",
+      });
+    } catch {
+      // Graceful fallback
+    } finally {
+      setIsDownloadingCert(false);
+    }
   };
 
   const resetAndClose = () => {
@@ -216,11 +249,21 @@ export default function PujaBookingModal() {
                   </div>
                 </div>
 
-                <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
+                <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center max-w-lg mx-auto">
+                  <button
+                    type="button"
+                    onClick={handleDownloadCertificate}
+                    disabled={isDownloadingCert}
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-[#7A1B1B] font-bold text-xs sm:text-sm border-2 border-[#D4AF37] shadow-md transition cursor-pointer"
+                  >
+                    <Sparkles className="w-4 h-4 text-[#E65100]" />
+                    <span>{isDownloadingCert ? "Generating Certificate..." : "Download Sankalp Patra (आशीर्वाद पत्र)"}</span>
+                  </button>
+
                   <button
                     type="button"
                     onClick={resetAndClose}
-                    className="w-full px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#E65100] to-[#FF6F00] text-white font-bold text-sm shadow-md hover:scale-105 active:scale-95 transition cursor-pointer"
+                    className="flex-1 px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#E65100] to-[#FF6F00] text-white font-bold text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition cursor-pointer"
                   >
                     Pranam! Done (पूर्ण)
                   </button>

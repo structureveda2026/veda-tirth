@@ -13,13 +13,35 @@ import {
   Sparkles,
   PhoneCall,
   Check,
+  Download,
 } from "lucide-react";
 import { DiyaIcon } from "@/components/icons/VedicIcons";
+import { downloadSankalpCertificate } from "@/lib/certificateGenerator";
 
 export default function TrackOrderModal() {
   const { isTrackOrderOpen, setIsTrackOrderOpen, activeOrder } = useCart();
   const [searchId, setSearchId] = useState(activeOrder ? activeOrder.orderId : "TS-782419");
   const [searchedOrder, setSearchedOrder] = useState<any>(null);
+  const [isDownloading, setIsDownloading] = useState(false);
+
+  const handleDownloadCert = async () => {
+    try {
+      setIsDownloading(true);
+      await downloadSankalpCertificate({
+        devoteeName: orderData.sankalp.devoteeName,
+        gotra: orderData.sankalp.gotra,
+        occasion: orderData.sankalp.occasion || "Family Blessing & Wellbeing",
+        familyMembers: orderData.sankalp.familyMembers || "",
+        templeName: orderData.items[0]?.product?.templeName || "Shri Kashi Vishwanath Dham",
+        sankalpDate: orderData.date || "Today",
+        sankalpId: orderData.orderId,
+      });
+    } catch {
+      // Graceful fallback
+    } finally {
+      setIsDownloading(false);
+    }
+  };
 
   // Close on Escape key
   useEffect(() => {
@@ -278,6 +300,21 @@ export default function TrackOrderModal() {
                   <span className="font-bold text-emerald-800">{orderData.estimatedArrival}</span>
                 </div>
               </div>
+
+              {/* Download Consecrated Sankalp Certificate Button */}
+              <button
+                type="button"
+                onClick={handleDownloadCert}
+                disabled={isDownloading}
+                className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-100 to-amber-50 hover:bg-amber-200 text-[#7A1B1B] text-xs font-bold border border-[#D4AF37] transition flex items-center justify-center gap-2 cursor-pointer shadow-xs active:scale-98"
+              >
+                <Download className="w-3.5 h-3.5 text-[#E65100]" />
+                <span>
+                  {isDownloading
+                    ? "Generating High-Res Blessing Certificate..."
+                    : "Download Auspicious Sankalp Patra (संकल्प पत्र डाउनलोड)"}
+                </span>
+              </button>
             </div>
 
             {/* Step-by-Step Sanctified Dispatch Journey */}

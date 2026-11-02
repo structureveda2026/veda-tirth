@@ -2,6 +2,8 @@
 
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { PrasadItem, ACTIVE_PUJAS } from "@/data/tirthData";
+import { playTempleBell } from "@/lib/vedicAudio";
+import { triggerMiniSparks } from "@/lib/vedicConfetti";
 
 export interface CartItem {
   product: PrasadItem;
@@ -145,6 +147,15 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [items]);
 
   const addToCart = (product: PrasadItem, quantity = 1) => {
+    // Auspicious feedback: Bell sound & mini sparks
+    if (typeof window !== "undefined") {
+      const soundPref = localStorage.getItem("vedatirth_sound");
+      if (soundPref !== "false") {
+        playTempleBell();
+      }
+      triggerMiniSparks();
+    }
+
     setItems((prev) => {
       const existing = prev.find((i) => i.product.id === product.id);
       if (existing) {

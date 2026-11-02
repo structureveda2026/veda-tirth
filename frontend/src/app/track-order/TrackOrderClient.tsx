@@ -51,6 +51,7 @@ import {
   BowArrowIcon,
   PeacockFeatherIcon,
 } from "@/components/icons/VedicIcons";
+import { downloadSankalpCertificate } from "@/lib/certificateGenerator";
 
 // --- Mock Order Database for Testing & Devotees ---
 interface TrackingTimelineStep {
@@ -406,6 +407,27 @@ export default function TrackOrderClient() {
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
   const [showCertificateToast, setShowCertificateToast] = useState(false);
+  const [isDownloadingCert, setIsDownloadingCert] = useState(false);
+
+  const handleDownloadCertificate = async () => {
+    try {
+      setIsDownloadingCert(true);
+      await downloadSankalpCertificate({
+        devoteeName: currentOrder.devoteeName || "Shraddhalu Devotee",
+        gotra: currentOrder.gotra || "Kashyap",
+        occasion: currentOrder.occasion || "Samastha Parivar Shanti & Kalyan",
+        templeName: currentOrder.templeName || "Shri Kashi Vishwanath Dham",
+        sankalpDate: currentOrder.orderDate || "Today",
+        sankalpId: currentOrder.pujaVideo?.certificateId || currentOrder.orderId,
+      });
+      setShowCertificateToast(true);
+      setTimeout(() => setShowCertificateToast(false), 4000);
+    } catch {
+      // Graceful fallback
+    } finally {
+      setIsDownloadingCert(false);
+    }
+  };
 
   // FAQ Accordion State
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
@@ -1466,14 +1488,12 @@ export default function TrackOrderClient() {
                 <div className="flex items-center gap-2 w-full sm:w-auto">
                   <button
                     type="button"
-                    onClick={() => {
-                      setShowCertificateToast(true);
-                      setTimeout(() => setShowCertificateToast(false), 3000);
-                    }}
-                    className="flex-1 sm:flex-initial bg-white/10 hover:bg-white/20 text-amber-200 border border-amber-300/40 text-xs font-bold px-4 py-2.5 rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5"
+                    disabled={isDownloadingCert}
+                    onClick={handleDownloadCertificate}
+                    className="flex-1 sm:flex-initial bg-white/10 hover:bg-white/20 text-amber-200 border border-amber-300/40 text-xs font-bold px-4 py-2.5 rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-50"
                   >
                     <FileCheck className="w-4 h-4" />
-                    <span>Download Certificate</span>
+                    <span>{isDownloadingCert ? "Generating Certificate..." : "Download Certificate"}</span>
                   </button>
 
                   <a

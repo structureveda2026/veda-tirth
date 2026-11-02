@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { Sparkles, ArrowRight, Flame } from "lucide-react";
 import { DiyaIcon } from "@/components/icons/VedicIcons";
+import { playTempleBell } from "@/lib/vedicAudio";
 
 export default function HeroSection() {
   const [activeService, setActiveService] = useState<"prasad" | "puja">("prasad");
@@ -73,7 +74,12 @@ export default function HeroSection() {
           <div className="flex flex-wrap xs:flex-nowrap items-center justify-center max-w-full gap-1.5 sm:gap-2 p-1.5 bg-black/65 rounded-2xl border border-[#D4AF37]/60 shadow-xl backdrop-blur-md">
             <button
               type="button"
-              onClick={() => setActiveService("prasad")}
+              onClick={() => {
+                setActiveService("prasad");
+                if (typeof window !== "undefined" && localStorage.getItem("vedatirth_sound") !== "false") {
+                  playTempleBell();
+                }
+              }}
               className={`inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 sm:py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer min-h-[40px] sm:min-h-[44px] flex-1 xs:flex-none whitespace-nowrap ${
                 activeService === "prasad"
                   ? "bg-gradient-to-r from-[#D4AF37] to-[#B8860B] text-[#3D0C0C] font-black shadow-md scale-102"
@@ -86,7 +92,12 @@ export default function HeroSection() {
             </button>
             <button
               type="button"
-              onClick={() => setActiveService("puja")}
+              onClick={() => {
+                setActiveService("puja");
+                if (typeof window !== "undefined" && localStorage.getItem("vedatirth_sound") !== "false") {
+                  playTempleBell();
+                }
+              }}
               className={`inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 sm:py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer min-h-[40px] sm:min-h-[44px] flex-1 xs:flex-none whitespace-nowrap ${
                 activeService === "puja"
                   ? "bg-gradient-to-r from-[#D4AF37] to-[#B8860B] text-[#3D0C0C] font-black shadow-md scale-102"

@@ -55,6 +55,9 @@ import {
   ShankhIcon,
   OmIcon,
 } from "@/components/icons/VedicIcons";
+import { triggerMarigoldShower } from "@/lib/vedicConfetti";
+import { playShankhChime } from "@/lib/vedicAudio";
+import { downloadSankalpCertificate } from "@/lib/certificateGenerator";
 
 // Comprehensive Sanctuary Data with Temple Authorities & Specific Rituals
 interface ExpandedPujaItem extends PujaPreviewItem {
@@ -343,6 +346,8 @@ function PujaBookingContent() {
     currentPuja.inPersonPrice || Math.round((currentPuja.startingPrice || 2100) * 1.6);
   const activePrice = pujaMode === "online" ? onlinePrice : inPersonPrice;
 
+  const [isDownloadingPatra, setIsDownloadingPatra] = useState(false);
+
   const handleBooking = (e: React.FormEvent) => {
     e.preventDefault();
     if (!devoteeName.trim() || !phone.trim()) return;
@@ -352,6 +357,34 @@ function PujaBookingContent() {
     setSankalpId(generatedId);
     setIsSuccess(true);
     window.scrollTo({ top: 120, behavior: "smooth" });
+
+    // Auspicious celebration
+    if (typeof window !== "undefined") {
+      const soundPref = localStorage.getItem("vedatirth_sound");
+      if (soundPref !== "false") {
+        playShankhChime();
+      }
+      triggerMarigoldShower();
+    }
+  };
+
+  const handleDownloadPatraPng = async () => {
+    try {
+      setIsDownloadingPatra(true);
+      await downloadSankalpCertificate({
+        devoteeName: devoteeName || "Shraddhalu Devotee",
+        gotra: gotra === "custom" ? customGotra || "Kashyap" : gotra,
+        occasion: sankalpPurpose || "Samastha Parivar Shanti & Kalyan",
+        familyMembers: familyMembers || "",
+        templeName: currentPuja.temple || "Shri Kashi Vishwanath Dham",
+        sankalpDate: preferredDate || "Today",
+        sankalpId: sankalpId || "TS-AUTH-78491",
+      });
+    } catch {
+      // Graceful fallback
+    } finally {
+      setIsDownloadingPatra(false);
+    }
   };
 
   const getDhamIcon = (dest: string) => {
@@ -1695,11 +1728,24 @@ function PujaBookingContent() {
               <div className="flex justify-center gap-3">
                 <button
                   type="button"
-                  onClick={() => window.print()}
-                  className="px-6 py-2.5 rounded-xl bg-[#4A0E0E] text-amber-100 font-bold text-xs flex items-center gap-2 hover:bg-[#5A1212] transition cursor-pointer"
+                  onClick={handleDownloadPatraPng}
+                  disabled={isDownloadingPatra}
+                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#7A1B1B] to-[#961F1F] text-amber-100 font-bold text-xs flex items-center gap-2 hover:brightness-110 transition cursor-pointer border border-[#D4AF37]"
                 >
                   <Download className="w-4 h-4 text-[#D4AF37]" />
-                  <span>Download / Print Certificate</span>
+                  <span>
+                    {isDownloadingPatra
+                      ? "Generating Patra..."
+                      : "Download High-Res Patra (.PNG)"}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="px-5 py-2.5 rounded-xl bg-amber-100 text-[#7A1B1B] font-bold text-xs flex items-center gap-1.5 hover:bg-amber-200 transition cursor-pointer border border-amber-300"
+                >
+                  <FileText className="w-3.5 h-3.5 text-[#E65100]" />
+                  <span>Print</span>
                 </button>
                 <button
                   type="button"

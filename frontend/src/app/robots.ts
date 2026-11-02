@@ -1,14 +1,18 @@
 import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = "https://veda-puja-booking-spuu.vercel.app";
+  const baseUrl = "https://vedatirth.com";
 
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/admin/"],
+        disallow: ["/api/"],
+      },
+      {
+        userAgent: "Googlebot",
+        allow: "/",
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

@@ -10,6 +10,7 @@ import CheckoutModal from "@/components/CheckoutModal";
 import TrackOrderModal from "@/components/TrackOrderModal";
 import ProductDetailModal from "@/components/ProductDetailModal";
 import PujaBookingModal from "@/components/PujaBookingModal";
+import DevoteeAccessibilityControl from "@/components/DevoteeAccessibilityControl";
 import { PRASAD_PRODUCTS, ACTIVE_PUJAS, PrasadItem, PujaPreviewItem } from "@/data/tirthData";
 import {
   Clock,
@@ -513,9 +514,6 @@ export default function TirthasPage() {
   // Active filter tab
   const [activeDhamFilter, setActiveDhamFilter] = useState<string>("all");
 
-  // Font size multiplier for elder accessibility: 1 (normal), 1.15 (large), 1.25 (extra large)
-  const [fontSizeMode, setFontSizeMode] = useState<"normal" | "large" | "xlarge">("normal");
-
   // Sticky navbar observer state
   const [isStickyActive, setIsStickyActive] = useState(false);
   const stickyRef = useRef<HTMLDivElement>(null);
@@ -573,16 +571,8 @@ export default function TirthasPage() {
       ? DHAM_SHOWCASES
       : DHAM_SHOWCASES.filter((dham) => dham.id === activeDhamFilter);
 
-  // Dynamic font class helper
-  const textScaleClass =
-    fontSizeMode === "xlarge"
-      ? "text-[112%]"
-      : fontSizeMode === "large"
-      ? "text-[106%]"
-      : "text-[100%]";
-
   return (
-    <main className={`min-h-screen bg-[#FFFDF9] text-[#261612] ${textScaleClass} transition-all duration-200`}>
+    <main className="min-h-screen bg-[#FFFDF9] text-[#261612]">
       {/* 1. Global Navigation Bar */}
       <Navbar />
 
@@ -621,45 +611,8 @@ export default function TirthasPage() {
           </div>
 
           <div className="flex items-center gap-4 ml-auto">
-            {/* Font Scaler for Elder Devotees */}
-            <div className="flex items-center gap-1.5 bg-[#2B0808] px-2.5 py-1 rounded-xl border border-[#D4AF37]/30">
-              <span className="text-[11px] font-semibold text-amber-200/70 mr-1 hidden sm:inline">
-                अक्षर आकार (Text Size):
-              </span>
-              <button
-                onClick={() => setFontSizeMode("normal")}
-                className={`px-2 py-0.5 rounded text-xs font-bold transition cursor-pointer ${
-                  fontSizeMode === "normal"
-                    ? "bg-[#D4AF37] text-[#4A0E0E]"
-                    : "text-amber-200 hover:text-white"
-                }`}
-                title="Normal text size"
-              >
-                A
-              </button>
-              <button
-                onClick={() => setFontSizeMode("large")}
-                className={`px-2 py-0.5 rounded text-xs font-bold transition cursor-pointer ${
-                  fontSizeMode === "large"
-                    ? "bg-[#D4AF37] text-[#4A0E0E]"
-                    : "text-amber-200 hover:text-white"
-                }`}
-                title="Larger text for easy reading"
-              >
-                A+
-              </button>
-              <button
-                onClick={() => setFontSizeMode("xlarge")}
-                className={`px-2 py-0.5 rounded text-xs font-bold transition cursor-pointer ${
-                  fontSizeMode === "xlarge"
-                    ? "bg-[#D4AF37] text-[#4A0E0E]"
-                    : "text-amber-200 hover:text-white"
-                }`}
-                title="Extra large text for elderly devotees"
-              >
-                A++
-              </button>
-            </div>
+            {/* Sacred Temple Sound Bell Audio Toggle */}
+            <DevoteeAccessibilityControl />
 
             {/* Toll-Free Devotee Helpline */}
             <a

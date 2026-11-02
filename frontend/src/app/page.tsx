@@ -16,7 +16,6 @@ import ProductDetailModal from "@/components/ProductDetailModal";
 import CheckoutModal from "@/components/CheckoutModal";
 import TrackOrderModal from "@/components/TrackOrderModal";
 import PujaBookingModal from "@/components/PujaBookingModal";
-import MobileStickyBar from "@/components/MobileStickyBar";
 
 export default function Home() {
   const [selectedDestination, setSelectedDestination] = useState<string>("all");
@@ -29,7 +28,7 @@ export default function Home() {
       {/* 2. Hero Section - Grand Cinema Scale with Vivid Sacred Video */}
       <HeroSection />
 
-      {/* 3. Live Pincode Freshness & Delivery Checker Bar */}
+      {/* 3. Live Pincode Freshness & Delivery Checker Card (Directly Below Hero) */}
       <PincodeDeliveryBar />
 
       {/* 4. Shop by Tirth Destinations (Kashi, Ayodhya, Vrindavan) */}

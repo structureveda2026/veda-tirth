@@ -18,6 +18,8 @@ import {
   Zap,
   Package,
 } from "lucide-react";
+import { triggerMarigoldShower } from "@/lib/vedicConfetti";
+import { playShankhChime } from "@/lib/vedicAudio";
 
 export default function CheckoutModal() {
   const {
@@ -76,6 +78,15 @@ export default function CheckoutModal() {
       setIsProcessing(false);
       setIsCheckoutOpen(false);
       setIsTrackOrderOpen(true);
+
+      // Auspicious celebration
+      if (typeof window !== "undefined") {
+        const soundPref = localStorage.getItem("vedatirth_sound");
+        if (soundPref !== "false") {
+          playShankhChime();
+        }
+        triggerMarigoldShower();
+      }
     }, 1200);
   };
 

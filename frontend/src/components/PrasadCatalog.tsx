@@ -22,6 +22,9 @@ import {
   KalashIcon,
   DiyaIcon,
 } from "@/components/icons/VedicIcons";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 
 interface PrasadCatalogProps {
   selectedDestination?: string;
@@ -260,25 +263,26 @@ export default function PrasadCatalog({
                       </span>
                     </div>
 
-                    {/* Action Buttons */}
+                    {/* Action Buttons using shadcn Button */}
                     <div className="grid grid-cols-2 gap-2 pt-1">
-                      <button
+                      <Button
                         type="button"
+                        variant="secondary"
                         onClick={() => setSelectedProductForDetail(product)}
-                        className="w-full inline-flex items-center justify-center gap-1 bg-amber-50 hover:bg-amber-100 text-[#7A1B1B] text-xs font-bold py-2.5 px-2.5 sm:px-3 rounded-xl border border-[#D4AF37] transition cursor-pointer min-h-[44px]"
+                        className="w-full min-h-[44px]"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>Inclusions</span>
-                      </button>
+                      </Button>
 
-                      <button
+                      <Button
                         type="button"
+                        variant={isAdded ? "default" : "luxury"}
                         onClick={() => handleAddToCart(product)}
-                        className={`w-full inline-flex items-center justify-center gap-1.5 font-bold text-xs py-2.5 px-2.5 sm:px-3 rounded-xl shadow-md transition-all active:scale-95 cursor-pointer min-h-[44px] ${
-                          isAdded
-                            ? "bg-emerald-700 text-white"
-                            : "btn-gold-luxury text-white ring-1 ring-[#D4AF37]/50"
-                        }`}
+                        className={cn(
+                          "w-full min-h-[44px]",
+                          isAdded && "bg-emerald-700 text-white hover:bg-emerald-800"
+                        )}
                       >
                         {isAdded ? (
                           <>
@@ -291,7 +295,7 @@ export default function PrasadCatalog({
                             <span>Add to Thali</span>
                           </>
                         )}
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 </div>
