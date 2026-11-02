@@ -42,7 +42,6 @@ import {
   CheckCircle2,
   RefreshCw,
   Phone,
-  ZoomIn,
 } from "lucide-react";
 import {
   DiyaIcon,
@@ -399,9 +398,6 @@ export default function TrackOrderClient() {
   const [isSearching, setIsSearching] = useState(false);
   const [copiedText, setCopiedText] = useState(false);
 
-  // Elder-Friendly Large Text Mode
-  const [isElderMode, setIsElderMode] = useState(false);
-
   // Video Player Preview Modal State
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(true);
@@ -544,11 +540,7 @@ export default function TrackOrderClient() {
   ];
 
   return (
-    <div
-      className={`min-h-screen flex flex-col bg-[#FFFDF9] text-[#261612] ${
-        isElderMode ? "text-base sm:text-lg" : "text-sm sm:text-base"
-      }`}
-    >
+    <div className="min-h-screen flex flex-col bg-[#FFFDF9] text-[#261612] text-sm sm:text-base">
       {/* 1. Header & Navigation */}
       <Navbar />
 
@@ -584,22 +576,11 @@ export default function TrackOrderClient() {
                 </span>
               </div>
 
-              {/* Elder Friendly Mode Switcher */}
-              <button
-                type="button"
-                onClick={() => setIsElderMode(!isElderMode)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs sm:text-sm font-semibold transition cursor-pointer ${
-                  isElderMode
-                    ? "bg-[#D4AF37] text-[#3D0C0C] border-[#FFDF73] font-bold shadow-md"
-                    : "bg-white/10 hover:bg-white/20 text-amber-100 border-[#D4AF37]/40"
-                }`}
-                title="Click to toggle large, high-contrast text for elders"
-              >
-                <ZoomIn className="w-3.5 h-3.5 text-amber-300" />
-                <span>
-                  {isElderMode ? "✓ Elder Mode Active (बड़े अक्षर)" : "Bigger Text for Elders (बड़े अक्षर)"}
-                </span>
-              </button>
+              {/* Devotee Sanctum Dispatch Assurance Badge */}
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-amber-200 border border-[#D4AF37]/40 text-xs sm:text-sm font-semibold">
+                <ShieldCheck className="w-3.5 h-3.5 text-amber-300" />
+                <span>100% Consecrated Temple Dispatch</span>
+              </div>
             </div>
 
             {/* Page Title & Sacred Header */}
@@ -655,9 +636,7 @@ export default function TrackOrderClient() {
                       value={searchInput}
                       onChange={(e) => setSearchInput(e.target.value)}
                       placeholder="e.g. TS-KP-839211 or 9876543210"
-                      className={`w-full font-mono font-bold px-4 py-3 rounded-xl border-2 border-amber-300 focus:outline-none focus:ring-2 focus:ring-[#E65100] focus:border-[#E65100] bg-white text-stone-900 placeholder:text-stone-400 placeholder:font-sans uppercase transition ${
-                        isElderMode ? "text-base sm:text-lg" : "text-sm sm:text-base"
-                      }`}
+                      className="w-full font-mono font-bold px-4 py-3 rounded-xl border-2 border-amber-300 focus:outline-none focus:ring-2 focus:ring-[#E65100] focus:border-[#E65100] bg-white text-stone-900 placeholder:text-stone-400 placeholder:font-sans uppercase transition text-sm sm:text-base"
                     />
                     {searchInput && (
                       <button
