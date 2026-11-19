@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import {
   Sparkles,
@@ -11,319 +11,283 @@ import {
   Flame,
   CheckCircle2,
   Lock,
-  ArrowRight,
   Heart,
   Droplets,
+  Video,
 } from "lucide-react";
 import {
   TrishulIcon,
   BowArrowIcon,
   PeacockFeatherIcon,
-  BajrangFlagIcon,
-  AnnapurnaGrainIcon,
   KalashIcon,
   DiyaIcon,
-  OmIcon,
 } from "@/components/icons/VedicIcons";
 
-export default function VedicFooter() {
-  const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
+function WhatsAppIcon({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M17.472 14.382c-.301-.15-1.78-.878-2.056-.978-.276-.1-.476-.15-.676.15-.2.301-.776.978-.952 1.179-.175.2-.351.226-.652.075-.301-.15-1.27-.468-2.42-1.493-.895-.798-1.5-1.783-1.676-2.084-.175-.301-.019-.464.132-.614.136-.135.301-.351.452-.527.15-.175.2-.301.301-.501.1-.2.05-.376-.025-.527-.075-.15-.676-1.63-.927-2.234-.244-.588-.493-.509-.676-.518-.175-.009-.376-.009-.576-.009-.2 0-.526.075-.802.376-.276.301-1.053 1.028-1.053 2.508 0 1.48 1.078 2.909 1.228 3.11.15.2 2.122 3.24 5.141 4.544.718.31 1.278.496 1.716.635.722.23 1.379.197 1.9.12.579-.087 1.78-.727 2.03-1.43.25-.702.25-1.304.175-1.43-.075-.125-.276-.2-.577-.35zM12.04 2C6.54 2 2.08 6.46 2.08 11.96c0 1.76.46 3.48 1.33 5l-1.41 5.16 5.28-1.38a9.92 9.92 0 0 0 4.76 1.22h.01c5.5 0 9.96-4.46 9.96-9.96 0-2.66-1.04-5.16-2.92-7.04A9.89 9.89 0 0 0 12.04 2z" />
+    </svg>
+  );
+}
 
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (newsletterEmail.trim()) {
-      setSubscribed(true);
-    }
-  };
+export default function VedicFooter() {
+  const whatsappLink =
+    "https://wa.me/919876543210?text=Jai%20Shri%20Krishna%2C%20I%20would%20like%20assistance%20with%20VedaTirth%20services";
 
   return (
-    <footer className="bg-[#1C0D0A] text-amber-100/90 pt-8 sm:pt-10 pb-8 sm:pb-10 border-t-2 border-[#D4AF37] relative overflow-hidden">
-      {/* Background Subtle Mandala */}
-      <div className="absolute inset-0 opacity-[0.025] pointer-events-none bg-[radial-gradient(#D4AF37_1.5px,transparent_1.5px)] [background-size:24px_24px]" />
+    <footer className="bg-[#120404] text-amber-100/90 pt-8 pb-28 md:pb-12 border-t-2 border-[#D4AF37]/50 relative overflow-hidden text-xs">
+      {/* Subtle Warm Glows */}
+      <div className="absolute top-0 left-1/4 -translate-x-1/2 w-80 h-80 bg-[#FF6F00]/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 translate-x-1/2 w-80 h-80 bg-[#D4AF37]/5 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
-        {/* Auspicious Maha Shloka Banner */}
-        <div className="text-center pb-8 border-b border-[#D4AF37]/30 space-y-2.5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-950/60 border border-[#D4AF37]/40 text-amber-300 text-xs font-semibold mb-1">
-            <DiyaIcon className="w-3.5 h-3.5 text-amber-300" />
-            <span>कल्याण मन्त्र • Universal Vedic Blessing</span>
-          </div>
-          <p className="font-devanagari text-lg sm:text-2xl font-bold text-amber-200 tracking-wide leading-relaxed">
-            ॐ सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः । सर्वे भद्राणि पश्यन्तु मा कश्चिद्दुःखभाग्भवेत् ॥
-          </p>
-          <p className="text-xs sm:text-sm text-amber-200/70 italic max-w-2xl mx-auto">
-            "May all beings everywhere be happy and free from illness; may all perceive auspiciousness; may no one suffer sorrow."
-          </p>
-        </div>
+      {/* Top Gold Border Accent */}
+      <div className="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-[#D4AF37]/70 to-transparent" />
 
-        {/* Newsletter Devotional Bar */}
-        <div className="bg-gradient-to-r from-[#2B130E] via-[#3D1A13] to-[#2B130E] p-6 sm:p-8 rounded-3xl border border-[#D4AF37]/40 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6">
-          <div className="space-y-1 text-center lg:text-left">
-            <div className="flex items-center justify-center lg:justify-start gap-2">
-              <Sparkles className="w-4 h-4 text-[#D4AF37]" />
-              <h3 className="font-serif text-lg sm:text-xl font-bold text-white">
-                Daily Mandir Darshan & Auspicious Tithi Alerts
-              </h3>
-            </div>
-            <p className="text-xs text-amber-200/75 max-w-xl">
-              Receive auspicious Ekadashi, Purnima, Pradosh Vrat reminders and morning sanctum darshan updates directly to your inbox.
-            </p>
-          </div>
-
-          {subscribed ? (
-            <div className="flex items-center gap-2 text-xs font-bold text-emerald-400 bg-emerald-950/60 px-4 py-3 rounded-xl border border-emerald-700">
-              <CheckCircle2 className="w-4 h-4" />
-              <span>Pranam! You are enrolled in the VedaTirth Devotee Satsang.</span>
-            </div>
-          ) : (
-            <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row w-full lg:w-auto max-w-md gap-2">
-              <input
-                type="email"
-                required
-                value={newsletterEmail}
-                onChange={(e) => setNewsletterEmail(e.target.value)}
-                placeholder="Enter your email for Tithi updates"
-                className="w-full sm:flex-1 px-4 py-2.5 rounded-xl bg-black/40 border border-[#D4AF37]/50 text-xs text-amber-100 placeholder-amber-200/40 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
-              />
-              <button
-                type="submit"
-                className="w-full sm:w-auto bg-gradient-to-r from-[#E65100] to-[#FF6F00] hover:from-[#BF360C] hover:to-[#E65100] text-white px-5 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap shadow-md cursor-pointer"
-              >
-                <span>Subscribe</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </form>
-          )}
-        </div>
-
-        {/* 4 Column Structured Footer Navigation */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
-          {/* Col 1: Brand & Reverent Mission */}
-          <div className="space-y-4">
-            <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#E65100] to-[#D4AF37] flex items-center justify-center font-bold text-white shadow-md ring-2 ring-[#D4AF37]/40">
-                <KalashIcon className="w-5 h-5 text-white" />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-serif text-2xl font-bold text-white leading-tight">
-                  Veda<span className="text-[#E65100]">Tirth</span>
-                </span>
-                <span className="text-[10px] text-amber-300 font-devanagari font-semibold tracking-wider">
-                  वेदतीर्थ सेवा
-                </span>
-              </div>
-            </div>
-
-            <p className="text-xs text-amber-100/80 leading-relaxed">
-              Bridging the divine distance between sacred temple altars and devotee homes across Bharat. Delivering 100% authentic consecrated prasad with supreme Vedic sanctity, vacuum-sealed freshness, and devotion.
-            </p>
-
-            <div className="flex items-center gap-2.5 text-xs text-emerald-400 font-semibold bg-emerald-950/40 p-3 rounded-xl border border-emerald-800/60">
-              <ShieldCheck className="w-4 h-4 flex-shrink-0 text-emerald-400" />
-              <span className="text-[11px] leading-tight">
-                FSSAI Certified Satvik Kitchens & Food-Safe Tamper Proof Packaging
-              </span>
-            </div>
-          </div>
-
-          {/* Col 2: Sacred Tirth Prasad (Clean Icon Library Icons) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 relative z-10">
+        
+        {/* Main 4-Column Compact Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 pb-6 border-b border-[#D4AF37]/25">
+          
+          {/* Column 1: Platform & Credentials */}
           <div className="space-y-3">
-            <h4 className="font-serif text-sm font-bold text-white uppercase tracking-wider flex items-center gap-1.5 border-b border-[#D4AF37]/30 pb-2">
-              <DiyaIcon className="w-4 h-4 text-[#D4AF37]" />
-              <span>Sacred Tirth Prasad</span>
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#E65100] to-[#7A1B1B] border border-[#D4AF37] flex items-center justify-center shadow-sm">
+                <DiyaIcon className="w-4 h-4 text-amber-200" />
+              </div>
+              <div>
+                <h3 className="font-serif font-black text-sm text-white tracking-wide">
+                  VedaTirth Seva
+                </h3>
+                <span className="font-devanagari text-[10px] text-amber-300 font-bold block">
+                  ॥ पवित्र तीर्थ सेवा ॥
+                </span>
+              </div>
+            </div>
+
+            <p className="text-stone-300 text-xs leading-relaxed">
+              Facilitating authentic consecrated temple prasad and Vedic rituals directly from Kashi Vishwanath, Ayodhya Ram Mandir, Vrindavan, and Haridwar.
+            </p>
+
+            <div className="space-y-1.5 pt-1">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/50 border border-emerald-500/40 text-[11px] text-emerald-300 font-semibold">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <span>Kashi Vidwat Parishad Authorized</span>
+              </div>
+              <div className="text-[10px] text-stone-400 font-mono pl-0.5">
+                FSSAI Central Lic. #10024099000128
+              </div>
+            </div>
+          </div>
+
+          {/* Column 2: Sacred Prasad Offerings */}
+          <div className="space-y-2.5">
+            <h4 className="font-serif text-xs font-bold text-white uppercase tracking-wider border-b border-[#D4AF37]/30 pb-1.5 flex items-center gap-1.5">
+              <DiyaIcon className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <span>Sacred Prasad</span>
             </h4>
-            <ul className="space-y-2.5 text-xs text-amber-100/75">
+            <ul className="space-y-1.5 text-stone-300">
               <li>
                 <Link
-                  href="/prasad"
-                  className="hover:text-[#D4AF37] transition flex items-center gap-2 group"
+                  href="/prasad?destination=kashi"
+                  className="hover:text-amber-300 transition py-0.5 inline-flex items-center gap-1.5 group"
                 >
-                  <TrishulIcon className="w-3.5 h-3.5 text-amber-400 group-hover:scale-110 transition flex-shrink-0" />
+                  <TrishulIcon className="w-3 h-3 text-amber-400 shrink-0" />
                   <span>Kashi Vishwanath Mahaprasad</span>
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/prasad"
-                  className="hover:text-[#D4AF37] transition flex items-center gap-2 group"
+                  href="/prasad?destination=ayodhya"
+                  className="hover:text-amber-300 transition py-0.5 inline-flex items-center gap-1.5 group"
                 >
-                  <BowArrowIcon className="w-3.5 h-3.5 text-orange-400 group-hover:scale-110 transition flex-shrink-0" />
+                  <BowArrowIcon className="w-3 h-3 text-orange-400 shrink-0" />
                   <span>Ayodhya Ram Lalla Besan Laddoo</span>
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/prasad"
-                  className="hover:text-[#D4AF37] transition flex items-center gap-2 group"
+                  href="/prasad?destination=vrindavan"
+                  className="hover:text-amber-300 transition py-0.5 inline-flex items-center gap-1.5 group"
                 >
-                  <PeacockFeatherIcon className="w-3.5 h-3.5 text-emerald-400 group-hover:scale-110 transition flex-shrink-0" />
+                  <PeacockFeatherIcon className="w-3 h-3 text-emerald-400 shrink-0" />
                   <span>Banke Bihari Mathura Peda</span>
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/prasad"
-                  className="hover:text-[#D4AF37] transition flex items-center gap-2 group"
+                  href="/prasad?destination=haridwar"
+                  className="hover:text-amber-300 transition py-0.5 inline-flex items-center gap-1.5 group"
                 >
-                  <BajrangFlagIcon className="w-3.5 h-3.5 text-amber-400 group-hover:scale-110 transition flex-shrink-0" />
-                  <span>Hanuman Garhi Sindoor & Laddoo</span>
+                  <Droplets className="w-3 h-3 text-teal-400 shrink-0" />
+                  <span>Haridwar Brahma Kund Gangajal</span>
                 </Link>
               </li>
               <li>
                 <Link
                   href="/prasad"
-                  className="hover:text-[#D4AF37] transition flex items-center gap-2 group"
+                  className="text-amber-300 hover:text-white font-semibold inline-flex items-center gap-1 pt-1"
                 >
-                  <AnnapurnaGrainIcon className="w-3.5 h-3.5 text-yellow-400 group-hover:scale-110 transition flex-shrink-0" />
-                  <span>Maa Annapurna Akshat Seva Box</span>
+                  <span>Explore All Consecrated Offerings →</span>
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Col 3: Online Pujas & Sankalp */}
-          <div className="space-y-3">
-            <h4 className="font-serif text-sm font-bold text-white uppercase tracking-wider flex items-center gap-1.5 border-b border-[#D4AF37]/30 pb-2">
-              <Flame className="w-4 h-4 text-[#E65100]" />
-              <span>Online Vedic Puja Seva</span>
+          {/* Column 3: Vedic Pujas & Holy Dhams */}
+          <div className="space-y-2.5">
+            <h4 className="font-serif text-xs font-bold text-white uppercase tracking-wider border-b border-[#D4AF37]/30 pb-1.5 flex items-center gap-1.5">
+              <Flame className="w-3.5 h-3.5 text-[#E65100]" />
+              <span>Pujas & Holy Dhams</span>
             </h4>
-            <ul className="space-y-2.5 text-xs text-amber-100/75">
+            <ul className="space-y-1.5 text-stone-300">
               <li>
                 <Link
                   href="/puja-booking?puja=rudrabhishek-kashi"
-                  className="hover:text-[#D4AF37] transition flex items-center gap-2 group"
+                  className="hover:text-amber-300 transition py-0.5 inline-flex items-center gap-1.5 group"
                 >
-                  <TrishulIcon className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
+                  <TrishulIcon className="w-3 h-3 text-amber-400 shrink-0" />
                   <span>Maha Rudrabhishek (Kashi)</span>
                 </Link>
               </li>
               <li>
                 <Link
                   href="/puja-booking?puja=ram-lalla-archana"
-                  className="hover:text-[#D4AF37] transition flex items-center gap-2 group"
+                  className="hover:text-amber-300 transition py-0.5 inline-flex items-center gap-1.5 group"
                 >
-                  <BowArrowIcon className="w-3.5 h-3.5 text-orange-400 flex-shrink-0" />
-                  <span>Ram Lalla Sahasranama (Ayodhya)</span>
+                  <BowArrowIcon className="w-3 h-3 text-orange-400 shrink-0" />
+                  <span>Ram Lalla Sahasranama Archana</span>
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/puja-booking?puja=banke-bihari-chhappan-bhog-seva"
-                  className="hover:text-[#D4AF37] transition flex items-center gap-2 group"
+                  href="/puja-booking?puja=ganga-aarti-sankalp-haridwar"
+                  className="hover:text-amber-300 transition py-0.5 inline-flex items-center gap-1.5 group"
                 >
-                  <PeacockFeatherIcon className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
-                  <span>Banke Bihari Shringar & Bhog (Vrindavan)</span>
+                  <Droplets className="w-3 h-3 text-teal-400 shrink-0" />
+                  <span>Har Ki Pauri Maha Ganga Aarti</span>
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/puja-booking"
-                  className="hover:text-[#D4AF37] transition flex items-center gap-2 group"
+                  href="/tirthas"
+                  className="hover:text-amber-300 transition py-0.5 inline-flex items-center gap-1.5 group"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-[#D4AF37] flex-shrink-0" />
-                  <span>Personalized Gotra & Video Sankalp</span>
+                  <MapPin className="w-3 h-3 text-amber-300 shrink-0" />
+                  <span>Holy Tirthas & Sanctum Guides</span>
                 </Link>
               </li>
               <li>
                 <Link
                   href="/sanctity"
-                  className="hover:text-[#D4AF37] transition flex items-center gap-2 group"
+                  className="text-amber-300 hover:text-white font-semibold inline-flex items-center gap-1 pt-1"
                 >
-                  <Droplets className="w-3.5 h-3.5 text-teal-400 flex-shrink-0" />
-                  <span>5-Stage Pavitra Quality Guarantee</span>
+                  <span>5-Stage Pavitra Guarantee →</span>
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Col 4: Devotee Support (Dummy VedaTirth Contact) */}
-          <div className="space-y-3">
-            <h4 className="font-serif text-sm font-bold text-white uppercase tracking-wider flex items-center gap-1.5 border-b border-[#D4AF37]/30 pb-2">
-              <PhoneCall className="w-4 h-4 text-[#D4AF37]" />
-              <span>Devotee Helpline & Support</span>
+          {/* Column 4: Devotee Assistance & Helplines */}
+          <div className="space-y-2.5">
+            <h4 className="font-serif text-xs font-bold text-white uppercase tracking-wider border-b border-[#D4AF37]/30 pb-1.5 flex items-center gap-1.5">
+              <PhoneCall className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <span>Devotee Assistance</span>
             </h4>
-            <div className="space-y-3 text-xs text-amber-100/80">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-white/5 border border-amber-300/20 flex items-center justify-center flex-shrink-0">
-                  <PhoneCall className="w-4 h-4 text-[#D4AF37]" />
-                </div>
-                <div>
-                  <p className="font-bold text-white text-sm">1800-VEDA-TIRTH</p>
-                  <p className="text-[10px] text-amber-200/60">Toll-Free, 8 AM - 8 PM IST</p>
-                </div>
-              </div>
+            <div className="space-y-2">
+              <a
+                href="tel:18008332847"
+                className="flex items-center gap-2 p-1.5 rounded-lg bg-black/40 hover:bg-black/60 border border-amber-300/20 text-stone-200 transition"
+              >
+                <PhoneCall className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                <span className="font-semibold text-[11px]">1800-833-2847 (Toll-Free)</span>
+              </a>
 
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-white/5 border border-amber-300/20 flex items-center justify-center flex-shrink-0">
-                  <Mail className="w-4 h-4 text-[#D4AF37]" />
-                </div>
-                <div>
-                  <p className="font-semibold text-white">seva@vedatirth.com</p>
-                  <p className="text-[10px] text-amber-200/60">Dedicated Devotee Response</p>
-                </div>
-              </div>
+              <a
+                href="https://wa.me/919876543210?text=Jai%20Shri%20Krishna%2C%20I%20would%20like%20assistance%20with%20VedaTirth%20services"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 p-1.5 rounded-lg bg-emerald-950/40 hover:bg-emerald-950/70 border border-emerald-600/40 text-emerald-300 transition"
+              >
+                <WhatsAppIcon className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <span className="font-semibold text-[11px]">+91 98765 43210 (WhatsApp)</span>
+              </a>
 
-              <div className="flex items-start gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-white/5 border border-amber-300/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <MapPin className="w-4 h-4 text-[#D4AF37]" />
-                </div>
-                <div>
-                  <p className="font-semibold text-white">VedaTirth Seva Kendra</p>
-                  <p className="text-[10px] text-amber-200/60 leading-tight">
-                    Shri Kashi Dham Marg, Varanasi 221001 (Uttar Pradesh)
-                  </p>
-                </div>
-              </div>
+              <a
+                href="mailto:seva@vedatirth.com"
+                className="flex items-center gap-2 p-1.5 rounded-lg bg-black/40 hover:bg-black/60 border border-amber-300/20 text-stone-200 transition"
+              >
+                <Mail className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                <span className="text-[11px]">seva@vedatirth.com</span>
+              </a>
+
+              <Link
+                href="/track-order"
+                className="flex items-center justify-between p-1.5 rounded-lg bg-amber-950/40 hover:bg-amber-950/70 border border-[#D4AF37]/40 text-amber-200 transition font-semibold text-[11px]"
+              >
+                <span>Track Your Offering</span>
+                <span>→</span>
+              </Link>
             </div>
           </div>
+
         </div>
 
-        {/* Trust Badges Bar */}
-        <div className="py-6 border-y border-[#D4AF37]/25 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-          <div className="flex items-center justify-center gap-2 text-xs text-amber-200/90 font-medium">
-            <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
-            <span>100% Shuddh Desi Ghee</span>
+        {/* Compact Trust Seals Bar (Single Horizontal Strip) */}
+        <div className="p-3 rounded-2xl bg-black/40 border border-[#D4AF37]/30 flex flex-wrap items-center justify-around gap-3 text-center text-[11px] text-stone-300">
+          <div className="flex items-center gap-1.5">
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+            <span>Kashi Vidwat Parishad Archakas</span>
           </div>
-          <div className="flex items-center justify-center gap-2 text-xs text-amber-200/90 font-medium">
-            <Lock className="w-4 h-4 text-[#D4AF37]" />
-            <span>256-Bit SSL Encrypted Seva</span>
+          <span className="hidden sm:inline text-white/20">•</span>
+          <div className="flex items-center gap-1.5">
+            <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
+            <span>FSSAI Central Lic. #10024099000128</span>
           </div>
-          <div className="flex items-center justify-center gap-2 text-xs text-amber-200/90 font-medium">
-            <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />
-            <span>Tamper-Proof Vacuum Seal</span>
+          <span className="hidden sm:inline text-white/20">•</span>
+          <div className="flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+            <span>NABL Certified A2 Cow Ghee</span>
           </div>
-          <div className="flex items-center justify-center gap-2 text-xs text-amber-200/90 font-medium">
-            <DiyaIcon className="w-4 h-4 text-[#D4AF37]" />
-            <span>Daily Mandir Consecration</span>
+          <span className="hidden sm:inline text-white/20">•</span>
+          <div className="flex items-center gap-1.5">
+            <Video className="w-3.5 h-3.5 text-emerald-400" />
+            <span>1080p Gotra Video Proof</span>
+          </div>
+          <span className="hidden sm:inline text-white/20">•</span>
+          <div className="flex items-center gap-1.5">
+            <Lock className="w-3.5 h-3.5 text-amber-300" />
+            <span>100% Pavitra Delivery Guarantee</span>
           </div>
         </div>
 
-        {/* Legal & Temple Disclaimer */}
-        <div className="text-[11px] text-amber-200/60 space-y-3 leading-relaxed">
-          <p>
-            <strong>Devotional Facilitation Disclaimer:</strong> VedaTirth Seva operates as an independent sacred facilitation and devotional courier platform. Offerings and prasad are procured fresh daily through authorized temple mathas, verified trust distribution centers, and certified local sevadars on behalf of participating devotees. All temple names and emblems remain the reverent property of their respective religious trusts.
-          </p>
+        {/* Bottom Bar: Copyright & Legal Policies */}
+        <div className="pt-2 flex flex-col md:flex-row items-center justify-between gap-3 text-[11px] text-stone-400">
+          <div className="flex items-center gap-1.5 text-center md:text-left">
+            <KalashIcon className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+            <p>© 2026 VedaTirth Seva Platform. Consecrated with Devotion across Bharat.</p>
+          </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between pt-4 border-t border-white/10 gap-3 text-xs">
-            <p className="text-amber-200/80">
-              © 2026 VedaTirth Seva Platform. Consecrated with Devotion across Bharat.
-            </p>
-            <div className="flex items-center gap-4 text-amber-200/80 flex-wrap justify-center">
-              <Link href="/prasad" className="hover:underline">Prasad Store</Link>
-              <span>•</span>
-              <Link href="/puja-booking" className="hover:underline">Puja Booking</Link>
-              <span>•</span>
-              <Link href="/tirthas" className="hover:underline">Holy Tirthas</Link>
-              <span>•</span>
-              <Link href="/sanctity" className="hover:underline">Sanctity Guarantee</Link>
-              <span>•</span>
-              <Link href="/track-order" className="hover:underline">Track Order</Link>
-              <span>•</span>
-              <Link href="/support" className="hover:underline">Devotee Support</Link>
-            </div>
+          <div className="flex items-center gap-3 shrink-0 text-amber-200/80 font-medium">
+            <Link href="/privacy-policy" className="hover:text-amber-100 hover:underline transition">
+              Privacy Policy
+            </Link>
+            <span className="text-white/20">•</span>
+            <Link href="/terms-and-conditions" className="hover:text-amber-100 hover:underline transition">
+              Terms & Conditions
+            </Link>
+            <span className="text-white/20">•</span>
+            <Link href="/refund-policy" className="hover:text-amber-100 hover:underline transition">
+              Refund & Cancellation
+            </Link>
           </div>
         </div>
+
       </div>
     </footer>
   );

@@ -1,9 +1,41 @@
 "use client";
 
-import React from "react";
-import { Star, ShieldCheck, Heart, Sparkles, CheckCircle2, Quote, MessageCircle } from "lucide-react";
+import React, { useCallback, useEffect, useState } from "react";
+import useEmblaCarousel from "embla-carousel-react";
+import { Star, ShieldCheck, Heart, CheckCircle2, Quote, ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function DevoteeReviews() {
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    align: "start",
+    containScroll: "trimSnaps",
+    loop: false,
+    dragFree: false,
+  });
+
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(true);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
+
+  const scrollPrev = useCallback(() => emblaApi && emblaApi.scrollPrev(), [emblaApi]);
+  const scrollNext = useCallback(() => emblaApi && emblaApi.scrollNext(), [emblaApi]);
+  const scrollTo = useCallback((index: number) => emblaApi && emblaApi.scrollTo(index), [emblaApi]);
+
+  const onSelect = useCallback(() => {
+    if (!emblaApi) return;
+    setSelectedIndex(emblaApi.selectedScrollSnap());
+    setCanScrollPrev(emblaApi.canScrollPrev());
+    setCanScrollNext(emblaApi.canScrollNext());
+  }, [emblaApi]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    setScrollSnaps(emblaApi.scrollSnapList());
+    emblaApi.on("select", onSelect);
+    emblaApi.on("reInit", onSelect);
+    onSelect();
+  }, [emblaApi, onSelect]);
+
   const reviews = [
     {
       name: "Smt. Anuradha Joshi",
@@ -56,7 +88,7 @@ export default function DevoteeReviews() {
       tirth: "Royal Mahaprasad Golden Hamper",
       date: "2 weeks ago",
       comment:
-        "The golden silk-embossed presentation box is beyond stunning. It felt like receiving prasad directly from a royal royal temple sanctum. Sacred Raksha Sutra is now tied on my children's wrists.",
+        "The golden silk-embossed presentation box is beyond stunning. It felt like receiving prasad directly from a revered temple sanctum. Sacred Raksha Sutra is now tied on my children's wrists.",
       tag: "Verified Devotee",
       proof: "Delivered in 48 Hours",
     },
@@ -74,16 +106,16 @@ export default function DevoteeReviews() {
   ];
 
   return (
-    <section id="reviews" className="pt-8 sm:pt-12 pb-12 sm:pb-16 bg-[#FFFDF9] border-t border-[#D4AF37]/40 relative">
+    <section id="reviews" className="py-8 sm:py-10 bg-[#FFFDF9] border-t border-[#D4AF37]/40 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 space-y-2.5">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 space-y-2.5">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-100 to-orange-100 text-[#7A1B1B] text-xs font-bold uppercase tracking-wider border border-[#D4AF37]">
             <Heart className="w-3.5 h-3.5 text-[#E65100]" />
             Blessed Devotee Experiences • भक्तों के पावन अनुभव
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#261612]">
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#261612]">
             Blessed by Over <span className="gold-foil-text font-black">50,000+ Families</span> Across India
           </h2>
           <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
@@ -107,47 +139,91 @@ export default function DevoteeReviews() {
           </div>
         </div>
 
-        {/* 6-Card Review Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {reviews.map((rev, idx) => (
-            <div
-              key={idx}
-              className="bg-white p-5 sm:p-6 rounded-3xl border-2 border-amber-200/60 hover:border-[#D4AF37] shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between space-y-4 group"
+        {/* Desktop Controls & Mobile Indicator */}
+        <div className="flex items-center justify-between md:hidden mb-4 px-1">
+          <span className="text-xs font-semibold text-stone-500">
+            Swipe reviews ({selectedIndex + 1}/{reviews.length})
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={scrollPrev}
+              disabled={!canScrollPrev}
+              aria-label="Previous review"
+              className="w-8 h-8 rounded-full border border-stone-300 flex items-center justify-center text-stone-700 disabled:opacity-30 disabled:cursor-not-allowed bg-white shadow-xs"
             >
-              <div className="space-y-3">
-                {/* Rating & Proof Pill */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-0.5 text-amber-500">
-                    {[...Array(rev.rating)].map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                    ))}
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={scrollNext}
+              disabled={!canScrollNext}
+              aria-label="Next review"
+              className="w-8 h-8 rounded-full border border-stone-300 flex items-center justify-center text-stone-700 disabled:opacity-30 disabled:cursor-not-allowed bg-white shadow-xs"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Embla Carousel on Mobile / Static Grid on Desktop */}
+        <div className="overflow-hidden md:overflow-visible" ref={emblaRef}>
+          <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+            {reviews.map((rev, idx) => (
+              <div
+                key={idx}
+                className="flex-[0_0_88%] sm:flex-[0_0_340px] md:flex-initial bg-white p-5 sm:p-6 rounded-3xl border-2 border-amber-200/60 hover:border-[#D4AF37] shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between space-y-4 group"
+              >
+                <div className="space-y-3">
+                  {/* Rating & Proof Pill */}
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-0.5 text-amber-500">
+                      {[...Array(rev.rating)].map((_, i) => (
+                        <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                      ))}
+                    </div>
+                    <span className="text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1">
+                      <CheckCircle2 className="w-3 h-3 text-emerald-600" /> {rev.proof}
+                    </span>
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3 text-emerald-600" /> {rev.proof}
-                  </span>
+
+                  <div className="relative">
+                    <Quote className="w-6 h-6 text-amber-200 absolute -top-1 -left-1 opacity-40 pointer-events-none" />
+                    <p className="text-xs sm:text-sm text-stone-700 leading-relaxed italic pl-3">
+                      "{rev.comment}"
+                    </p>
+                  </div>
                 </div>
 
-                <div className="relative">
-                  <Quote className="w-6 h-6 text-amber-200 absolute -top-1 -left-1 opacity-40 pointer-events-none" />
-                  <p className="text-xs sm:text-sm text-stone-700 leading-relaxed italic pl-3">
-                    "{rev.comment}"
-                  </p>
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-amber-100 flex items-center justify-between">
-                <div>
-                  <p className="text-xs sm:text-sm font-bold text-stone-900">{rev.name}</p>
-                  <p className="text-[11px] text-stone-500 font-medium">{rev.location} • <span className="text-stone-400">{rev.date}</span></p>
-                  <span className="text-[10px] font-bold text-[#E65100] block mt-0.5">
-                    {rev.tirth}
+                <div className="pt-4 border-t border-amber-100 flex items-center justify-between">
+                  <div>
+                    <p className="text-xs sm:text-sm font-bold text-stone-900">{rev.name}</p>
+                    <p className="text-[11px] text-stone-500 font-medium">{rev.location} • <span className="text-stone-400">{rev.date}</span></p>
+                    <span className="text-[10px] font-bold text-[#E65100] block mt-0.5">
+                      {rev.tirth}
+                    </span>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-900 bg-amber-100 px-2 py-0.5 rounded-full border border-amber-300 flex-shrink-0">
+                    <ShieldCheck className="w-3 h-3 text-[#7A1B1B]" /> {rev.tag}
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-900 bg-amber-100 px-2 py-0.5 rounded-full border border-amber-300 flex-shrink-0">
-                  <ShieldCheck className="w-3 h-3 text-[#7A1B1B]" /> {rev.tag}
-                </span>
               </div>
-            </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Embla Pagination Dots (Mobile) */}
+        <div className="flex md:hidden justify-center items-center gap-1.5 mt-5">
+          {scrollSnaps.map((_, index) => (
+            <button
+              key={index}
+              type="button"
+              onClick={() => scrollTo(index)}
+              aria-label={`Go to slide ${index + 1}`}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                index === selectedIndex ? "w-6 bg-[#D4AF37]" : "w-1.5 bg-stone-300"
+              }`}
+            />
           ))}
         </div>
 

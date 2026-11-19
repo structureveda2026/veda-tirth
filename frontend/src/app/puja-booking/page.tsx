@@ -6,9 +6,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
-import CheckoutModal from "@/components/CheckoutModal";
-import ProductDetailModal from "@/components/ProductDetailModal";
 import { ACTIVE_PUJAS, PujaPreviewItem } from "@/data/tirthData";
+import { toast } from "sonner";
 import {
   Sparkles,
   MapPin,
@@ -355,6 +354,7 @@ function PujaBookingContent() {
     const generatedId = `TS-${prefix}-${Math.floor(100000 + Math.random() * 900000)}`;
     setSankalpId(generatedId);
     setIsSuccess(true);
+    toast.success(`🙏 Consecrated Puja Booked! Sankalp ID: ${generatedId}`);
     window.scrollTo({ top: 120, behavior: "smooth" });
 
     // Auspicious celebration
@@ -365,6 +365,16 @@ function PujaBookingContent() {
       }
       triggerMarigoldShower();
     }
+  };
+
+  const openCertificatePreview = () => {
+    setIsCertificateModalOpen(true);
+    setTimeout(() => {
+      const el = document.getElementById("sankalp-patra-preview");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }, 100);
   };
 
   const handleDownloadPatraPng = async () => {
@@ -636,7 +646,7 @@ function PujaBookingContent() {
                   <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center max-w-lg mx-auto">
                     <button
                       type="button"
-                      onClick={() => setIsCertificateModalOpen(true)}
+                      onClick={openCertificatePreview}
                       className="px-6 py-3 rounded-xl bg-[#4A0E0E] hover:bg-[#5A1212] text-amber-100 font-bold text-xs flex items-center justify-center gap-2 border border-[#D4AF37] shadow transition cursor-pointer"
                     >
                       <Award className="w-4 h-4 text-[#D4AF37]" />
@@ -1184,7 +1194,7 @@ function PujaBookingContent() {
               <div className="pt-1 flex items-center justify-between">
                 <button
                   type="button"
-                  onClick={() => setIsCertificateModalOpen(true)}
+                  onClick={openCertificatePreview}
                   className="text-xs font-bold text-emerald-300 hover:text-white flex items-center gap-1.5 underline underline-offset-4 cursor-pointer"
                 >
                   <Award className="w-4 h-4 text-amber-400" />
@@ -1650,21 +1660,22 @@ function PujaBookingContent() {
 
       </main>
 
-      {/* 6. Consecrated Sankalp Certificate Interactive Modal */}
+      {/* 6. Consecrated Sankalp Certificate Inline Preview & Direct Download (Zero-Modal Architecture) */}
       <AnimatePresence>
         {isCertificateModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm">
+          <section id="sankalp-patra-preview" className="max-w-4xl mx-auto px-3 sm:px-6 mb-12 scroll-mt-24">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-2xl bg-[#FFFDF9] rounded-3xl border-4 border-[#D4AF37] p-6 sm:p-8 shadow-2xl space-y-6 text-center max-h-[90vh] overflow-y-auto"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 15 }}
+              className="relative w-full bg-[#FFFDF9] rounded-3xl border-4 border-[#D4AF37] p-6 sm:p-8 shadow-2xl space-y-6 text-center"
             >
               {/* Close Button */}
               <button
                 type="button"
                 onClick={() => setIsCertificateModalOpen(false)}
-                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-700 cursor-pointer"
+                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-700 cursor-pointer shadow-xs"
+                aria-label="Close Certificate Preview"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1724,7 +1735,7 @@ function PujaBookingContent() {
               </div>
 
               {/* Action Buttons */}
-              <div className="flex justify-center gap-3">
+              <div className="flex flex-wrap justify-center gap-3">
                 <button
                   type="button"
                   onClick={handleDownloadPatraPng}
@@ -1751,11 +1762,11 @@ function PujaBookingContent() {
                   onClick={() => setIsCertificateModalOpen(false)}
                   className="px-6 py-2.5 rounded-xl bg-stone-200 text-stone-800 font-bold text-xs hover:bg-stone-300 transition cursor-pointer"
                 >
-                  Close
+                  Hide Preview
                 </button>
               </div>
             </motion.div>
-          </div>
+          </section>
         )}
       </AnimatePresence>
 
@@ -1763,8 +1774,6 @@ function PujaBookingContent() {
 
       {/* Global Interactive Drawers */}
       <CartDrawer />
-      <ProductDetailModal />
-      <CheckoutModal />
     </div>
   );
 }

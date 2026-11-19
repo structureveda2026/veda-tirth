@@ -24,7 +24,6 @@ import {
   KalashIcon,
   DiyaIcon,
 } from "@/components/icons/VedicIcons";
-import DevoteeAccessibilityControl from "@/components/DevoteeAccessibilityControl";
 
 export default function Navbar() {
   const { totalItems, setIsCartOpen, setIsTrackOrderOpen, openPujaBooking } = useCart();
@@ -60,15 +59,27 @@ export default function Navbar() {
     return () => document.removeEventListener("mousedown", handleOutsideClick);
   }, []);
 
-  // Lock body scroll when mobile menu is open
+  // Lock body scroll and listen for Escape key when mobile menu is open
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
     }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && mobileMenuOpen) {
+        closeMobileMenu();
+      }
+    };
+
+    if (mobileMenuOpen) {
+      window.addEventListener("keydown", handleKeyDown);
+    }
+
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [mobileMenuOpen]);
 
@@ -77,11 +88,7 @@ export default function Navbar() {
       {/* 1. Auspicious Top Announcement Bar */}
       <div className="bg-gradient-to-r from-[#5E1212] via-[#7A1B1B] to-[#5E1212] text-amber-100 text-xs py-1 sm:py-1.5 px-3 sm:px-6 border-b border-[#D4AF37]/40">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
-          <div className="flex items-center space-x-2 overflow-hidden min-w-0 flex-1 relative">
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] sm:text-[11px] font-bold bg-[#D4AF37] text-[#480D0D] flex-shrink-0 shadow-xs z-10">
-              <DiyaIcon className="w-3 h-3 text-[#480D0D]" />
-              Special Notice
-            </span>
+          <div className="flex items-center overflow-hidden min-w-0 flex-1 relative">
             <div className="overflow-hidden flex-1 relative py-0.5">
               <div className="animate-marquee-continuous whitespace-nowrap font-medium text-amber-50 text-[11px] sm:text-xs inline-flex items-center gap-8">
                 <span>✨ Sacred Holy Gangajal & Raksha Sutra included with every Prasad • 100% Mandir Sourced & Vacuum Packed • Express Delivery Across India</span>
@@ -91,17 +98,13 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center space-x-2 sm:space-x-3 text-xs text-amber-200 flex-shrink-0">
-            {/* Senior Devotee Accessibility & Temple Sound Toggle */}
-            <DevoteeAccessibilityControl />
-
-            <span className="hidden md:inline text-amber-400/40">|</span>
             <span className="hidden lg:flex items-center gap-1.5 font-medium">
               <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" /> FSSAI Certified
             </span>
-            <span className="hidden md:inline text-amber-400/40">|</span>
+            <span className="hidden sm:inline text-amber-400/40">|</span>
             <Link
               href="/track-order"
-              className="hidden sm:flex hover:text-white transition items-center gap-1 underline underline-offset-2 font-medium cursor-pointer"
+              className="flex hover:text-white transition items-center gap-1 underline underline-offset-2 font-medium cursor-pointer"
             >
               <Clock className="w-3.5 h-3.5 text-[#D4AF37]" /> Track Order
             </Link>
@@ -170,7 +173,7 @@ export default function Navbar() {
                     </div>
 
                     <a
-                      href="#tirth-kashi"
+                      href="/#tirth-kashi"
                       onClick={() => setDesktopDropdown(null)}
                       className="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-amber-50/80 transition border border-transparent hover:border-amber-200"
                     >
@@ -193,7 +196,7 @@ export default function Navbar() {
                     </a>
 
                     <a
-                      href="#tirth-ayodhya"
+                      href="/#tirth-ayodhya"
                       onClick={() => setDesktopDropdown(null)}
                       className="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-amber-50/80 transition border border-transparent hover:border-amber-200"
                     >
@@ -216,7 +219,7 @@ export default function Navbar() {
                     </a>
 
                     <a
-                      href="#tirth-vrindavan"
+                      href="/#tirth-vrindavan"
                       onClick={() => setDesktopDropdown(null)}
                       className="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-amber-50/80 transition border border-transparent hover:border-amber-200"
                     >
@@ -234,6 +237,29 @@ export default function Navbar() {
                         </div>
                         <p className="text-xs text-stone-500 truncate">
                           Mathura Peda, Brajraj Sandalwood & Chhappan Bhog
+                        </p>
+                      </div>
+                    </a>
+
+                    <a
+                      href="/#tirth-haridwar"
+                      onClick={() => setDesktopDropdown(null)}
+                      className="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-amber-50/80 transition border border-transparent hover:border-amber-200"
+                    >
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-700 to-cyan-900 text-amber-100 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition">
+                        <KalashIcon className="w-5 h-5 text-cyan-200" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between">
+                          <p className="font-serif font-bold text-sm text-[#261612] group-hover:text-[#E65100] transition">
+                            Shri Haridwar & Rishikesh Dham
+                          </p>
+                          <span className="text-[10px] bg-teal-100 text-teal-800 font-semibold px-1.5 py-0.5 rounded">
+                            Haridwar
+                          </span>
+                        </div>
+                        <p className="text-xs text-stone-500 truncate">
+                          Har Ki Pauri Brahma Kund Gangajal & Chandi Devi Prasad
                         </p>
                       </div>
                     </a>
@@ -441,7 +467,7 @@ export default function Navbar() {
               {/* Backdrop */}
               <div
                 className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={closeMobileMenu}
               />
 
               {/* Slide-in Sheet */}
@@ -462,7 +488,7 @@ export default function Navbar() {
                   </div>
                 </div>
                 <button
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={closeMobileMenu}
                   className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer"
                   aria-label="Close navigation menu"
                 >
@@ -470,13 +496,6 @@ export default function Navbar() {
                 </button>
               </div>
 
-              {/* Devotee Temple Sound Toggle inside Mobile Drawer */}
-              <div className="p-3 bg-gradient-to-r from-[#4A0E0E] to-[#601414] border-b border-[#D4AF37]/50 flex items-center justify-between text-xs text-amber-200">
-                <span className="font-devanagari font-bold text-amber-200 text-xs">
-                  पवित्र मन्दिर घंटी ध्वनि:
-                </span>
-                <DevoteeAccessibilityControl />
-              </div>
 
               {/* Navigation Items (Scrollable) */}
               <div className="flex-1 p-4 space-y-3 divide-y divide-amber-100">

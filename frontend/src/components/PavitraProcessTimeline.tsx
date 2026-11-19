@@ -40,7 +40,7 @@ export default function PavitraProcessTimeline() {
   ];
 
   return (
-    <section id="how-it-works" className="pt-8 sm:pt-12 pb-10 sm:pb-14 bg-gradient-to-b from-[#F5ECE0] via-[#FDFBF7] to-[#FAF6EE] relative overflow-hidden border-t border-[#D4AF37]/30">
+    <section id="how-it-works" className="py-8 sm:py-10 bg-gradient-to-b from-[#F5ECE0] via-[#FDFBF7] to-[#FAF6EE] relative overflow-hidden border-t border-[#D4AF37]/30">
       {/* Background Sacred Dot Grid */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:24px_24px]" />
 
@@ -52,7 +52,7 @@ export default function PavitraProcessTimeline() {
             <Sparkles className="w-3.5 h-3.5 text-[#E65100]" />
             Sanctity & Trust Protocol • पवित्रता एवं शुद्धता प्रमाण
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#261612]">
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#261612]">
             How Sacred Prasad Reaches <span className="gold-foil-text font-black">Your Home Altar</span>
           </h2>
           <p className="text-stone-600 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">

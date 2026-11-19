@@ -47,8 +47,6 @@ import {
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
-import CheckoutModal from "@/components/CheckoutModal";
-import ProductDetailModal from "@/components/ProductDetailModal";
 
 // ============================================================================
 // DATA STRUCTURES & DEFINITIONS
@@ -480,7 +478,7 @@ export default function DevoteeSupportPage() {
 
           {/* Royal Headline */}
           <div className="space-y-1.5 sm:space-y-2 max-w-4xl mx-auto">
-            <h1 className="font-serif text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            <h1 className="font-serif text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
               ॥ देवो भव ॥ <br className="sm:hidden" />
               <span className="gold-foil-text">Dedicated Devotee Satsang</span> & Temple Helpdesk
             </h1>
@@ -736,7 +734,7 @@ export default function DevoteeSupportPage() {
       {/* ================================================================== */}
       {/* 3. SANCTUM TEMPLE SEVA OFFICES (PHYSICAL TRUST LOCATIONS) */}
       {/* ================================================================== */}
-      <section id="temple-offices" className="py-12 sm:py-16 bg-[#F7F1E5] border-y border-[#D4AF37]/40 relative">
+      <section id="temple-offices" className="py-8 sm:py-14 bg-[#F7F1E5] border-y border-[#D4AF37]/40 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
           
           {/* Section Header */}
@@ -745,7 +743,7 @@ export default function DevoteeSupportPage() {
               <MandirIcon className="w-3.5 h-3.5 text-[#E65100]" />
               Physical Presence • प्रत्यक्ष मंदिर सेवा केंद्र
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#261612]">
+            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#261612]">
               Sanctum <span className="gold-foil-text font-black">Temple Seva Offices</span>
             </h2>
             <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
@@ -943,7 +941,7 @@ export default function DevoteeSupportPage() {
       {/* ================================================================== */}
       {/* 4. INTERACTIVE CATEGORIZED DEVOTEE FAQ ACCORDION */}
       {/* ================================================================== */}
-      <section id="devotee-faq" className="py-12 sm:py-20 bg-gradient-to-b from-[#FFFDF9] via-[#FAF6EE] to-[#FFFDF9]">
+      <section id="devotee-faq" className="py-8 sm:py-14 bg-gradient-to-b from-[#FFFDF9] via-[#FAF6EE] to-[#FFFDF9]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           
           {/* Section Header */}
@@ -952,7 +950,7 @@ export default function DevoteeSupportPage() {
               <HelpCircle className="w-3.5 h-3.5 text-[#E65100]" />
               Devotee Questions & Doubts Resolved • शंका समाधान
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#261612]">
+            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#261612]">
               Frequently Asked <span className="gold-foil-text font-black">Devotee Questions</span>
             </h2>
             <p className="text-stone-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
@@ -1106,7 +1104,7 @@ export default function DevoteeSupportPage() {
       {/* ================================================================== */}
       {/* 5. DEDICATED DEVOTEE CONTACT & INQUIRY FORM */}
       {/* ================================================================== */}
-      <section id="inquiry-form" className="py-12 sm:py-20 bg-[#FDFBF7] border-t border-[#D4AF37]/40 relative">
+      <section id="inquiry-form" className="py-8 sm:py-14 bg-[#FDFBF7] border-t border-[#D4AF37]/40 relative">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           
           {/* Section Header */}
@@ -1115,7 +1113,7 @@ export default function DevoteeSupportPage() {
               <FileText className="w-3.5 h-3.5 text-[#E65100]" />
               Official Seva Desk • निवेदन पत्र
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#261612]">
+            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#261612]">
               Submit Devotee <span className="gold-foil-text font-black">Inquiry & Seva Request</span>
             </h2>
             <p className="text-stone-600 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
@@ -1438,8 +1436,6 @@ export default function DevoteeSupportPage() {
 
       {/* Global Interactive Drawers */}
       <CartDrawer />
-      <ProductDetailModal />
-      <CheckoutModal />
     </main>
   );
 }

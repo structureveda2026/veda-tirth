@@ -10,6 +10,7 @@
     "dev": "npm run --prefix frontend dev",
     "build": "npm run --prefix frontend build",
     "start": "npm run --prefix frontend start",
+    "test:e2e": "node tests/e2e_suite.mjs",
     "vercel-build": "npm run --prefix frontend build"
   },
   "dependencies": {

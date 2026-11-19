@@ -6,8 +6,6 @@ import { useCart } from "@/context/CartContext";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
-import CheckoutModal from "@/components/CheckoutModal";
-import ProductDetailModal from "@/components/ProductDetailModal";
 import {
   ShieldCheck,
   CheckCircle2,
@@ -1252,8 +1250,6 @@ export default function SanctityClientView() {
 
       {/* Global Drawers for Seamless Context Flow */}
       <CartDrawer />
-      <ProductDetailModal />
-      <CheckoutModal />
     </div>
   );
 }

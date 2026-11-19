@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { DESTINATIONS } from "@/data/tirthData";
 import { ArrowRight, Sparkles, MapPin, Droplets, Clock, Flame, ShieldCheck } from "lucide-react";
 import {
@@ -8,6 +9,7 @@ import {
   BowArrowIcon,
   PeacockFeatherIcon,
   DiyaIcon,
+  KalashIcon,
 } from "@/components/icons/VedicIcons";
 import { Button } from "@/components/ui/button";
 
@@ -28,7 +30,7 @@ export default function TirthDestinationCards({
   activeFilter,
 }: TirthDestinationCardsProps) {
   return (
-    <section className="pt-8 sm:pt-12 pb-10 sm:pb-14 bg-gradient-to-b from-[#F5ECE0] via-[#FDFBF7] to-[#FAF6EE] relative border-b border-[#D4AF37]/30">
+    <section className="py-8 sm:py-10 bg-gradient-to-b from-[#F5ECE0] via-[#FDFBF7] to-[#FAF6EE] relative border-b border-[#D4AF37]/30">
       {/* Subtle Background Watermark */}
       <div className="absolute inset-0 opacity-[0.035] pointer-events-none bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:24px_24px]" />
 
@@ -40,7 +42,7 @@ export default function TirthDestinationCards({
             <Sparkles className="w-3.5 h-3.5 text-[#E65100]" />
             Sacred Pilgrimage Dham • पवित्र तीर्थ द्वार
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#261612]">
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#261612]">
             Shop Prasad by <span className="gold-foil-text font-black">Sacred Tirth</span>
           </h2>
           <p className="text-stone-600 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
@@ -149,15 +151,30 @@ export default function TirthDestinationCards({
                           </span>
                         </>
                       )}
+                      {dest.id === "haridwar" && (
+                        <>
+                          <span className="text-[11px] bg-teal-50 text-teal-950 px-2.5 py-1 rounded-lg border border-teal-200 font-semibold inline-flex items-center gap-1.5 shadow-2xs">
+                            <Droplets className="w-3.5 h-3.5 text-teal-700" /> Brahma Kund Gangajal
+                          </span>
+                          <span className="text-[11px] bg-amber-50 text-amber-950 px-2.5 py-1 rounded-lg border border-amber-200 font-semibold inline-flex items-center gap-1.5 shadow-2xs">
+                            <Sparkles className="w-3.5 h-3.5 text-amber-600" /> Mansa Devi Raksha Sutra
+                          </span>
+                        </>
+                      )}
                     </div>
                   </div>
 
-                  {/* Card Action Button with shadcn Button */}
-                  <div className="pt-3 border-t border-amber-200/60">
-                    <Button
-                      type="button"
-                      variant="maroon"
-                      size="default"
+                  {/* Dual Action: Dedicated Dham Page & Consecrated Prasad */}
+                  <div className="pt-3 border-t border-amber-200/60 flex items-center gap-2">
+                    <Link
+                      href={`/tirthas#dham-${dest.id}`}
+                      className="flex-1 min-h-[44px] px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#7A1B1B] hover:bg-[#8F2222] text-amber-100 flex items-center justify-center gap-1.5 transition shadow-sm group/btn text-center"
+                    >
+                      <span>Explore {dest.id === "kashi" ? "Kashi" : dest.id === "ayodhya" ? "Ayodhya" : dest.id === "vrindavan" ? "Vrindavan" : "Haridwar"} Dham</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-amber-300 transition-transform shrink-0 group-hover/btn:translate-x-0.5" />
+                    </Link>
+                    <a
+                      href="#prasad-store"
                       onClick={() => {
                         if (onSelectDestination) {
                           onSelectDestination(dest.id);
@@ -165,11 +182,10 @@ export default function TirthDestinationCards({
                         const elem = document.getElementById("prasad-store");
                         if (elem) elem.scrollIntoView({ behavior: "smooth" });
                       }}
-                      className="w-full min-h-[44px]"
+                      className="px-3 min-h-[44px] rounded-xl text-xs font-bold border border-[#D4AF37]/60 text-[#7A1B1B] hover:bg-amber-50 flex items-center justify-center transition whitespace-nowrap cursor-pointer"
                     >
-                      <span className="text-white font-bold">Explore Consecrated {dest.name} Offerings</span>
-                      <ArrowRight className="w-4 h-4 text-amber-300 transition-transform" />
-                    </Button>
+                      Prasad
+                    </a>
                   </div>
                 </div>
               </div>

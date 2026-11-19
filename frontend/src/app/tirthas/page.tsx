@@ -6,10 +6,8 @@ import { useCart } from "@/context/CartContext";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
-import CheckoutModal from "@/components/CheckoutModal";
-import ProductDetailModal from "@/components/ProductDetailModal";
-import DevoteeAccessibilityControl from "@/components/DevoteeAccessibilityControl";
 import { PRASAD_PRODUCTS, ACTIVE_PUJAS, PrasadItem, PujaPreviewItem } from "@/data/tirthData";
+import { toast } from "sonner";
 import {
   Clock,
   MapPin,
@@ -37,6 +35,7 @@ import {
   Eye,
   AlertCircle,
   Volume2,
+  Package,
 } from "lucide-react";
 import {
   TrishulIcon,
@@ -507,7 +506,7 @@ const TIRTH_FAQS = [
 ];
 
 export default function TirthasPage() {
-  const { addToCart, openPujaBooking, setSelectedProductForDetail, setIsCartOpen } = useCart();
+  const { addToCart, openPujaBooking, setIsCartOpen } = useCart();
 
   // Active filter tab
   const [activeDhamFilter, setActiveDhamFilter] = useState<string>("all");
@@ -519,8 +518,9 @@ export default function TirthasPage() {
   // FAQ open/close accordion state
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
-  // Video proof modal state
-  const [selectedProofVideo, setSelectedProofVideo] = useState<TestimonialItem | null>(null);
+  // Inline expanded states (Zero-Modal Architecture)
+  const [expandedProductId, setExpandedProductId] = useState<string | null>(null);
+  const [expandedVideoId, setExpandedVideoId] = useState<string | null>(null);
 
   // Order Prasad Quick Feedback Toast
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -539,6 +539,7 @@ export default function TirthasPage() {
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
+    toast.success(msg);
     setTimeout(() => {
       setToastMessage(null);
     }, 4000);
@@ -609,8 +610,6 @@ export default function TirthasPage() {
           </div>
 
           <div className="flex items-center gap-4 ml-auto">
-            {/* Sacred Temple Sound Bell Audio Toggle */}
-            <DevoteeAccessibilityControl />
 
             {/* Toll-Free Devotee Helpline */}
             <a
@@ -833,7 +832,7 @@ export default function TirthasPage() {
       </div>
 
       {/* 5. The 4 Grand Holy Dhaams Showcases */}
-      <section className="py-12 sm:py-16 space-y-16 sm:space-y-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-8 sm:py-16 space-y-10 sm:space-y-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {displayedDhams.map((dham, index) => {
           // Get products belonging to this dham
           const dhamProducts = PRASAD_PRODUCTS.filter((p) =>
@@ -1113,13 +1112,67 @@ export default function TirthasPage() {
                           </button>
 
                           <button
-                            onClick={() => setSelectedProductForDetail(product)}
-                            className="px-3 py-2.5 rounded-xl border border-amber-300 hover:bg-amber-50 text-stone-700 text-xs font-semibold transition cursor-pointer"
-                            title="View Prasad Box Details"
+                            type="button"
+                            onClick={() => setExpandedProductId((prev) => (prev === product.id ? null : product.id))}
+                            className="px-3 py-2.5 rounded-xl border border-amber-300 hover:bg-amber-50 text-stone-700 text-xs font-semibold transition cursor-pointer flex items-center gap-1"
+                            title="View Prasad Box Details & Inclusions"
+                            aria-expanded={expandedProductId === product.id}
                           >
-                            Details
+                            {expandedProductId === product.id ? (
+                              <>
+                                <ChevronUp className="w-3.5 h-3.5 text-[#7A1B1B]" />
+                                <span>Hide</span>
+                              </>
+                            ) : (
+                              <>
+                                <ChevronDown className="w-3.5 h-3.5 text-[#7A1B1B]" />
+                                <span>Details</span>
+                              </>
+                            )}
                           </button>
                         </div>
+
+                        {/* Inline Expandable Inclusions Tray (Zero-Modal Architecture) */}
+                        {expandedProductId === product.id && (
+                          <div className="mt-3 p-3.5 rounded-2xl bg-[#FAF5EB] border border-[#D4AF37]/60 text-xs text-stone-700 space-y-2.5 animate-in fade-in duration-200">
+                            <div className="flex items-center justify-between text-[11px] pb-1.5 border-b border-amber-200">
+                              <span className="font-bold text-[#7A1B1B] flex items-center gap-1">
+                                <Package className="w-3.5 h-3.5 text-[#E65100]" />
+                                Weight: {product.packageWeight}
+                              </span>
+                              <span className="font-semibold text-emerald-800 bg-emerald-100/90 px-2 py-0.5 rounded-md border border-emerald-300">
+                                Shelf Life: {product.shelfLifeDays} Days
+                              </span>
+                            </div>
+
+                            <div>
+                              <p className="font-bold text-[#261612] text-[11px] mb-1 font-serif">
+                                Consecrated Box Inclusions:
+                              </p>
+                              <ul className="space-y-1">
+                                {product.inclusions.map((inc, i) => (
+                                  <li key={i} className="flex items-start gap-1.5 text-[11px] text-stone-600">
+                                    <span className="text-[#E65100] font-bold text-xs leading-none">ॐ</span>
+                                    <span>
+                                      <strong>{inc.title}</strong> — {inc.desc}
+                                    </span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            <div className="pt-1.5 border-t border-amber-200/80 flex items-center justify-between text-[11px]">
+                              <span className="text-stone-500">Satvik & FSSAI Certified</span>
+                              <Link
+                                href={`/prasad#product-${product.id}`}
+                                className="font-bold text-[#7A1B1B] hover:text-[#961F1F] inline-flex items-center gap-1 underline underline-offset-2"
+                              >
+                                <span>Full Prasad View</span>
+                                <ArrowRight className="w-3 h-3" />
+                              </Link>
+                            </div>
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -1242,14 +1295,14 @@ export default function TirthasPage() {
       </section>
 
       {/* 6. Devotee Pilgrimage Testimonials & WhatsApp Video Proof */}
-      <section className="py-14 sm:py-20 bg-gradient-to-b from-[#F7F1E5] via-[#FFFDF9] to-[#F7F1E5] border-t-2 border-b-2 border-[#D4AF37]/50 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <section className="py-8 sm:py-14 bg-gradient-to-b from-[#F7F1E5] via-[#FFFDF9] to-[#F7F1E5] border-t-2 border-b-2 border-[#D4AF37]/50 relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
           <div className="text-center max-w-3xl mx-auto space-y-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs uppercase tracking-wider border border-emerald-300">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
               <span>100% Verified Devotee Experiences</span>
             </span>
-            <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#261612]">
+            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#261612]">
               Blessed Families & WhatsApp Video Proof
             </h2>
             <p className="text-stone-600 text-xs sm:text-sm leading-relaxed font-sans">
@@ -1298,14 +1351,72 @@ export default function TirthasPage() {
                     <span className="bg-amber-50 px-2 py-0.5 rounded text-stone-600 font-medium">{t.date}</span>
                   </div>
 
-                  {/* WhatsApp Video Proof Button */}
+                  {/* WhatsApp Video Proof Button (Zero-Modal Inline Player) */}
                   <button
-                    onClick={() => setSelectedProofVideo(t)}
+                    type="button"
+                    onClick={() => setExpandedVideoId((prev) => (prev === t.id ? null : t.id))}
                     className="w-full bg-gradient-to-r from-emerald-50 to-teal-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold py-2.5 px-3 rounded-xl border border-emerald-300 transition flex items-center justify-center gap-2 cursor-pointer shadow-2xs"
+                    aria-expanded={expandedVideoId === t.id}
                   >
                     <Play className="w-3.5 h-3.5 text-emerald-700 fill-emerald-700" />
-                    <span>Watch WhatsApp Video Proof ({t.videoDuration})</span>
+                    <span>{expandedVideoId === t.id ? "Hide Video Proof Player" : `Watch WhatsApp Video Proof (${t.videoDuration})`}</span>
                   </button>
+
+                  {/* Inline Embedded WhatsApp Video Proof (Zero-Modal Architecture) */}
+                  {expandedVideoId === t.id && (
+                    <div className="mt-3 p-3.5 rounded-2xl bg-[#1C0605] border-2 border-[#D4AF37] text-white space-y-3 animate-in fade-in duration-200">
+                      <div className="flex items-center justify-between text-xs pb-1.5 border-b border-[#D4AF37]/40">
+                        <div className="flex items-center gap-1.5">
+                          <span className="w-5 h-5 rounded-full bg-[#D4AF37] text-[#4A0E0E] text-[10px] font-bold flex items-center justify-center">ॐ</span>
+                          <span className="font-serif font-bold text-amber-200">{t.dham} Sanctum Proof</span>
+                        </div>
+                        <span className="text-[10px] text-emerald-400 font-mono">1080p Consecration Record</span>
+                      </div>
+
+                      <div className="relative aspect-video rounded-xl overflow-hidden bg-stone-950 border border-[#D4AF37]/40 flex items-center justify-center group">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={
+                            t.dham.includes("Kashi")
+                              ? "/hero_kashi_temple.jpg"
+                              : t.dham.includes("Ayodhya")
+                              ? "/hero_ayodhya_mandir.jpg"
+                              : t.dham.includes("Vrindavan")
+                              ? "/hero_vrindavan_dham.jpg"
+                              : "/hero_haridwar_dham.jpg"
+                          }
+                          alt={`${t.name} Ceremony Preview`}
+                          className="w-full h-full object-cover opacity-65"
+                        />
+                        <div className="absolute inset-0 bg-black/45 flex flex-col items-center justify-center p-3 text-center">
+                          <div className="w-11 h-11 rounded-full bg-[#D4AF37] text-[#4A0E0E] flex items-center justify-center shadow-lg mb-1.5">
+                            <Play className="w-5 h-5 fill-[#4A0E0E] ml-0.5" />
+                          </div>
+                          <p className="font-serif font-bold text-amber-100 text-xs">
+                            {t.priestName} chanting Sanctum Sankalp
+                          </p>
+                          <p className="text-[10px] text-amber-200/80">
+                            Reciting {t.name}'s Family Gotra ({t.familyGotra})
+                          </p>
+                        </div>
+                        <div className="absolute bottom-2 left-2 bg-black/70 px-2 py-0.5 rounded text-[9px] text-amber-300 font-mono flex items-center gap-1 border border-[#D4AF37]/30">
+                          <Clock className="w-2.5 h-2.5 text-[#D4AF37]" />
+                          <span>Time-Stamped Sanctum Recording</span>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2 text-[10px] bg-white/10 p-2.5 rounded-xl border border-white/10 text-amber-100">
+                        <div>
+                          <span className="text-amber-300 block font-bold">Authorized Archaka:</span>
+                          <span>{t.priestName}</span>
+                        </div>
+                        <div>
+                          <span className="text-amber-300 block font-bold">Devotee Gotra:</span>
+                          <span>{t.familyGotra}</span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             ))}
@@ -1313,113 +1424,14 @@ export default function TirthasPage() {
         </div>
       </section>
 
-      {/* 7. WhatsApp Video Proof Modal */}
-      {selectedProofVideo && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200">
-          <div className="relative bg-[#FFFDF9] rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border-2 border-[#D4AF37] my-6">
-            <div className="p-4 bg-gradient-to-r from-[#4A0E0E] via-[#621414] to-[#4A0E0E] text-amber-100 flex items-center justify-between border-b border-[#D4AF37]/50">
-              <div className="flex items-center gap-2">
-                <span className="w-7 h-7 rounded-full bg-[#D4AF37] text-[#4A0E0E] font-bold flex items-center justify-center text-xs">
-                  ॐ
-                </span>
-                <div>
-                  <h3 className="text-xs sm:text-sm font-bold text-amber-100">
-                    Verified WhatsApp Video Proof & Consecration Record
-                  </h3>
-                  <p className="text-[10px] text-amber-300/80">
-                    {selectedProofVideo.dham} • {selectedProofVideo.familyGotra}
-                  </p>
-                </div>
-              </div>
-
-              <button
-                onClick={() => setSelectedProofVideo(null)}
-                className="w-8 h-8 rounded-full bg-black/30 hover:bg-black/50 text-amber-200 flex items-center justify-center transition cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="p-5 sm:p-6 space-y-4">
-              {/* Simulated Sacred Ceremony Video Screen */}
-              <div className="relative aspect-video rounded-2xl overflow-hidden bg-stone-900 border-2 border-[#D4AF37]/40 flex items-center justify-center shadow-inner group">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={
-                    selectedProofVideo.dham.includes("Kashi")
-                      ? "/hero_kashi_temple.jpg"
-                      : selectedProofVideo.dham.includes("Ayodhya")
-                      ? "/hero_ayodhya_mandir.jpg"
-                      : selectedProofVideo.dham.includes("Vrindavan")
-                      ? "/hero_vrindavan_dham.jpg"
-                      : "/hero_haridwar_dham.jpg"
-                  }
-                  alt="Ceremony Preview"
-                  className="w-full h-full object-cover opacity-60"
-                />
-
-                <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center space-y-3 p-4 text-center">
-                  <div className="w-16 h-16 rounded-full bg-[#D4AF37] text-[#4A0E0E] flex items-center justify-center shadow-xl group-hover:scale-110 transition cursor-pointer">
-                    <Play className="w-7 h-7 fill-[#4A0E0E] ml-1" />
-                  </div>
-                  <div>
-                    <p className="font-serif font-bold text-amber-100 text-sm sm:text-base">
-                      {selectedProofVideo.priestName} chanting Sankalp
-                    </p>
-                    <p className="text-xs text-amber-200/80">
-                      Reciting {selectedProofVideo.name}'s Family Gotra & Chanting 11 Vedic Mantras
-                    </p>
-                  </div>
-                </div>
-
-                {/* Timestamp watermark */}
-                <div className="absolute bottom-3 left-3 bg-black/70 px-2.5 py-1 rounded-md text-[10px] text-amber-300 font-mono flex items-center gap-1.5 border border-[#D4AF37]/40">
-                  <Clock className="w-3 h-3 text-[#D4AF37]" />
-                  <span>Time-Stamped Sanctum Verification</span>
-                </div>
-              </div>
-
-              {/* Verified Details Card */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-[#F7F1E5] p-3.5 rounded-xl border border-[#D4AF37]/40 text-stone-700">
-                <div>
-                  <span className="font-bold text-stone-900 block text-[11px]">Authorized Priest:</span>
-                  <span>{selectedProofVideo.priestName}</span>
-                </div>
-                <div>
-                  <span className="font-bold text-stone-900 block text-[11px]">Devotee Family Sankalp:</span>
-                  <span>{selectedProofVideo.name} ({selectedProofVideo.familyGotra})</span>
-                </div>
-                <div>
-                  <span className="font-bold text-stone-900 block text-[11px]">Consecrated Temple:</span>
-                  <span>{selectedProofVideo.dham}</span>
-                </div>
-                <div>
-                  <span className="font-bold text-stone-900 block text-[11px]">Delivery Verification:</span>
-                  <span className="text-emerald-700 font-semibold">Express Vacuum-Sealed Dispatch</span>
-                </div>
-              </div>
-
-              <div className="flex justify-end pt-2">
-                <button
-                  onClick={() => setSelectedProofVideo(null)}
-                  className="bg-[#4A0E0E] hover:bg-[#621414] text-amber-100 font-bold text-xs px-5 py-2.5 rounded-xl transition cursor-pointer"
-                >
-                  Close Video Record
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* 8. Tirth Pilgrimage & Sanctity FAQs Accordion */}
-      <section id="tirth-faqs" className="py-14 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <section id="tirth-faqs" className="py-8 sm:py-14 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="text-center space-y-2">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100 text-[#7A1B1B] font-bold text-xs uppercase tracking-wider border border-[#D4AF37]">
             <HelpCircle className="w-3.5 h-3.5 text-[#E65100]" />
             <span>Devotee Inquiries & Pilgrimage Guidance</span>
           </span>
-          <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#261612]">
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#261612]">
             Frequently Asked Questions
           </h2>
           <p className="text-stone-600 text-xs sm:text-sm max-w-xl mx-auto">
@@ -1505,8 +1517,6 @@ export default function TirthasPage() {
 
       {/* 11. Interactive Drawers */}
       <CartDrawer />
-      <ProductDetailModal />
-      <CheckoutModal />
     </main>
   );
 }

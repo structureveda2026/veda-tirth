@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Marcellus, Plus_Jakarta_Sans, Noto_Serif_Devanagari } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
-import LiveDevoteeActivityTicker from "@/components/LiveDevoteeActivityTicker";
+import SmoothScroll from "@/components/SmoothScroll";
+import { Toaster } from "sonner";
 
 const marcellus = Marcellus({
   weight: "400",
@@ -126,8 +127,10 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col bg-[#FDFBF7] text-[#261612] antialiased font-sans selection:bg-[#FF6F00]/20 selection:text-[#BF360C]">
         <CartProvider>
-          {children}
-          <LiveDevoteeActivityTicker />
+          <SmoothScroll>
+            {children}
+          </SmoothScroll>
+          <Toaster richColors position="top-center" />
         </CartProvider>
       </body>
     </html>

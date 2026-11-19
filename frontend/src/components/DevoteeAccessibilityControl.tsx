@@ -8,16 +8,6 @@ export default function DevoteeAccessibilityControl() {
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
 
   useEffect(() => {
-    // Ensure root zoom and font scaling are completely cleared
-    if (typeof document !== "undefined") {
-      const root = document.documentElement;
-      root.classList.remove("text-scale-normal", "text-scale-large", "text-scale-xlarge");
-      (root.style as any).zoom = "";
-      root.style.fontSize = "";
-      document.body.style.zoom = "";
-      localStorage.removeItem("vedatirth_font_size");
-    }
-
     const savedSound = localStorage.getItem("vedatirth_sound");
     if (savedSound !== null) {
       setSoundEnabled(savedSound === "true");

@@ -33,7 +33,7 @@ export default function PujaPreviewSection() {
   };
 
   return (
-    <section id="puja-services" className="pt-8 sm:pt-12 pb-12 sm:pb-16 bg-gradient-to-b from-[#FFFDF9] via-[#FAF5EB] to-[#FFFDF9] border-t border-[#D4AF37]/40 relative">
+    <section id="puja-services" className="py-8 sm:py-10 bg-gradient-to-b from-[#FFFDF9] via-[#FAF5EB] to-[#FFFDF9] border-t border-[#D4AF37]/40 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}

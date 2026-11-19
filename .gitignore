@@ -48,6 +48,11 @@ Thumbs.db
 .cursor/
 .claude/
 .antigravity/
+.agents/
+tests/*.json
+PROJECT.md
+TEST_INFRA.md
+TEST_READY.md
 brain/
 scratch/
 *.jsonl

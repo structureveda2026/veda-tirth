@@ -6,9 +6,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
-import CheckoutModal from "@/components/CheckoutModal";
-import ProductDetailModal from "@/components/ProductDetailModal";
 import { useCart } from "@/context/CartContext";
+import { toast } from "sonner";
 import {
   Search,
   Package,
@@ -505,6 +504,7 @@ export default function TrackOrderClient() {
     if (navigator.clipboard) {
       navigator.clipboard.writeText(awb);
       setCopiedText(true);
+      toast.success(`📋 Tracking AWB ${awb} copied to clipboard`);
       setTimeout(() => setCopiedText(false), 2500);
     }
   };
@@ -984,11 +984,12 @@ export default function TrackOrderClient() {
                 <div className="flex flex-col sm:flex-row lg:flex-col gap-3 w-full lg:w-auto flex-shrink-0">
                   <button
                     type="button"
-                    onClick={() => setIsVideoModalOpen(true)}
+                    onClick={() => setIsVideoModalOpen(!isVideoModalOpen)}
                     className="btn-gold-luxury text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2 cursor-pointer text-sm sm:text-base ring-2 ring-[#D4AF37]/50"
+                    aria-expanded={isVideoModalOpen}
                   >
                     <Play className="w-5 h-5 fill-white" />
-                    <span>Watch Video Player Proof</span>
+                    <span>{isVideoModalOpen ? "Hide Video Proof Player" : "Watch Video Player Proof"}</span>
                   </button>
 
                   <a
@@ -1002,6 +1003,138 @@ export default function TrackOrderClient() {
                   </a>
                 </div>
               </div>
+
+              {/* Inline Embedded WhatsApp Video Proof (Zero-Modal Architecture) */}
+              {isVideoModalOpen && (
+                <div className="mt-4 pt-4 border-t border-[#D4AF37]/40 w-full animate-in fade-in duration-200">
+                  <div className="bg-[#1A0505] border-2 border-[#D4AF37] rounded-2xl overflow-hidden shadow-2xl text-white">
+                    {/* Player header */}
+                    <div className="p-3 bg-gradient-to-r from-[#4A0E0E] via-[#5C1313] to-[#4A0E0E] flex items-center justify-between border-b border-[#D4AF37]/50">
+                      <div className="flex items-center gap-2">
+                        <div className="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-400 flex items-center justify-center text-emerald-400">
+                          <Video className="w-3.5 h-3.5" />
+                        </div>
+                        <div>
+                          <h4 className="font-serif text-xs sm:text-sm font-bold text-white">
+                            Sanctum Sankalp Video Proof ({currentOrder.templeName})
+                          </h4>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setIsVideoModalOpen(false)}
+                        className="text-xs text-amber-200 hover:text-white bg-white/10 px-2.5 py-1 rounded-lg cursor-pointer transition"
+                      >
+                        Close Player
+                      </button>
+                    </div>
+
+                    {/* Screen */}
+                    <div className="relative aspect-video bg-black flex items-center justify-center overflow-hidden group">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={currentOrder.pujaVideo.thumbnail}
+                        alt="Sanctum Puja Screen"
+                        className={`w-full h-full object-cover transition-transform duration-1000 ${
+                          isPlaying ? "scale-105" : "scale-100"
+                        }`}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/60 pointer-events-none" />
+
+                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
+                        <div className="bg-black/70 backdrop-blur-md px-3 py-1 rounded-full border border-[#D4AF37]/60 text-[11px] font-bold text-amber-300 flex items-center gap-1.5 shadow-md">
+                          <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
+                          <span>SANCTUM ARCHIVE • 1080P HD</span>
+                        </div>
+                        <span className="bg-black/70 backdrop-blur-md px-2.5 py-0.5 rounded-md font-mono text-[10px] text-stone-300 border border-white/10">
+                          {currentOrder.orderId}
+                        </span>
+                      </div>
+
+                      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none max-w-md px-4">
+                        <div className="bg-black/75 backdrop-blur-md p-3 rounded-2xl border border-[#D4AF37]/50 shadow-2xl space-y-1">
+                          <p className="font-devanagari text-xs font-bold text-amber-300">
+                            ॥ ॐ श्री रामचन्द्राय नमः ॥
+                          </p>
+                          <p className="text-[11px] font-bold text-white">
+                            Sankalp Recitation for Devotee:
+                          </p>
+                          <strong className="text-sm text-[#D4AF37] block font-serif">
+                            {currentOrder.devoteeName}
+                          </strong>
+                          <span className="text-[10px] text-amber-200/90 font-medium block">
+                            Gotra: {currentOrder.gotra} • {currentOrder.occasion}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="absolute bottom-3 left-3 right-3 space-y-2">
+                        {isPlaying && (
+                          <div className="flex items-center justify-center gap-1 h-4">
+                            {[16, 24, 12, 32, 20, 28, 14, 26, 18, 30, 22, 12, 25, 18].map((h, i) => (
+                              <div
+                                key={i}
+                                style={{ height: `${h}px` }}
+                                className="w-1 bg-gradient-to-t from-[#D4AF37] to-amber-200 rounded-full animate-pulse"
+                              />
+                            ))}
+                          </div>
+                        )}
+
+                        <div className="bg-black/80 backdrop-blur-md p-2 rounded-xl border border-white/10 flex items-center justify-between gap-3 text-xs">
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => setIsPlaying(!isPlaying)}
+                              className="w-7 h-7 rounded-lg bg-[#D4AF37] text-[#3D0C0C] flex items-center justify-center font-bold transition hover:bg-amber-300 cursor-pointer"
+                            >
+                              {isPlaying ? <Pause className="w-3.5 h-3.5 fill-current" /> : <Play className="w-3.5 h-3.5 fill-current" />}
+                            </button>
+                            <div className="text-stone-300 font-mono text-[10px]">
+                              <span>01:42</span> / <span>{currentOrder.pujaVideo.duration}</span>
+                            </div>
+                          </div>
+
+                          <div className="flex-1 h-1 bg-white/20 rounded-full overflow-hidden hidden sm:block">
+                            <div className="w-2/5 h-full bg-gradient-to-r from-[#D4AF37] to-[#E65100]" />
+                          </div>
+
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => setIsMuted(!isMuted)}
+                              className="text-stone-300 hover:text-white cursor-pointer"
+                            >
+                              <Volume2 className="w-3.5 h-3.5" />
+                            </button>
+                            <span className="text-[10px] text-amber-300 font-bold bg-[#4A0E0E] px-2 py-0.5 rounded border border-[#D4AF37]/50">
+                              HD 60FPS
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-3 bg-[#260707] border-t border-[#D4AF37]/30 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-300">
+                      <div>
+                        <span>Archaka: <strong>{currentOrder.pujaVideo.acharyaName}</strong></span>
+                        <span className="mx-2">•</span>
+                        <span>Cert: <strong className="font-mono text-amber-300">{currentOrder.pujaVideo.certificateId}</strong></span>
+                      </div>
+                      <div className="flex gap-2">
+                        <a
+                          href={currentOrder.pujaVideo.whatsappMessageUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[11px] font-bold text-emerald-400 hover:text-emerald-300 underline"
+                        >
+                          Forward to Family on WhatsApp
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
             </motion.div>
           )}
 
@@ -1321,189 +1454,11 @@ export default function TrackOrderClient() {
         </section>
       </main>
 
-      {/* ============================================================== */}
-      {/* VIDEO PREVIEW MODAL: Interactive Player Proof                   */}
-      {/* ============================================================== */}
-      <AnimatePresence>
-        {isVideoModalOpen && currentOrder.pujaVideo && (
-          <div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-300">
-            <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-[#1A0505] border-2 border-[#D4AF37] rounded-3xl w-full max-w-3xl overflow-hidden shadow-2xl text-white relative"
-            >
-              {/* Modal Header */}
-              <div className="p-4 bg-gradient-to-r from-[#4A0E0E] via-[#5C1313] to-[#4A0E0E] flex items-center justify-between border-b border-[#D4AF37]/50">
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-400 flex items-center justify-center text-emerald-400">
-                    <Video className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h4 className="font-serif text-sm sm:text-base font-bold text-white">
-                      Sanctum Sankalp Video Proof
-                    </h4>
-                    <span className="text-[10px] text-amber-200 block">
-                      {currentOrder.templeName}
-                    </span>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setIsVideoModalOpen(false)}
-                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer"
-                  aria-label="Close modal"
-                >
-                  ✕
-                </button>
-              </div>
-
-              {/* Simulated Video Player Screen */}
-              <div className="relative aspect-video bg-black flex items-center justify-center overflow-hidden group">
-                <img
-                  src={currentOrder.pujaVideo.thumbnail}
-                  alt="Sanctum Puja Screen"
-                  className={`w-full h-full object-cover transition-transform duration-1000 ${
-                    isPlaying ? "scale-105" : "scale-100"
-                  }`}
-                />
-
-                {/* Ambient Dark Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/60 pointer-events-none" />
-
-                {/* Top Video Watermark Overlay */}
-                <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
-                  <div className="bg-black/70 backdrop-blur-md px-3 py-1 rounded-full border border-[#D4AF37]/60 text-[11px] font-bold text-amber-300 flex items-center gap-1.5 shadow-md">
-                    <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
-                    <span>SANCTUM ARCHIVE • 1080P HD</span>
-                  </div>
-
-                  <span className="bg-black/70 backdrop-blur-md px-2.5 py-0.5 rounded-md font-mono text-[10px] text-stone-300 border border-white/10">
-                    {currentOrder.orderId}
-                  </span>
-                </div>
-
-                {/* Center Devotee Watermark Banner */}
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none max-w-md px-4">
-                  <div className="bg-black/75 backdrop-blur-md p-3.5 rounded-2xl border border-[#D4AF37]/50 shadow-2xl space-y-1">
-                    <p className="font-devanagari text-xs sm:text-sm font-bold text-amber-300">
-                      ॥ ॐ श्री रामचन्द्राय नमः ॥
-                    </p>
-                    <p className="text-xs font-bold text-white">
-                      Sankalp Recitation for Devotee:
-                    </p>
-                    <strong className="text-sm sm:text-base text-[#D4AF37] block font-serif">
-                      {currentOrder.devoteeName}
-                    </strong>
-                    <span className="text-[11px] text-amber-200/90 font-medium block">
-                      Gotra: {currentOrder.gotra} • {currentOrder.occasion}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Bottom Soundwave & Video Controls */}
-                <div className="absolute bottom-3 left-3 right-3 space-y-2">
-                  {/* Chanting Audio Visualizer */}
-                  {isPlaying && (
-                    <div className="flex items-center justify-center gap-1 h-5">
-                      {[16, 24, 12, 32, 20, 28, 14, 26, 18, 30, 22, 12, 25, 18].map((h, i) => (
-                        <div
-                          key={i}
-                          style={{ height: `${h}px` }}
-                          className="w-1 bg-gradient-to-t from-[#D4AF37] to-amber-200 rounded-full animate-pulse"
-                        />
-                      ))}
-                    </div>
-                  )}
-
-                  {/* Playback Scrubber & Control Bar */}
-                  <div className="bg-black/80 backdrop-blur-md p-2.5 rounded-xl border border-white/10 flex items-center justify-between gap-3 text-xs">
-                    <div className="flex items-center gap-3">
-                      <button
-                        type="button"
-                        onClick={() => setIsPlaying(!isPlaying)}
-                        className="w-8 h-8 rounded-lg bg-[#D4AF37] text-[#3D0C0C] flex items-center justify-center font-bold transition hover:bg-amber-300 cursor-pointer"
-                      >
-                        {isPlaying ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current" />}
-                      </button>
-
-                      <div className="text-stone-300 font-mono text-[11px]">
-                        <span>01:42</span> / <span>{currentOrder.pujaVideo.duration}</span>
-                      </div>
-                    </div>
-
-                    {/* Progress Track */}
-                    <div className="flex-1 h-1.5 bg-white/20 rounded-full overflow-hidden hidden sm:block">
-                      <div className="w-2/5 h-full bg-gradient-to-r from-[#D4AF37] to-[#E65100]" />
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setIsMuted(!isMuted)}
-                        className="text-stone-300 hover:text-white cursor-pointer"
-                      >
-                        <Volume2 className="w-4 h-4" />
-                      </button>
-                      <span className="text-[10px] text-amber-300 font-bold bg-[#4A0E0E] px-2 py-0.5 rounded border border-[#D4AF37]/50">
-                        HD 60FPS
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Modal Footer Actions */}
-              <div className="p-4 bg-[#260707] border-t border-[#D4AF37]/30 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <div className="text-xs text-stone-300 text-center sm:text-left">
-                  <span>Archaka: <strong>{currentOrder.pujaVideo.acharyaName}</strong></span>
-                  <span className="mx-2">•</span>
-                  <span>Certificate ID: <strong className="font-mono text-amber-300">{currentOrder.pujaVideo.certificateId}</strong></span>
-                </div>
-
-                <div className="flex items-center gap-2 w-full sm:w-auto">
-                  <button
-                    type="button"
-                    disabled={isDownloadingCert}
-                    onClick={handleDownloadCertificate}
-                    className="flex-1 sm:flex-initial bg-white/10 hover:bg-white/20 text-amber-200 border border-amber-300/40 text-xs font-bold px-4 py-2.5 rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-50"
-                  >
-                    <FileCheck className="w-4 h-4" />
-                    <span>{isDownloadingCert ? "Generating Certificate..." : "Download Certificate"}</span>
-                  </button>
-
-                  <a
-                    href={currentOrder.pujaVideo.whatsappMessageUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 sm:flex-initial bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-md transition cursor-pointer flex items-center justify-center gap-1.5"
-                  >
-                    <MessageSquare className="w-4 h-4 fill-white" />
-                    <span>Send to WhatsApp</span>
-                  </a>
-                </div>
-              </div>
-
-              {/* Toast Notification */}
-              {showCertificateToast && (
-                <div className="absolute bottom-16 left-1/2 -translate-x-1/2 bg-emerald-900 border border-emerald-400 text-white text-xs font-bold px-4 py-2 rounded-xl shadow-2xl flex items-center gap-2 animate-in fade-in slide-in-from-bottom-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  <span>Sankalp Certificate Verified & Download Link Generated!</span>
-                </div>
-              )}
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-
       {/* 2. Sacred Vedic Footer */}
       <VedicFooter />
 
       {/* 3. Global Drawers Integration */}
       <CartDrawer />
-      <ProductDetailModal />
-      <CheckoutModal />
     </div>
   );
 }

@@ -12,8 +12,6 @@ import DevoteeReviews from "@/components/DevoteeReviews";
 import VedicTrustAndFaqSection from "@/components/VedicTrustAndFaqSection";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
-import ProductDetailModal from "@/components/ProductDetailModal";
-import CheckoutModal from "@/components/CheckoutModal";
 
 export default function Home() {
   const [selectedDestination, setSelectedDestination] = useState<string>("all");
@@ -58,8 +56,6 @@ export default function Home() {
 
       {/* Interactive Drawers */}
       <CartDrawer />
-      <ProductDetailModal />
-      <CheckoutModal />
     </main>
   );
 }

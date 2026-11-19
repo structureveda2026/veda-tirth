@@ -94,7 +94,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   });
 
   const [isCartOpen, setIsCartOpen] = useState(false);
-  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [isCheckoutOpen, setIsCheckoutOpenState] = useState(false);
+  const setIsCheckoutOpen = (open: boolean) => {
+    if (open) {
+      setIsCartOpen(true);
+    }
+    setIsCheckoutOpenState(open);
+  };
+
   const [isTrackOrderOpen, setIsTrackOrderOpenState] = useState(false);
   const setIsTrackOrderOpen = (open: boolean) => {
     if (open && typeof window !== "undefined") {
@@ -103,8 +110,24 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
     setIsTrackOrderOpenState(open);
   };
-  const [selectedProductForDetail, setSelectedProductForDetail] = useState<PrasadItem | null>(null);
-  const [isPujaModalOpen, setIsPujaModalOpen] = useState(false);
+
+  const [selectedProductForDetail, setSelectedProductForDetailState] = useState<PrasadItem | null>(null);
+  const setSelectedProductForDetail = (product: PrasadItem | null) => {
+    setSelectedProductForDetailState(product);
+    if (product && typeof window !== "undefined") {
+      window.location.href = `/prasad#product-${product.id}`;
+    }
+  };
+
+  const [isPujaModalOpen, setIsPujaModalOpenState] = useState(false);
+  const setIsPujaModalOpen = (open: boolean) => {
+    if (open && typeof window !== "undefined") {
+      window.location.href = "/puja-booking";
+      return;
+    }
+    setIsPujaModalOpenState(open);
+  };
+
   const [selectedPuja, setSelectedPuja] = useState<any | null>(null);
   const [initialPujaMode, setInitialPujaMode] = useState<"online" | "in-person">("online");
 

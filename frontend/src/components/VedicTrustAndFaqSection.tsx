@@ -5,10 +5,6 @@ import {
   ShieldCheck,
   ChevronDown,
   Sparkles,
-  Award,
-  Video,
-  Lock,
-  HeartHandshake,
   HelpCircle,
   PhoneCall,
   MessageCircle,
@@ -57,56 +53,21 @@ export default function VedicTrustAndFaqSection() {
   };
 
   return (
-    <section className="pt-8 sm:pt-12 pb-12 sm:pb-16 bg-gradient-to-b from-[#FFFDF9] via-[#FAF6EE] to-[#FFFDF9] border-t border-[#D4AF37]/40 relative">
+    <section className="py-8 sm:py-10 bg-gradient-to-b from-[#FFFDF9] via-[#FAF6EE] to-[#FFFDF9] border-t border-[#D4AF37]/40 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-10 space-y-2.5">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 space-y-2">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-100 to-orange-100 text-[#7A1B1B] text-xs font-bold uppercase tracking-wider border border-[#D4AF37] shadow-xs">
             <HelpCircle className="w-3.5 h-3.5 text-[#E65100]" />
             Sanctity Assurance & Devotee FAQ • पवित्रता एवं समाधान
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#261612]">
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#261612]">
             Frequently Asked <span className="gold-foil-text font-black">Devotee Questions</span>
           </h2>
           <p className="text-stone-600 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
             Everything you need to know about our sacred sourcing, Vedic Pandit authentication, vacuum packaging, and express doorstep delivery.
           </p>
-        </div>
-
-        {/* 4 Trust Pillars */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-10 sm:mb-12">
-          <div className="bg-white p-4 sm:p-5 rounded-2xl border-2 border-[#D4AF37]/40 shadow-sm flex flex-col items-center text-center space-y-2 group hover:border-[#D4AF37] transition">
-            <div className="w-12 h-12 rounded-full bg-amber-100 text-[#7A1B1B] flex items-center justify-center font-bold shadow-xs group-hover:scale-110 transition">
-              <Award className="w-6 h-6 text-[#E65100]" />
-            </div>
-            <h4 className="font-serif text-sm font-bold text-stone-900">100% Mandir Sourced</h4>
-            <p className="text-[11px] text-stone-500 leading-tight">Direct from Kashi, Ayodhya, and Vrindavan temple trusts.</p>
-          </div>
-
-          <div className="bg-white p-4 sm:p-5 rounded-2xl border-2 border-[#D4AF37]/40 shadow-sm flex flex-col items-center text-center space-y-2 group hover:border-[#D4AF37] transition">
-            <div className="w-12 h-12 rounded-full bg-orange-100 text-[#E65100] flex items-center justify-center font-bold shadow-xs group-hover:scale-110 transition">
-              <Video className="w-6 h-6 text-[#E65100]" />
-            </div>
-            <h4 className="font-serif text-sm font-bold text-stone-900">Live Video Proof</h4>
-            <p className="text-[11px] text-stone-500 leading-tight">Full HD WhatsApp video proof with your family Gotra chanting.</p>
-          </div>
-
-          <div className="bg-white p-4 sm:p-5 rounded-2xl border-2 border-[#D4AF37]/40 shadow-sm flex flex-col items-center text-center space-y-2 group hover:border-[#D4AF37] transition">
-            <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold shadow-xs group-hover:scale-110 transition">
-              <ShieldCheck className="w-6 h-6 text-emerald-700" />
-            </div>
-            <h4 className="font-serif text-sm font-bold text-stone-900">FSSAI Satvik Pure</h4>
-            <p className="text-[11px] text-stone-500 leading-tight">Handcrafted in pure A2 Desi Cow Ghee with zero preservatives.</p>
-          </div>
-
-          <div className="bg-white p-4 sm:p-5 rounded-2xl border-2 border-[#D4AF37]/40 shadow-sm flex flex-col items-center text-center space-y-2 group hover:border-[#D4AF37] transition">
-            <div className="w-12 h-12 rounded-full bg-teal-100 text-teal-800 flex items-center justify-center font-bold shadow-xs group-hover:scale-110 transition">
-              <Lock className="w-6 h-6 text-teal-700" />
-            </div>
-            <h4 className="font-serif text-sm font-bold text-stone-900">Vacuum Sealed Pack</h4>
-            <p className="text-[11px] text-stone-500 leading-tight">Tamper-evident food-safe golden boxes preserving 30-day freshness.</p>
-          </div>
         </div>
 
         {/* Accordion List */}
