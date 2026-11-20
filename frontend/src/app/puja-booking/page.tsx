@@ -232,6 +232,17 @@ const MUHURAT_SLOTS = [
   },
 ];
 
+function getTodayInIndia() {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const dateParts = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  return `${dateParts.year}-${dateParts.month}-${dateParts.day}`;
+}
+
 const FAQS = [
   {
     q: "What if I or my family members do not know our Gotra?",
@@ -283,10 +294,13 @@ function PujaBookingContent() {
   const [customGotra, setCustomGotra] = useState("");
   const [phone, setPhone] = useState("");
   const [familyMembers, setFamilyMembers] = useState("");
-  const [preferredDate, setPreferredDate] = useState("2026-11-01");
+  const [todayDate] = useState(getTodayInIndia);
+  const [preferredDate, setPreferredDate] = useState(todayDate);
   const [muhurat, setMuhurat] = useState(MUHURAT_SLOTS[0].label);
   const [sankalpPurpose, setSankalpPurpose] = useState(MANOKAMNA_PURPOSES[0].title);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [isPaymentStep, setIsPaymentStep] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState<"upi" | "card" | "at-temple">("upi");
   const [sankalpId, setSankalpId] = useState("");
   const [isCertificateModalOpen, setIsCertificateModalOpen] = useState(false);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
@@ -310,6 +324,7 @@ function PujaBookingContent() {
     if (idx !== -1) {
       setSelectedPujaIndex(idx);
       setIsSuccess(false);
+      setIsPaymentStep(false);
     }
     const formElement = document.getElementById("gotra-booking-form");
     if (formElement) {
@@ -343,16 +358,28 @@ function PujaBookingContent() {
   const inPersonPrice =
     currentPuja.inPersonPrice || Math.round((currentPuja.startingPrice || 2100) * 1.6);
   const activePrice = pujaMode === "online" ? onlinePrice : inPersonPrice;
+  const paymentOptions: { value: typeof paymentMethod; title: string; description: string }[] = [
+    { value: "upi", title: "UPI", description: "Google Pay, PhonePe or Paytm" },
+    { value: "card", title: "Debit or credit card", description: "Visa, Mastercard or RuPay" },
+  ];
+  if (pujaMode === "in-person") {
+    paymentOptions.push({ value: "at-temple", title: "Pay at the temple", description: "Settle with the seva coordinator" });
+  }
 
   const [isDownloadingPatra, setIsDownloadingPatra] = useState(false);
 
   const handleBooking = (e: React.FormEvent) => {
     e.preventDefault();
     if (!devoteeName.trim() || !phone.trim()) return;
+    setIsPaymentStep(true);
+  };
 
+  const handlePaymentConfirm = (e: React.FormEvent) => {
+    e.preventDefault();
     const prefix = pujaMode === "online" ? "ON" : "IP";
     const generatedId = `TS-${prefix}-${Math.floor(100000 + Math.random() * 900000)}`;
     setSankalpId(generatedId);
+    setIsPaymentStep(false);
     setIsSuccess(true);
     toast.success(`🙏 Consecrated Puja Booked! Sankalp ID: ${generatedId}`);
     window.scrollTo({ top: 120, behavior: "smooth" });
@@ -536,7 +563,7 @@ function PujaBookingContent() {
       </section>
 
       {/* 3. Main Dual-Column Sacred Puja Experience */}
-      <main id="gotra-booking-form" className="flex-1 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-8 lg:py-12 pb-24 lg:pb-16 w-full scroll-mt-24">
+      <main id="gotra-booking-form" className="flex-1 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 pb-10 sm:pb-14 w-full scroll-mt-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
           {/* Left Column (7 Cols): Frictionless Gotra Sankalp Booking Engine */}
@@ -570,7 +597,7 @@ function PujaBookingContent() {
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
-                  className="p-6 sm:p-10 text-center space-y-6"
+                  className="p-4 sm:p-6 text-center space-y-4 sm:space-y-6"
                 >
                   <div className="w-20 h-20 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center ring-8 ring-emerald-50 shadow-md">
                     <CheckCircle2 className="w-10 h-10" />
@@ -655,13 +682,56 @@ function PujaBookingContent() {
 
                     <button
                       type="button"
-                      onClick={() => setIsSuccess(false)}
+                      onClick={() => {
+                        setIsSuccess(false);
+                        setIsPaymentStep(false);
+                      }}
                       className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#E65100] to-[#FF6F00] text-white font-bold text-xs shadow-md hover:scale-102 transition cursor-pointer"
                     >
                       Book Another Seva (अन्य पूजा बुक करें)
                     </button>
                   </div>
                 </motion.div>
+              ) : isPaymentStep ? (
+                <motion.form
+                  key="payment-step"
+                  initial={{ opacity: 0, x: 12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -12 }}
+                  onSubmit={handlePaymentConfirm}
+                  className="p-5 sm:p-7 space-y-5"
+                >
+                  <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 space-y-2">
+                    <h4 className="font-serif text-lg font-bold text-[#4A0E0E]">Review your puja booking</h4>
+                    <div className="flex justify-between gap-3 text-sm"><span className="text-stone-600">Seva</span><strong className="text-right">{currentPuja.title}</strong></div>
+                    <div className="flex justify-between gap-3 text-sm"><span className="text-stone-600">Mode and date</span><strong className="text-right">{pujaMode === "online" ? "Online Puja" : "In-Person Visit"} · {preferredDate}</strong></div>
+                    <div className="flex justify-between gap-3 text-sm"><span className="text-stone-600">Devotee</span><strong className="text-right">{devoteeName} · {gotra === "custom" ? customGotra : gotra}</strong></div>
+                    <div className="flex justify-between border-t border-amber-200 pt-2 text-base"><span className="font-semibold">Total seva amount</span><strong className="text-[#E65100]">₹{activePrice.toLocaleString("en-IN")}</strong></div>
+                  </div>
+
+                  <fieldset className="space-y-2">
+                    <legend className="text-sm font-bold text-stone-800">Choose how you plan to pay</legend>
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {paymentOptions.map(({ value, title, description }) => (
+                        <button
+                          key={value}
+                          type="button"
+                          aria-pressed={paymentMethod === value}
+                          onClick={() => setPaymentMethod(value)}
+                          className={`min-h-16 rounded-xl border p-3 text-left transition ${paymentMethod === value ? "border-[#E65100] bg-orange-50 ring-1 ring-[#E65100]" : "border-stone-200 bg-white hover:border-amber-400"}`}
+                        >
+                          <span className="block text-sm font-bold text-stone-800">{title}</span>
+                          <span className="mt-0.5 block text-xs text-stone-500">{description}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </fieldset>
+
+                  <div className="flex flex-col-reverse gap-2 sm:flex-row">
+                    <button type="button" onClick={() => setIsPaymentStep(false)} className="min-h-11 flex-1 rounded-xl border border-stone-300 px-4 text-sm font-semibold text-stone-700 hover:bg-stone-50">Back to details</button>
+                    <button type="submit" className="min-h-11 flex-1 rounded-xl bg-[#E65100] px-4 text-sm font-bold text-white hover:bg-[#BF360C]">Confirm booking · ₹{activePrice.toLocaleString("en-IN")}</button>
+                  </div>
+                </motion.form>
               ) : (
                 /* The Dedicated Booking Form */
                 <form onSubmit={handleBooking} className="p-5 sm:p-7 space-y-6">
@@ -679,9 +749,11 @@ function PujaBookingContent() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {/* Mode 1: Online Remote Puja */}
-                      <div
+                      <button
+                        type="button"
+                        aria-pressed={pujaMode === "online"}
                         onClick={() => setPujaMode("online")}
-                        className={`p-4 sm:p-5 rounded-2xl border-2 cursor-pointer transition-all relative ${
+                        className={`w-full text-left p-4 sm:p-5 rounded-2xl border-2 cursor-pointer transition-all relative ${
                           pujaMode === "online"
                             ? "border-[#E65100] bg-orange-50/90 shadow-md ring-2 ring-[#E65100]/20"
                             : "border-stone-200 bg-white hover:border-amber-300 hover:bg-stone-50/60"
@@ -712,12 +784,14 @@ function PujaBookingContent() {
                             ✓ Aashirwad Kit Delivered to Home
                           </span>
                         </div>
-                      </div>
+                      </button>
 
                       {/* Mode 2: In-Person Temple Visit */}
-                      <div
+                      <button
+                        type="button"
+                        aria-pressed={pujaMode === "in-person"}
                         onClick={() => setPujaMode("in-person")}
-                        className={`p-4 sm:p-5 rounded-2xl border-2 cursor-pointer transition-all relative ${
+                        className={`w-full text-left p-4 sm:p-5 rounded-2xl border-2 cursor-pointer transition-all relative ${
                           pujaMode === "in-person"
                             ? "border-[#4A0E0E] bg-amber-50/90 shadow-md ring-2 ring-[#4A0E0E]/20"
                             : "border-stone-200 bg-white hover:border-amber-300 hover:bg-stone-50/60"
@@ -748,7 +822,7 @@ function PujaBookingContent() {
                             ✓ VIP Sanctum Access
                           </span>
                         </div>
-                      </div>
+                      </button>
                     </div>
                   </div>
 
@@ -785,6 +859,9 @@ function PujaBookingContent() {
                       <input
                         type="tel"
                         required
+                        inputMode="numeric"
+                        pattern="[0-9]{10}"
+                        maxLength={10}
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="e.g. 9876543210 (10 Digits)"
@@ -870,10 +947,12 @@ function PujaBookingContent() {
                       {MANOKAMNA_PURPOSES.map((item) => {
                         const isSelected = sankalpPurpose === item.title;
                         return (
-                          <div
+                          <button
+                            type="button"
                             key={item.title}
+                            aria-pressed={isSelected}
                             onClick={() => setSankalpPurpose(item.title)}
-                            className={`p-2.5 sm:p-3 rounded-xl border text-xs cursor-pointer transition flex items-center justify-between ${
+                            className={`w-full text-left p-2.5 sm:p-3 rounded-xl border text-xs cursor-pointer transition flex items-center justify-between ${
                               isSelected
                                 ? "bg-orange-50/90 border-[#E65100] text-[#BF360C] font-bold shadow-sm ring-1 ring-[#E65100]/30"
                                 : "bg-white border-stone-200 text-stone-700 hover:border-amber-300 hover:bg-stone-50"
@@ -889,7 +968,7 @@ function PujaBookingContent() {
                               </div>
                             </div>
                             {isSelected && <Check className="w-4 h-4 text-[#E65100] flex-shrink-0" />}
-                          </div>
+                          </button>
                         );
                       })}
                     </div>
@@ -966,6 +1045,7 @@ function PujaBookingContent() {
                       <input
                         type="date"
                         required
+                        min={todayDate}
                         value={preferredDate}
                         onChange={(e) => setPreferredDate(e.target.value)}
                         className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#E65100] text-sm bg-white shadow-inner font-medium text-stone-800"
@@ -1013,7 +1093,7 @@ function PujaBookingContent() {
                       type="submit"
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#E65100] via-[#FF6F00] to-[#E65100] hover:from-[#BF360C] hover:to-[#E65100] text-white font-bold px-8 py-3.5 rounded-xl shadow-lg shadow-orange-900/25 active:scale-95 transition text-sm cursor-pointer whitespace-nowrap"
                     >
-                      <span>Confirm & Book {pujaMode === "online" ? "Online Puja" : "Mandir Darshan"}</span>
+                      <span>Review Booking & Payment</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
@@ -1271,8 +1351,8 @@ function PujaBookingContent() {
         </div>
 
         {/* 4. Complete Step-by-Step Transparent Ritual Scope (Sri Mandir & Vama Benchmark) */}
-        <section className="mt-16 pt-12 border-t-2 border-amber-200">
-          <div className="text-center max-w-2xl mx-auto space-y-2 mb-10">
+        <section className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t-2 border-amber-200">
+          <div className="text-center max-w-2xl mx-auto space-y-2 mb-6 sm:mb-8">
             <span className="text-xs font-bold text-[#E65100] uppercase tracking-widest block">
               Sacred Vedic Protocol
             </span>
@@ -1328,9 +1408,9 @@ function PujaBookingContent() {
         </section>
 
         {/* 5. Comprehensive All Sacred Vedic Pujas & Sevas Catalog */}
-        <section id="all-pujas" className="mt-20 pt-16 border-t-2 border-amber-300/80 scroll-mt-20">
+        <section id="all-pujas" className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t-2 border-amber-300/80 scroll-mt-20">
           {/* Section Header */}
-          <div className="text-center max-w-3xl mx-auto space-y-3 mb-10">
+          <div className="text-center max-w-3xl mx-auto space-y-3 mb-6 sm:mb-8">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-100 via-orange-100 to-amber-100 border border-[#D4AF37] text-[#7A1B1B] text-xs font-bold uppercase tracking-wider shadow-xs">
               <DiyaIcon className="w-4 h-4 text-[#E65100]" />
               <span>All Holy Sanctuaries • Sacred Vedic Gotra Sevas</span>
@@ -1417,7 +1497,7 @@ function PujaBookingContent() {
           </div>
 
           {/* Catalog Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 items-stretch">
             {filteredPujas.map((puja) => {
               const isSelected = EXPANDED_PUJAS[selectedPujaIndex]?.id === puja.id;
               const onlineDakshina = puja.onlinePrice || puja.startingPrice || 2100;
@@ -1427,87 +1507,83 @@ function PujaBookingContent() {
               return (
                 <div
                   key={puja.id}
-                  className={`bg-white rounded-3xl border-2 transition-all duration-300 flex flex-col overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-1 relative group ${
+                  className={`bg-white rounded-2xl border transition-all duration-200 flex flex-col overflow-hidden shadow-xs hover:shadow-md relative group ${
                     isSelected
-                      ? "border-[#D4AF37] ring-4 ring-[#D4AF37]/35 shadow-amber-900/15"
-                      : "border-amber-200/90 hover:border-[#D4AF37]"
+                      ? "border-[#D4AF37] ring-2 ring-[#D4AF37]/50 shadow-amber-900/10"
+                      : "border-amber-200/80 hover:border-[#D4AF37]"
                   }`}
                 >
                   {/* Active Selected Ribbon */}
                   {isSelected && (
-                    <div className="bg-[#7A1B1B] text-amber-200 py-1.5 px-4 text-center text-[11px] font-black tracking-wider uppercase border-b border-[#D4AF37] flex items-center justify-center gap-1.5 shadow-sm">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#D4AF37]" />
-                      <span>Currently Selected in Gotra Form</span>
+                    <div className="bg-[#7A1B1B] text-amber-200 py-1 px-3 text-center text-[10px] font-bold tracking-wider uppercase border-b border-[#D4AF37] flex items-center justify-center gap-1 shadow-xs whitespace-nowrap">
+                      <CheckCircle2 className="w-3 h-3 text-[#D4AF37] shrink-0" />
+                      <span>Selected in Gotra Form</span>
                     </div>
                   )}
 
-                  {/* Temple Image with Dham Badge & Mantra Overlay */}
-                  <div className="relative h-52 sm:h-56 overflow-hidden bg-stone-900">
+                  {/* Temple Image with Dham Badge & Mantra Overlay - Compact Height */}
+                  <div className="relative h-38 sm:h-42 overflow-hidden bg-stone-900">
                     <img
                       src={puja.image}
                       alt={puja.title}
-                      className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
 
                     {/* Top Badges */}
-                    <div className="absolute top-3 left-3 flex items-center gap-1.5">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md text-amber-200 text-[11px] font-black border border-[#D4AF37]/80 shadow">
+                    <div className="absolute top-2.5 left-2.5 flex items-center gap-1">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/70 backdrop-blur-xs text-amber-200 text-[10px] font-bold border border-[#D4AF37]/70 shadow-xs">
                         {getDhamIcon(puja.destination)}
-                        <span>{getDhamName(puja.destination, puja.id)}</span>
+                        <span className="truncate max-w-[120px]">{getDhamName(puja.destination, puja.id)}</span>
                       </span>
                     </div>
 
-                    <div className="absolute top-3 right-3">
-                      <span className="px-2.5 py-1 rounded-full bg-emerald-950/80 backdrop-blur-md text-emerald-300 text-[10px] font-bold border border-emerald-400/50 flex items-center gap-1 shadow">
-                        <Video className="w-3 h-3 text-emerald-400" />
-                        <span>WhatsApp Video Proof</span>
+                    <div className="absolute top-2.5 right-2.5">
+                      <span className="px-2 py-0.5 rounded-full bg-emerald-950/80 backdrop-blur-xs text-emerald-300 text-[10px] font-bold border border-emerald-400/40 flex items-center gap-1 shadow-xs">
+                        <Video className="w-2.5 h-2.5 text-emerald-400" />
+                        <span>Video Proof</span>
                       </span>
                     </div>
 
                     {/* Bottom Deity Mantra Overlay */}
-                    <div className="absolute bottom-3 left-3 right-3 text-amber-200">
-                      <p className="font-devanagari text-xs font-bold tracking-wide text-amber-300 drop-shadow">
+                    <div className="absolute bottom-2 left-2.5 right-2.5 text-amber-200">
+                      <p className="font-devanagari text-[11px] font-bold tracking-wide text-amber-300 drop-shadow-xs truncate">
                         {puja.deityMantra}
                       </p>
-                      <p className="text-[11px] text-amber-100/90 font-medium truncate drop-shadow-sm">
+                      <p className="text-[10px] text-amber-100/90 font-medium truncate">
                         {puja.deityHindiName}
                       </p>
                     </div>
                   </div>
 
-                  {/* Card Content Body */}
-                  <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                    <div className="space-y-3">
+                  {/* Card Content Body - Compact Padding */}
+                  <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between space-y-3">
+                    <div className="space-y-2">
                       {/* Titles */}
                       <div>
                         <span className="text-[10px] font-bold text-[#E65100] uppercase tracking-wider block">
                           {puja.tag || "Vedic Sankalp Seva"}
                         </span>
-                        <h3 className="font-serif text-lg font-bold text-[#261612] leading-snug group-hover:text-[#7A1B1B] transition">
+                        <h3 className="font-serif text-base sm:text-lg font-bold text-[#261612] leading-snug group-hover:text-[#7A1B1B] transition">
                           {puja.title}
                         </h3>
-                        <p className="font-devanagari text-xs text-stone-500 font-semibold mt-0.5">
+                        <p className="font-devanagari text-[11px] text-stone-500 font-semibold mt-0.5">
                           {puja.hindiTitle}
                         </p>
                       </div>
 
-                      {/* Mandir & Priest Authority Breakdown */}
-                      <div className="space-y-1.5 text-xs text-stone-700 bg-[#FAF6EE] p-3 rounded-2xl border border-amber-200/80">
-                        <div className="flex items-center gap-2">
-                          <MapPin className="w-3.5 h-3.5 text-[#E65100] flex-shrink-0" />
-                          <span className="font-bold text-stone-800 truncate">{puja.temple}</span>
+                      {/* Mandir & Priest Authority Breakdown - Compact */}
+                      <div className="space-y-1 text-xs text-stone-700 bg-[#FAF6EE] p-2.5 rounded-xl border border-amber-200/70">
+                        <div className="flex items-center gap-1.5">
+                          <MapPin className="w-3 h-3 text-[#E65100] shrink-0" />
+                          <span className="font-bold text-stone-800 truncate text-[11px]">{puja.temple}</span>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <Users className="w-3.5 h-3.5 text-[#7A1B1B] flex-shrink-0" />
-                          <span className="text-stone-700 text-[11px] truncate">
-                            <strong>Priest Authority:</strong> {puja.shastriAuthority.split("(")[0]}
+                        <div className="flex items-center justify-between gap-1 text-[11px] text-stone-600">
+                          <span className="truncate">
+                            <strong>Priest:</strong> {puja.shastriAuthority.split("(")[0]}
                           </span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Clock className="w-3.5 h-3.5 text-amber-700 flex-shrink-0" />
-                          <span className="text-stone-700 text-[11px]">
-                            <strong>Duration:</strong> {puja.duration} • Gotra Sankalp
+                          <span className="shrink-0 font-medium text-amber-900 bg-amber-100/80 px-1.5 py-0.2 rounded text-[10px]">
+                            {puja.duration}
                           </span>
                         </div>
                       </div>
@@ -1517,41 +1593,36 @@ function PujaBookingContent() {
                         {puja.description}
                       </p>
 
-                      {/* What's Included Feature Pills */}
-                      <div className="space-y-1.5 pt-1">
-                        <span className="text-[10px] font-bold text-stone-500 uppercase tracking-wider block">
-                          What's Included in Sacred Seva:
-                        </span>
-                        <div className="grid grid-cols-2 gap-1.5 text-[11px] font-medium text-stone-700">
-                          <div className="flex items-center gap-1.5 bg-amber-50/80 px-2.5 py-1 rounded-lg border border-amber-200/70">
-                            <Package className="w-3 h-3 text-[#E65100] flex-shrink-0" />
-                            <span className="truncate">Prasad Box (Ghee Sweets)</span>
-                          </div>
-                          <div className="flex items-center gap-1.5 bg-amber-50/80 px-2.5 py-1 rounded-lg border border-amber-200/70">
-                            <Droplets className="w-3 h-3 text-sky-600 flex-shrink-0" />
-                            <span className="truncate">Holy Gangajal Flask</span>
-                          </div>
-                          <div className="flex items-center gap-1.5 bg-amber-50/80 px-2.5 py-1 rounded-lg border border-amber-200/70">
-                            <Sparkles className="w-3 h-3 text-amber-600 flex-shrink-0" />
-                            <span className="truncate">Bhasma & Raksha Sutra</span>
-                          </div>
-                          <div className="flex items-center gap-1.5 bg-amber-50/80 px-2.5 py-1 rounded-lg border border-amber-200/70">
-                            <Video className="w-3 h-3 text-emerald-600 flex-shrink-0" />
-                            <span className="truncate">WhatsApp Video Proof</span>
-                          </div>
+                      {/* What's Included Compact Pills */}
+                      <div className="grid grid-cols-2 gap-1 text-[10px] font-medium text-stone-700 pt-0.5">
+                        <div className="flex items-center gap-1 bg-amber-50/80 px-2 py-0.5 rounded border border-amber-200/60 truncate">
+                          <Package className="w-2.5 h-2.5 text-[#E65100] shrink-0" />
+                          <span className="truncate">Prasad Box (Ghee Sweets)</span>
+                        </div>
+                        <div className="flex items-center gap-1 bg-amber-50/80 px-2 py-0.5 rounded border border-amber-200/60 truncate">
+                          <Droplets className="w-2.5 h-2.5 text-sky-600 shrink-0" />
+                          <span className="truncate">Holy Gangajal Flask</span>
+                        </div>
+                        <div className="flex items-center gap-1 bg-amber-50/80 px-2 py-0.5 rounded border border-amber-200/60 truncate">
+                          <Sparkles className="w-2.5 h-2.5 text-amber-600 shrink-0" />
+                          <span className="truncate">Bhasma & Raksha Sutra</span>
+                        </div>
+                        <div className="flex items-center gap-1 bg-amber-50/80 px-2 py-0.5 rounded border border-amber-200/60 truncate">
+                          <Video className="w-2.5 h-2.5 text-emerald-600 shrink-0" />
+                          <span className="truncate">WhatsApp Video Proof</span>
                         </div>
                       </div>
                     </div>
 
-                    {/* Price & Action Section */}
-                    <div className="pt-3 border-t border-amber-200 space-y-3">
+                    {/* Price & Single-Row Action Section */}
+                    <div className="pt-2 border-t border-amber-200/80 space-y-2">
                       <div className="flex items-center justify-between">
                         <div>
                           <span className="text-[10px] font-bold text-stone-500 uppercase tracking-wider block">
                             Dakshina (All-Inclusive)
                           </span>
-                          <div className="flex items-baseline gap-1.5">
-                            <span className="text-xl sm:text-2xl font-black text-[#E65100]">
+                          <div className="flex items-baseline gap-1">
+                            <span className="text-lg sm:text-xl font-black text-[#E65100]">
                               ₹{onlineDakshina}
                             </span>
                             <span className="text-[10px] text-stone-500 font-medium">
@@ -1560,28 +1631,27 @@ function PujaBookingContent() {
                           </div>
                         </div>
 
-                        <span className="text-[10px] text-emerald-800 bg-emerald-100 font-bold px-2 py-0.5 rounded-full border border-emerald-300">
-                          100% Tax & Shipping Incl.
+                        <span className="text-[9px] text-emerald-800 bg-emerald-100 font-bold px-1.5 py-0.5 rounded border border-emerald-300 shrink-0">
+                          Tax & Delivery Incl.
                         </span>
                       </div>
 
-                      {/* Prominent Action Button: Book Gotra Sankalp */}
+                      {/* Prominent Action Button: Strictly Single-Row Text (No 2-Row Breaking) */}
                       <button
                         type="button"
                         onClick={() => handleSelectPujaAndScroll(puja.id)}
-                        className={`w-full py-3.5 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md min-h-[44px] ${
+                        className={`w-full py-2.5 px-3 rounded-lg font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-xs min-h-[38px] h-10 whitespace-nowrap ${
                           isSelected
                             ? "bg-gradient-to-r from-[#4A0E0E] via-[#631414] to-[#4A0E0E] text-amber-100 hover:brightness-110 border border-[#D4AF37]"
-                            : "bg-gradient-to-r from-[#E65100] via-[#FF6F00] to-[#E65100] text-white hover:from-[#BF360C] hover:to-[#E65100] shadow-orange-900/20 active:scale-98"
+                            : "bg-gradient-to-r from-[#E65100] via-[#FF6F00] to-[#E65100] text-white hover:from-[#BF360C] hover:to-[#E65100] shadow-orange-900/15 active:scale-98"
                         }`}
                       >
-                        <Flame className="w-4 h-4 text-amber-200" />
-                        <span>
+                        <Flame className="w-3.5 h-3.5 text-amber-200 shrink-0" />
+                        <span className="whitespace-nowrap">
                           {isSelected
-                            ? "Fill Devotee Gotra Form (ऊपर फॉर्म भरें) ↑"
-                            : "Book Gotra Sankalp (संकल्प बुक करें) →"}
+                            ? "Fill Gotra Form Above ↑"
+                            : "Book Gotra Sankalp →"}
                         </span>
-                        <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   </div>
@@ -1616,8 +1686,8 @@ function PujaBookingContent() {
         </section>
 
         {/* 6. Frequently Asked Questions (Elder & Family Friendly) */}
-        <section className="mt-16 pt-12 border-t-2 border-amber-200 max-w-4xl mx-auto">
-          <div className="text-center space-y-2 mb-8">
+        <section className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t-2 border-amber-200 max-w-4xl mx-auto">
+          <div className="text-center space-y-2 mb-5 sm:mb-6">
             <span className="text-xs font-bold text-[#E65100] uppercase tracking-widest block">
               Clarifications for Devotees
             </span>
@@ -1663,7 +1733,7 @@ function PujaBookingContent() {
       {/* 6. Consecrated Sankalp Certificate Inline Preview & Direct Download (Zero-Modal Architecture) */}
       <AnimatePresence>
         {isCertificateModalOpen && (
-          <section id="sankalp-patra-preview" className="max-w-4xl mx-auto px-3 sm:px-6 mb-12 scroll-mt-24">
+          <section id="sankalp-patra-preview" className="max-w-4xl mx-auto px-3 sm:px-6 mb-6 sm:mb-8 scroll-mt-24">
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}

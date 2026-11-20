@@ -544,12 +544,12 @@ export default function DevoteeSupportPage() {
       {/* ================================================================== */}
       {/* 2. THREE DIRECT INSTANT CONTACT CHANNELS */}
       {/* ================================================================== */}
-      <section id="instant-channels" className="py-10 sm:py-16 -mt-6 sm:-mt-10 relative z-20">
+      <section id="instant-channels" className="py-6 sm:py-10 -mt-4 sm:-mt-6 relative z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
             
             {/* 1. WhatsApp Devotee Helpline */}
-            <div className="gold-bevel-card rounded-2xl sm:rounded-3xl p-6 sm:p-7 relative overflow-hidden flex flex-col justify-between group hover:border-[#25D366] transition-all">
+            <div className="gold-bevel-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 relative overflow-hidden flex flex-col justify-between group hover:border-[#25D366] transition-all">
               <div className="absolute top-0 right-0 w-28 h-28 bg-[#25D366]/10 rounded-bl-full pointer-events-none transition group-hover:scale-110" />
               
               <div className="space-y-4">
@@ -601,7 +601,7 @@ export default function DevoteeSupportPage() {
             </div>
 
             {/* 2. Toll-Free Sacred Helpline */}
-            <div className="gold-bevel-card rounded-2xl sm:rounded-3xl p-6 sm:p-7 relative overflow-hidden flex flex-col justify-between group hover:border-[#D4AF37] transition-all">
+            <div className="gold-bevel-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 relative overflow-hidden flex flex-col justify-between group hover:border-[#D4AF37] transition-all">
               <div className="absolute top-0 right-0 w-28 h-28 bg-[#D4AF37]/15 rounded-bl-full pointer-events-none transition group-hover:scale-110" />
 
               <div className="space-y-4">
@@ -655,7 +655,7 @@ export default function DevoteeSupportPage() {
             </div>
 
             {/* 3. Official Seva Patra (Email) */}
-            <div className="gold-bevel-card rounded-2xl sm:rounded-3xl p-6 sm:p-7 relative overflow-hidden flex flex-col justify-between group hover:border-[#7A1B1B] transition-all">
+            <div className="gold-bevel-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 relative overflow-hidden flex flex-col justify-between group hover:border-[#7A1B1B] transition-all">
               <div className="absolute top-0 right-0 w-28 h-28 bg-[#7A1B1B]/10 rounded-bl-full pointer-events-none transition group-hover:scale-110" />
 
               <div className="space-y-4">
@@ -734,7 +734,7 @@ export default function DevoteeSupportPage() {
       {/* ================================================================== */}
       {/* 3. SANCTUM TEMPLE SEVA OFFICES (PHYSICAL TRUST LOCATIONS) */}
       {/* ================================================================== */}
-      <section id="temple-offices" className="py-8 sm:py-14 bg-[#F7F1E5] border-y border-[#D4AF37]/40 relative">
+      <section id="temple-offices" className="py-6 sm:py-10 bg-[#F7F1E5] border-y border-[#D4AF37]/40 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
           
           {/* Section Header */}
@@ -941,7 +941,7 @@ export default function DevoteeSupportPage() {
       {/* ================================================================== */}
       {/* 4. INTERACTIVE CATEGORIZED DEVOTEE FAQ ACCORDION */}
       {/* ================================================================== */}
-      <section id="devotee-faq" className="py-8 sm:py-14 bg-gradient-to-b from-[#FFFDF9] via-[#FAF6EE] to-[#FFFDF9]">
+      <section id="devotee-faq" className="py-6 sm:py-10 bg-gradient-to-b from-[#FFFDF9] via-[#FAF6EE] to-[#FFFDF9]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           
           {/* Section Header */}
@@ -1104,8 +1104,8 @@ export default function DevoteeSupportPage() {
       {/* ================================================================== */}
       {/* 5. DEDICATED DEVOTEE CONTACT & INQUIRY FORM */}
       {/* ================================================================== */}
-      <section id="inquiry-form" className="py-8 sm:py-14 bg-[#FDFBF7] border-t border-[#D4AF37]/40 relative">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <section id="inquiry-form" className="py-6 sm:py-10 bg-[#FDFBF7] border-t border-[#D4AF37]/40 relative">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
           
           {/* Section Header */}
           <div className="text-center space-y-2">
@@ -1123,7 +1123,7 @@ export default function DevoteeSupportPage() {
           </div>
 
           {/* Form Container */}
-          <div className="gold-bevel-card rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+          <div className="gold-bevel-card rounded-3xl p-4 sm:p-8 shadow-2xl relative overflow-hidden">
             {/* Auspicious Watermark */}
             <div className="absolute right-0 bottom-0 opacity-5 pointer-events-none p-6">
               <OmIcon className="w-56 h-56 text-[#D4AF37]" />
@@ -1375,7 +1375,7 @@ export default function DevoteeSupportPage() {
       {/* ================================================================== */}
       {/* 6. SANCTITY ASSURANCE PILLARS & TRUST BADGES */}
       {/* ================================================================== */}
-      <section className="py-10 sm:py-14 bg-[#1F0707] text-amber-100 border-t-2 border-[#D4AF37]">
+      <section className="py-6 sm:py-10 bg-[#1F0707] text-amber-100 border-t-2 border-[#D4AF37]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
             

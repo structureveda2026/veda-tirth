@@ -51,11 +51,10 @@ export default function CartDrawer() {
   } = useCart();
 
   const [step, setStep] = useState<"thali" | "sankalp" | "payment" | "confirmed">("thali");
-  const [fullName, setFullName] = useState(sankalp.devoteeName || "Ramesh Sharma");
+  const [fullName, setFullName] = useState(sankalp.devoteeName || "");
   const [gotra, setGotra] = useState(sankalp.gotra || "Kashyap");
-  const [phone, setPhone] = useState("9876543210");
-  const [address, setAddress] = useState("Flat 402, Shanti Kunj Apartments, MG Road");
-  const [city, setCity] = useState(pincodeCity || "Varanasi");
+  const [phone, setPhone] = useState("");
+  const [address, setAddress] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<"upi" | "card" | "cod">("upi");
   const [isProcessing, setIsProcessing] = useState(false);
   const [confirmedOrderId, setConfirmedOrderId] = useState<string | null>(null);
@@ -105,7 +104,7 @@ export default function CartDrawer() {
           gotra,
         },
         address,
-        city,
+        city: pincodeCity || "",
         pincode,
         statusStep: 1, // Order placed & sanctum blessing scheduled
       };
@@ -412,6 +411,9 @@ export default function CartDrawer() {
                       <input
                         type="tel"
                         required
+                        inputMode="numeric"
+                        pattern="[0-9]{10}"
+                        maxLength={10}
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="10-digit mobile number"
@@ -492,6 +494,7 @@ export default function CartDrawer() {
                   <div className="space-y-2">
                     <button
                       type="button"
+                      aria-pressed={paymentMethod === "upi"}
                       onClick={() => setPaymentMethod("upi")}
                       className={`w-full p-3 rounded-xl border text-xs font-bold flex items-center justify-between transition cursor-pointer ${
                         paymentMethod === "upi"
@@ -513,6 +516,7 @@ export default function CartDrawer() {
 
                     <button
                       type="button"
+                      aria-pressed={paymentMethod === "card"}
                       onClick={() => setPaymentMethod("card")}
                       className={`w-full p-3 rounded-xl border text-xs font-bold flex items-center justify-between transition cursor-pointer ${
                         paymentMethod === "card"
@@ -531,6 +535,7 @@ export default function CartDrawer() {
 
                     <button
                       type="button"
+                      aria-pressed={paymentMethod === "cod"}
                       onClick={() => setPaymentMethod("cod")}
                       className={`w-full p-3 rounded-xl border text-xs font-bold flex items-center justify-between transition cursor-pointer ${
                         paymentMethod === "cod"

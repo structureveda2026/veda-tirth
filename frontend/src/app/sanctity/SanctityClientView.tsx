@@ -151,7 +151,7 @@ export default function SanctityClientView() {
         {/* ==================================================================
             1. ROYAL HERO BANNER & DEVANAGARI INVOCATION
             ================================================================== */}
-        <section className="relative overflow-hidden bg-black text-white pt-6 sm:pt-10 pb-12 sm:pb-16 border-b-2 border-[#D4AF37] shadow-2xl">
+        <section className="relative overflow-hidden bg-black text-white pt-5 sm:pt-8 pb-8 sm:pb-10 border-b-2 border-[#D4AF37] shadow-2xl">
           {/* Authentic Sanctity Temple & Prasad Background Banner - Vivid & Clear */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden">
             <div 
@@ -271,7 +271,7 @@ export default function SanctityClientView() {
         {/* ==================================================================
             2. THE 4 SACRED PILLARS OF PURITY (DETAILED BREAKDOWN)
             ================================================================== */}
-        <section id="sacred-pillars" className="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <section id="sacred-pillars" className="py-8 sm:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           
           <div className="text-center space-y-3 max-w-3xl mx-auto">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100/80 border border-[#D4AF37]/40 text-[#7A1B1B] text-xs font-bold">
@@ -523,7 +523,7 @@ export default function SanctityClientView() {
         {/* ==================================================================
             3. LAB REPORTS & FSSAI CERTIFICATION SHOWCASE
             ================================================================== */}
-        <section id="lab-reports" className="py-14 sm:py-20 bg-gradient-to-b from-[#FFFDF9] via-[#FAF5EA] to-[#FFFDF9] border-y border-[#D4AF37]/30">
+        <section id="lab-reports" className="py-8 sm:py-12 bg-gradient-to-b from-[#FFFDF9] via-[#FAF5EA] to-[#FFFDF9] border-y border-[#D4AF37]/30">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             
             {/* Header */}
@@ -653,7 +653,7 @@ export default function SanctityClientView() {
         {/* ==================================================================
             4. SACRED INCLUSIONS IN EVERY OFFERING
             ================================================================== */}
-        <section className="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <section className="py-8 sm:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           
           <div className="text-center space-y-3 max-w-3xl mx-auto">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-[#7A1B1B] text-xs font-bold border border-amber-300">
@@ -769,7 +769,7 @@ export default function SanctityClientView() {
         {/* ==================================================================
             5. VIDEO PROOF PROTOCOL & INTERACTIVE WHATSAPP SIMULATOR
             ================================================================== */}
-        <section className="py-14 sm:py-20 bg-radial-[at_50%_0%] from-[#4A0E0E] via-[#350A0A] to-[#1F0505] text-white border-y-2 border-[#D4AF37]">
+        <section className="py-8 sm:py-12 bg-radial-[at_50%_0%] from-[#4A0E0E] via-[#350A0A] to-[#1F0505] text-white border-y-2 border-[#D4AF37]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             
             <div className="text-center space-y-3 max-w-3xl mx-auto">
@@ -964,8 +964,8 @@ export default function SanctityClientView() {
         {/* ==================================================================
             6. DEVOTEE SANCTITY PLEDGE (ROYAL VEDIC MAHA SANKALP)
             ================================================================== */}
-        <section className="py-14 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-br from-[#FFFDF9] via-[#FAF3E0] to-[#FFFDF9] rounded-3xl border-2 border-[#D4AF37] p-8 sm:p-12 shadow-2xl relative overflow-hidden text-center space-y-6">
+        <section className="py-8 sm:py-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-gradient-to-br from-[#FFFDF9] via-[#FAF3E0] to-[#FFFDF9] rounded-3xl border-2 border-[#D4AF37] p-5 sm:p-8 shadow-2xl relative overflow-hidden text-center space-y-5">
             
             {/* Corner Ornaments */}
             <div className="absolute top-4 left-4 w-12 h-12 border-t-2 border-l-2 border-[#D4AF37] pointer-events-none" />
@@ -1015,7 +1015,7 @@ export default function SanctityClientView() {
         {/* ==================================================================
             7. DEVOTEE FAQ ACCORDION (ANSWERING ELDERLY PARENTS' DOUBTS)
             ================================================================== */}
-        <section className="py-14 sm:py-20 bg-amber-50/50 border-t border-[#D4AF37]/30">
+        <section className="py-8 sm:py-12 bg-amber-50/50 border-t border-[#D4AF37]/30">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             
             <div className="text-center space-y-2">
@@ -1105,7 +1105,7 @@ export default function SanctityClientView() {
         {/* ==================================================================
             8. DIRECT CALL-TO-ACTIONS (EXPLORE PRASAD & BOOK PUJA)
             ================================================================== */}
-        <section className="py-14 sm:py-20 bg-gradient-to-r from-[#7A1B1B] via-[#480D0D] to-[#260707] text-white relative overflow-hidden border-t-2 border-[#D4AF37]">
+        <section className="py-8 sm:py-12 bg-gradient-to-r from-[#7A1B1B] via-[#480D0D] to-[#260707] text-white relative overflow-hidden border-t-2 border-[#D4AF37]">
           {/* Background Aura */}
           <div className="absolute inset-0 opacity-[0.035] pointer-events-none bg-[radial-gradient(#D4AF37_1.5px,transparent_1.5px)] [background-size:24px_24px]" />
 

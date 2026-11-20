@@ -12,9 +12,9 @@ export default function RefundPolicyPage() {
     <div className="min-h-screen bg-[#FDFBF7] text-[#261612] flex flex-col font-sans">
       <Navbar />
 
-      <main className="flex-1 pb-16">
+      <main className="flex-1 pb-10 sm:pb-14">
         {/* Header Hero Banner */}
-        <section className="bg-gradient-to-b from-[#2D0F09] via-[#3C140D] to-[#250906] text-white py-10 sm:py-14 px-4 sm:px-6 relative border-b-2 border-[#D4AF37]/50 shadow-md overflow-hidden">
+        <section className="bg-gradient-to-b from-[#2D0F09] via-[#3C140D] to-[#250906] text-white py-6 sm:py-9 px-4 sm:px-6 relative border-b-2 border-[#D4AF37]/50 shadow-md overflow-hidden">
           <div className="absolute inset-0 opacity-[0.035] pointer-events-none bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:24px_24px]" />
           <div className="max-w-4xl mx-auto relative z-10 text-center space-y-3.5">
             <Link
@@ -59,8 +59,8 @@ export default function RefundPolicyPage() {
         </section>
 
         {/* Content Container */}
-        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
-          <div className="bg-white rounded-3xl p-6 sm:p-10 border border-[#D4AF37]/40 shadow-xl space-y-8">
+        <section className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+          <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-[#D4AF37]/40 shadow-xl space-y-6">
             {/* Guarantee Highlight Banner */}
             <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 border border-emerald-300 flex items-start gap-3">
               <ShieldCheck className="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" />

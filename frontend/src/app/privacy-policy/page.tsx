@@ -12,9 +12,9 @@ export default function PrivacyPolicyPage() {
     <div className="min-h-screen bg-[#FDFBF7] text-[#261612] flex flex-col font-sans">
       <Navbar />
 
-      <main className="flex-1 pb-16">
+      <main className="flex-1 pb-10 sm:pb-14">
         {/* Header Hero Banner */}
-        <section className="bg-gradient-to-b from-[#2D0F09] via-[#3C140D] to-[#250906] text-white py-10 sm:py-14 px-4 sm:px-6 relative border-b-2 border-[#D4AF37]/50 shadow-md overflow-hidden">
+        <section className="bg-gradient-to-b from-[#2D0F09] via-[#3C140D] to-[#250906] text-white py-6 sm:py-9 px-4 sm:px-6 relative border-b-2 border-[#D4AF37]/50 shadow-md overflow-hidden">
           <div className="absolute inset-0 opacity-[0.035] pointer-events-none bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:24px_24px]" />
           <div className="max-w-4xl mx-auto relative z-10 text-center space-y-3.5">
             <Link
@@ -59,8 +59,8 @@ export default function PrivacyPolicyPage() {
         </section>
 
         {/* Content Container */}
-        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
-          <div className="bg-white rounded-3xl p-6 sm:p-10 border border-[#D4AF37]/40 shadow-xl space-y-8">
+        <section className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+          <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-[#D4AF37]/40 shadow-xl space-y-6">
             {/* Introduction */}
             <div className="space-y-3 border-b border-amber-100 pb-6">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#7A1B1B] flex items-center gap-2">

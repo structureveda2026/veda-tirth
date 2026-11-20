@@ -2,18 +2,17 @@
 
 import React from "react";
 import Link from "next/link";
-import { ACTIVE_PUJAS, UPCOMING_PUJAS } from "@/data/tirthData";
-import { useCart } from "@/context/CartContext";
+import { ACTIVE_PUJAS } from "@/data/tirthData";
 import {
-  Sparkles,
+  Flame,
   Clock,
   Video,
-  CheckCircle2,
-  Flame,
-  ArrowRight,
   ShieldCheck,
+  CheckCircle2,
+  ArrowRight,
   Package,
-  Award,
+  Calendar,
+  Sparkles,
 } from "lucide-react";
 import {
   TrishulIcon,
@@ -23,137 +22,120 @@ import {
 } from "@/components/icons/VedicIcons";
 
 export default function PujaPreviewSection() {
-  const { openPujaBooking } = useCart();
-  const pujas = ACTIVE_PUJAS || UPCOMING_PUJAS;
-
-  const getDhamIcon = (dest: string) => {
-    if (dest === "kashi") return <TrishulIcon className="w-4 h-4 text-amber-300" />;
-    if (dest === "ayodhya") return <BowArrowIcon className="w-4 h-4 text-amber-300" />;
-    return <PeacockFeatherIcon className="w-4 h-4 text-amber-300" />;
-  };
-
   return (
-    <section id="puja-services" className="py-8 sm:py-10 bg-gradient-to-b from-[#FFFDF9] via-[#FAF5EB] to-[#FFFDF9] border-t border-[#D4AF37]/40 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-7 sm:py-8 bg-gradient-to-b from-[#FDFBF7] via-[#FAF6EE] to-[#F5ECE0] relative border-t-2 border-[#D4AF37]/50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 space-y-2.5">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-emerald-100 to-amber-100 text-emerald-950 text-xs font-bold uppercase tracking-wider border border-emerald-400/60 shadow-xs">
-            <span className="w-2 h-2 rounded-full bg-emerald-600 animate-ping" />
+        {/* Section Header - Compact Spacing */}
+        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-7 space-y-1.5">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-100 to-orange-100 text-[#7A1B1B] text-[11px] font-bold uppercase tracking-wider border border-[#D4AF37]">
             <Flame className="w-3.5 h-3.5 text-[#E65100]" />
-            लाइव ऑनलाइन पूजा एवं व्यक्तिगत संकल्प सेवा
+            Live Vedic Puja & Sankalp • नित्य वैदिक पूजा सेवा
           </div>
-          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#261612] tracking-tight">
-            Online Vedic Puja & <span className="text-[#8B1D1D] font-black underline decoration-[#D4AF37] decoration-2 underline-offset-6">Gotra Sankalp</span> Booking
+          <h2 className="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-[#261612]">
+            Book <span className="gold-foil-text font-black">Sacred Vedic Puja</span> with Gotra Sankalp
           </h2>
-          <p className="text-stone-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-            Participate remotely in authentic Vedic rituals conducted by registered temple Pandits.
-            Chanted personally with your family <strong>Name & Gotra</strong>. Receive <strong>WhatsApp video darshan</strong> and consecrated prasad box delivered to your home.
+          <p className="text-stone-600 text-xs sm:text-sm max-w-lg mx-auto leading-relaxed">
+            Personalized ritual performed in your family Gotra with 1080p WhatsApp video proof and consecrated prasad delivered to your home.
           </p>
         </div>
 
-        {/* 3 Featured Active Live Pujas */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          {pujas.map((puja) => (
+        {/* 3 Main Highlighted Pujas - Compact Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          {ACTIVE_PUJAS.map((puja) => (
             <div
               key={puja.id}
-              className="group relative bg-white rounded-3xl overflow-hidden border-2 border-[#D4AF37]/50 hover:border-[#D4AF37] shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col justify-between"
+              className="group relative bg-white rounded-2xl overflow-hidden border border-amber-200/90 hover:border-[#D4AF37] transition-all duration-200 shadow-xs hover:shadow-md flex flex-col justify-between"
             >
-              {/* Puja Image */}
-              <div className="relative h-60 sm:h-64 overflow-hidden">
+              {/* Puja Image - Compact Height */}
+              <div className="relative h-40 sm:h-44 overflow-hidden bg-stone-900">
                 <img
                   src={puja.image}
                   alt={puja.title}
-                  className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
 
-                {/* Tag on image */}
-                <div className="absolute top-3.5 left-3.5 z-10">
-                  <span className="text-[11px] font-bold bg-[#7A1B1B] text-amber-100 px-3 py-1 rounded-full shadow-md flex items-center gap-1.5 border border-[#D4AF37]/60">
-                    {getDhamIcon(puja.destination)}
-                    <span>{puja.tag}</span>
+                <div className="absolute top-2.5 left-2.5">
+                  <span className="text-[10px] font-bold bg-[#E65100] text-white px-2.5 py-0.5 rounded-full shadow-xs">
+                    {puja.tag}
                   </span>
                 </div>
 
-                <div className="absolute top-3.5 right-3.5 bg-black/60 backdrop-blur-md text-white text-[11px] font-semibold px-2.5 py-1 rounded-full flex items-center gap-1 border border-white/20 z-10">
+                <div className="absolute top-2.5 right-2.5 bg-black/60 backdrop-blur-xs text-amber-200 text-[11px] font-medium px-2 py-0.5 rounded-full border border-amber-300/30 flex items-center gap-1">
                   <Clock className="w-3 h-3 text-amber-300" /> {puja.duration}
                 </div>
 
-                <div className="absolute bottom-3.5 left-4 right-4 text-white z-10">
-                  <p className="font-serif text-lg sm:text-xl font-bold leading-snug drop-shadow-md">
+                <div className="absolute bottom-2.5 left-3 right-3 text-white z-10">
+                  <p className="font-serif text-base sm:text-lg font-bold leading-snug drop-shadow-xs">
                     {puja.title}
                   </p>
-                  <p className="font-devanagari text-xs text-amber-300 font-bold drop-shadow-sm mt-0.5">
+                  <p className="font-devanagari text-[11px] text-amber-300 font-semibold drop-shadow-xs mt-0.5">
                     {puja.hindiTitle}
                   </p>
                 </div>
               </div>
 
-              {/* Puja Body */}
-              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
-                <div className="space-y-3">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#7A1B1B] bg-amber-50/80 px-2.5 py-1 rounded-lg border border-amber-200/60">
+              {/* Puja Body - Compact Spacing */}
+              <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between space-y-3">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#7A1B1B] bg-amber-50/80 px-2 py-0.5 rounded border border-amber-200/60">
                     <span>Sanctum:</span>
                     <strong className="text-stone-900 truncate">{puja.temple}</strong>
                   </div>
 
-                  <p className="text-xs text-stone-600 leading-relaxed line-clamp-3">
+                  <p className="text-xs text-stone-600 leading-relaxed line-clamp-2">
                     {puja.description}
                   </p>
 
-                  {/* Puja Inclusions List */}
-                  <div className="space-y-2 pt-2 border-t border-amber-100">
-                    <div className="flex items-center gap-2 text-xs text-stone-800 font-medium">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 flex-shrink-0" />
-                      <span>Gotra & Family Sankalp with 11 Vedic Brahmins</span>
+                  {/* Puja Inclusions List - Compact 2 Items */}
+                  <div className="space-y-1 pt-1.5 border-t border-amber-100">
+                    <div className="flex items-center gap-1.5 text-[11px] text-stone-800 font-medium">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                      <span className="truncate">Gotra & Family Sankalp by Vedic Brahmins</span>
                     </div>
-                    <div className="flex items-center gap-2 text-xs text-stone-800 font-medium">
-                      <Video className="w-3.5 h-3.5 text-[#E65100] flex-shrink-0" />
-                      <span>100% WhatsApp Video Call Proof & HD Video</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-xs text-stone-800 font-medium">
-                      <Package className="w-3.5 h-3.5 text-[#D4AF37] flex-shrink-0" />
-                      <span>Consecrated Temple Prasad Box Shipped Home</span>
+                    <div className="flex items-center gap-1.5 text-[11px] text-stone-800 font-medium">
+                      <Video className="w-3.5 h-3.5 text-[#E65100] shrink-0" />
+                      <span className="truncate">1080p WhatsApp Video Proof & Prasad Kit</span>
                     </div>
                   </div>
                 </div>
 
-                {/* Pricing & Active Booking Buttons */}
-                <div className="pt-4 border-t border-amber-100 flex flex-col gap-3">
-                  <div className="flex items-center justify-between text-xs bg-amber-50/50 p-2 rounded-xl border border-amber-100">
+                {/* Pricing & Single-Row Active Booking Buttons */}
+                <div className="pt-2.5 border-t border-amber-100 flex flex-col gap-2">
+                  <div className="flex items-center justify-between text-xs bg-amber-50/60 px-2.5 py-1 rounded-lg border border-amber-100">
                     <div>
                       <span className="text-[10px] text-stone-500 uppercase tracking-wider block font-semibold">
                         Online Seva
                       </span>
-                      <span className="text-xl font-black text-[#E65100]">
+                      <span className="text-base sm:text-lg font-black text-[#E65100]">
                         ₹{puja.onlinePrice || puja.startingPrice}
                       </span>
                     </div>
                     <div className="text-right">
                       <span className="text-[10px] text-stone-500 uppercase tracking-wider block font-semibold">
-                        In-Person Dham Visit
+                        In-Person Visit
                       </span>
-                      <span className="text-xl font-black text-[#7A1B1B]">
+                      <span className="text-base sm:text-lg font-black text-[#7A1B1B]">
                         ₹{puja.inPersonPrice || Math.round(puja.startingPrice * 1.6)}
                       </span>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-2 gap-1.5">
                     <Link
                       href={`/puja-booking?puja=${puja.id}&mode=online`}
-                      className="inline-flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 px-3 rounded-xl bg-orange-50 hover:bg-orange-100 text-[#E65100] border-2 border-[#E65100]/40 transition active:scale-95 cursor-pointer shadow-xs text-center"
+                      className="inline-flex items-center justify-center gap-1 text-xs font-bold min-h-[36px] h-9 px-2 rounded-lg bg-orange-50 hover:bg-orange-100 text-[#E65100] border border-[#E65100]/40 transition active:scale-95 cursor-pointer shadow-2xs text-center whitespace-nowrap"
                     >
-                      <Video className="w-3.5 h-3.5" />
-                      <span>Book Online</span>
+                      <Video className="w-3.5 h-3.5 shrink-0" />
+                      <span className="whitespace-nowrap">Book Online</span>
                     </Link>
                     <Link
                       href={`/puja-booking?puja=${puja.id}&mode=in-person`}
-                      className="inline-flex items-center justify-center gap-1.5 text-xs font-bold py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#7A1B1B] via-[#8B0000] to-[#581010] hover:from-[#581010] hover:to-[#7A1B1B] text-amber-100 shadow-md transition active:scale-95 cursor-pointer text-center ring-1 ring-[#D4AF37]/50"
+                      className="inline-flex items-center justify-center gap-1 text-xs font-bold min-h-[36px] h-9 px-2 rounded-lg bg-gradient-to-r from-[#7A1B1B] via-[#8B0000] to-[#581010] hover:from-[#581010] hover:to-[#7A1B1B] text-amber-100 shadow-xs transition active:scale-95 cursor-pointer text-center ring-1 ring-[#D4AF37]/50 whitespace-nowrap"
                     >
-                      <ShieldCheck className="w-3.5 h-3.5 text-amber-300" />
-                      <span>Book In-Person</span>
+                      <ShieldCheck className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                      <span className="whitespace-nowrap">In-Person</span>
                     </Link>
                   </div>
                 </div>
@@ -162,35 +144,35 @@ export default function PujaPreviewSection() {
           ))}
         </div>
 
-        {/* Reassurance Banner with Royal Velvet Gold Trim */}
-        <div className="mt-10 bg-gradient-to-r from-[#FAF6EE] via-white to-[#FAF6EE] rounded-3xl p-5 sm:p-6 border-2 border-[#D4AF37]/60 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-5">
-          <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-amber-100 to-orange-100 border border-[#D4AF37] text-[#7A1B1B] flex items-center justify-center flex-shrink-0 shadow-sm">
-              <ShieldCheck className="w-6 h-6 text-[#7A1B1B]" />
+        {/* Reassurance Banner - Compact Spacing */}
+        <div className="mt-7 bg-gradient-to-r from-[#FAF6EE] via-white to-[#FAF6EE] rounded-2xl p-4 sm:p-5 border border-[#D4AF37]/50 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-amber-100 to-orange-100 border border-[#D4AF37] text-[#7A1B1B] flex items-center justify-center shrink-0 shadow-2xs">
+              <ShieldCheck className="w-5 h-5 text-[#7A1B1B]" />
             </div>
             <div>
-              <p className="text-sm sm:text-base font-bold text-stone-900">
-                100% Vedic Pandit Authentication & Shastra Sanctity Guarantee
+              <p className="text-xs sm:text-sm font-bold text-stone-900">
+                100% Vedic Pandit Authentication & Sanctity Guarantee
               </p>
-              <p className="text-xs text-stone-600 mt-0.5">
-                Every ritual strictly performed by certified traditional acharyas adhering to Vedic Agamas with personalized Gotra dedication.
+              <p className="text-[11px] text-stone-600 mt-0.5">
+                Every ritual strictly performed by certified traditional acharyas with personalized Gotra dedication.
               </p>
             </div>
           </div>
-          <div className="flex flex-col xs:flex-row items-stretch xs:items-center gap-2.5 w-full sm:w-auto">
+          <div className="flex items-center gap-2 w-full sm:w-auto">
             <Link
               href="/puja-booking#all-pujas"
-              className="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-[#7A1B1B] hover:bg-[#581010] text-amber-100 text-xs font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer shadow-md text-center border border-[#D4AF37]"
+              className="flex-1 sm:flex-initial px-3.5 py-2 rounded-lg bg-[#7A1B1B] hover:bg-[#581010] text-amber-100 text-xs font-bold transition flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer shadow-xs text-center border border-[#D4AF37]"
             >
-              <DiyaIcon className="w-3.5 h-3.5 text-amber-200" />
-              <span>Explore All Pujas</span>
+              <DiyaIcon className="w-3 h-3 text-amber-200" />
+              <span>All Pujas</span>
             </Link>
             <Link
               href="/puja-booking"
-              className="btn-gold-luxury flex-1 sm:flex-initial px-5 py-3 rounded-xl text-white text-xs font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer text-center shadow-md"
+              className="btn-gold-luxury flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-white text-xs font-bold transition flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer text-center shadow-xs"
             >
-              <span>Full Booking Portal</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <span>Booking Portal</span>
+              <ArrowRight className="w-3 h-3" />
             </Link>
           </div>
         </div>

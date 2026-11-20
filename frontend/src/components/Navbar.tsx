@@ -173,7 +173,7 @@ export default function Navbar() {
                     </div>
 
                     <a
-                      href="/#tirth-kashi"
+                      href="/tirthas/kashi"
                       onClick={() => setDesktopDropdown(null)}
                       className="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-amber-50/80 transition border border-transparent hover:border-amber-200"
                     >
@@ -196,7 +196,7 @@ export default function Navbar() {
                     </a>
 
                     <a
-                      href="/#tirth-ayodhya"
+                      href="/tirthas/ayodhya"
                       onClick={() => setDesktopDropdown(null)}
                       className="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-amber-50/80 transition border border-transparent hover:border-amber-200"
                     >
@@ -219,7 +219,7 @@ export default function Navbar() {
                     </a>
 
                     <a
-                      href="/#tirth-vrindavan"
+                      href="/tirthas/vrindavan"
                       onClick={() => setDesktopDropdown(null)}
                       className="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-amber-50/80 transition border border-transparent hover:border-amber-200"
                     >
@@ -242,7 +242,7 @@ export default function Navbar() {
                     </a>
 
                     <a
-                      href="/#tirth-haridwar"
+                      href="/tirthas/haridwar"
                       onClick={() => setDesktopDropdown(null)}
                       className="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-amber-50/80 transition border border-transparent hover:border-amber-200"
                     >
@@ -311,7 +311,7 @@ export default function Navbar() {
                     </div>
 
                     <Link
-                      href="/puja-booking?puja=rudrabhishek-kashi"
+                      href="/pujas/rudrabhishek-kashi"
                       onClick={() => setDesktopDropdown(null)}
                       className="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-amber-50/80 cursor-pointer transition border border-transparent hover:border-amber-200"
                     >
@@ -329,7 +329,7 @@ export default function Navbar() {
                     </Link>
 
                     <Link
-                      href="/puja-booking?puja=ram-lalla-archana"
+                      href="/pujas/ram-lalla-archana"
                       onClick={() => setDesktopDropdown(null)}
                       className="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-amber-50/80 cursor-pointer transition border border-transparent hover:border-amber-200"
                     >
@@ -347,7 +347,7 @@ export default function Navbar() {
                     </Link>
 
                     <Link
-                      href="/puja-booking?puja=banke-bihari-chhappan-bhog-seva"
+                      href="/pujas/banke-bihari-chhappan-bhog-seva"
                       onClick={() => setDesktopDropdown(null)}
                       className="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-amber-50/80 cursor-pointer transition border border-transparent hover:border-amber-200"
                     >
@@ -519,7 +519,7 @@ export default function Navbar() {
                   {mobilePrasadOpen && (
                     <div className="mt-1.5 pl-3 space-y-1.5 border-l-2 border-amber-200">
                       <Link
-                        href="/#tirth-kashi"
+                        href="/tirthas/kashi"
                         onClick={closeMobileMenu}
                         className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-lg text-xs font-semibold text-stone-700 hover:bg-amber-100/60"
                       >
@@ -531,7 +531,7 @@ export default function Navbar() {
                       </Link>
 
                       <Link
-                        href="/#tirth-ayodhya"
+                        href="/tirthas/ayodhya"
                         onClick={closeMobileMenu}
                         className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-lg text-xs font-semibold text-stone-700 hover:bg-amber-100/60"
                       >
@@ -543,7 +543,7 @@ export default function Navbar() {
                       </Link>
 
                       <Link
-                        href="/#tirth-vrindavan"
+                        href="/tirthas/vrindavan"
                         onClick={closeMobileMenu}
                         className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-lg text-xs font-semibold text-stone-700 hover:bg-amber-100/60"
                       >
@@ -551,6 +551,18 @@ export default function Navbar() {
                         <div>
                           <p className="font-serif">Shri Vrindavan Dham (Banke Bihari)</p>
                           <p className="text-[10px] text-stone-500 font-normal">Mathura Peda & Brajraj Chandan</p>
+                        </div>
+                      </Link>
+
+                      <Link
+                        href="/tirthas/haridwar"
+                        onClick={closeMobileMenu}
+                        className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-lg text-xs font-semibold text-stone-700 hover:bg-amber-100/60"
+                      >
+                        <KalashIcon className="w-4 h-4 text-teal-700" />
+                        <div>
+                          <p className="font-serif">Shri Haridwar & Rishikesh Dham</p>
+                          <p className="text-[10px] text-stone-500 font-normal">Brahma Kund Gangajal & Chandi Devi Prasad</p>
                         </div>
                       </Link>
 
@@ -586,7 +598,7 @@ export default function Navbar() {
                   {mobilePujaOpen && (
                     <div className="mt-1.5 pl-3 space-y-1.5 border-l-2 border-amber-200">
                       <Link
-                        href="/puja-booking?puja=rudrabhishek-kashi"
+                        href="/pujas/rudrabhishek-kashi"
                         onClick={closeMobileMenu}
                         className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-lg text-xs font-semibold text-stone-700 hover:bg-amber-100/60 cursor-pointer"
                       >
@@ -598,7 +610,7 @@ export default function Navbar() {
                       </Link>
 
                       <Link
-                        href="/puja-booking?puja=ram-lalla-archana"
+                        href="/pujas/ram-lalla-archana"
                         onClick={closeMobileMenu}
                         className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-lg text-xs font-semibold text-stone-700 hover:bg-amber-100/60 cursor-pointer"
                       >
@@ -610,7 +622,7 @@ export default function Navbar() {
                       </Link>
 
                       <Link
-                        href="/puja-booking?puja=banke-bihari-chhappan-bhog-seva"
+                        href="/pujas/banke-bihari-chhappan-bhog-seva"
                         onClick={closeMobileMenu}
                         className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-lg text-xs font-semibold text-stone-700 hover:bg-amber-100/60 cursor-pointer"
                       >
@@ -672,7 +684,7 @@ export default function Navbar() {
                 {/* Direct Link: Devotee Reviews */}
                 <div className="pt-3">
                   <Link
-                    href="/#reviews"
+                    href="/reviews"
                     onClick={closeMobileMenu}
                     className="flex items-center gap-2 py-3 min-h-[44px] text-sm font-bold text-stone-800 hover:text-[#E65100] cursor-pointer"
                   >
@@ -694,7 +706,7 @@ export default function Navbar() {
                 </Link>
 
                 <Link
-                  href="/puja-booking#all-pujas"
+                  href="/puja-booking"
                   onClick={closeMobileMenu}
                   className="w-full py-3 px-4 min-h-[46px] rounded-xl bg-gradient-to-r from-[#E65100] to-[#FF6F00] text-white text-xs font-bold shadow-md hover:brightness-105 transition flex items-center justify-center gap-2 cursor-pointer"
                 >

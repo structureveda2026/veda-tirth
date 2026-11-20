@@ -47,7 +47,7 @@ export default function PavitraProcessTimeline() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 space-y-2.5">
+        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8 space-y-2.5">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-100 to-orange-100 text-[#7A1B1B] text-xs font-bold uppercase tracking-wider border border-[#D4AF37]">
             <Sparkles className="w-3.5 h-3.5 text-[#E65100]" />
             Sanctity & Trust Protocol • पवित्रता एवं शुद्धता प्रमाण
@@ -60,42 +60,42 @@ export default function PavitraProcessTimeline() {
           </p>
         </div>
 
-        {/* 4 Step Timeline Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 relative">
+        {/* 4 Step Timeline Grid - Compact Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 relative">
           {steps.map((item, idx) => {
             const Icon = item.icon;
             return (
               <div
                 key={idx}
-                className="relative bg-white rounded-3xl p-5 sm:p-6 border-2 border-[#D4AF37]/40 hover:border-[#D4AF37] shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col justify-between group"
+                className="relative bg-white rounded-xl p-3.5 sm:p-4 border border-[#D4AF37]/40 hover:border-[#D4AF37] shadow-2xs hover:shadow-sm transition-all duration-200 flex flex-col justify-between group"
               >
                 {/* Step Number Gold Watermark */}
-                <span className="absolute top-4 right-5 text-4xl sm:text-5xl font-black text-amber-200/50 font-serif group-hover:text-amber-300/80 transition-colors">
+                <span className="absolute top-2.5 right-3.5 text-3xl sm:text-4xl font-black text-amber-200/40 font-serif group-hover:text-amber-300/60 transition-colors">
                   {item.step}
                 </span>
 
-                <div className="space-y-4 relative z-10">
+                <div className="space-y-2.5 relative z-10">
                   <div
-                    className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${item.color} text-white flex items-center justify-center shadow-lg shadow-orange-950/20 group-hover:scale-110 transition-transform`}
+                    className={`w-10 h-10 rounded-xl bg-gradient-to-br ${item.color} text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform`}
                   >
-                    <Icon className="w-6 h-6 text-amber-100" />
+                    <Icon className="w-5 h-5 text-amber-100" />
                   </div>
 
-                  <div className="space-y-1">
-                    <p className="font-devanagari text-xs font-bold text-[#8B0000]">
+                  <div className="space-y-0.5">
+                    <p className="font-devanagari text-[11px] font-bold text-[#8B0000]">
                       {item.hindiTitle}
                     </p>
-                    <h3 className="font-serif text-lg font-bold text-stone-900 leading-snug">
+                    <h3 className="font-serif text-base font-bold text-stone-900 leading-snug">
                       {item.title}
                     </h3>
-                    <p className="text-xs text-stone-600 leading-relaxed pt-1">
+                    <p className="text-xs text-stone-600 leading-relaxed pt-0.5 line-clamp-3">
                       {item.desc}
                     </p>
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-amber-100 mt-4 flex items-center gap-1.5 text-[11px] font-bold text-emerald-800">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
+                <div className="pt-2.5 border-t border-amber-100 mt-2.5 flex items-center gap-1.5 text-[10px] font-bold text-emerald-800">
+                  <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
                   <span>100% Strict Protocol</span>
                 </div>
               </div>

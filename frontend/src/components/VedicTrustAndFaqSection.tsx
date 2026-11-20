@@ -57,7 +57,7 @@ export default function VedicTrustAndFaqSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 space-y-2">
+        <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-6 space-y-2">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-100 to-orange-100 text-[#7A1B1B] text-xs font-bold uppercase tracking-wider border border-[#D4AF37] shadow-xs">
             <HelpCircle className="w-3.5 h-3.5 text-[#E65100]" />
             Sanctity Assurance & Devotee FAQ • पवित्रता एवं समाधान
@@ -70,39 +70,39 @@ export default function VedicTrustAndFaqSection() {
           </p>
         </div>
 
-        {/* Accordion List */}
-        <div className="max-w-4xl mx-auto space-y-3.5">
+        {/* Accordion List - Compact Cards */}
+        <div className="max-w-4xl mx-auto space-y-2">
           {FAQS.map((faq, idx) => {
             const isOpen = openIdx === idx;
             return (
               <div
                 key={idx}
-                className="bg-white rounded-2xl border-2 border-amber-200/70 hover:border-[#D4AF37] shadow-sm transition-all overflow-hidden"
+                className="bg-white rounded-xl border border-amber-200/80 hover:border-[#D4AF37] shadow-2xs transition-all overflow-hidden"
               >
                 <button
                   type="button"
                   onClick={() => toggleFAQ(idx)}
-                  className="w-full p-4 sm:p-5 text-left flex items-start justify-between gap-4 cursor-pointer"
+                  className="w-full p-3 sm:p-3.5 text-left flex items-start justify-between gap-3 cursor-pointer hover:bg-amber-50/40"
                 >
-                  <div className="space-y-1 pr-2">
-                    <p className="font-devanagari text-xs font-bold text-[#8B0000]">
+                  <div className="space-y-0.5 pr-2">
+                    <p className="font-devanagari text-[11px] font-bold text-[#8B0000]">
                       {faq.hindiQ}
                     </p>
-                    <h3 className="font-serif text-sm sm:text-base font-bold text-stone-900 leading-snug">
+                    <h3 className="font-serif text-xs sm:text-sm font-bold text-stone-900 leading-snug">
                       {faq.q}
                     </h3>
                   </div>
                   <div
-                    className={`w-7 h-7 rounded-full bg-amber-50 text-[#7A1B1B] flex items-center justify-center flex-shrink-0 transition-transform duration-200 border border-[#D4AF37]/40 mt-1 ${
+                    className={`w-6 h-6 rounded-full bg-amber-50 text-[#7A1B1B] flex items-center justify-center shrink-0 transition-transform duration-200 border border-[#D4AF37]/40 mt-0.5 ${
                       isOpen ? "rotate-180 bg-amber-100" : ""
                     }`}
                   >
-                    <ChevronDown className="w-4 h-4 text-[#7A1B1B]" />
+                    <ChevronDown className="w-3.5 h-3.5 text-[#7A1B1B]" />
                   </div>
                 </button>
 
                 {isOpen && (
-                  <div className="px-4 sm:px-5 pb-5 pt-1 text-xs sm:text-sm text-stone-600 leading-relaxed border-t border-amber-100/70 bg-gradient-to-b from-amber-50/30 to-transparent">
+                  <div className="px-3 sm:px-3.5 pb-3.5 pt-1 text-xs text-stone-600 leading-relaxed border-t border-amber-100/70 bg-gradient-to-b from-amber-50/20 to-transparent">
                     {faq.a}
                   </div>
                 )}
@@ -112,7 +112,7 @@ export default function VedicTrustAndFaqSection() {
         </div>
 
         {/* Live Help Callout */}
-        <div className="mt-10 max-w-2xl mx-auto bg-gradient-to-r from-[#7A1B1B] via-[#8B0000] to-[#581010] p-4 sm:p-5 rounded-2xl text-white text-center shadow-lg border border-[#D4AF37] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-6 sm:mt-8 max-w-2xl mx-auto bg-gradient-to-r from-[#7A1B1B] via-[#8B0000] to-[#581010] p-3.5 sm:p-5 rounded-2xl text-white text-center shadow-lg border border-[#D4AF37] flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
           <div className="text-center sm:text-left">
             <p className="font-serif text-sm sm:text-base font-bold text-amber-100">
               Have questions about your family Sankalp?
