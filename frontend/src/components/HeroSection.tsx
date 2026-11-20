@@ -222,20 +222,22 @@ export default function HeroSection() {
 
         {/* Crisp Main Headline - Clean, High Legibility with Drop Shadow */}
         <h1 className="font-serif text-xl xs:text-2xl sm:text-4xl md:text-[2.65rem] lg:text-[2.85rem] font-extrabold tracking-tight text-white leading-[1.2] max-w-3xl mx-auto drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)]">
-          Receive Sacred Mandir Blessings &{" "}
+          <span className="hidden sm:inline">Receive </span>
+          Sacred Mandir Blessings &{" "}
           <span className="relative inline-block">
             <span className="gold-foil-text font-black drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)]">
               Consecrated Prasad
             </span>
             <span className="absolute left-0 -bottom-1 w-full h-[3px] bg-gradient-to-r from-[#D4AF37] via-[#FF6F00] to-transparent rounded-full" />
-          </span>{" "}
-          at Your Home Altar
+          </span>
+          <span className="hidden sm:inline"> at Your Home Altar</span>
         </h1>
 
         {/* Clean Spiritual Subtitle with Devotional Aura */}
-        <div className="inline-block px-3.5 py-1.5 rounded-xl bg-black/50 backdrop-blur-xs border border-[#D4AF37]/40 max-w-2xl mx-auto">
+        <div className="inline-block px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-xl bg-black/50 backdrop-blur-xs border border-[#D4AF37]/40 max-w-2xl mx-auto">
           <p className="font-devanagari text-xs xs:text-sm sm:text-base md:text-base font-semibold text-amber-200 tracking-wide drop-shadow-md">
-            ॥ घर बैठे प्राप्त करें काशी, अयोध्या, वृन्दावन एवं हरिद्वार धाम का सिद्ध महाप्रसाद ॥
+            <span className="sm:hidden">॥ सिद्ध धामों का पावन महाप्रसाद आपके घर तक ॥</span>
+            <span className="hidden sm:inline">॥ घर बैठे प्राप्त करें काशी, अयोध्या, वृन्दावन एवं हरिद्वार धाम का सिद्ध महाप्रसाद ॥</span>
           </p>
         </div>
 
