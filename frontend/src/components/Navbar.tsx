@@ -141,7 +141,7 @@ export default function Navbar() {
             </div>
 
             {/* Desktop Navigation Links with Submenus */}
-            <div className="hidden lg:flex items-center space-x-1 xl:space-x-2 text-sm font-semibold text-[#3D2820]">
+            <div className="hidden lg:flex items-center space-x-0.5 xl:space-x-1.5 text-xs xl:text-sm font-semibold text-[#3D2820]">
               {/* Menu 1: Tirth Prasad (Mega Dropdown) */}
               <div
                 className="relative"
@@ -150,7 +150,7 @@ export default function Navbar() {
               >
                 <button
                   onClick={() => setDesktopDropdown(desktopDropdown === "prasad" ? null : "prasad")}
-                  className={`inline-flex items-center gap-1 px-3.5 py-2 rounded-lg transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1 px-2 xl:px-3 py-1.5 xl:py-2 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                     desktopDropdown === "prasad"
                       ? "text-[#E65100] bg-amber-50"
                       : "hover:text-[#E65100] hover:bg-amber-50/60"
@@ -287,7 +287,7 @@ export default function Navbar() {
               >
                 <button
                   onClick={() => setDesktopDropdown(desktopDropdown === "puja" ? null : "puja")}
-                  className={`inline-flex items-center gap-1 px-3.5 py-2 rounded-lg transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1 px-2 xl:px-3 py-1.5 xl:py-2 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                     desktopDropdown === "puja"
                       ? "text-[#E65100] bg-amber-50"
                       : "hover:text-[#E65100] hover:bg-amber-50/60"
@@ -389,7 +389,7 @@ export default function Navbar() {
               {/* Menu 3: Sacred Tirth Dhaams */}
               <Link
                 href="/tirthas"
-                className="px-3 py-2 rounded-lg hover:text-[#E65100] hover:bg-amber-50/60 transition cursor-pointer"
+                className="px-2 xl:px-3 py-1.5 xl:py-2 rounded-lg hover:text-[#E65100] hover:bg-amber-50/60 transition cursor-pointer whitespace-nowrap"
               >
                 Holy Tirthas
               </Link>
@@ -397,7 +397,7 @@ export default function Navbar() {
               {/* Menu 4: Sanctity & Quality Assurance */}
               <Link
                 href="/sanctity"
-                className="px-3 py-2 rounded-lg hover:text-[#E65100] hover:bg-amber-50/60 transition cursor-pointer"
+                className="px-2 xl:px-3 py-1.5 xl:py-2 rounded-lg hover:text-[#E65100] hover:bg-amber-50/60 transition cursor-pointer whitespace-nowrap"
               >
                 Sanctity Guarantee
               </Link>
@@ -405,32 +405,14 @@ export default function Navbar() {
               {/* Menu 5: Devotee Support */}
               <Link
                 href="/support"
-                className="px-3 py-2 rounded-lg hover:text-[#E65100] hover:bg-amber-50/60 transition cursor-pointer"
+                className="px-2 xl:px-3 py-1.5 xl:py-2 rounded-lg hover:text-[#E65100] hover:bg-amber-50/60 transition cursor-pointer whitespace-nowrap"
               >
                 Support & Helpdesk
               </Link>
             </div>
 
-            {/* Right Action Buttons - Single Row */}
-            <div className="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0 flex-nowrap">
-              {/* Quick Book Puja (Desktop) */}
-              <Link
-                href="/puja-booking"
-                className="hidden lg:inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 sm:py-2 text-xs font-bold text-[#7A1B1B] bg-gradient-to-r from-amber-100 to-amber-50 hover:bg-amber-200 border border-[#D4AF37] rounded-xl transition shadow-xs cursor-pointer whitespace-nowrap"
-              >
-                <Flame className="w-3.5 h-3.5 text-[#E65100]" />
-                <span>Book Puja</span>
-              </Link>
-
-              {/* Track Order Button */}
-              <Link
-                href="/track-order"
-                className="hidden sm:inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 sm:py-2 text-xs font-semibold text-[#7A1B1B] bg-amber-50 hover:bg-amber-100 border border-[#D4AF37]/50 rounded-xl transition cursor-pointer whitespace-nowrap"
-              >
-                <Clock className="w-3.5 h-3.5 text-[#E65100]" />
-                <span>Track Order</span>
-              </Link>
-
+            {/* Right Action Buttons - Compact & Single Row */}
+            <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0 flex-nowrap">
               {/* Cart / Thali Button */}
               <button
                 onClick={() => setIsCartOpen(true)}
