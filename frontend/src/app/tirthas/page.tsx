@@ -832,7 +832,7 @@ export default function TirthasPage() {
       </div>
 
       {/* 5. The 4 Grand Holy Dhaams Showcases */}
-      <section className="py-8 sm:py-12 space-y-10 sm:space-y-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-6 sm:py-12 space-y-8 sm:space-y-12 max-w-7xl mx-auto px-0 sm:px-6 lg:px-8">
         {displayedDhams.map((dham, index) => {
           // Get products belonging to this dham
           const dhamProducts = PRASAD_PRODUCTS.filter((p) =>
@@ -846,10 +846,10 @@ export default function TirthasPage() {
             <article
               key={dham.id}
               id={`dham-${dham.id}`}
-              className="scroll-mt-32 rounded-3xl bg-white border-2 border-[#D4AF37]/60 shadow-xl overflow-hidden hover:border-[#D4AF37] transition-all"
+              className="scroll-mt-32 rounded-none sm:rounded-3xl bg-white border-y-2 sm:border-2 border-[#D4AF37]/60 shadow-xl overflow-hidden hover:border-[#D4AF37] transition-all"
             >
               {/* Dham Top Grand Header with Devanagari Banner */}
-              <div className="bg-gradient-to-r from-[#4A0E0E] via-[#621414] to-[#4A0E0E] text-amber-100 p-6 sm:p-8 border-b-2 border-[#D4AF37] relative overflow-hidden">
+              <div className="bg-gradient-to-r from-[#4A0E0E] via-[#621414] to-[#4A0E0E] text-amber-100 px-3.5 sm:px-8 py-5 sm:py-8 border-b-2 border-[#D4AF37] relative overflow-hidden">
                 <div className="absolute right-0 top-0 bottom-0 opacity-10 pointer-events-none flex items-center pr-6">
                   {dham.id === "kashi" && <TrishulIcon className="w-48 h-48 text-[#D4AF37]" />}
                   {dham.id === "ayodhya" && <BowArrowIcon className="w-48 h-48 text-[#D4AF37]" />}
@@ -881,7 +881,7 @@ export default function TirthasPage() {
                   </div>
 
                   {/* Sacred Devanagari Mantra Card */}
-                  <div className="bg-[#2B0808]/90 p-4 sm:p-5 rounded-2xl border border-[#D4AF37]/70 space-y-2">
+                  <div className="bg-[#2B0808]/90 p-3.5 sm:p-5 rounded-2xl border border-[#D4AF37]/70 space-y-2">
                     <div className="flex items-center gap-2 text-xs font-bold text-amber-300 uppercase tracking-wider">
                       <DiyaIcon className="w-4 h-4 text-[#D4AF37]" />
                       <span>परम पावन मन्त्र • Sacred Consecrated Invocation</span>
@@ -896,8 +896,8 @@ export default function TirthasPage() {
                 </div>
               </div>
 
-              {/* Dham Body Content */}
-              <div className="p-6 sm:p-8 space-y-10">
+              {/* Dham Body Content - Zero Waste Mobile Left/Right Padding */}
+              <div className="px-2 sm:px-8 py-5 sm:py-8 space-y-8 sm:space-y-10">
                 {/* Visual Overview Grid */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                   {/* Real Public Image with Royal Golden Arch Frame */}
@@ -1049,11 +1049,11 @@ export default function TirthasPage() {
                   </div>
 
                   {/* Prasad Cards Grid */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                     {dhamProducts.map((product) => (
                       <div
                         key={product.id}
-                        className="bg-white rounded-2xl border-2 border-amber-200 hover:border-[#D4AF37] p-4 sm:p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4"
+                        className="bg-white rounded-2xl border-2 border-amber-200 hover:border-[#D4AF37] p-3.5 sm:p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4"
                       >
                         <div className="flex gap-4">
                           <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden flex-shrink-0 border border-amber-200 bg-amber-50">
@@ -1201,7 +1201,7 @@ export default function TirthasPage() {
                     </div>
 
                     {/* Puja Banner Card */}
-                    <div className="bg-gradient-to-r from-[#2B0808] to-[#4A0E0E] text-amber-100 rounded-2xl border-2 border-[#D4AF37] p-5 sm:p-6 shadow-md flex flex-col lg:flex-row items-center justify-between gap-6">
+                    <div className="bg-gradient-to-r from-[#2B0808] to-[#4A0E0E] text-amber-100 rounded-2xl border-2 border-[#D4AF37] p-4 sm:p-6 shadow-md flex flex-col lg:flex-row items-center justify-between gap-6">
                       <div className="space-y-2 flex-1">
                         <div className="flex items-center gap-2">
                           <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#D4AF37] text-[#4A0E0E] uppercase tracking-wider">
@@ -1250,7 +1250,7 @@ export default function TirthasPage() {
                 )}
 
                 {/* 4. Best Time to Visit & Senior Citizen Accessibility */}
-                <div className="space-y-4 pt-4 border-t border-stone-200 bg-[#FFFDF9] p-5 rounded-2xl border border-stone-200">
+                <div className="space-y-4 pt-4 border-t border-stone-200 bg-[#FFFDF9] p-4 sm:p-5 rounded-2xl border border-stone-200">
                   <h4 className="font-serif text-base font-bold text-[#4A0E0E] flex items-center gap-2">
                     <Sun className="w-4 h-4 text-[#D4AF37]" />
                     <span>Pilgrim Travel Guide & Senior Citizen Accessibility</span>
