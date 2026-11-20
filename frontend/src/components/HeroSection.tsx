@@ -20,14 +20,14 @@ const HERO_SLIDES: HeroSlide[] = [
   {
     id: "kashi",
     dhamName: "Shri Kashi Vishwanath Dham",
-    pillBadge: "काशी विश्वनाथ ज्योतिर्लिंग • 100% Mandir Authenticated • Daily Dispatch",
+    pillBadge: "काशी विश्वनाथ ज्योतिर्लिंग",
     imageSrc: "/hero_vedic_altar_banner.jpg",
     imageAlt: "Sacred Vedic Puja Altar with Diya Flames and Marigold Garlands",
   },
   {
     id: "prasad-thali",
     dhamName: "Vedic Mandir Mahaprasad",
-    pillBadge: "दिव्य महाप्रसाद • शुद्ध देशी गाय का घी • 100% सात्विक भोग",
+    pillBadge: "दिव्य महाप्रसाद",
     imageSrc: "/hero_consecrated_prasad_thali.jpg",
     imageAlt: "Consecrated Temple Mahaprasad Pooja Thali with Besan Laddoos, Mathura Peda and Gangajal",
     isPrasad: true,
@@ -35,14 +35,14 @@ const HERO_SLIDES: HeroSlide[] = [
   {
     id: "ayodhya",
     dhamName: "Shri Ram Janmabhoomi Ayodhya",
-    pillBadge: "श्री राम लला जन्मभूमि • नित्य मंगला आरती सिद्ध प्रसाद • अयोध्या धाम",
+    pillBadge: "श्री राम लला जन्मभूमि",
     imageSrc: "/hero_ayodhya_ram_mandir_altar.jpg",
     imageAlt: "Ayodhya Ram Mandir Sanctum Altar with Consecrated Besan Laddoo and Brass Lamps",
   },
   {
     id: "prasad-box",
     dhamName: "Pavitra Prasad Gift Box",
-    pillBadge: "शाही प्रसाद सेवा • गंगाजल एवं रक्षासूत्र सहित • वैक्यूम पैक्ड",
+    pillBadge: "शाही प्रसाद सेवा",
     imageSrc: "/hero_prasad_box_banner.jpg",
     imageAlt: "Consecrated Sacred Temple Prasad Wooden Box with Pure Desi Ghee Sweets",
     isPrasad: true,
@@ -50,7 +50,7 @@ const HERO_SLIDES: HeroSlide[] = [
   {
     id: "vrindavan",
     dhamName: "Shri Banke Bihari Vrindavan",
-    pillBadge: "ठाकुर श्री बांके बिहारी • छप्पन भोग एवं मथुरा पेड़ा • वृन्दावन धाम",
+    pillBadge: "ठाकुर श्री बांके बिहारी",
     imageSrc: "/hero_vrindavan_banke_bihari_altar.jpg",
     imageAlt: "Vrindavan Banke Bihari Dham Sanctum Altar with Peacock Feathers and Holy Offerings",
   },
@@ -65,7 +65,7 @@ export default function HeroSection() {
     },
     [
       Autoplay({
-        delay: 3500,
+        delay: 1200,
         stopOnInteraction: false,
         stopOnMouseEnter: true,
       }),
@@ -106,7 +106,6 @@ export default function HeroSection() {
   );
 
   const currentSlide = HERO_SLIDES[selectedIndex] || HERO_SLIDES[0];
-  const compactBadge = currentSlide.pillBadge.split(" • ")[0].trim();
 
   return (
     <section
@@ -184,30 +183,34 @@ export default function HeroSection() {
         <div className="flex flex-col items-center">
           <div
             key={currentSlide.id}
-            className="inline-flex max-w-full items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-black/65 border border-[#D4AF37]/80 shadow-xl backdrop-blur-sm transition-all duration-300 animate-in fade-in zoom-in-95"
+            className="inline-flex max-w-full items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-black/65 border border-[#D4AF37]/80 shadow-xl backdrop-blur-sm transition-all duration-300 animate-in fade-in zoom-in-95"
           >
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping flex-shrink-0" />
             <DiyaIcon className="w-3.5 h-3.5 text-[#D4AF37] flex-shrink-0" />
-            <span className="sm:hidden max-w-[calc(100vw-92px)] text-[11px] font-bold text-amber-200 text-center leading-4">
-              {compactBadge}
-            </span>
-            <span className="hidden sm:inline text-xs font-bold text-amber-200 uppercase tracking-wider sm:tracking-widest">
+            <span className="text-[11px] sm:text-xs font-bold text-amber-200 uppercase tracking-wider sm:tracking-widest whitespace-nowrap">
               {currentSlide.pillBadge}
             </span>
           </div>
         </div>
 
         {/* Crisp Main Headline - Clean, High Legibility with Drop Shadow */}
-        <h1 className="font-serif text-xl xs:text-2xl sm:text-4xl md:text-[2.65rem] lg:text-[2.85rem] font-extrabold tracking-tight text-white leading-[1.2] max-w-3xl mx-auto drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)]">
-          <span className="hidden sm:inline">Receive </span>
-          Sacred Mandir Blessings &{" "}
-          <span className="relative inline-block">
+        <h1 className="font-serif text-2xl xs:text-2xl sm:text-4xl md:text-[2.65rem] lg:text-[2.85rem] font-extrabold tracking-tight text-white leading-[1.25] max-w-3xl mx-auto drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)]">
+          <span className="sm:hidden">
             <span className="gold-foil-text font-black drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)]">
-              Consecrated Prasad
-            </span>
-            <span className="absolute left-0 -bottom-1 w-full h-[3px] bg-gradient-to-r from-[#D4AF37] via-[#FF6F00] to-transparent rounded-full" />
+              Sacred Prasad,
+            </span>{" "}
+            Delivered to Your Home.
           </span>
-          <span className="hidden sm:inline"> at Your Home Altar</span>
+          <span className="hidden sm:inline">
+            Receive Sacred Mandir Blessings &{" "}
+            <span className="relative inline-block">
+              <span className="gold-foil-text font-black drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)]">
+                Consecrated Prasad
+              </span>
+              <span className="absolute left-0 -bottom-1 w-full h-[3px] bg-gradient-to-r from-[#D4AF37] via-[#FF6F00] to-transparent rounded-full" />
+            </span>{" "}
+            at Your Home Altar
+          </span>
         </h1>
 
         {/* Clean Spiritual Subtitle with Devotional Aura */}
@@ -218,15 +221,15 @@ export default function HeroSection() {
           </p>
         </div>
 
-        {/* Primary Action Buttons - 1 Compact Horizontal Row on Mobile (flex-col sm:flex-row items-stretch sm:items-center) */}
+        {/* Primary Action Buttons - Compact Natural Width (flex-col sm:flex-row items-stretch sm:items-center) */}
         <div
           id="hero-cta-container"
-          className="flex flex-row items-center justify-center gap-2 sm:gap-4 max-w-sm sm:max-w-lg mx-auto pt-0.5 sm:pt-1 w-full"
+          className="flex flex-row items-center justify-center gap-2 sm:gap-4 mx-auto pt-0.5 sm:pt-1"
         >
           <a
             id="hero-cta-prasad"
             href="#prasad-store"
-            className="flex-1 btn-gold-luxury text-white font-extrabold px-2.5 sm:px-6 py-2 sm:py-3.5 rounded-lg sm:rounded-xl shadow-xl hover:scale-[1.02] transition-all text-[11px] sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 ring-1 sm:ring-2 ring-[#D4AF37]/80 cursor-pointer text-center min-h-[46px]"
+            className="w-auto shrink-0 btn-gold-luxury text-white font-extrabold px-3.5 sm:px-6 py-2 sm:py-3.5 rounded-lg sm:rounded-xl shadow-xl hover:scale-[1.02] transition-all text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 ring-1 sm:ring-2 ring-[#D4AF37]/80 cursor-pointer text-center min-h-[46px]"
           >
             <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-200 flex-shrink-0" />
             <span className="leading-tight whitespace-nowrap">
@@ -239,7 +242,7 @@ export default function HeroSection() {
           <Link
             id="hero-cta-puja"
             href="/puja-booking"
-            className="flex-1 inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-black/65 hover:bg-black/85 text-amber-200 font-bold px-2.5 sm:px-6 py-2 sm:py-3.5 rounded-lg sm:rounded-xl border border-[#D4AF37]/90 sm:border-2 backdrop-blur-sm transition-all text-[11px] sm:text-sm shadow-xl cursor-pointer text-center min-h-[46px]"
+            className="w-auto shrink-0 inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-black/65 hover:bg-black/85 text-amber-200 font-bold px-3.5 sm:px-6 py-2 sm:py-3.5 rounded-lg sm:rounded-xl border border-[#D4AF37]/90 sm:border-2 backdrop-blur-sm transition-all text-xs sm:text-sm shadow-xl cursor-pointer text-center min-h-[46px]"
           >
             <Flame className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FF6F00] flex-shrink-0" />
             <span className="leading-tight whitespace-nowrap">
