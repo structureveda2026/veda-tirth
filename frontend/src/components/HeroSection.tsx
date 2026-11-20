@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useRef } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import useEmblaCarousel from "embla-carousel-react";
+import Autoplay from "embla-carousel-autoplay";
 import { Sparkles, ArrowRight, Flame, ChevronLeft, ChevronRight } from "lucide-react";
 import { DiyaIcon } from "@/components/icons/VedicIcons";
 
@@ -56,25 +57,22 @@ const HERO_SLIDES: HeroSlide[] = [
 ];
 
 export default function HeroSection() {
-  const [emblaRef, emblaApi] = useEmblaCarousel({
-    loop: true,
-    duration: 18,
-    skipSnaps: false,
-  });
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    {
+      loop: true,
+      duration: 25,
+      skipSnaps: false,
+    },
+    [
+      Autoplay({
+        delay: 3500,
+        stopOnInteraction: false,
+        stopOnMouseEnter: true,
+      }),
+    ]
+  );
 
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-  const autoplayTimerRef = useRef<NodeJS.Timeout | null>(null);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches);
-    mediaQuery.addEventListener("change", updatePreference);
-    return () => mediaQuery.removeEventListener("change", updatePreference);
-  }, []);
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
@@ -91,19 +89,6 @@ export default function HeroSection() {
       emblaApi.off("reInit", onSelect);
     };
   }, [emblaApi, onSelect]);
-
-  // Advance once per second, while still respecting pause and reduced motion.
-  useEffect(() => {
-    if (!emblaApi || isCarouselPaused || prefersReducedMotion) return;
-
-    autoplayTimerRef.current = setInterval(() => {
-      emblaApi.scrollNext();
-    }, 1000);
-
-    return () => {
-      if (autoplayTimerRef.current) clearInterval(autoplayTimerRef.current);
-    };
-  }, [emblaApi, isCarouselPaused, prefersReducedMotion]);
 
   const scrollPrev = useCallback(() => {
     if (emblaApi) emblaApi.scrollPrev();
@@ -126,14 +111,6 @@ export default function HeroSection() {
   return (
     <section
       id="hero-section"
-      onMouseEnter={() => setIsCarouselPaused(true)}
-      onMouseLeave={() => setIsCarouselPaused(false)}
-      onFocusCapture={() => setIsCarouselPaused(true)}
-      onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-          setIsCarouselPaused(false);
-        }
-      }}
       className="relative overflow-hidden bg-[#180404] text-white flex flex-col justify-between md:justify-center md:min-h-[min(calc(100svh-96px),760px)] py-5 sm:py-6 md:py-8 border-b border-[#D4AF37]/70"
     >
       {/* Real Horizontal Slide Banner Carousel via Embla Carousel (Smooth Gliding Animation) */}
@@ -244,27 +221,27 @@ export default function HeroSection() {
         {/* Primary Action Buttons - 1 Compact Horizontal Row on Mobile (flex-col sm:flex-row items-stretch sm:items-center) */}
         <div
           id="hero-cta-container"
-          className="flex flex-row items-center justify-center gap-2.5 sm:gap-4 max-w-lg mx-auto pt-1 w-full"
+          className="flex flex-row items-center justify-center gap-2 sm:gap-4 max-w-sm sm:max-w-lg mx-auto pt-0.5 sm:pt-1 w-full"
         >
           <a
             id="hero-cta-prasad"
             href="#prasad-store"
-            className="flex-1 btn-gold-luxury text-white font-extrabold px-3 sm:px-6 py-2.5 sm:py-3.5 rounded-xl shadow-2xl hover:scale-[1.02] transition-all text-xs sm:text-sm md:text-sm flex items-center justify-center gap-2 ring-1 sm:ring-2 ring-[#D4AF37]/80 cursor-pointer text-center min-h-[46px]"
+            className="flex-1 btn-gold-luxury text-white font-extrabold px-2.5 sm:px-6 py-2 sm:py-3.5 rounded-lg sm:rounded-xl shadow-xl hover:scale-[1.02] transition-all text-[11px] sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 ring-1 sm:ring-2 ring-[#D4AF37]/80 cursor-pointer text-center min-h-[46px]"
           >
-            <Sparkles className="w-4 h-4 text-amber-200 flex-shrink-0" />
+            <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-200 flex-shrink-0" />
             <span className="leading-tight whitespace-nowrap">
               <span className="hidden sm:inline">Order Consecrated Prasad</span>
               <span className="sm:hidden">Order Prasad</span>
             </span>
-            <ArrowRight className="w-4 h-4 text-amber-200 flex-shrink-0 hidden sm:inline" />
+            <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-200 flex-shrink-0 hidden sm:inline" />
           </a>
 
           <Link
             id="hero-cta-puja"
             href="/puja-booking"
-            className="flex-1 inline-flex items-center justify-center gap-2 bg-black/65 hover:bg-black/85 text-amber-200 font-bold px-3 sm:px-6 py-2.5 sm:py-3.5 rounded-xl border-2 border-[#D4AF37]/90 backdrop-blur-sm transition-all text-xs sm:text-sm md:text-sm shadow-2xl cursor-pointer text-center min-h-[46px]"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-black/65 hover:bg-black/85 text-amber-200 font-bold px-2.5 sm:px-6 py-2 sm:py-3.5 rounded-lg sm:rounded-xl border border-[#D4AF37]/90 sm:border-2 backdrop-blur-sm transition-all text-[11px] sm:text-sm shadow-xl cursor-pointer text-center min-h-[46px]"
           >
-            <Flame className="w-4 h-4 text-[#FF6F00] flex-shrink-0" />
+            <Flame className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FF6F00] flex-shrink-0" />
             <span className="leading-tight whitespace-nowrap">
               <span className="hidden sm:inline">Book Live Vedic Puja</span>
               <span className="sm:hidden">Book Puja</span>
