@@ -110,7 +110,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
           </p>
           <div className="pt-2">
             <Link
-              href="/puja-booking"
+              href="/all-pujas"
               className="inline-flex items-center gap-1.5 btn-gold-luxury text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow whitespace-nowrap"
             >
               <span>Explore All Puja Sevas</span>
@@ -194,7 +194,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
             <Link
-              href="/puja-booking"
+              href="/all-pujas"
               className="hover:text-[#E65100] transition shrink-0"
             >
               <span>Online Puja Seva</span>
@@ -715,7 +715,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                 </h2>
               </div>
               <Link
-                href="/puja-booking"
+                href="/all-pujas"
                 className="text-xs font-bold text-[#E65100] hover:text-[#7A1B1B] transition flex items-center gap-1 whitespace-nowrap"
               >
                 <span>View All 21 Sevas</span>

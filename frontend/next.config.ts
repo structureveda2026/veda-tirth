@@ -7,13 +7,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: "/all-pujas",
-        destination: "/puja-booking#all-pujas",
-        permanent: false,
-      },
-      {
         source: "/pujas",
-        destination: "/puja-booking#all-pujas",
+        destination: "/all-pujas",
         permanent: false,
       },
     ];

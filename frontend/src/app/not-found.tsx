@@ -36,11 +36,11 @@ export default function NotFound() {
               मुख्य पृष्ठ (Home)
             </Link>
             <Link
-              href="/puja-booking"
+              href="/all-pujas"
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-[#D4AF37] bg-amber-50 text-[#7A1B1B] font-bold text-xs hover:bg-amber-100 transition min-h-11"
             >
               <DiyaIcon className="w-4 h-4 text-[#D4AF37]" />
-              पूजा बुकिंग (Puja Booking)
+              सभी पूजा (All Pujas)
             </Link>
           </div>
         </div>

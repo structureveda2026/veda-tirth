@@ -361,7 +361,7 @@ export default function AccountOverviewPage() {
           </Link>
 
           <Link
-            href="/puja-booking"
+            href="/all-pujas"
             className="group p-3.5 rounded-2xl bg-white border border-stone-200/90 hover:border-[#D4AF37] hover:shadow-md transition-all flex items-center justify-between"
           >
             <div className="flex items-center gap-3">

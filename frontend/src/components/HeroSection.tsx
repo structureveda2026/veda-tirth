@@ -241,7 +241,7 @@ export default function HeroSection() {
 
           <Link
             id="hero-cta-puja"
-            href="/puja-booking"
+            href="/all-pujas"
             className="w-auto shrink-0 inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-black/65 hover:bg-black/85 text-amber-200 font-bold px-3.5 sm:px-6 py-2 sm:py-3.5 rounded-lg sm:rounded-xl border border-[#D4AF37]/90 sm:border-2 backdrop-blur-sm transition-all text-xs sm:text-sm shadow-xl cursor-pointer text-center min-h-[46px]"
           >
             <Flame className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FF6F00] flex-shrink-0" />

@@ -123,7 +123,7 @@ export default async function Page({
           price: offering.startingPrice || offering.onlinePrice,
           priceCurrency: "INR",
           availability: "https://schema.org/InStock",
-          url: `https://vedatirth.com/puja-booking?puja=${offering.id}&mode=online`,
+          url: `https://vedatirth.com/all-pujas?puja=${offering.id}&mode=online`,
         },
       },
       {
@@ -140,7 +140,7 @@ export default async function Page({
             "@type": "ListItem",
             position: 2,
             name: "Online Puja Seva",
-            item: "https://vedatirth.com/puja-booking",
+            item: "https://vedatirth.com/all-pujas",
           },
           {
             "@type": "ListItem",
@@ -148,7 +148,7 @@ export default async function Page({
             name: category ? category.title : "Puja Sevas",
             item: category
               ? `https://vedatirth.com/pujas/category/${category.slug}`
-              : "https://vedatirth.com/puja-booking",
+              : "https://vedatirth.com/all-pujas",
           },
           {
             "@type": "ListItem",

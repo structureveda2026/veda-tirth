@@ -823,7 +823,7 @@ export default function TirthasPage() {
 
           <div className="hidden sm:flex items-center gap-2 flex-shrink-0">
             <Link
-              href="/puja-booking"
+              href="/all-pujas"
               className="bg-gradient-to-r from-[#E65100] to-[#BF360C] hover:from-[#BF360C] hover:to-[#E65100] text-white text-xs font-bold py-2 px-3.5 rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer"
             >
               <Flame className="w-3.5 h-3.5 text-amber-200" />
@@ -1504,7 +1504,7 @@ export default function TirthasPage() {
               <span>Call Toll-Free: 1800-VEDA-TIRTH (1800-833-2847)</span>
             </a>
             <Link
-              href="/puja-booking"
+              href="/all-pujas"
               className="bg-black/30 hover:bg-black/50 text-amber-200 border border-[#D4AF37]/60 font-semibold text-xs sm:text-sm py-3 px-5 rounded-xl transition flex items-center gap-2 cursor-pointer"
             >
               <Flame className="w-4 h-4 text-amber-400" />

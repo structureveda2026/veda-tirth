@@ -366,22 +366,14 @@ export default function Navbar() {
                       </div>
                     </Link>
 
-                    <div className="pt-2 border-t border-amber-100 flex items-center gap-2">
+                    <div className="pt-2 border-t border-amber-100">
                       <Link
-                        href="/puja-booking#all-pujas"
+                        href="/all-pujas"
                         onClick={() => setDesktopDropdown(null)}
-                        className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-gradient-to-r from-red-50 to-orange-50 text-[11px] font-bold text-[#7A1B1B] hover:bg-red-100 transition border border-red-200 cursor-pointer"
+                        className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#7A1B1B] via-[#8B1A1A] to-[#961F1F] text-amber-100 text-xs font-bold hover:brightness-110 transition shadow-xs cursor-pointer border border-[#D4AF37]/50"
                       >
-                        <Flame className="w-3.5 h-3.5 text-[#E65100]" />
-                        <span>All Pujas</span>
-                      </Link>
-                      <Link
-                        href="/puja-booking"
-                        onClick={() => setDesktopDropdown(null)}
-                        className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-amber-100/90 hover:bg-amber-200 text-[11px] font-bold text-[#7A1B1B] transition border border-amber-300 cursor-pointer"
-                      >
-                        <span>Puja Booking Page</span>
-                        <ArrowRight className="w-3 h-3" />
+                        <Flame className="w-4 h-4 text-[#D4AF37]" />
+                        <span>Explore All 21 Sacred Pujas (सभी पूजा सेवाएं देखें) →</span>
                       </Link>
                     </div>
                   </div>
@@ -623,7 +615,7 @@ export default function Navbar() {
                       </Link>
 
                       <Link
-                        href="/puja-booking#all-pujas"
+                        href="/all-pujas"
                         onClick={closeMobileMenu}
                         className="flex items-center gap-2 p-2.5 min-h-[44px] rounded-lg text-xs font-bold text-[#7A1B1B] bg-red-50/60 cursor-pointer"
                       >
@@ -704,12 +696,12 @@ export default function Navbar() {
                 </Link>
 
                 <Link
-                  href="/puja-booking"
+                  href="/all-pujas"
                   onClick={closeMobileMenu}
                   className="w-full py-3 px-4 min-h-[46px] rounded-xl bg-gradient-to-r from-[#E65100] to-[#FF6F00] text-white text-xs font-bold shadow-md hover:brightness-105 transition flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Flame className="w-4 h-4 text-amber-200" />
-                  <span>Book Vedic Puja (All Pujas)</span>
+                  <span>Explore All 21 Sacred Pujas (सभी पूजा देखें)</span>
                 </Link>
 
                 <div className="pt-2 flex items-center justify-between text-xs text-stone-600 border-t border-amber-200/50">

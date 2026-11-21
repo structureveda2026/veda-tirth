@@ -710,13 +710,13 @@ export default function PrasadPage() {
         </div>
       </section>
 
-      {/* 4. Dham Switcher Tabs Navigation (Elder-Friendly Large Tabs) */}
-      <section className="relative z-10 bg-[#FAF4E6] border-y-2 border-[#D4AF37]/70 shadow-sm my-2">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5">
+      {/* 4. Compact Dham Switcher Tabs Navigation */}
+      <section className="relative z-10 bg-[#FAF4E6] border-y border-[#D4AF37]/60 shadow-xs my-2">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2">
           <div className="overflow-x-auto no-scrollbar">
-            <div className="flex items-center gap-2 min-w-max">
-              <span className="text-xs font-bold text-stone-700 uppercase tracking-wider hidden lg:inline-flex items-center gap-1.5 mr-1">
-                <MandirIcon className="w-4 h-4 text-[#7A1B1B]" /> Select Dham:
+            <div className="flex items-center gap-1.5 sm:gap-2 min-w-max">
+              <span className="text-[11px] font-bold text-stone-700 uppercase tracking-wider hidden lg:inline-flex items-center gap-1 mr-1">
+                <MandirIcon className="w-3.5 h-3.5 text-[#7A1B1B]" /> Select Dham:
               </span>
               {DHAM_TABS.map((tab) => {
                 const IconComponent = tab.icon;
@@ -726,24 +726,19 @@ export default function PrasadPage() {
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveDhamTab(tab.id)}
-                    className={`inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-xs cursor-pointer border ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border whitespace-nowrap shadow-2xs ${
                       isActive
-                        ? "bg-gradient-to-r from-[#7A1B1B] via-[#8B0000] to-[#7A1B1B] text-amber-100 border-[#D4AF37] shadow-md ring-1 ring-[#D4AF37]"
-                        : "bg-white text-stone-800 hover:text-[#7A1B1B] hover:bg-amber-50/80 border-stone-300"
+                        ? "bg-[#7A1B1B] text-amber-100 border-[#D4AF37] shadow-xs ring-1 ring-[#D4AF37]"
+                        : "bg-white text-stone-700 hover:text-[#7A1B1B] hover:bg-amber-50/80 border-stone-200"
                     }`}
                   >
-                    <IconComponent className={`w-4 h-4 ${isActive ? "text-amber-300" : "text-[#7A1B1B]"}`} />
-                    <div className="text-left flex flex-col leading-tight">
-                      <span>{tab.label}</span>
-                      <span className={`text-[10px] font-devanagari font-normal ${isActive ? "text-amber-200/90" : "text-stone-500"}`}>
-                        {tab.hindiLabel}
-                      </span>
-                    </div>
+                    <IconComponent className={`w-3.5 h-3.5 ${isActive ? "text-amber-300" : "text-[#7A1B1B]"}`} />
+                    <span>{tab.label}</span>
                     <span
-                      className={`ml-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
+                      className={`ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
                         isActive
                           ? "bg-[#D4AF37] text-[#480D0D]"
-                          : "bg-stone-100 text-stone-700"
+                          : "bg-stone-100 text-stone-600"
                       }`}
                     >
                       {tab.count}

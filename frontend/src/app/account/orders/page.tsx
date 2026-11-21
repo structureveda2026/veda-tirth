@@ -396,7 +396,7 @@ export default function AccountOrdersPage() {
                 Explore Temple Prasad
               </Link>
               <Link
-                href="/puja-booking"
+                href="/all-pujas"
                 className="px-4 py-2 rounded-xl bg-white border border-stone-300 text-stone-700 text-xs font-semibold whitespace-nowrap hover:bg-stone-50"
               >
                 Book Live Vedic Puja

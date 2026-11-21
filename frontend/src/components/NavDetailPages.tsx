@@ -322,7 +322,7 @@ export function TirthDetailPage({ id }: { id: string }) {
               </h2>
             </div>
             <Link
-              href="/puja-booking"
+              href="/all-pujas"
               className="text-xs font-bold text-[#7A1B1B] hover:text-[#E65100] flex items-center gap-1 transition"
             >
               <span>View All Dhams</span>
@@ -576,7 +576,7 @@ export function PujaDetailPage({ id }: { id: string }) {
             Home
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
-          <Link href="/puja-booking" className="hover:text-[#E65100] transition">
+          <Link href="/all-pujas" className="hover:text-[#E65100] transition">
             Online Puja
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-stone-400" />

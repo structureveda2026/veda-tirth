@@ -32,7 +32,7 @@ export default function MobileStickyBar() {
       <div className="flex items-center justify-around h-14 max-w-md mx-auto">
         {/* 1. Holy Pujas */}
         <Link
-          href="/puja-booking"
+          href="/all-pujas"
           className={`flex flex-col items-center justify-center flex-1 py-1 transition-all ${
             isPujaActive ? "text-amber-300 scale-105" : "text-stone-300 hover:text-amber-200"
           }`}

@@ -274,7 +274,7 @@ export default function SanctityClientView() {
         {/* ==================================================================
             2. THE 4 SACRED PILLARS OF PURITY (DETAILED BREAKDOWN)
             ================================================================== */}
-        <section id="sacred-pillars" className="py-8 sm:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <section id="sacred-pillars" className="py-5 sm:py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
           
           <div className="text-center space-y-3 max-w-3xl mx-auto">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100/80 border border-[#D4AF37]/40 text-[#7A1B1B] text-xs font-bold">
@@ -292,230 +292,230 @@ export default function SanctityClientView() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
             
             {/* Pillar 1: 100% Mandir Sourced */}
-            <div className="gold-bevel-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden bg-[#FFFDF9]">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/5 rounded-bl-full pointer-events-none" />
+            <div className="gold-bevel-card rounded-xl p-3.5 sm:p-4 flex flex-col justify-between relative overflow-hidden bg-[#FFFDF9] shadow-xs">
+              <div className="absolute top-0 right-0 w-24 h-24 bg-amber-500/5 rounded-bl-full pointer-events-none" />
               
-              <div className="space-y-4">
+              <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#7A1B1B] to-[#480D0D] text-amber-200 flex items-center justify-center shadow-md">
-                    <MandirIcon className="w-6 h-6" />
+                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#7A1B1B] to-[#480D0D] text-amber-200 flex items-center justify-center shadow-xs">
+                    <MandirIcon className="w-4 h-4" />
                   </div>
-                  <span className="text-xs font-extrabold text-[#7A1B1B] bg-amber-100/90 border border-amber-300 px-3 py-1 rounded-full">
+                  <span className="text-[10px] font-extrabold text-[#7A1B1B] bg-amber-100/90 border border-amber-300 px-2.5 py-0.5 rounded-full">
                     Pillar I • प्रथम स्तम्भ
                   </span>
                 </div>
 
-                <div className="space-y-1">
-                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#261612]">
+                <div>
+                  <h3 className="font-serif text-base sm:text-lg font-bold text-[#261612] leading-tight">
                     100% Mandir Sourced
                   </h3>
-                  <p className="font-devanagari text-xs sm:text-sm font-semibold text-[#E65100]">
+                  <p className="font-devanagari text-[11px] font-semibold text-[#E65100] mt-0.5">
                     सीधे मंदिर गर्भगृह से मंगल आरती उपरांत अर्पण
                   </p>
                 </div>
 
-                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                  Every gram of prasad is procured daily from authorized temple trust sanctum kitchens during morning Mangala Aarti. We do not engage with commercial market aggregators or secondary confectioners.
+                <p className="text-[11px] text-stone-600 leading-snug">
+                  Every gram of prasad is procured daily from authorized temple trust sanctum kitchens during morning Mangala Aarti. Zero commercial intermediaries.
                 </p>
 
-                <div className="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80 space-y-2">
-                  <p className="text-xs font-bold text-[#7A1B1B] uppercase tracking-wider flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                <div className="p-2 rounded-lg bg-amber-50/70 border border-amber-200/60 space-y-1">
+                  <p className="text-[10px] font-bold text-[#7A1B1B] uppercase tracking-wider flex items-center gap-1">
+                    <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                     <span>Authorized Sanctum Sources:</span>
                   </p>
-                  <ul className="text-xs text-stone-700 space-y-1.5">
-                    <li className="flex items-start gap-2">
-                      <TrishulIcon className="w-3.5 h-3.5 text-[#7A1B1B] mt-0.5 flex-shrink-0" />
-                      <span><strong>Kashi:</strong> Shri Kashi Vishwanath Dham Trust Sewa Bhandar (4:00 AM Aarti).</span>
+                  <ul className="text-[11px] text-stone-700 space-y-0.5">
+                    <li className="flex items-center gap-1.5">
+                      <TrishulIcon className="w-3 h-3 text-[#7A1B1B] shrink-0" />
+                      <span><strong>Kashi:</strong> Kashi Vishwanath Trust Sewa Bhandar</span>
                     </li>
-                    <li className="flex items-start gap-2">
-                      <BowArrowIcon className="w-3.5 h-3.5 text-[#E65100] mt-0.5 flex-shrink-0" />
-                      <span><strong>Ayodhya:</strong> Shri Ram Janmabhoomi Teerth Kshetra (Shringar Aarti).</span>
+                    <li className="flex items-center gap-1.5">
+                      <BowArrowIcon className="w-3 h-3 text-[#E65100] shrink-0" />
+                      <span><strong>Ayodhya:</strong> Ram Janmabhoomi Teerth Kshetra</span>
                     </li>
-                    <li className="flex items-start gap-2">
-                      <PeacockFeatherIcon className="w-3.5 h-3.5 text-emerald-700 mt-0.5 flex-shrink-0" />
-                      <span><strong>Vrindavan:</strong> Shri Banke Bihari Ji Mandir Goswami Parivar (Rajbhog).</span>
+                    <li className="flex items-center gap-1.5">
+                      <PeacockFeatherIcon className="w-3 h-3 text-emerald-700 shrink-0" />
+                      <span><strong>Vrindavan:</strong> Banke Bihari Goswami Parivar</span>
                     </li>
                   </ul>
                 </div>
               </div>
 
-              <div className="pt-4 mt-4 border-t border-amber-100 flex items-center justify-between text-xs text-stone-500">
+              <div className="pt-2 mt-2 border-t border-amber-100 flex items-center justify-between text-[11px] text-stone-500">
                 <span className="flex items-center gap-1 text-emerald-700 font-semibold">
-                  <Check className="w-3.5 h-3.5" /> Daily Trust Verification Seal
+                  <Check className="w-3 h-3" /> Daily Trust Seal
                 </span>
-                <span className="font-mono text-[11px]">Dispatch: Same Day</span>
+                <span className="font-mono text-[10px]">Dispatch: Same Day</span>
               </div>
             </div>
 
             {/* Pillar 2: Pure Desi Cow Ghee (Bilona) */}
-            <div className="gold-bevel-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden bg-[#FFFDF9]">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/5 rounded-bl-full pointer-events-none" />
+            <div className="gold-bevel-card rounded-xl p-3.5 sm:p-4 flex flex-col justify-between relative overflow-hidden bg-[#FFFDF9] shadow-xs">
+              <div className="absolute top-0 right-0 w-24 h-24 bg-orange-500/5 rounded-bl-full pointer-events-none" />
 
-              <div className="space-y-4">
+              <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#E65100] to-[#BF360C] text-amber-100 flex items-center justify-center shadow-md">
-                    <Flame className="w-6 h-6" />
+                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#E65100] to-[#BF360C] text-amber-100 flex items-center justify-center shadow-xs">
+                    <Flame className="w-4 h-4" />
                   </div>
-                  <span className="text-xs font-extrabold text-[#E65100] bg-orange-100/90 border border-orange-300 px-3 py-1 rounded-full">
+                  <span className="text-[10px] font-extrabold text-[#E65100] bg-orange-100/90 border border-orange-300 px-2.5 py-0.5 rounded-full">
                     Pillar II • द्वितीय स्तम्भ
                   </span>
                 </div>
 
-                <div className="space-y-1">
-                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#261612]">
+                <div>
+                  <h3 className="font-serif text-base sm:text-lg font-bold text-[#261612] leading-tight">
                     Pure Desi Cow Ghee (Bilona)
                   </h3>
-                  <p className="font-devanagari text-xs sm:text-sm font-semibold text-[#E65100]">
+                  <p className="font-devanagari text-[11px] font-semibold text-[#E65100] mt-0.5">
                     पारम्परिक बिलोना विधि • शून्य मिलावट • शून्य पाम तेल
                   </p>
                 </div>
 
-                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                  Handcrafted strictly from the curd of grass-fed indigenous A2 Gir and Sahiwal cows using bidirectional wooden churners before sunrise. Zero palm oil, zero animal fat, and zero artificial vanaspati essences.
+                <p className="text-[11px] text-stone-600 leading-snug">
+                  Handcrafted from curd of grass-fed A2 Gir and Sahiwal cows using wooden churners before sunrise. Zero palm oil, zero artificial essences.
                 </p>
 
-                <div className="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80 space-y-2">
-                  <p className="text-xs font-bold text-[#7A1B1B] uppercase tracking-wider flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                <div className="p-2 rounded-lg bg-amber-50/70 border border-amber-200/60 space-y-1">
+                  <p className="text-[10px] font-bold text-[#7A1B1B] uppercase tracking-wider flex items-center gap-1">
+                    <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                     <span>Vedic Culinary Principles:</span>
                   </p>
-                  <ul className="text-xs text-stone-700 space-y-1.5">
-                    <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#E65100] mt-1.5 flex-shrink-0" />
-                      <span><strong>Curd-Churned (Bilona):</strong> Extracted from cultured yogurt (dahi), not commercial industrial cream.</span>
+                  <ul className="text-[11px] text-stone-700 space-y-0.5">
+                    <li className="flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#E65100] shrink-0" />
+                      <span><strong>Bilona Churned:</strong> Cultured dahi, not industrial cream</span>
                     </li>
-                    <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#E65100] mt-1.5 flex-shrink-0" />
-                      <span><strong>Strict Satvik Standard:</strong> 100% free from onion, garlic, gelatin, alcohol, or artificial preservatives.</span>
+                    <li className="flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#E65100] shrink-0" />
+                      <span><strong>Strict Satvik:</strong> Zero onion, garlic, gelatin, alcohol</span>
                     </li>
-                    <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#E65100] mt-1.5 flex-shrink-0" />
-                      <span><strong>Kashmiri Saffron (Kesar):</strong> Naturally perfumed with pure saffron threads and cardamom seeds.</span>
+                    <li className="flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#E65100] shrink-0" />
+                      <span><strong>Kashmiri Kesar:</strong> Pure saffron threads & green cardamom</span>
                     </li>
                   </ul>
                 </div>
               </div>
 
-              <div className="pt-4 mt-4 border-t border-amber-100 flex items-center justify-between text-xs text-stone-500">
+              <div className="pt-2 mt-2 border-t border-amber-100 flex items-center justify-between text-[11px] text-stone-500">
                 <span className="flex items-center gap-1 text-emerald-700 font-semibold">
-                  <Check className="w-3.5 h-3.5" /> Baudouin Test Passed (Zero Vanaspati)
+                  <Check className="w-3 h-3" /> Baudouin Test Passed
                 </span>
-                <span className="font-mono text-[11px]">RM Value: 29.8</span>
+                <span className="font-mono text-[10px]">RM Value: 29.8</span>
               </div>
             </div>
 
             {/* Pillar 3: Certified Vedic Brahmins */}
-            <div className="gold-bevel-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden bg-[#FFFDF9]">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/5 rounded-bl-full pointer-events-none" />
+            <div className="gold-bevel-card rounded-xl p-3.5 sm:p-4 flex flex-col justify-between relative overflow-hidden bg-[#FFFDF9] shadow-xs">
+              <div className="absolute top-0 right-0 w-24 h-24 bg-amber-500/5 rounded-bl-full pointer-events-none" />
 
-              <div className="space-y-4">
+              <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#7A1B1B] to-[#991B1B] text-amber-200 flex items-center justify-center shadow-md">
-                    <OmIcon className="w-6 h-6" />
+                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#7A1B1B] to-[#991B1B] text-amber-200 flex items-center justify-center shadow-xs">
+                    <OmIcon className="w-4 h-4" />
                   </div>
-                  <span className="text-xs font-extrabold text-[#7A1B1B] bg-amber-100/90 border border-amber-300 px-3 py-1 rounded-full">
+                  <span className="text-[10px] font-extrabold text-[#7A1B1B] bg-amber-100/90 border border-amber-300 px-2.5 py-0.5 rounded-full">
                     Pillar III • तृतीय स्तम्भ
                   </span>
                 </div>
 
-                <div className="space-y-1">
-                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#261612]">
+                <div>
+                  <h3 className="font-serif text-base sm:text-lg font-bold text-[#261612] leading-tight">
                     Certified Vedic Brahmins
                   </h3>
-                  <p className="font-devanagari text-xs sm:text-sm font-semibold text-[#E65100]">
+                  <p className="font-devanagari text-[11px] font-semibold text-[#E65100] mt-0.5">
                     दीक्षित वैदिक शास्त्री द्वारा शुद्ध गोत्र संकल्प
                   </p>
                 </div>
 
-                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                  Preparation and puja arpanam are presided by lifelong Vedic scholars trained in Varanasi, Mathura, and Ayodhya Mathas. Devotee Gotra, Nakshatra, and family names are distinctly invoked with authentic Vedic swara intonations.
+                <p className="text-[11px] text-stone-600 leading-snug">
+                  Presided by lifelong scholars trained in Varanasi, Mathura, and Ayodhya Mathas. Devotee Gotra is distinctly invoked with authentic swara intonations.
                 </p>
 
-                <div className="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80 space-y-2">
-                  <p className="text-xs font-bold text-[#7A1B1B] uppercase tracking-wider flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                <div className="p-2 rounded-lg bg-amber-50/70 border border-amber-200/60 space-y-1">
+                  <p className="text-[10px] font-bold text-[#7A1B1B] uppercase tracking-wider flex items-center gap-1">
+                    <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                     <span>Shastric Lineage Protocols:</span>
                   </p>
-                  <ul className="text-xs text-stone-700 space-y-1.5">
-                    <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#7A1B1B] mt-1.5 flex-shrink-0" />
-                      <span><strong>Vedic Shiksha:</strong> Authentic graduates of Kashi Sampurnanand Sanskrit Vishwavidyalaya.</span>
+                  <ul className="text-[11px] text-stone-700 space-y-0.5">
+                    <li className="flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#7A1B1B] shrink-0" />
+                      <span><strong>Vedic Shiksha:</strong> Sampurnanand Sanskrit Vishwavidyalaya</span>
                     </li>
-                    <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#7A1B1B] mt-1.5 flex-shrink-0" />
-                      <span><strong>Apastamba & Bodhayana:</strong> Pujas strictly follow Shraut ritual traditions with sacred Kusha grass.</span>
+                    <li className="flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#7A1B1B] shrink-0" />
+                      <span><strong>Shraut Tradition:</strong> Recited with sacred Kusha grass</span>
                     </li>
-                    <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#7A1B1B] mt-1.5 flex-shrink-0" />
-                      <span><strong>Personalized Sankalp:</strong> Inscribing your family Gotra and special prayer in the temple registry.</span>
+                    <li className="flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#7A1B1B] shrink-0" />
+                      <span><strong>Temple Registry:</strong> Gotra entered in shrine registry</span>
                     </li>
                   </ul>
                 </div>
               </div>
 
-              <div className="pt-4 mt-4 border-t border-amber-100 flex items-center justify-between text-xs text-stone-500">
+              <div className="pt-2 mt-2 border-t border-amber-100 flex items-center justify-between text-[11px] text-stone-500">
                 <span className="flex items-center gap-1 text-emerald-700 font-semibold">
-                  <Check className="w-3.5 h-3.5" /> Video Proof with Gotra Chanting
+                  <Check className="w-3 h-3" /> Gotra Chanting Video
                 </span>
-                <span className="font-mono text-[11px]">Rigveda & Yajurveda</span>
+                <span className="font-mono text-[10px]">Rigveda & Yajurveda</span>
               </div>
             </div>
 
             {/* Pillar 4: Tamper-Proof Vacuum Packaging */}
-            <div className="gold-bevel-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden bg-[#FFFDF9]">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-bl-full pointer-events-none" />
+            <div className="gold-bevel-card rounded-xl p-3.5 sm:p-4 flex flex-col justify-between relative overflow-hidden bg-[#FFFDF9] shadow-xs">
+              <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-bl-full pointer-events-none" />
 
-              <div className="space-y-4">
+              <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-800 to-teal-900 text-amber-200 flex items-center justify-center shadow-md">
-                    <ShieldCheck className="w-6 h-6" />
+                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-800 to-teal-900 text-amber-200 flex items-center justify-center shadow-xs">
+                    <ShieldCheck className="w-4 h-4" />
                   </div>
-                  <span className="text-xs font-extrabold text-emerald-800 bg-emerald-100/90 border border-emerald-300 px-3 py-1 rounded-full">
+                  <span className="text-[10px] font-extrabold text-emerald-800 bg-emerald-100/90 border border-emerald-300 px-2.5 py-0.5 rounded-full">
                     Pillar IV • चतुर्थ स्तम्भ
                   </span>
                 </div>
 
-                <div className="space-y-1">
-                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#261612]">
+                <div>
+                  <h3 className="font-serif text-base sm:text-lg font-bold text-[#261612] leading-tight">
                     Tamper-Proof Vacuum Packaging
                   </h3>
-                  <p className="font-devanagari text-xs sm:text-sm font-semibold text-[#E65100]">
+                  <p className="font-devanagari text-[11px] font-semibold text-[#E65100] mt-0.5">
                     30 दिवसीय ताजगी गारंटी • खाद्य-ग्रेड स्वर्ण पात्र
                   </p>
                 </div>
 
-                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                  Packed in pharmaceutical-grade gold foil containers flushed with inert food-grade nitrogen. Prevents oxygenation, humidity, and transit damage while retaining temple altar aroma for a guaranteed 30 days.
+                <p className="text-[11px] text-stone-600 leading-snug">
+                  Packed in pharmaceutical gold containers flushed with inert nitrogen. Prevents oxygenation and moisture while retaining temple altar aroma for 30 days.
                 </p>
 
-                <div className="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80 space-y-2">
-                  <p className="text-xs font-bold text-[#7A1B1B] uppercase tracking-wider flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                <div className="p-2 rounded-lg bg-amber-50/70 border border-amber-200/60 space-y-1">
+                  <p className="text-[10px] font-bold text-[#7A1B1B] uppercase tracking-wider flex items-center gap-1">
+                    <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                     <span>Advanced Food-Barrier Features:</span>
                   </p>
-                  <ul className="text-xs text-stone-700 space-y-1.5">
-                    <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-700 mt-1.5 flex-shrink-0" />
-                      <span><strong>Nitrogen Vacuum Flush:</strong> Zero moisture accumulation or rancidity without synthetic preservatives.</span>
+                  <ul className="text-[11px] text-stone-700 space-y-0.5">
+                    <li className="flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-700 shrink-0" />
+                      <span><strong>Nitrogen Flush:</strong> Zero moisture without preservatives</span>
                     </li>
-                    <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-700 mt-1.5 flex-shrink-0" />
-                      <span><strong>Temple Hologram Seal:</strong> Destructive void seal prevents opening or tampering in transit.</span>
+                    <li className="flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-700 shrink-0" />
+                      <span><strong>Void Hologram:</strong> Tamper-evident seal prevents opening</span>
                     </li>
-                    <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-700 mt-1.5 flex-shrink-0" />
-                      <span><strong>Crystal Protection:</strong> Gangajal vial sealed in leak-proof copper threaded crystal phial.</span>
+                    <li className="flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-700 shrink-0" />
+                      <span><strong>Crystal Phial:</strong> Leak-proof copper threaded Gangajal</span>
                     </li>
                   </ul>
                 </div>
               </div>
 
-              <div className="pt-4 mt-4 border-t border-amber-100 flex items-center justify-between text-xs text-stone-500">
+              <div className="pt-2 mt-2 border-t border-amber-100 flex items-center justify-between text-[11px] text-stone-500">
                 <span className="flex items-center gap-1 text-emerald-700 font-semibold">
-                  <Check className="w-3.5 h-3.5" /> 30-Day Sealed Shelf Life
+                  <Check className="w-3 h-3" /> 30-Day Sealed Life
                 </span>
-                <span className="font-mono text-[11px]">Oxygen: &lt; 0.5%</span>
+                <span className="font-mono text-[10px]">Oxygen: &lt; 0.5%</span>
               </div>
             </div>
 
@@ -526,11 +526,11 @@ export default function SanctityClientView() {
         {/* ==================================================================
             3. LAB REPORTS & FSSAI CERTIFICATION SHOWCASE
             ================================================================== */}
-        <section id="lab-reports" className="py-8 sm:py-12 bg-gradient-to-b from-[#FFFDF9] via-[#FAF5EA] to-[#FFFDF9] border-y border-[#D4AF37]/30">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <section id="lab-reports" className="py-5 sm:py-8 bg-gradient-to-b from-[#FFFDF9] via-[#FAF5EA] to-[#FFFDF9] border-y border-[#D4AF37]/30">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
             
             {/* Header */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#D4AF37]/30">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[#D4AF37]/30">
               <div className="space-y-2 max-w-2xl">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-300">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
@@ -562,7 +562,7 @@ export default function SanctityClientView() {
                 <button
                   key={report.id}
                   onClick={() => setActiveLabTab(report.id)}
-                  className={`flex-1 min-w-[200px] py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all text-center flex items-center justify-center gap-2 cursor-pointer ${
+                  className={`flex-1 min-w-[160px] py-2 px-3 rounded-lg text-xs font-bold transition-all text-center flex items-center justify-center gap-2 cursor-pointer ${
                     activeLabTab === report.id
                       ? "bg-gradient-to-r from-[#7A1B1B] to-[#480D0D] text-amber-100 shadow-md ring-1 ring-[#D4AF37]"
                       : "text-stone-700 hover:bg-white hover:text-[#7A1B1B]"
@@ -575,7 +575,7 @@ export default function SanctityClientView() {
             </div>
 
             {/* Tab Content Display Card */}
-            <div className="bg-white rounded-3xl border-2 border-[#D4AF37]/50 shadow-xl overflow-hidden p-6 sm:p-8 space-y-6">
+            <div className="bg-white rounded-2xl border border-[#D4AF37]/50 shadow-md overflow-hidden p-4 sm:p-5 space-y-4">
               
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-amber-100">
                 <div>
@@ -587,7 +587,7 @@ export default function SanctityClientView() {
                       {currentTab.badge}
                     </span>
                   </div>
-                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#261612] mt-1">
+                  <h3 className="font-serif text-lg sm:text-xl font-bold text-[#261612] mt-1">
                     {currentTab.title}
                   </h3>
                   <p className="text-xs text-stone-500 mt-0.5">
@@ -609,25 +609,25 @@ export default function SanctityClientView() {
                 <table className="w-full text-left text-xs sm:text-sm">
                   <thead>
                     <tr className="bg-amber-50/80 text-stone-700 font-bold border-b border-amber-200">
-                      <th className="py-3 px-4 rounded-l-xl">Test Parameter</th>
-                      <th className="py-3 px-4">FSSAI / Shastric Benchmark</th>
-                      <th className="py-3 px-4">VedaTirth Batch Result</th>
-                      <th className="py-3 px-4 rounded-r-xl text-right">Certification</th>
+                      <th className="py-2 px-3 rounded-l-xl">Test Parameter</th>
+                      <th className="py-2 px-3">FSSAI / Shastric Benchmark</th>
+                      <th className="py-2 px-3">VedaTirth Batch Result</th>
+                      <th className="py-2 px-3 rounded-r-xl text-right">Certification</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-amber-100/70">
                     {currentTab.metrics.map((row, idx) => (
                       <tr key={idx} className="hover:bg-amber-50/40 transition">
-                        <td className="py-3.5 px-4 font-semibold text-[#261612]">
+                        <td className="py-2 px-3 font-semibold text-[#261612]">
                           {row.parameter}
                         </td>
-                        <td className="py-3.5 px-4 text-stone-600 font-mono text-xs">
+                        <td className="py-2 px-3 text-stone-600 font-mono text-xs">
                           {row.fssaiLimit}
                         </td>
-                        <td className="py-3.5 px-4 font-bold text-emerald-900 font-mono text-xs bg-emerald-50/40">
+                        <td className="py-2 px-3 font-bold text-emerald-900 font-mono text-xs bg-emerald-50/40">
                           {row.vedaTirthResult}
                         </td>
-                        <td className="py-3.5 px-4 text-right">
+                        <td className="py-2 px-3 text-right">
                           <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full border border-emerald-300">
                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                             <span>100% PASS</span>
@@ -656,7 +656,7 @@ export default function SanctityClientView() {
         {/* ==================================================================
             4. SACRED INCLUSIONS IN EVERY OFFERING
             ================================================================== */}
-        <section className="py-8 sm:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <section className="py-5 sm:py-7 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
           
           <div className="text-center space-y-3 max-w-3xl mx-auto">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-[#7A1B1B] text-xs font-bold border border-amber-300">
@@ -671,12 +671,12 @@ export default function SanctityClientView() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             
             {/* Inclusion 1: Holy Gangajal Crystal Vial */}
-            <div className="bg-[#FFFDF9] rounded-3xl border border-[#D4AF37]/50 p-6 flex flex-col justify-between shadow-md hover:shadow-xl transition-all space-y-4 group">
+            <div className="bg-[#FFFDF9] rounded-2xl border border-[#D4AF37]/40 p-4 flex flex-col justify-between shadow-xs hover:shadow-md transition-all space-y-2.5 group">
               <div className="space-y-3">
-                <div className="w-12 h-12 rounded-2xl bg-teal-50 border border-teal-200 text-teal-800 flex items-center justify-center group-hover:scale-105 transition">
+                <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200 text-teal-800 flex items-center justify-center group-hover:scale-105 transition">
                   <Droplets className="w-6 h-6 text-teal-700" />
                 </div>
                 <h3 className="font-serif text-lg font-bold text-[#261612]">
@@ -697,9 +697,9 @@ export default function SanctityClientView() {
             </div>
 
             {/* Inclusion 2: Energized Bhasma / Vibhuti */}
-            <div className="bg-[#FFFDF9] rounded-3xl border border-[#D4AF37]/50 p-6 flex flex-col justify-between shadow-md hover:shadow-xl transition-all space-y-4 group">
+            <div className="bg-[#FFFDF9] rounded-2xl border border-[#D4AF37]/40 p-4 flex flex-col justify-between shadow-xs hover:shadow-md transition-all space-y-2.5 group">
               <div className="space-y-3">
-                <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 text-[#7A1B1B] flex items-center justify-center group-hover:scale-105 transition">
+                <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-[#7A1B1B] flex items-center justify-center group-hover:scale-105 transition">
                   <Flame className="w-6 h-6 text-[#7A1B1B]" />
                 </div>
                 <h3 className="font-serif text-lg font-bold text-[#261612]">
@@ -720,9 +720,9 @@ export default function SanctityClientView() {
             </div>
 
             {/* Inclusion 3: Consecrated Raksha Sutra */}
-            <div className="bg-[#FFFDF9] rounded-3xl border border-[#D4AF37]/50 p-6 flex flex-col justify-between shadow-md hover:shadow-xl transition-all space-y-4 group">
+            <div className="bg-[#FFFDF9] rounded-2xl border border-[#D4AF37]/40 p-4 flex flex-col justify-between shadow-xs hover:shadow-md transition-all space-y-2.5 group">
               <div className="space-y-3">
-                <div className="w-12 h-12 rounded-2xl bg-orange-50 border border-orange-200 text-[#E65100] flex items-center justify-center group-hover:scale-105 transition">
+                <div className="w-10 h-10 rounded-xl bg-orange-50 border border-orange-200 text-[#E65100] flex items-center justify-center group-hover:scale-105 transition">
                   <KalashIcon className="w-6 h-6 text-[#E65100]" />
                 </div>
                 <h3 className="font-serif text-lg font-bold text-[#261612]">
@@ -743,9 +743,9 @@ export default function SanctityClientView() {
             </div>
 
             {/* Inclusion 4: Gotra Sankalp Certificate */}
-            <div className="bg-[#FFFDF9] rounded-3xl border border-[#D4AF37]/50 p-6 flex flex-col justify-between shadow-md hover:shadow-xl transition-all space-y-4 group">
+            <div className="bg-[#FFFDF9] rounded-2xl border border-[#D4AF37]/40 p-4 flex flex-col justify-between shadow-xs hover:shadow-md transition-all space-y-2.5 group">
               <div className="space-y-3">
-                <div className="w-12 h-12 rounded-2xl bg-red-50 border border-red-200 text-[#7A1B1B] flex items-center justify-center group-hover:scale-105 transition">
+                <div className="w-10 h-10 rounded-xl bg-red-50 border border-red-200 text-[#7A1B1B] flex items-center justify-center group-hover:scale-105 transition">
                   <FileText className="w-6 h-6 text-[#7A1B1B]" />
                 </div>
                 <h3 className="font-serif text-lg font-bold text-[#261612]">
@@ -772,8 +772,8 @@ export default function SanctityClientView() {
         {/* ==================================================================
             5. VIDEO PROOF PROTOCOL & INTERACTIVE WHATSAPP SIMULATOR
             ================================================================== */}
-        <section className="py-8 sm:py-12 bg-radial-[at_50%_0%] from-[#4A0E0E] via-[#350A0A] to-[#1F0505] text-white border-y-2 border-[#D4AF37]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <section className="py-6 sm:py-8 bg-radial-[at_50%_0%] from-[#4A0E0E] via-[#350A0A] to-[#1F0505] text-white border-y-2 border-[#D4AF37]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             
             <div className="text-center space-y-3 max-w-3xl mx-auto">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/60 border border-[#D4AF37]/60 text-amber-300 text-xs font-bold">
@@ -794,7 +794,7 @@ export default function SanctityClientView() {
               <div className="lg:col-span-7 space-y-6">
                 
                 {/* Step 1 */}
-                <div className="bg-black/40 border border-[#D4AF37]/40 rounded-2xl p-5 backdrop-blur-md flex items-start gap-4">
+                <div className="bg-black/40 border border-[#D4AF37]/40 rounded-xl p-3.5 backdrop-blur-md flex items-start gap-3">
                   <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-[#D4AF37] font-black flex items-center justify-center flex-shrink-0 border border-[#D4AF37]/50">
                     1
                   </div>
@@ -814,7 +814,7 @@ export default function SanctityClientView() {
                 </div>
 
                 {/* Step 2 */}
-                <div className="bg-black/40 border border-[#D4AF37]/40 rounded-2xl p-5 backdrop-blur-md flex items-start gap-4">
+                <div className="bg-black/40 border border-[#D4AF37]/40 rounded-xl p-3.5 backdrop-blur-md flex items-start gap-3">
                   <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-[#D4AF37] font-black flex items-center justify-center flex-shrink-0 border border-[#D4AF37]/50">
                     2
                   </div>
@@ -834,7 +834,7 @@ export default function SanctityClientView() {
                 </div>
 
                 {/* Step 3 */}
-                <div className="bg-black/40 border border-[#D4AF37]/40 rounded-2xl p-5 backdrop-blur-md flex items-start gap-4">
+                <div className="bg-black/40 border border-[#D4AF37]/40 rounded-xl p-3.5 backdrop-blur-md flex items-start gap-3">
                   <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-[#D4AF37] font-black flex items-center justify-center flex-shrink-0 border border-[#D4AF37]/50">
                     3
                   </div>
@@ -967,8 +967,8 @@ export default function SanctityClientView() {
         {/* ==================================================================
             6. DEVOTEE SANCTITY PLEDGE (ROYAL VEDIC MAHA SANKALP)
             ================================================================== */}
-        <section className="py-8 sm:py-12 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-br from-[#FFFDF9] via-[#FAF3E0] to-[#FFFDF9] rounded-3xl border-2 border-[#D4AF37] p-5 sm:p-8 shadow-2xl relative overflow-hidden text-center space-y-5">
+        <section className="py-5 sm:py-7 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-gradient-to-br from-[#FFFDF9] via-[#FAF3E0] to-[#FFFDF9] rounded-2xl border-2 border-[#D4AF37] p-4 sm:p-6 shadow-lg relative overflow-hidden text-center space-y-3.5">
             
             {/* Corner Ornaments */}
             <div className="absolute top-4 left-4 w-12 h-12 border-t-2 border-l-2 border-[#D4AF37] pointer-events-none" />
@@ -1018,8 +1018,8 @@ export default function SanctityClientView() {
         {/* ==================================================================
             7. DEVOTEE FAQ ACCORDION (ANSWERING ELDERLY PARENTS' DOUBTS)
             ================================================================== */}
-        <section className="py-8 sm:py-12 bg-amber-50/50 border-t border-[#D4AF37]/30">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <section className="py-5 sm:py-7 bg-amber-50/50 border-t border-[#D4AF37]/30">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
             
             <div className="text-center space-y-2">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-[#7A1B1B] text-xs font-bold border border-amber-300">
@@ -1108,54 +1108,56 @@ export default function SanctityClientView() {
         {/* ==================================================================
             8. DIRECT CALL-TO-ACTIONS (EXPLORE PRASAD & BOOK PUJA)
             ================================================================== */}
-        <section className="py-8 sm:py-12 bg-gradient-to-r from-[#7A1B1B] via-[#480D0D] to-[#260707] text-white relative overflow-hidden border-t-2 border-[#D4AF37]">
-          {/* Background Aura */}
-          <div className="absolute inset-0 opacity-[0.035] pointer-events-none bg-[radial-gradient(#D4AF37_1.5px,transparent_1.5px)] [background-size:24px_24px]" />
+        <section className="py-4 sm:py-5 bg-gradient-to-r from-[#501010] via-[#3D0A0A] to-[#260707] text-white relative overflow-hidden border-t-2 border-[#D4AF37]">
+          {/* Subtle Background Aura */}
+          <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:16px_16px]" />
 
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-8">
+          <div className="max-w-4xl mx-auto px-3 sm:px-6 relative z-10 text-center space-y-2.5">
             
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/50 border border-[#D4AF37]/70 shadow-lg text-amber-300 text-xs font-bold">
-              <DiyaIcon className="w-3.5 h-3.5 text-[#D4AF37]" />
+            {/* Pill */}
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/50 border border-[#D4AF37]/60 text-amber-300 text-[10px] font-bold">
+              <DiyaIcon className="w-3 h-3 text-[#D4AF37]" />
               <span>आरंभ करें अपनी पावन तीर्थ यात्रा • Begin Your Sacred Connection</span>
             </div>
 
-            <div className="space-y-3">
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight">
+            {/* Title & Subtitle in compact single block */}
+            <div>
+              <h2 className="font-serif text-lg sm:text-2xl font-bold text-white leading-tight">
                 Welcome the Sacred Sanctum Blessings to Your Home
               </h2>
-              <p className="text-sm sm:text-base text-amber-100/85 max-w-2xl mx-auto leading-relaxed">
+              <p className="text-xs text-amber-100/80 max-w-xl mx-auto mt-1 leading-snug">
                 Choose authentic consecrated prasad from Kashi, Ayodhya, and Vrindavan, or book an auspicious Vedic puja in your family's Gotra.
               </p>
             </div>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-lg mx-auto">
+            {/* CTA Buttons - sleek and compact */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-2 max-w-md mx-auto pt-0.5">
               <Link
                 href="/#prasad-store"
-                className="w-full sm:w-auto flex-1 btn-gold-luxury text-white font-extrabold px-6 py-3.5 rounded-xl shadow-xl hover:scale-105 transition-all text-sm flex items-center justify-center gap-2 ring-2 ring-[#D4AF37]/60 cursor-pointer"
+                className="w-full sm:w-auto flex-1 btn-gold-luxury text-white font-bold px-4 py-2 rounded-xl shadow-md hover:scale-102 transition-all text-xs flex items-center justify-center gap-1.5 ring-1 ring-[#D4AF37]/60 cursor-pointer"
               >
-                <Sparkles className="w-4 h-4 text-amber-200" />
+                <Sparkles className="w-3.5 h-3.5 text-amber-200" />
                 <span>Explore Sacred Prasad</span>
-                <ArrowRight className="w-4 h-4 text-amber-200" />
+                <ArrowRight className="w-3.5 h-3.5 text-amber-200" />
               </Link>
 
               <Link
-                href="/puja-booking"
-                className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-amber-200 font-bold px-6 py-3.5 rounded-xl border border-[#D4AF37]/70 backdrop-blur-md transition-all text-sm shadow-lg cursor-pointer"
+                href="/all-pujas"
+                className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 text-amber-200 font-bold px-4 py-2 rounded-xl border border-[#D4AF37]/60 backdrop-blur-md transition-all text-xs shadow-xs cursor-pointer"
               >
-                <Flame className="w-4 h-4 text-[#FF6F00]" />
+                <Flame className="w-3.5 h-3.5 text-[#FF6F00]" />
                 <span>Book Live Vedic Puja</span>
               </Link>
             </div>
 
             {/* Devotee Assistance Strip */}
-            <div className="pt-4 border-t border-[#D4AF37]/30 flex flex-wrap items-center justify-center gap-6 text-xs text-amber-200/80">
-              <span className="flex items-center gap-1.5">
-                <PhoneCall className="w-3.5 h-3.5 text-[#D4AF37]" />
-                <span>Devotee Helpline: <strong>1800-833-2847</strong> (Toll Free, 6 AM - 10 PM)</span>
+            <div className="pt-2 border-t border-[#D4AF37]/25 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-[10px] text-amber-200/75">
+              <span className="flex items-center gap-1">
+                <PhoneCall className="w-3 h-3 text-[#D4AF37]" />
+                <span>Helpline: <strong>1800-833-2847</strong> (Toll Free, 6 AM - 10 PM)</span>
               </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+              <span className="flex items-center gap-1">
+                <CheckCircle2 className="w-3 h-3 text-emerald-400" />
                 <span>Pan-India Doorstep Dispatch Guaranteed</span>
               </span>
             </div>
@@ -1184,14 +1186,14 @@ export default function SanctityClientView() {
 
             {/* Modal Header */}
             <div className="flex items-start gap-4 pb-4 border-b border-amber-200">
-              <div className="w-12 h-12 rounded-2xl bg-[#7A1B1B] text-amber-200 flex items-center justify-center flex-shrink-0 shadow-md">
+              <div className="w-10 h-10 rounded-xl bg-[#7A1B1B] text-amber-200 flex items-center justify-center flex-shrink-0 shadow-md">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#E65100]">
                   Official NABL Laboratory Certificate Summary
                 </span>
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#261612]">
+                <h3 className="font-serif text-lg sm:text-xl font-bold text-[#261612]">
                   {selectedReportForModal.title}
                 </h3>
                 <p className="text-xs text-stone-500">

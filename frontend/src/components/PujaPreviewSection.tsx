@@ -161,18 +161,11 @@ export default function PujaPreviewSection() {
           </div>
           <div className="flex items-center gap-2 w-full sm:w-auto">
             <Link
-              href="/puja-booking#all-pujas"
-              className="flex-1 sm:flex-initial px-3.5 py-2 rounded-lg bg-[#7A1B1B] hover:bg-[#581010] text-amber-100 text-xs font-bold transition flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer shadow-xs text-center border border-[#D4AF37]"
+              href="/all-pujas"
+              className="btn-gold-luxury flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-white text-xs font-bold transition flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer text-center shadow-md"
             >
-              <DiyaIcon className="w-3 h-3 text-amber-200" />
-              <span>All Pujas</span>
-            </Link>
-            <Link
-              href="/puja-booking"
-              className="btn-gold-luxury flex-1 sm:flex-initial px-3.5 py-2 rounded-lg text-white text-xs font-bold transition flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer text-center shadow-xs"
-            >
-              <span>Booking Portal</span>
-              <ArrowRight className="w-3 h-3" />
+              <Flame className="w-4 h-4 text-amber-200" />
+              <span>Browse All 21 Sacred Pujas (सभी पूजा देखें) →</span>
             </Link>
           </div>
         </div>

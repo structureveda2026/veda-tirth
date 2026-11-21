@@ -122,7 +122,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [isPujaModalOpen, setIsPujaModalOpenState] = useState(false);
   const setIsPujaModalOpen = (open: boolean) => {
     if (open && typeof window !== "undefined") {
-      window.location.href = "/puja-booking";
+      window.location.href = "/all-pujas";
       return;
     }
     setIsPujaModalOpenState(open);
