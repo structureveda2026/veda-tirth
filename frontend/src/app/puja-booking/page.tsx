@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
 import { ACTIVE_PUJAS, PujaPreviewItem } from "@/data/tirthData";
+import { ALL_PUJAS, PUJA_CATEGORIES, getPujaById, getCategoryBySlug } from "@/data/pujaData";
 import { toast } from "sonner";
 import {
   Sparkles,
@@ -68,101 +69,32 @@ interface ExpandedPujaItem extends PujaPreviewItem {
   prasadItems: string[];
 }
 
-const EXPANDED_PUJAS: ExpandedPujaItem[] = [
-  {
-    ...ACTIVE_PUJAS[0],
-    shastriAuthority: "11 Rigvedic Matha Shastris (Kashi Vidwat Parishad)",
-    mantraCount: "1008 Sacred Bilva Patra Arpan & Namakam-Chamakam Recitation",
-    deityMantra: "॥ ॐ नमः शिवाय ॥ हर हर महादेव ॥",
-    deityHindiName: "श्री काशी विश्वनाथ ज्योतिर्लिंग",
-    whatsappProofTime: "Within 2 Hours of Maha Aarti",
-    prasadSummary: "Kashi Peda, Gangajal crystal vial, Bhasma & energized Raksha Sutra",
-    prasadItems: [
-      "Pure Desi Cow Ghee Kashi Khowa Peda (250g)",
-      "Holy Gangajal Crystal Vial collected at Manikarnika / Dashashwamedh",
-      "Sanctified Jyotirlinga Bhasma & Chandan Tilak",
-      "Energized Raksha Kalava blessed by Chief Archak",
-      "Consecrated Copper Shiva Yantra & Laminated Darshan Card",
-    ],
-  },
-  {
-    ...ACTIVE_PUJAS[1],
-    shastriAuthority: "9 Vedic Archaks (Ayodhya Janmabhoomi Teerth Kshetra)",
-    mantraCount: "1008 Divine Names of Prabhu Shri Ram with Kamal & Tulsi Pushpanjali",
-    deityMantra: "॥ ॐ श्री रामचन्द्राय नमः ॥ जय सियाराम ॥",
-    deityHindiName: "श्री राम लला सरकार",
-    whatsappProofTime: "Within 2 Hours of Rajbhog Aarti",
-    prasadSummary: "Ayodhya Besan Laddoo, Ram Darbar Bhasma, Tulsi leaves & Kalava",
-    prasadItems: [
-      "Pure Desi Cow Ghee Besan Laddoo (Prasad from Ram Mandir kitchen)",
-      "Sacred Sarayu Jal crystal flask sealed with temple wax",
-      "Sanctified Haridra Chandan & Ram Darbar Tilak",
-      "Energized Ram Raksha Sutra touched to Prabhu's Lotus Feet",
-      "Consecrated Ram Janmabhoomi Commemorative Coin & Darshan Photo",
-    ],
-  },
-  {
-    ...ACTIVE_PUJAS[2],
-    shastriAuthority: "7 Hereditary Goswami Priests (Shri Banke Bihari Mandir)",
-    mantraCount: "Gopal Sahasranama & Ashtachhap 56 Bhog Padavali Samarpan",
-    deityMantra: "॥ श्री राधा कृष्णाय नमः ॥ राधे राधे ॥",
-    deityHindiName: "ठाकुर श्री बांके बिहारी जी",
-    whatsappProofTime: "Within 2 Hours of Shringar Aarti",
-    prasadSummary: "Mathura Peda, Makhan-Mishri bhog dry sweets, Chandan & Itra",
-    prasadItems: [
-      "Traditional Braj Mathura Peda prepared in Pure A2 Ghee (250g)",
-      "Consecrated Kasturi Chandan & Vrindavan Braj Raj Holy Soil",
-      "Natural Sugandhit Gulab Itra blessed during Shringar",
-      "Banke Bihari Pitambar Raksha Sutra & Radha Naam Angavastra",
-      "Deity Darshan Photo Card with Goswami Ashirwad Patra",
-    ],
-  },
-  {
-    id: "hanuman-garhi-sindoor-seva",
-    title: "Shri Hanuman Garhi Sindoor Chola & Sundarkand Path",
-    hindiTitle: "श्री हनुमान गढ़ी सिन्दूर चोला एवं सुन्दरकाण्ड पाठ",
-    destination: "ayodhya",
-    temple: "Shri Hanuman Garhi Mandir, Ayodhya",
-    duration: "60-75 Mins",
-    description:
-      "Auspicious offering of pure Chameli oil and sacred Sindoor Chola to Sankat Mochan Hanuman Ji. Complete Sundarkand Samput path recited with personal family Sankalp for planetary dosh nivaran, courage, and health.",
-    startingPrice: 1601,
-    onlinePrice: 1601,
-    inPersonPrice: 2700,
-    includesPrasad: true,
-    image: "/prasad_hanuman_garhi.jpg",
-    tag: "Sankat Mochan",
-    shastriAuthority: "5 Senior Mahants & Shishyas of Hanuman Garhi Akhara",
-    mantraCount: "Complete Sundarkand Samput & Hanuman Chalisa 108 Times",
-    deityMantra: "॥ ॐ हं हनुमते नमः ॥ जय बजरंगबली ॥",
-    deityHindiName: "श्री संकटमोचन हनुमान जी महाराज",
-    whatsappProofTime: "Within 2 Hours of Sandhya Aarti",
-    prasadSummary: "Hanuman Garhi Besan Laddoo, Sacred Sindoor, Bajrang Kalava & Yantra",
-    prasadItems: [
-      "Famous Hanuman Garhi Pure Ghee Besan Laddoo (250g)",
-      "Sanctified Sindoor Tilak directly touched to Bajrangbali Vigraha",
-      "Energized Red Bajrang Raksha Dhaga for protection",
-      "Consecrated Copper Hanuman Yantra for home temple",
-      "Sundarkand Gutka Sahib Blessed by Temple Mahant",
-    ],
-  },
-  {
-    ...ACTIVE_PUJAS[3],
-    shastriAuthority: "11 Senior Purohits (Shri Ganga Sabha, Har Ki Pauri)",
-    mantraCount: "Maha Ganga Lahari, Vedic Shanti Suktam & 108 Deep Daan",
-    deityMantra: "॥ ॐ नमो भगवत्यै गङ्गायै नमः ॥ हर हर गंगे ॥",
-    deityHindiName: "मां गंगा भागीरथी",
-    whatsappProofTime: "Within 2 Hours of Maha Deepa Aarti",
-    prasadSummary: "Har Ki Pauri Mahaprasad, Brahmakund Ganga Jal & Raksha Sutra",
-    prasadItems: [
-      "Temple Consecrated Dry Fruit Panchamrit Prasad & Elaichi Dana",
-      "Untouched Brahmakund Snan Ganga Jal in brass-sealed vial",
-      "Ganga Mrittika & Chandan Bhasma for daily tilak",
-      "Maha Aarti Energized Raksha Kalava",
-      "Ganga Aarti Consecrated Brass Diya & Certificate",
-    ],
-  },
-];
+// Semantic and canonical category aliases to guarantee 100% accurate seva matching
+const CATEGORY_ALIASES: Record<string, string> = {
+  // Canonical Slugs
+  "daily-puja-temple-seva": "daily-puja-temple-seva",
+  "abhishek-special-puja": "abhishek-special-puja",
+  "aarti-havan": "aarti-havan",
+  "personalized-sankalp-puja": "personalized-sankalp-puja",
+  "dosh-nivaran-tirth-puja": "dosh-nivaran-tirth-puja",
+  "pind-daan-shraddha": "pind-daan-shraddha",
+  "festive-auspicious-occasion": "festive-auspicious-occasion",
+  // Common / Semantic Aliases
+  "jyotirlinga-shiva-pujas": "abhishek-special-puja",
+  "sri-ram-hanuman-pujas": "daily-puja-temple-seva",
+  "krishna-radha-bhakti-pujas": "festive-auspicious-occasion",
+  "maa-durga-shakti-pujas": "aarti-havan",
+  "dosha-shanti-graha-pujas": "dosh-nivaran-tirth-puja",
+  "ancestral-pitru-dosha-pujas": "pind-daan-shraddha",
+  "career-health-prosperity-pujas": "personalized-sankalp-puja",
+  "shiva": "abhishek-special-puja",
+  "pitru": "pind-daan-shraddha",
+  "dosha": "dosh-nivaran-tirth-puja",
+  "havan": "aarti-havan",
+};
+
+// All 21 canonical sacred pujas across 7 categories
+const EXPANDED_PUJAS: ExpandedPujaItem[] = ALL_PUJAS as unknown as ExpandedPujaItem[];
 
 const COMMON_GOTRAS = [
   { name: "Kashyap", hindi: "कश्यप" },
@@ -180,32 +112,26 @@ const MANOKAMNA_PURPOSES = [
   {
     title: "Family Wellbeing & Peace",
     hindi: "पारिवारिक सुख-शांति एवं समृद्धि",
-    icon: "🕊️",
   },
   {
     title: "Health & Healing",
     hindi: "आरोग्य लाभ एवं दीर्घायु",
-    icon: "🌿",
   },
   {
     title: "Career & Business Growth",
     hindi: "व्यापार एवं आजीविका में उन्नति",
-    icon: "📈",
   },
   {
     title: "Child Blessing & Education",
     hindi: "संतान सुख एवं विद्या लाभ",
-    icon: "🪷",
   },
   {
     title: "Pitru Shanti & Moksha",
     hindi: "पितृ शांति एवं तृप्ति",
-    icon: "🌊",
   },
   {
     title: "Graha Shanti & Dosh Nivaran",
     hindi: "ग्रह शांति एवं कष्ट निवारण",
-    icon: "🪐",
   },
 ];
 
@@ -265,19 +191,49 @@ const FAQS = [
 function PujaBookingContent() {
   const searchParams = useSearchParams();
   const pujaParam = searchParams.get("puja");
+  const categoryParam = searchParams.get("category");
   const modeParam = searchParams.get("mode");
+  const packageParam = searchParams.get("package");
 
-  const [selectedPujaIndex, setSelectedPujaIndex] = useState(0);
+  const defaultIdx = useMemo(() => {
+    const idx = EXPANDED_PUJAS.findIndex((p) => p.id === "rudrabhishek-kashi");
+    return idx !== -1 ? idx : 0;
+  }, []);
+
+  const [selectedPujaIndex, setSelectedPujaIndex] = useState(defaultIdx);
   const [pujaMode, setPujaMode] = useState<"online" | "in-person">("online");
 
   useEffect(() => {
+    // 1. Direct Puja lookup (by id, slug, or alias)
     if (pujaParam) {
-      const idx = EXPANDED_PUJAS.findIndex((p) => p.id === pujaParam);
+      const target = pujaParam.trim().toLowerCase();
+      const idx = EXPANDED_PUJAS.findIndex(
+        (p) =>
+          p.id.toLowerCase() === target ||
+          (p as any).slug?.toLowerCase() === target ||
+          ((p as any).aliases && (p as any).aliases.some((a: string) => a.toLowerCase() === target))
+      );
+      if (idx !== -1) {
+        setSelectedPujaIndex(idx);
+        return;
+      }
+    }
+
+    // 2. Category lookup (by canonical slug or semantic alias)
+    if (categoryParam) {
+      const targetCat = categoryParam.trim().toLowerCase();
+      const resolved = CATEGORY_ALIASES[targetCat] || targetCat;
+      const idx = EXPANDED_PUJAS.findIndex(
+        (p) =>
+          (p as any).categorySlug?.toLowerCase() === resolved ||
+          (p as any).category?.toLowerCase() === resolved ||
+          p.id.toLowerCase().includes(targetCat)
+      );
       if (idx !== -1) {
         setSelectedPujaIndex(idx);
       }
     }
-  }, [pujaParam]);
+  }, [pujaParam, categoryParam]);
 
   useEffect(() => {
     if (modeParam === "online" || modeParam === "in-person") {
@@ -463,7 +419,7 @@ function PujaBookingContent() {
       </div>
 
       {/* 2. Hero Header with Cultural Temple Architecture Styling */}
-      <section className="bg-[#1A0505] text-white pt-8 pb-10 border-b-4 border-[#D4AF37] relative overflow-hidden">
+      <section className="bg-[#1A0505] text-white py-5 sm:py-8 md:py-10 border-b-4 border-[#D4AF37] relative overflow-hidden">
         {/* Dynamic Sacred Temple Banner Background */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <div 
@@ -479,33 +435,36 @@ function PujaBookingContent() {
         <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="flex flex-col items-center gap-4">
+          <div className="flex flex-col items-center gap-3 sm:gap-4">
             
             {/* Title & Authority Badges */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-[#D4AF37]/70 text-amber-200 text-xs font-bold uppercase tracking-wider shadow-md">
-              <DiyaIcon className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span>100% Mandir Authenticated • Purohit Chanted Gotra Sankalp</span>
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-[#D4AF37]/70 text-amber-200 text-xs font-bold uppercase tracking-wider shadow-md">
+              <DiyaIcon className="w-3.5 h-3.5 text-[#D4AF37] flex-shrink-0" />
+              <span>
+                <span className="sm:hidden">100% Mandir Authenticated</span>
+                <span className="hidden sm:inline">100% Mandir Authenticated • Purohit Chanted Gotra Sankalp</span>
+              </span>
             </div>
 
-            <div className="space-y-2 max-w-3xl mx-auto">
-              <p className="text-amber-300 font-devanagari text-sm sm:text-base font-bold tracking-wide drop-shadow-md">
+            <div className="space-y-1 sm:space-y-2 max-w-3xl mx-auto">
+              <p className="text-amber-300 font-devanagari text-xs sm:text-base font-bold tracking-wide drop-shadow-md">
                 {currentPuja.hindiTitle}
               </p>
-              <h1 className="font-serif text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-snug drop-shadow-lg">
+              <h1 className="font-serif text-lg xs:text-xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-snug drop-shadow-lg">
                 {currentPuja.title}
               </h1>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs sm:text-sm text-white font-medium">
-              <span className="flex items-center gap-1.5 bg-black/65 backdrop-blur-md px-3.5 py-1.5 rounded-lg border border-[#D4AF37]/70 text-white font-bold shadow-md">
+            <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-3 text-xs sm:text-sm text-white font-medium">
+              <span className="flex items-center gap-1.5 bg-black/65 backdrop-blur-md px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg border border-[#D4AF37]/70 text-white font-bold shadow-md">
                 <MapPin className="w-3.5 h-3.5 text-[#D4AF37]" />
                 {currentPuja.temple}
               </span>
-              <span className="flex items-center gap-1.5 bg-black/65 backdrop-blur-md px-3.5 py-1.5 rounded-lg border border-[#D4AF37]/70 text-white font-bold shadow-md">
+              <span className="flex items-center gap-1.5 bg-black/65 backdrop-blur-md px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg border border-[#D4AF37]/70 text-white font-bold shadow-md">
                 <Users className="w-3.5 h-3.5 text-emerald-400" />
                 {currentPuja.shastriAuthority.split("(")[0]}
               </span>
-              <span className="flex items-center gap-1.5 bg-black/65 backdrop-blur-md px-3.5 py-1.5 rounded-lg border border-[#D4AF37]/70 text-white font-bold shadow-md">
+              <span className="flex items-center gap-1.5 bg-black/65 backdrop-blur-md px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg border border-[#D4AF37]/70 text-white font-bold shadow-md">
                 <Flame className="w-3.5 h-3.5 text-orange-400" />
                 {currentPuja.duration}
               </span>
@@ -517,14 +476,25 @@ function PujaBookingContent() {
                 Choose Sacred Temple Sanctuary:
               </span>
               <div className="inline-flex max-w-full overflow-x-auto no-scrollbar bg-black/65 backdrop-blur-md p-1.5 rounded-2xl border border-[#D4AF37]/70 gap-2 justify-start sm:justify-center shadow-lg">
-                {EXPANDED_PUJAS.map((puja, idx) => {
-                  const isSelected = selectedPujaIndex === idx;
+                {[
+                  { id: "rudrabhishek-kashi", dest: "kashi", label: "Kashi Vishwanath" },
+                  { id: "ram-lalla-archana", dest: "ayodhya", label: "Ram Janmabhoomi" },
+                  { id: "banke-bihari-chhappan-bhog-seva", dest: "vrindavan", label: "Banke Bihari" },
+                  { id: "hanuman-garhi-sindoor-seva", dest: "ayodhya", label: "Hanuman Garhi" },
+                  { id: "ganga-aarti-sankalp-haridwar", dest: "haridwar", label: "Haridwar" },
+                ].map((sanctuary) => {
+                  const isSelected = currentPuja.id === sanctuary.id;
                   return (
                     <button
-                      key={puja.id}
+                      key={sanctuary.id}
+                      type="button"
                       onClick={() => {
-                        setSelectedPujaIndex(idx);
-                        setIsSuccess(false);
+                        const targetIdx = EXPANDED_PUJAS.findIndex((p) => p.id === sanctuary.id);
+                        if (targetIdx !== -1) {
+                          setSelectedPujaIndex(targetIdx);
+                          setIsSuccess(false);
+                          setIsPaymentStep(false);
+                        }
                       }}
                       className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap ${
                         isSelected
@@ -532,18 +502,8 @@ function PujaBookingContent() {
                           : "text-white/90 hover:text-white hover:bg-white/20"
                       }`}
                     >
-                      {getDhamIcon(puja.destination)}
-                      <span>
-                        {puja.destination === "kashi"
-                          ? "Kashi Vishwanath"
-                          : puja.destination === "vrindavan"
-                          ? "Banke Bihari"
-                          : puja.id.includes("hanuman")
-                          ? "Hanuman Garhi"
-                          : puja.destination === "ayodhya"
-                          ? "Ram Janmabhoomi"
-                          : "Haridwar"}
-                      </span>
+                      {getDhamIcon(sanctuary.dest as any)}
+                      <span>{sanctuary.label}</span>
                     </button>
                   );
                 })}
@@ -554,7 +514,7 @@ function PujaBookingContent() {
                 className="inline-flex items-center gap-1.5 text-xs text-amber-300 hover:text-white underline underline-offset-4 font-semibold transition mt-1 cursor-pointer"
               >
                 <Flame className="w-3.5 h-3.5 text-[#D4AF37]" />
-                <span>Browse All 5 Sacred Pujas Catalog (सम्पूर्ण पूजा सूची) ↓</span>
+                <span>Browse All 21 Sacred Pujas Catalog (सम्पूर्ण 21 पूजा सूची) ↓</span>
               </a>
             </div>
 
@@ -574,12 +534,12 @@ function PujaBookingContent() {
             className="lg:col-span-7 bg-[#FFFDF9] rounded-3xl border-2 border-[#D4AF37]/70 shadow-xl overflow-hidden"
           >
             {/* Header of the Form */}
-            <div className="p-5 sm:p-6 bg-gradient-to-r from-[#4A0E0E]/10 via-[#FFF8EB] to-[#4A0E0E]/10 border-b border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="p-4 sm:p-5 bg-gradient-to-r from-[#4A0E0E]/10 via-[#FFF8EB] to-[#4A0E0E]/10 border-b border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
               <div>
                 <span className="text-[11px] font-bold text-[#E65100] uppercase tracking-wider block">
                   Vedic Sankalp Seva Registry • 100% Guaranteed
                 </span>
-                <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#261612]">
+                <h2 className="font-serif text-lg sm:text-2xl font-bold text-[#261612]">
                   Devotee Gotra & Ritual Booking
                 </h2>
               </div>
@@ -587,6 +547,72 @@ function PujaBookingContent() {
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>Instant Priest Confirmation</span>
               </div>
+            </div>
+
+            {/* Clear 3-Step Visual Progress Bar for Devotees & Elders */}
+            <div className="bg-[#FAF4E6] px-3.5 py-2.5 sm:px-6 sm:py-3 border-b border-amber-200/80">
+              <div className="flex items-center justify-between max-w-lg mx-auto text-xs">
+                {/* Step 1 */}
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <span className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center font-bold text-[11px] sm:text-xs shrink-0 ${
+                    isPaymentStep ? "bg-emerald-600 text-white" : "bg-[#E65100] text-white ring-2 ring-amber-300 shadow-xs"
+                  }`}>
+                    {isPaymentStep ? "✓" : "1"}
+                  </span>
+                  <div className="leading-tight">
+                    <span className="font-bold text-stone-900 block text-[11px] sm:text-xs">नाम व गोत्र</span>
+                    <span className="text-[9px] sm:text-[10px] text-stone-500 hidden xs:block">Devotee Details</span>
+                  </div>
+                </div>
+
+                <div className="h-0.5 w-6 sm:w-10 bg-amber-300 mx-1 shrink-0" />
+
+                {/* Step 2 */}
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <span className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center font-bold text-[11px] sm:text-xs shrink-0 ${
+                    isPaymentStep ? "bg-emerald-600 text-white" : "bg-amber-100 text-stone-700 border border-amber-300"
+                  }`}>
+                    {isPaymentStep ? "✓" : "2"}
+                  </span>
+                  <div className="leading-tight">
+                    <span className="font-bold text-stone-900 block text-[11px] sm:text-xs">तिथि व मुहूर्त</span>
+                    <span className="text-[9px] sm:text-[10px] text-stone-500 hidden xs:block">Date & Slot</span>
+                  </div>
+                </div>
+
+                <div className="h-0.5 w-6 sm:w-10 bg-amber-300 mx-1 shrink-0" />
+
+                {/* Step 3 */}
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <span className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center font-bold text-[11px] sm:text-xs shrink-0 ${
+                    isPaymentStep ? "bg-[#E65100] text-white ring-2 ring-amber-300 shadow-xs" : "bg-amber-100 text-stone-700 border border-amber-300"
+                  }`}>
+                    3
+                  </span>
+                  <div className="leading-tight">
+                    <span className="font-bold text-stone-900 block text-[11px] sm:text-xs">पावन दक्षिणा</span>
+                    <span className="text-[9px] sm:text-[10px] text-stone-500 hidden xs:block">Dakshina</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Devotee Selected Seva Reassurance Header */}
+            <div className="bg-[#FAF6EE] px-3.5 py-2 sm:px-6 sm:py-2.5 border-b border-amber-200/60 flex items-center justify-between gap-2 text-xs">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="text-[10px] uppercase font-bold text-[#E65100] bg-orange-100 px-2 py-0.5 rounded-full shrink-0">
+                  चयनित Seva
+                </span>
+                <span className="font-bold text-stone-900 truncate text-xs sm:text-sm">
+                  {currentPuja.hindiTitle} • <span className="font-normal text-stone-600 text-[11px]">{currentPuja.temple}</span>
+                </span>
+              </div>
+              <a
+                href="#all-pujas"
+                className="text-[11px] text-amber-800 hover:text-[#E65100] font-semibold underline shrink-0 whitespace-nowrap"
+              >
+                बदलें (Change)
+              </a>
             </div>
 
             <AnimatePresence mode="wait">
@@ -958,16 +984,13 @@ function PujaBookingContent() {
                                 : "bg-white border-stone-200 text-stone-700 hover:border-amber-300 hover:bg-stone-50"
                             }`}
                           >
-                            <div className="flex items-center gap-2">
-                              <span className="text-base">{item.icon}</span>
-                              <div>
-                                <span className="block font-bold">{item.title}</span>
-                                <span className="text-[10px] text-stone-500 font-normal">
-                                  {item.hindi}
-                                </span>
-                              </div>
+                            <div className="min-w-0 pr-2">
+                              <span className="block font-bold leading-snug">{item.title}</span>
+                              <span className="text-[10px] text-stone-500 font-normal block leading-tight mt-0.5">
+                                {item.hindi}
+                              </span>
                             </div>
-                            {isSelected && <Check className="w-4 h-4 text-[#E65100] flex-shrink-0" />}
+                            {isSelected && <Check className="w-4 h-4 text-[#E65100] flex-shrink-0 ml-auto" />}
                           </button>
                         );
                       })}

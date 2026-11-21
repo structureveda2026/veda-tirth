@@ -1,0 +1,455 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { useAccount } from "@/context/AccountContext";
+import { downloadSankalpCertificate } from "@/lib/certificateGenerator";
+import { toast } from "sonner";
+import {
+  ShieldCheck,
+  Sparkles,
+  Flame,
+  Package,
+  Truck,
+  Users,
+  MapPin,
+  Calendar,
+  ArrowRight,
+  ExternalLink,
+  Award,
+  Video,
+  ChevronRight,
+  PhoneCall,
+  Clock,
+  Compass,
+} from "lucide-react";
+import {
+  DiyaIcon,
+  KalashIcon,
+  TrishulIcon,
+  BajrangFlagIcon,
+  BowArrowIcon,
+} from "@/components/icons/VedicIcons";
+
+export default function AccountOverviewPage() {
+  const { devotee, familyMembers, addresses, orders, isAuthenticated } = useAccount();
+
+  // Compute spiritual metrics from live state
+  const totalPujas = orders.filter((o) => o.orderType === "puja").length;
+  const totalPrasads = orders.filter((o) => o.orderType === "prasad").length;
+  const activeOrders = orders.filter(
+    (o) => o.currentStepIndex < 4 && !o.currentStatus.toLowerCase().includes("delivered")
+  );
+  const mostRecentActive = activeOrders[0] || orders[0];
+
+  const handleDownloadSampleCertificate = async () => {
+    try {
+      toast.info("Generating high-resolution Gold-Foil Sankalp Certificate...");
+      await downloadSankalpCertificate({
+        devoteeName: devotee?.fullName || "Rameshwar Dayal Sharma",
+        gotra: devotee?.primaryGotra || "Kashyap",
+        occasion: "Samastha Parivar Arogya, Shanti & Lakshmi Kalyan",
+        familyMembers: familyMembers.map((m) => m.name).join(", "),
+        templeName: "Shri Kashi Vishwanath Jyotirlinga Dham",
+        sankalpDate: "Auspicious Kartika Maas 2026",
+        sankalpId: "VT-SANKALP-99210",
+      });
+      toast.success("Gold-Foil Blessing Certificate downloaded successfully!");
+    } catch {
+      toast.error("Failed to generate certificate. Please try again.");
+    }
+  };
+
+  return (
+    <div className="space-y-5 sm:space-y-6">
+      {/* 1. Devotee Profile Details Card */}
+      <div className="rounded-2xl bg-white border border-[#D4AF37]/40 shadow-sm p-4 sm:p-5">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4 border-b border-stone-200/80">
+          <div>
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-900 bg-amber-100/80 px-2.5 py-0.5 rounded-full border border-amber-300">
+                यजमान प्रोफाइल • Devotee Profile
+              </span>
+              <span className="text-xs text-stone-500">
+                Member Since: {devotee?.memberSince || "Kartika Maas 2024"}
+              </span>
+            </div>
+            <h2 className="text-lg sm:text-xl font-bold font-serif text-[#3D140C] mt-1">
+              {devotee?.fullName || "Rameshwar Dayal Sharma"}
+            </h2>
+            <p className="text-xs text-stone-600 mt-0.5">
+              WhatsApp: +91 {devotee?.phone || "9876543210"} • Email: {devotee?.email || "devotee@vedatirth.org"}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <Link
+              href="/account/family-gotra"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-[#7A1B1B] text-xs font-bold border border-[#D4AF37]/50 transition-all shadow-sm whitespace-nowrap"
+            >
+              <span>Edit Gotra & Lineage (गोत्र विवरण)</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </div>
+
+        {/* Devotee Vedic Lineage Snapshot */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 pt-4">
+          <div className="p-3 rounded-xl bg-[#FFFDF9] border border-amber-200/60">
+            <span className="text-[10px] font-bold text-stone-500 uppercase tracking-wider block">
+              Primary Gotra (गोत्र)
+            </span>
+            <div className="flex items-center gap-1.5 mt-1">
+              <Flame className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+              <span className="text-xs sm:text-sm font-bold text-[#7A1B1B] truncate">
+                {devotee?.primaryGotra || "Kashyap"}
+              </span>
+            </div>
+          </div>
+
+          <div className="p-3 rounded-xl bg-[#FFFDF9] border border-amber-200/60">
+            <span className="text-[10px] font-bold text-stone-500 uppercase tracking-wider block">
+              Kuldevi (कुलदेवी)
+            </span>
+            <div className="flex items-center gap-1.5 mt-1">
+              <DiyaIcon className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+              <span className="text-xs sm:text-sm font-bold text-[#7A1B1B] truncate">
+                {devotee?.kuldevi || "Maa Durga"}
+              </span>
+            </div>
+          </div>
+
+          <div className="p-3 rounded-xl bg-[#FFFDF9] border border-amber-200/60">
+            <span className="text-[10px] font-bold text-stone-500 uppercase tracking-wider block">
+              Janma Nakshatra (नक्षत्र)
+            </span>
+            <div className="flex items-center gap-1.5 mt-1">
+              <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+              <span className="text-xs sm:text-sm font-bold text-[#3D140C] truncate">
+                {devotee?.nakshatra || "Rohini"}
+              </span>
+            </div>
+          </div>
+
+          <div className="p-3 rounded-xl bg-[#FFFDF9] border border-amber-200/60">
+            <span className="text-[10px] font-bold text-stone-500 uppercase tracking-wider block">
+              Janma Rashi (राशि)
+            </span>
+            <div className="flex items-center gap-1.5 mt-1">
+              <span className="text-sm">♉</span>
+              <span className="text-xs sm:text-sm font-bold text-[#3D140C] truncate">
+                {devotee?.rashi || "Vrishabha (Taurus)"}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 2. Spiritual Stats 4-Grid */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-[#FFF8E7] to-amber-50 border border-[#D4AF37]/50 shadow-sm">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-[11px] font-bold text-amber-900 uppercase tracking-wider">
+              Pujas Consecrated
+            </span>
+            <span className="w-7 h-7 rounded-lg bg-amber-200/60 text-amber-800 flex items-center justify-center">
+              <Flame className="w-4 h-4 text-amber-700" />
+            </span>
+          </div>
+          <div className="text-xl sm:text-2xl font-bold font-serif text-[#7A1B1B]">
+            {totalPujas} <span className="text-xs font-sans font-medium text-stone-600">Pujas</span>
+          </div>
+          <p className="text-[10px] text-amber-800/80 mt-1">
+            Archana recited in sanctum
+          </p>
+        </div>
+
+        <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-[#FFFDF9] to-[#FAF4E6] border border-[#D4AF37]/50 shadow-sm">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-[11px] font-bold text-stone-700 uppercase tracking-wider">
+              Prasad Blessings
+            </span>
+            <span className="w-7 h-7 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center">
+              <Package className="w-4 h-4 text-[#D4AF37]" />
+            </span>
+          </div>
+          <div className="text-xl sm:text-2xl font-bold font-serif text-[#3D140C]">
+            {totalPrasads} <span className="text-xs font-sans font-medium text-stone-600">Parcels</span>
+          </div>
+          <p className="text-[10px] text-stone-500 mt-1">
+            Satvik pure ghee mahaprasad
+          </p>
+        </div>
+
+        <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-emerald-50/70 to-teal-50/50 border border-emerald-300/60 shadow-sm">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-[11px] font-bold text-emerald-900 uppercase tracking-wider">
+              Active Deliveries
+            </span>
+            <span className="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center">
+              <Truck className="w-4 h-4 text-emerald-700" />
+            </span>
+          </div>
+          <div className="text-xl sm:text-2xl font-bold font-serif text-emerald-900">
+            {activeOrders.length} <span className="text-xs font-sans font-medium text-emerald-700">In Transit</span>
+          </div>
+          <p className="text-[10px] text-emerald-800/80 mt-1">
+            Priority Air dispatch
+          </p>
+        </div>
+
+        <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-purple-50/70 to-pink-50/50 border border-purple-200/60 shadow-sm">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-[11px] font-bold text-purple-900 uppercase tracking-wider">
+              Family Enrolled
+            </span>
+            <span className="w-7 h-7 rounded-lg bg-purple-100 text-purple-800 flex items-center justify-center">
+              <Users className="w-4 h-4 text-purple-700" />
+            </span>
+          </div>
+          <div className="text-xl sm:text-2xl font-bold font-serif text-purple-950">
+            {familyMembers.length} <span className="text-xs font-sans font-medium text-purple-700">Members</span>
+          </div>
+          <p className="text-[10px] text-purple-800/80 mt-1">
+            In annual Sankalp registry
+          </p>
+        </div>
+      </div>
+
+      {/* 3. Active Order Live Status Card */}
+      {mostRecentActive && (
+        <div className="rounded-2xl bg-gradient-to-br from-[#FFFDF9] via-[#FAF5EC] to-[#F5ECE0] border border-[#D4AF37]/60 shadow-md p-4 sm:p-5">
+          <div className="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-[#D4AF37]/30">
+            <div className="flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse" />
+              <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#7A1B1B]">
+                Active Temple Consignment Status • सक्रिय प्रेषण
+              </h3>
+            </div>
+            <span className="text-xs font-mono font-bold text-stone-700 bg-white/90 px-2 py-0.5 rounded-md border border-stone-200">
+              {mostRecentActive.orderId}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3.5">
+            <div className="md:col-span-2">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-semibold text-stone-600">
+                  {mostRecentActive.templeName}
+                </span>
+                <span className="text-xs text-stone-300">•</span>
+                <span className="text-xs text-stone-500">
+                  {mostRecentActive.orderDate}
+                </span>
+              </div>
+              <h4 className="text-base font-bold text-[#3D140C] mt-0.5">
+                {mostRecentActive.items[0]?.name || "Sanctified Temple Offering"}
+              </h4>
+              <p className="text-xs text-stone-600 mt-1">
+                Yajman: <strong>{mostRecentActive.devoteeName}</strong> • Gotra: <strong>{mostRecentActive.gotra}</strong>
+              </p>
+
+              {/* Status Pill & Courier */}
+              <div className="flex items-center flex-wrap gap-2 mt-3">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 whitespace-nowrap">
+                  <Truck className="w-3.5 h-3.5 text-amber-700" />
+                  {mostRecentActive.currentStatus}
+                </span>
+                <span className="text-xs text-stone-600">
+                  Courier: <strong className="break-words">{mostRecentActive.courierName}</strong>
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-between items-start md:items-end border-t md:border-t-0 md:border-l border-[#D4AF37]/30 pt-3 md:pt-0 md:pl-4">
+              <div className="text-left md:text-right">
+                <span className="text-[10px] font-bold text-stone-500 uppercase tracking-wider block">
+                  Estimated Sanctum Arrival
+                </span>
+                <span className="text-xs sm:text-sm font-bold text-emerald-800 block mt-0.5">
+                  {mostRecentActive.estimatedDelivery}
+                </span>
+                <span className="text-[11px] text-stone-500">
+                  Seal: {mostRecentActive.tamperSealId}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2 mt-3 w-full md:w-auto">
+                <Link
+                  href={`/track-order?id=${mostRecentActive.orderId}`}
+                  className="flex-1 md:flex-initial inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#7A1B1B] to-[#942718] text-amber-100 text-xs font-bold shadow-sm hover:opacity-95 whitespace-nowrap"
+                >
+                  <Compass className="w-3.5 h-3.5" />
+                  <span>Track Live Dispatch</span>
+                </Link>
+                <Link
+                  href="/account/orders"
+                  className="inline-flex items-center justify-center px-3 py-2 rounded-xl bg-white border border-stone-300 text-stone-700 hover:bg-stone-50 text-xs font-semibold whitespace-nowrap shadow-sm"
+                >
+                  View All Orders
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 4. Quick Action Grid */}
+      <div>
+        <h3 className="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2.5">
+          Sacred Seva Quick Navigation • त्वरित सेवाएं
+        </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <Link
+            href="/account/orders"
+            className="group p-3.5 rounded-2xl bg-white border border-stone-200/90 hover:border-[#D4AF37] hover:shadow-md transition-all flex items-center justify-between"
+          >
+            <div className="flex items-center gap-3">
+              <span className="w-10 h-10 rounded-xl bg-amber-50 group-hover:bg-amber-100 text-[#7A1B1B] flex items-center justify-center transition-colors">
+                <Package className="w-5 h-5 text-[#B33925]" />
+              </span>
+              <div>
+                <h4 className="text-xs sm:text-sm font-bold text-[#261612] group-hover:text-[#B33925] transition-colors whitespace-nowrap">
+                  Past Orders & Video Proofs
+                </h4>
+                <p className="text-[11px] text-stone-500">
+                  All pujas, prasad orders & certificates
+                </p>
+              </div>
+            </div>
+            <ChevronRight className="w-4 h-4 text-stone-400 group-hover:text-[#B33925] group-hover:translate-x-0.5 transition-all shrink-0" />
+          </Link>
+
+          <Link
+            href="/account/family-gotra"
+            className="group p-3.5 rounded-2xl bg-white border border-stone-200/90 hover:border-[#D4AF37] hover:shadow-md transition-all flex items-center justify-between"
+          >
+            <div className="flex items-center gap-3">
+              <span className="w-10 h-10 rounded-xl bg-amber-50 group-hover:bg-amber-100 text-[#7A1B1B] flex items-center justify-center transition-colors">
+                <Users className="w-5 h-5 text-[#B33925]" />
+              </span>
+              <div>
+                <h4 className="text-xs sm:text-sm font-bold text-[#261612] group-hover:text-[#B33925] transition-colors whitespace-nowrap">
+                  Family Gotra & Kuldevi
+                </h4>
+                <p className="text-[11px] text-stone-500">
+                  Manage lineage, members & Nakshatra
+                </p>
+              </div>
+            </div>
+            <ChevronRight className="w-4 h-4 text-stone-400 group-hover:text-[#B33925] group-hover:translate-x-0.5 transition-all shrink-0" />
+          </Link>
+
+          <Link
+            href="/account/addresses"
+            className="group p-3.5 rounded-2xl bg-white border border-stone-200/90 hover:border-[#D4AF37] hover:shadow-md transition-all flex items-center justify-between"
+          >
+            <div className="flex items-center gap-3">
+              <span className="w-10 h-10 rounded-xl bg-amber-50 group-hover:bg-amber-100 text-[#7A1B1B] flex items-center justify-center transition-colors">
+                <MapPin className="w-5 h-5 text-[#B33925]" />
+              </span>
+              <div>
+                <h4 className="text-xs sm:text-sm font-bold text-[#261612] group-hover:text-[#B33925] transition-colors whitespace-nowrap">
+                  Saved Delivery Addresses
+                </h4>
+                <p className="text-[11px] text-stone-500">
+                  Home, mandir & sacred altar locations
+                </p>
+              </div>
+            </div>
+            <ChevronRight className="w-4 h-4 text-stone-400 group-hover:text-[#B33925] group-hover:translate-x-0.5 transition-all shrink-0" />
+          </Link>
+
+          <Link
+            href="/puja-booking"
+            className="group p-3.5 rounded-2xl bg-white border border-stone-200/90 hover:border-[#D4AF37] hover:shadow-md transition-all flex items-center justify-between"
+          >
+            <div className="flex items-center gap-3">
+              <span className="w-10 h-10 rounded-xl bg-amber-50 group-hover:bg-amber-100 text-[#7A1B1B] flex items-center justify-center transition-colors">
+                <Flame className="w-5 h-5 text-amber-600" />
+              </span>
+              <div>
+                <h4 className="text-xs sm:text-sm font-bold text-[#261612] group-hover:text-[#B33925] transition-colors whitespace-nowrap">
+                  Book Live Vedic Puja
+                </h4>
+                <p className="text-[11px] text-stone-500">
+                  Rudrabhishek, Aarti & personalized rituals
+                </p>
+              </div>
+            </div>
+            <ChevronRight className="w-4 h-4 text-stone-400 group-hover:text-[#B33925] group-hover:translate-x-0.5 transition-all shrink-0" />
+          </Link>
+
+          <Link
+            href="/prasad"
+            className="group p-3.5 rounded-2xl bg-white border border-stone-200/90 hover:border-[#D4AF37] hover:shadow-md transition-all flex items-center justify-between"
+          >
+            <div className="flex items-center gap-3">
+              <span className="w-10 h-10 rounded-xl bg-amber-50 group-hover:bg-amber-100 text-[#7A1B1B] flex items-center justify-center transition-colors">
+                <DiyaIcon className="w-5 h-5 text-[#D4AF37]" />
+              </span>
+              <div>
+                <h4 className="text-xs sm:text-sm font-bold text-[#261612] group-hover:text-[#B33925] transition-colors whitespace-nowrap">
+                  Order Consecrated Prasad
+                </h4>
+                <p className="text-[11px] text-stone-500">
+                  Kashi, Ayodhya, Vrindavan & Haridwar
+                </p>
+              </div>
+            </div>
+            <ChevronRight className="w-4 h-4 text-stone-400 group-hover:text-[#B33925] group-hover:translate-x-0.5 transition-all shrink-0" />
+          </Link>
+
+          <a
+            href="https://wa.me/919876543210?text=Namaste%2C+I+need+assistance+with+my+VedaTirth+Devotee+Account"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group p-3.5 rounded-2xl bg-white border border-stone-200/90 hover:border-emerald-300 hover:shadow-md transition-all flex items-center justify-between"
+          >
+            <div className="flex items-center gap-3">
+              <span className="w-10 h-10 rounded-xl bg-emerald-50 group-hover:bg-emerald-100 text-emerald-700 flex items-center justify-center transition-colors">
+                <PhoneCall className="w-5 h-5 text-emerald-600" />
+              </span>
+              <div>
+                <h4 className="text-xs sm:text-sm font-bold text-[#261612] group-hover:text-emerald-700 transition-colors whitespace-nowrap">
+                  24x7 Devotee WhatsApp Helpdesk
+                </h4>
+                <p className="text-[11px] text-stone-500">
+                  Instant guidance from Mandir Sevadars
+                </p>
+              </div>
+            </div>
+            <ExternalLink className="w-4 h-4 text-stone-400 group-hover:text-emerald-600 transition-colors shrink-0" />
+          </a>
+        </div>
+      </div>
+
+      {/* 5. Gold-Foil Sankalp Certificate Download Card */}
+      <div className="rounded-2xl bg-gradient-to-r from-[#4A0E0E] via-[#7A1B1B] to-[#4A0E0E] text-white p-4 sm:p-5 shadow-lg border border-[#D4AF37]/50">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-[#D4AF37] to-amber-200 text-[#7A1B1B] flex items-center justify-center shrink-0 shadow">
+              <Award className="w-6 h-6" />
+            </div>
+            <div>
+              <h4 className="text-sm sm:text-base font-bold font-serif text-amber-100">
+                Gold-Foil Sankalp Blessing Certificate • आशीर्वाद पत्र
+              </h4>
+              <p className="text-xs text-amber-200/80 mt-0.5 max-w-lg">
+                High-resolution 1200x800 HTML5 Canvas certificate with certified Mandir seal, gotra recitation details, and Vedic blessings.
+              </p>
+            </div>
+          </div>
+
+          <button
+            onClick={handleDownloadSampleCertificate}
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#D4AF37] via-amber-300 to-[#D4AF37] text-[#4A0E0E] text-xs font-bold hover:brightness-105 transition-all shadow-md whitespace-nowrap"
+          >
+            <Award className="w-3.5 h-3.5 text-[#4A0E0E]" />
+            <span className="whitespace-nowrap">Download Certificate (डाउनलोड)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

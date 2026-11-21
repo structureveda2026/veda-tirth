@@ -546,7 +546,7 @@ export default function TrackOrderClient() {
         {/* ============================================================== */}
         {/* HERO BANNER: Royal Vedic Temple Aesthetic                      */}
         {/* ============================================================== */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-[#4A0E0E] via-[#380A0A] to-[#240606] text-white pt-6 pb-10 sm:pb-12 border-b-4 border-[#D4AF37] shadow-xl">
+        <section className="relative overflow-hidden bg-gradient-to-b from-[#4A0E0E] via-[#380A0A] to-[#240606] text-white py-5 sm:py-8 md:py-10 border-b-4 border-[#D4AF37] shadow-xl">
           {/* Authentic Temple Dispatch Background Banner - Vivid & Clear */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden">
             <div 
@@ -564,10 +564,10 @@ export default function TrackOrderClient() {
           <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#D4AF37]/15 rounded-full blur-[120px] pointer-events-none" />
           <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#FF6F00]/15 rounded-full blur-[120px] pointer-events-none" />
 
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-4">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-3 sm:space-y-4">
             {/* Top Invocation Ribbon */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D4AF37]/30 pb-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/40 border border-[#D4AF37]/50 shadow-sm backdrop-blur-xs">
+            <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2 sm:gap-3 border-b border-[#D4AF37]/30 pb-2 sm:pb-3">
+              <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 rounded-full bg-black/40 border border-[#D4AF37]/50 shadow-sm backdrop-blur-xs">
                 <DiyaIcon className="w-3.5 h-3.5 text-[#D4AF37] flex-shrink-0" />
                 <span className="font-devanagari text-xs sm:text-sm font-bold text-amber-200 tracking-wider">
                   ॥ श्री गणेशाय नमः ॥ ॐ गं गणपतये नमः
@@ -575,24 +575,24 @@ export default function TrackOrderClient() {
               </div>
 
               {/* Devotee Sanctum Dispatch Assurance Badge */}
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-amber-200 border border-[#D4AF37]/40 text-xs sm:text-sm font-semibold">
+              <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-amber-200 border border-[#D4AF37]/40 text-xs sm:text-sm font-semibold">
                 <ShieldCheck className="w-3.5 h-3.5 text-amber-300" />
                 <span>100% Consecrated Temple Dispatch</span>
               </div>
             </div>
 
             {/* Page Title & Sacred Header */}
-            <div className="text-center max-w-3xl mx-auto space-y-2 pt-1">
-              <div className="flex items-center justify-center gap-2 text-amber-300/80 text-xs uppercase tracking-widest font-semibold">
-                <span>VedaTirth Live Temple Dispatch Engine</span>
-                <span>•</span>
+            <div className="text-center max-w-3xl mx-auto space-y-1 sm:space-y-2 pt-0.5 sm:pt-1">
+              <div className="flex items-center justify-center gap-2 text-amber-300/80 text-[11px] sm:text-xs uppercase tracking-widest font-semibold">
+                <span className="hidden sm:inline">VedaTirth Live Temple Dispatch Engine</span>
+                <span className="hidden sm:inline">•</span>
                 <span className="text-emerald-400 font-bold flex items-center gap-1">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping inline-block" />
                   Live Sanctorum Tracking
                 </span>
               </div>
 
-              <h1 className="font-serif text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight">
+              <h1 className="font-serif text-xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight">
                 Track Your Sacred{" "}
                 <span className="gold-foil-text font-black drop-shadow-sm">
                   Temple Dispatch
@@ -603,7 +603,7 @@ export default function TrackOrderClient() {
                 सत्यं शिवं सुन्दरम् • पवित्र तीर्थ महाप्रसाद एवं पूजा संकल्प स्थिति
               </p>
 
-              <p className="text-xs sm:text-sm text-stone-300 max-w-2xl mx-auto leading-relaxed">
+              <p className="hidden sm:block text-xs sm:text-sm text-stone-300 max-w-2xl mx-auto leading-relaxed">
                 Track your consecrated Mahaprasad box from the Garbhagriha to your home altar. For online Puja bookings, view your personalized Vedic Sankalp video proof right here.
               </p>
             </div>
@@ -611,7 +611,7 @@ export default function TrackOrderClient() {
             {/* ============================================================== */}
             {/* TRACKING FORM: High Contrast, Elder-Accessible Form            */}
             {/* ============================================================== */}
-            <div className="max-w-2xl mx-auto mt-6">
+            <div className="max-w-2xl mx-auto mt-4 sm:mt-6">
               <div className="bg-[#FFFDF9] rounded-2xl p-4 sm:p-5 border-2 border-[#D4AF37] shadow-2xl space-y-3.5 text-stone-900">
                 <div className="flex items-center justify-between">
                   <label

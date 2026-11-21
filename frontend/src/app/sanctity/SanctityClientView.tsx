@@ -151,7 +151,7 @@ export default function SanctityClientView() {
         {/* ==================================================================
             1. ROYAL HERO BANNER & DEVANAGARI INVOCATION
             ================================================================== */}
-        <section className="relative overflow-hidden bg-black text-white pt-5 sm:pt-8 pb-8 sm:pb-10 border-b-2 border-[#D4AF37] shadow-2xl">
+        <section className="relative overflow-hidden bg-black text-white py-5 sm:py-8 md:py-10 border-b-2 border-[#D4AF37] shadow-2xl">
           {/* Authentic Sanctity Temple & Prasad Background Banner - Vivid & Clear */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden">
             <div 
@@ -171,10 +171,10 @@ export default function SanctityClientView() {
           <div className="absolute top-1/3 -left-32 w-[450px] h-[450px] bg-[#E65100]/15 rounded-full blur-[120px] pointer-events-none" />
           <div className="absolute bottom-0 -right-32 w-[450px] h-[450px] bg-[#D4AF37]/10 rounded-full blur-[120px] pointer-events-none" />
 
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-5 sm:space-y-6">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-3 sm:space-y-5">
             
             {/* Breadcrumb Navigation */}
-            <nav aria-label="Breadcrumb" className="flex items-center justify-center gap-2 text-xs text-amber-200/80">
+            <nav aria-label="Breadcrumb" className="hidden sm:flex items-center justify-center gap-2 text-xs text-amber-200/80">
               <Link href="/" className="hover:text-amber-100 transition flex items-center gap-1">
                 <span>Home</span>
               </Link>
@@ -183,19 +183,19 @@ export default function SanctityClientView() {
             </nav>
 
             {/* Sacred Inscription Crest */}
-            <div className="text-center space-y-2.5">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/65 border border-[#D4AF37]/80 shadow-xl backdrop-blur-md">
-                <DiyaIcon className="w-4 h-4 text-[#D4AF37] animate-pulse" />
+            <div className="text-center space-y-2">
+              <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full bg-black/65 border border-[#D4AF37]/80 shadow-xl backdrop-blur-md">
+                <DiyaIcon className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#D4AF37] animate-pulse flex-shrink-0" />
                 <span className="font-devanagari text-xs sm:text-sm font-bold text-amber-300 tracking-widest">
                   ॥ पवित्रता परमो धर्मः ॥
                 </span>
-                <span className="text-[11px] text-amber-200/90 font-medium">
+                <span className="hidden sm:inline text-[11px] text-amber-200/90 font-medium">
                   • Purity is the Highest Dharma
                 </span>
               </div>
 
               {/* Majestic Headline */}
-              <h1 className="font-serif text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-[1.15] max-w-4xl mx-auto drop-shadow-lg">
+              <h1 className="font-serif text-xl sm:text-3xl md:text-5xl font-bold tracking-tight text-white leading-tight max-w-4xl mx-auto drop-shadow-lg">
                 Sanctity Guarantee &{" "}
                 <span className="relative inline-block">
                   <span className="gold-foil-text font-black">
@@ -207,12 +207,15 @@ export default function SanctityClientView() {
 
               {/* Reverent Subtitle for Devotees */}
               <p className="font-sans text-xs sm:text-sm md:text-base text-amber-100/95 max-w-3xl mx-auto leading-relaxed drop-shadow-sm font-medium">
-                Bridging sacred temple altars to your home with uncompromised Vedic sanctity. Every offering is consecrated at the sanctum sanctorum during morning Mangala Aarti, crafted in pure A2 Bilona cow ghee, and vacuum-sealed with holy Kashi Gangajal.
+                <span className="sm:hidden font-devanagari">॥ शुचिता एवं वैदिक पवित्रता का अक्षुण्ण संकल्प ॥</span>
+                <span className="hidden sm:inline">
+                  Bridging sacred temple altars to your home with uncompromised Vedic sanctity. Every offering is consecrated at the sanctum sanctorum during morning Mangala Aarti, crafted in pure A2 Bilona cow ghee, and vacuum-sealed with holy Kashi Gangajal.
+                </span>
               </p>
             </div>
 
-            {/* 4 Quick Assurance Badges */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 pt-4 max-w-4xl mx-auto">
+            {/* 4 Quick Assurance Badges (Desktop/Tablet) */}
+            <div className="hidden sm:grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 pt-3 max-w-4xl mx-auto">
               <div className="bg-black/65 border border-[#D4AF37]/50 rounded-2xl p-3.5 text-center backdrop-blur-md shadow-lg flex flex-col items-center justify-center space-y-1">
                 <div className="w-8 h-8 rounded-full bg-amber-500/20 text-[#D4AF37] flex items-center justify-center mb-0.5">
                   <MandirIcon className="w-4 h-4" />

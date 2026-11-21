@@ -625,7 +625,7 @@ export default function TirthasPage() {
       </aside>
 
       {/* 3. Royal Page Header with Auspicious Vedic Invocation */}
-      <section className="relative pt-6 sm:pt-10 pb-8 sm:pb-12 bg-black text-amber-50 overflow-hidden border-b-4 border-[#D4AF37]">
+      <section className="relative py-5 sm:py-8 md:py-10 bg-black text-amber-50 overflow-hidden border-b-4 border-[#D4AF37]">
         {/* Authentic Background Temple Banner - Vivid & Clear */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <div 
@@ -643,37 +643,39 @@ export default function TirthasPage() {
         {/* Ambient Divine Glow Diya Orbs */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-amber-500/15 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-3.5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-3 sm:space-y-3.5">
           {/* Mangalacharan Sacred Invocation Banner */}
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-4 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-[#D4AF37]/80 text-amber-200 text-xs sm:text-sm font-semibold shadow-lg mx-auto">
-            <DiyaIcon className="w-3.5 h-3.5 text-[#D4AF37] animate-pulse" />
+          <div className="inline-flex items-center justify-center gap-1.5 sm:gap-3 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-[#D4AF37]/80 text-amber-200 text-xs sm:text-sm font-semibold shadow-lg mx-auto">
+            <DiyaIcon className="w-3.5 h-3.5 text-[#D4AF37] animate-pulse flex-shrink-0" />
             <span className="font-devanagari tracking-wider font-bold text-[#D4AF37]">
-              ॐ नमः शिवाय । सियावर रामचंद्र की जय । राधे राधे । हर हर गंगे
+              <span className="sm:hidden">॥ भारत के चार परम पावन महातीर्थ ॥</span>
+              <span className="hidden sm:inline">ॐ नमः शिवाय । सियावर रामचंद्र की जय । राधे राधे । हर हर गंगे</span>
             </span>
-            <DiyaIcon className="w-3.5 h-3.5 text-[#D4AF37] animate-pulse" />
+            <DiyaIcon className="w-3.5 h-3.5 text-[#D4AF37] animate-pulse flex-shrink-0 hidden sm:inline" />
           </div>
 
           {/* Majestic Royal Heading */}
-          <div className="space-y-1.5 sm:space-y-2 max-w-4xl mx-auto">
-            <h1 className="font-serif text-xl xs:text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight drop-shadow-lg">
-              Sacred Tirth Dhaams <br className="hidden sm:inline" />
+          <div className="space-y-1 sm:space-y-2 max-w-4xl mx-auto">
+            <h1 className="font-serif text-xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight drop-shadow-lg">
+              Sacred Tirth Dhaams{" "}
               <span className="bg-gradient-to-r from-amber-200 via-amber-300 to-[#D4AF37] bg-clip-text text-transparent font-black drop-shadow-md">
                 of Holy Bharat
               </span>
             </h1>
             <p className="font-devanagari text-xs sm:text-sm md:text-base text-amber-200 font-semibold tracking-wide drop-shadow-md">
-              अखण्डमण्डलाकारं व्याप्तं येन चराचरम् । भारत के परम पावन महातीर्थ द्वार
+              <span className="sm:hidden">अखण्डमण्डलाकारं व्याप्तं येन चराचरम्</span>
+              <span className="hidden sm:inline">अखण्डमण्डलाकारं व्याप्तं येन चराचरम् । भारत के परम पावन महातीर्थ द्वार</span>
             </p>
           </div>
 
-          <p className="max-w-2xl mx-auto text-xs sm:text-sm text-stone-100 leading-relaxed font-sans line-clamp-2 sm:line-clamp-none drop-shadow-sm font-medium">
+          <p className="hidden sm:block max-w-2xl mx-auto text-xs sm:text-sm text-stone-100 leading-relaxed font-sans drop-shadow-sm font-medium">
             Journey through the primordial spiritual sanctuaries of Sanatana Dharma. Experience authentic daily
             sanctum Aarti schedules, direct temple-sourced prasad delivery with untouched holy Gangajal, and
             perform personal family Gotra Sankalp pujas directly at the deity's lotus feet.
           </p>
 
-          {/* 4 Grand Pillars Summary Badges */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 max-w-5xl mx-auto pt-2 sm:pt-3">
+          {/* 4 Grand Pillars Summary Badges (Desktop/Tablet) */}
+          <div className="hidden sm:grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 max-w-5xl mx-auto pt-2 sm:pt-3">
             <div className="bg-black/65 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-[#D4AF37]/50 text-left space-y-1 hover:border-[#D4AF37] shadow-lg transition">
               <div className="flex items-center gap-2 text-[#D4AF37]">
                 <TrishulIcon className="w-4 h-4" />
@@ -724,17 +726,17 @@ export default function TirthasPage() {
           </div>
 
           {/* Quick Action Buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
+          <div className="flex flex-row items-center justify-center gap-2 sm:gap-3.5 pt-1 sm:pt-2">
             <button
               onClick={() => scrollToDham("kashi")}
-              className="bg-gradient-to-r from-[#D4AF37] via-amber-400 to-[#D4AF37] hover:from-amber-400 hover:to-amber-300 text-[#4A0E0E] font-bold px-6 py-3 rounded-xl text-xs sm:text-sm shadow-xl hover:shadow-amber-500/20 transition-all flex items-center gap-2 cursor-pointer"
+              className="bg-gradient-to-r from-[#D4AF37] via-amber-400 to-[#D4AF37] hover:from-amber-400 hover:to-amber-300 text-[#4A0E0E] font-bold px-4 sm:px-6 py-2 sm:py-3 rounded-xl text-xs sm:text-sm shadow-xl hover:shadow-amber-500/20 transition-all flex items-center gap-1.5 sm:gap-2 cursor-pointer"
             >
               <span>Explore The 4 Holy Dhaams</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </button>
             <a
               href="#tirth-faqs"
-              className="bg-black/30 hover:bg-black/40 text-amber-200 border border-[#D4AF37]/60 font-semibold px-5 py-3 rounded-xl text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer"
+              className="hidden sm:flex bg-black/30 hover:bg-black/40 text-amber-200 border border-[#D4AF37]/60 font-semibold px-5 py-3 rounded-xl text-xs sm:text-sm transition items-center gap-2 cursor-pointer"
             >
               <Info className="w-4 h-4 text-[#D4AF37]" />
               <span>Pilgrim Guidelines & FAQs</span>

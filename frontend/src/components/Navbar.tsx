@@ -16,7 +16,9 @@ import {
   Flame,
   Star,
   CheckCircle2,
+  User,
 } from "lucide-react";
+import AccountHeaderPill from "@/components/AccountHeaderPill";
 import {
   TrishulIcon,
   BowArrowIcon,
@@ -413,6 +415,11 @@ export default function Navbar() {
 
             {/* Right Action Buttons - Compact & Single Row */}
             <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0 flex-nowrap">
+              {/* Devotee Profile Pill */}
+              <div className="inline-flex items-center">
+                <AccountHeaderPill compact />
+              </div>
+
               {/* Cart / Thali Button */}
               <button
                 onClick={() => setIsCartOpen(true)}
@@ -678,6 +685,15 @@ export default function Navbar() {
 
               {/* Drawer Footer Actions */}
               <div className="p-4 bg-amber-50/70 border-t border-amber-200/80 space-y-2.5">
+                <Link
+                  href="/account"
+                  onClick={closeMobileMenu}
+                  className="w-full py-3 px-4 min-h-[46px] rounded-xl bg-amber-100/80 border border-[#D4AF37] text-xs font-bold text-[#7A1B1B] shadow-xs hover:bg-amber-100 transition flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <User className="w-4 h-4 text-[#7A1B1B]" />
+                  <span>Devotee Profile (यजमान)</span>
+                </Link>
+
                 <Link
                   href="/track-order"
                   onClick={closeMobileMenu}

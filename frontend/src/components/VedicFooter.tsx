@@ -14,6 +14,8 @@ import {
   Heart,
   Droplets,
   Video,
+  User,
+  Clock,
 } from "lucide-react";
 import {
   TrishulIcon,
@@ -184,6 +186,15 @@ export default function VedicFooter() {
               </li>
               <li>
                 <Link
+                  href="/pujas/category"
+                  className="hover:text-amber-300 transition py-0.5 inline-flex items-center gap-1.5 group"
+                >
+                  <Flame className="w-3 h-3 text-[#E65100] shrink-0" />
+                  <span>All Puja Categories & Sevas</span>
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/sanctity"
                   className="text-amber-300 hover:text-white font-semibold inline-flex items-center gap-1 pt-1"
                 >
@@ -230,8 +241,44 @@ export default function VedicFooter() {
                 href="/track-order"
                 className="flex items-center justify-between p-1.5 rounded-lg bg-amber-950/40 hover:bg-amber-950/70 border border-[#D4AF37]/40 text-amber-200 transition font-semibold text-[11px]"
               >
-                <span>Track Your Offering</span>
+                <span className="flex items-center gap-2">
+                  <Clock className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                  <span>Track Your Offering</span>
+                </span>
                 <span>→</span>
+              </Link>
+
+              <Link
+                href="/account"
+                className="flex items-center justify-between p-1.5 rounded-lg bg-black/40 hover:bg-black/60 border border-amber-300/20 text-stone-200 transition text-[11px]"
+              >
+                <span className="flex items-center gap-2">
+                  <User className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                  <span>Devotee Sacred Account</span>
+                </span>
+                <span className="text-stone-400">→</span>
+              </Link>
+
+              <Link
+                href="/account/orders"
+                className="flex items-center justify-between p-1.5 rounded-lg bg-black/40 hover:bg-black/60 border border-amber-300/20 text-stone-200 transition text-[11px]"
+              >
+                <span className="flex items-center gap-2">
+                  <Clock className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                  <span>Past Orders &amp; Sevas</span>
+                </span>
+                <span className="text-stone-400">→</span>
+              </Link>
+
+              <Link
+                href="/pujas/category"
+                className="flex items-center justify-between p-1.5 rounded-lg bg-black/40 hover:bg-black/60 border border-amber-300/20 text-stone-200 transition text-[11px]"
+              >
+                <span className="flex items-center gap-2">
+                  <Flame className="w-3.5 h-3.5 text-[#E65100] shrink-0" />
+                  <span>Puja Categories Catalog</span>
+                </span>
+                <span className="text-stone-400">→</span>
               </Link>
             </div>
           </div>

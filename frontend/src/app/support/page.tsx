@@ -438,7 +438,7 @@ export default function DevoteeSupportPage() {
       {/* ================================================================== */}
       {/* 1. ROYAL PAGE HEADER (MAJESTIC VEDIC BANNER) */}
       {/* ================================================================== */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#3D0A0A] via-[#2E0707] to-[#1C0404] text-white pt-6 sm:pt-9 pb-12 sm:pb-16 border-b-2 border-[#D4AF37] shadow-2xl">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#3D0A0A] via-[#2E0707] to-[#1C0404] text-white py-5 sm:py-8 md:py-12 border-b-2 border-[#D4AF37] shadow-2xl">
         {/* Authentic Devotee Seva Temple Background Banner - Vivid & Prominent */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <div 
@@ -457,9 +457,9 @@ export default function DevoteeSupportPage() {
         <div className="absolute top-1/2 -left-28 w-[400px] h-[400px] bg-[#E65100]/15 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute bottom-0 -right-28 w-[400px] h-[400px] bg-[#D4AF37]/12 rounded-full blur-[120px] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-3.5 sm:space-y-5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-2.5 sm:space-y-4">
           {/* Breadcrumb Navigation */}
-          <nav className="flex items-center justify-center gap-2 text-xs font-medium text-amber-200/80">
+          <nav className="hidden sm:flex items-center justify-center gap-2 text-xs font-medium text-amber-200/80">
             <Link href="/" className="hover:text-amber-300 transition flex items-center gap-1">
               <MandirIcon className="w-3.5 h-3.5" />
               <span>VedaTirth Home</span>
@@ -469,46 +469,54 @@ export default function DevoteeSupportPage() {
           </nav>
 
           {/* Top Auspicious Inscription Pill */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/60 border border-[#D4AF37]/80 shadow-lg backdrop-blur-md">
-            <DiyaIcon className="w-4 h-4 text-[#D4AF37]" />
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full bg-black/60 border border-[#D4AF37]/80 shadow-lg backdrop-blur-md">
+            <DiyaIcon className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#D4AF37]" />
             <span className="text-xs sm:text-sm font-devanagari font-bold text-amber-200 tracking-wider">
               ॥ अतिथिदेवो भव • सेवा परमो धर्मः ॥
             </span>
           </div>
 
           {/* Royal Headline */}
-          <div className="space-y-1.5 sm:space-y-2 max-w-4xl mx-auto">
-            <h1 className="font-serif text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
-              ॥ देवो भव ॥ <br className="sm:hidden" />
-              <span className="gold-foil-text">Dedicated Devotee Satsang</span> & Temple Helpdesk
+          <div className="space-y-1 sm:space-y-2 max-w-4xl mx-auto">
+            <h1 className="font-serif text-lg xs:text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
+              <span className="sm:hidden">
+                <span className="gold-foil-text">Devotee Satsang</span> & Temple Helpdesk
+              </span>
+              <span className="hidden sm:inline">
+                ॥ देवो भव ॥ <br />
+                <span className="gold-foil-text">Dedicated Devotee Satsang</span> & Temple Helpdesk
+              </span>
             </h1>
             <p className="text-xs sm:text-sm md:text-base text-amber-100/90 font-serif max-w-2xl mx-auto leading-relaxed">
-              We stand in humble seva of every devotee across Bharat and overseas. Speak with
-              consecrated temple coordinators for personalized gotra assistance, daily Aarti tracking,
-              or direct helpdesk resolution.
+              <span className="sm:hidden font-devanagari">॥ सेवा परमो धर्मः • 24x7 तीर्थ सेवा एवं सहायता ॥</span>
+              <span className="hidden sm:inline">
+                We stand in humble seva of every devotee across Bharat and overseas. Speak with
+                consecrated temple coordinators for personalized gotra assistance, daily Aarti tracking,
+                or direct helpdesk resolution.
+              </span>
             </p>
           </div>
 
           {/* Live Sanctum Status Ribbon */}
-          <div className="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-6 bg-black/40 border border-[#D4AF37]/50 px-4 py-2 rounded-2xl backdrop-blur-sm text-xs text-amber-200 shadow-inner">
+          <div className="inline-flex items-center justify-center gap-2 sm:gap-6 bg-black/40 border border-[#D4AF37]/50 px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl backdrop-blur-sm text-xs text-amber-200 shadow-inner">
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-400 animate-pulse" />
               <span className="font-bold text-emerald-300">Sanctum Desks Active</span>
             </div>
             <span className="hidden sm:inline text-amber-200/40">•</span>
-            <div className="flex items-center gap-1.5">
+            <div className="hidden sm:flex items-center gap-1.5">
               <TempleBellIcon className="w-3.5 h-3.5 text-[#D4AF37]" />
               <span>Aarti Consecrations On Schedule</span>
             </div>
             <span className="hidden sm:inline text-amber-200/40">•</span>
-            <div className="flex items-center gap-1.5">
+            <div className="hidden sm:flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-amber-300" />
-              <span>Avg Phone & WhatsApp Response: &lt; 5 Mins</span>
+              <span>Avg Phone Response: &lt; 5 Mins</span>
             </div>
           </div>
 
           {/* Quick Jump Buttons for Elders */}
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs sm:text-sm">
+          <div className="pt-1 sm:pt-2 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs sm:text-sm">
             <a
               href="#instant-channels"
               className="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 border border-[#D4AF37]/40 transition flex items-center gap-1.5 cursor-pointer"
@@ -518,24 +526,17 @@ export default function DevoteeSupportPage() {
             </a>
             <a
               href="#temple-offices"
-              className="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 border border-[#D4AF37]/40 transition flex items-center gap-1.5 cursor-pointer"
+              className="hidden sm:flex px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 border border-[#D4AF37]/40 transition items-center gap-1.5 cursor-pointer"
             >
               <Building2 className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span>Sanctum Seva Offices</span>
+              <span>Temple Offices</span>
             </a>
             <a
               href="#devotee-faq"
-              className="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 border border-[#D4AF37]/40 transition flex items-center gap-1.5 cursor-pointer"
+              className="hidden sm:flex px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 border border-[#D4AF37]/40 transition items-center gap-1.5 cursor-pointer"
             >
               <HelpCircle className="w-3.5 h-3.5 text-[#D4AF37]" />
               <span>Devotee FAQs</span>
-            </a>
-            <a
-              href="#inquiry-form"
-              className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#B8860B] text-[#3D0C0C] font-extrabold transition flex items-center gap-1.5 shadow-md hover:brightness-110 cursor-pointer"
-            >
-              <Send className="w-3.5 h-3.5" />
-              <span>Submit Seva Request</span>
             </a>
           </div>
         </div>

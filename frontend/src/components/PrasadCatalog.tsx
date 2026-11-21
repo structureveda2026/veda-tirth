@@ -14,8 +14,6 @@ import {
   Flame,
   ArrowRight,
   Package,
-  ChevronDown,
-  ChevronUp,
 } from "lucide-react";
 import {
   TrishulIcon,
@@ -39,11 +37,6 @@ export default function PrasadCatalog({
   const { addToCart } = useCart();
   const [activeTab, setActiveTab] = useState<string>(selectedDestination);
   const [addedAnimationId, setAddedAnimationId] = useState<string | null>(null);
-  const [expandedProductId, setExpandedProductId] = useState<string | null>(null);
-
-  const toggleInclusions = (id: string) => {
-    setExpandedProductId((prev) => (prev === id ? null : id));
-  };
 
   const handleTabChange = (tab: string) => {
     setActiveTab(tab);
@@ -174,8 +167,11 @@ export default function PrasadCatalog({
                 id={`prasad-${product.slug || product.id}`}
                 className="group relative bg-white rounded-2xl overflow-hidden border border-stone-200/90 hover:border-[#D4AF37] transition-all duration-200 shadow-xs hover:shadow-md flex flex-col justify-between"
               >
-                {/* Top Image - Compact Height */}
-                <div className="relative h-44 sm:h-48 overflow-hidden bg-stone-100">
+                {/* Top Image - Links to Dedicated Page */}
+                <Link
+                  href={`/prasad/${product.slug}`}
+                  className="block relative h-44 sm:h-48 overflow-hidden bg-stone-100"
+                >
                   <img
                     src={product.images[0]}
                     alt={product.name}
@@ -211,7 +207,7 @@ export default function PrasadCatalog({
                       <Clock className="w-3 h-3 text-amber-300" /> {product.shelfLifeDays}d Freshness
                     </span>
                   </div>
-                </div>
+                </Link>
 
                 {/* Card Body - Compact Spacing */}
                 <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between space-y-3">
@@ -225,12 +221,14 @@ export default function PrasadCatalog({
                       </span>
                     </div>
 
-                    <h3 className="font-serif text-base sm:text-lg font-bold text-stone-900 group-hover:text-[#E65100] transition-colors leading-snug">
-                      {product.name}
-                    </h3>
-                    <p className="font-devanagari text-[11px] font-bold text-[#8B0000]">
-                      {product.hindiName}
-                    </p>
+                    <Link href={`/prasad/${product.slug}`} className="block group/title">
+                      <h3 className="font-serif text-base sm:text-lg font-bold text-stone-900 group-hover/title:text-[#E65100] transition-colors leading-snug">
+                        {product.name}
+                      </h3>
+                      <p className="font-devanagari text-[11px] font-bold text-[#8B0000] mt-0.5">
+                        {product.hindiName}
+                      </p>
+                    </Link>
                     <p className="text-xs text-stone-600 line-clamp-2 leading-relaxed">
                       {product.shortDesc}
                     </p>
@@ -274,25 +272,13 @@ export default function PrasadCatalog({
 
                     {/* Action Buttons - Compact & Single-Row Text */}
                     <div className="grid grid-cols-2 gap-1.5 pt-0.5">
-                      <Button
-                        type="button"
-                        variant="secondary"
-                        onClick={() => toggleInclusions(product.id)}
-                        className="w-full min-h-[36px] h-9 text-xs px-2 whitespace-nowrap"
-                        aria-expanded={expandedProductId === product.id}
+                      <Link
+                        href={`/prasad/${product.slug}`}
+                        className="inline-flex items-center justify-center gap-1 w-full min-h-[36px] h-9 text-xs px-2 whitespace-nowrap rounded-md font-semibold border border-stone-300 bg-white hover:bg-amber-50 text-[#7A1B1B] hover:border-[#D4AF37] transition shadow-xs"
                       >
-                        {expandedProductId === product.id ? (
-                          <>
-                            <ChevronUp className="w-3.5 h-3.5 text-[#7A1B1B] shrink-0" />
-                            <span className="whitespace-nowrap">Details</span>
-                          </>
-                        ) : (
-                          <>
-                            <ChevronDown className="w-3.5 h-3.5 text-[#7A1B1B] shrink-0" />
-                            <span className="whitespace-nowrap">Inclusions</span>
-                          </>
-                        )}
-                      </Button>
+                        <span className="whitespace-nowrap">View Details</span>
+                        <ArrowRight className="w-3 h-3 text-[#E65100] shrink-0" />
+                      </Link>
 
                       <Button
                         type="button"
@@ -316,22 +302,6 @@ export default function PrasadCatalog({
                         )}
                       </Button>
                     </div>
-
-                    {/* Expandable Inclusions Drawer */}
-                    {expandedProductId === product.id && (
-                      <div className="mt-2 p-2.5 rounded-lg bg-amber-50/90 border border-amber-200 text-xs text-stone-700 space-y-1.5 animate-in fade-in duration-200">
-                        <p className="font-bold text-[#7A1B1B] text-[11px]">All Items in this Prasad Box:</p>
-                        {product.inclusions.map((inc, idx) => (
-                          <div key={idx} className="flex items-start gap-1.5 text-[11px]">
-                            <span className="text-[#E65100] font-bold">•</span>
-                            <div>
-                              <strong className="text-stone-900">{inc.title}:</strong>{" "}
-                              <span className="text-stone-600">{inc.desc}</span>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
                   </div>
                 </div>
               </div>

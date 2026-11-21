@@ -115,7 +115,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const setSelectedProductForDetail = (product: PrasadItem | null) => {
     setSelectedProductForDetailState(product);
     if (product && typeof window !== "undefined") {
-      window.location.href = `/prasad#product-${product.id}`;
+      window.location.href = `/prasad/${product.slug}`;
     }
   };
 

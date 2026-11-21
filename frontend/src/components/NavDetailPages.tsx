@@ -152,11 +152,11 @@ export function TirthDetailPage({ id }: { id: string }) {
       </div>
 
       {/* 2. Compact, Dignified Hero Banner (No Giant Bloated Padding) */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#2E0F0A] to-[#1E0808] text-white py-8 sm:py-10 md:py-12 border-b-2 border-[#D4AF37]/50">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#2E0F0A] to-[#1E0808] text-white py-5 sm:py-8 md:py-10 border-b-2 border-[#D4AF37]/50">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
             {/* Left Column: Title & Key Details */}
-            <div className="lg:col-span-7 space-y-3 sm:space-y-4">
+            <div className="lg:col-span-7 space-y-2 sm:space-y-4">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/40 border border-[#D4AF37]/60 text-amber-200 text-xs font-semibold">
                 <DiyaIcon className="w-3.5 h-3.5 text-[#D4AF37]" />
                 <span>{destination.hindiName}</span>
@@ -164,7 +164,7 @@ export function TirthDetailPage({ id }: { id: string }) {
                 <span>{specifics.state}</span>
               </div>
 
-              <h1 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white leading-tight">
+              <h1 className="font-serif text-xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white leading-tight">
                 {destination.name}
               </h1>
 
@@ -172,7 +172,7 @@ export function TirthDetailPage({ id }: { id: string }) {
                 ॥ {destination.mantra} ॥ {destination.tagline}
               </p>
 
-              <p className="text-xs sm:text-sm text-stone-300 leading-relaxed max-w-xl">
+              <p className="hidden sm:block text-xs sm:text-sm text-stone-300 leading-relaxed max-w-xl">
                 {destination.description}
               </p>
 
