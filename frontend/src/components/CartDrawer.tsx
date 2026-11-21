@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
+import { useAccount, DevoteeOrder } from "@/context/AccountContext";
+import { playTempleBell, playShankhChime } from "@/lib/vedicAudio";
 import {
   X,
   ShoppingBag,
@@ -25,11 +27,36 @@ import {
   Scroll,
 } from "lucide-react";
 import { triggerMarigoldShower } from "@/lib/vedicConfetti";
-import { playShankhChime } from "@/lib/vedicAudio";
 import { toast } from "sonner";
+
+interface AuspiciousAddOn {
+  id: string;
+  name: string;
+  hindiName: string;
+  price: number;
+  description: string;
+}
+
+const AUSPICIOUS_ADDONS: AuspiciousAddOn[] = [
+  {
+    id: "gangotri_gangajal",
+    name: "Holy Gangotri Gangajal Brass Sealed Vial",
+    hindiName: "पवित्र गंगोत्री गंगाजल ब्रास संपुट",
+    price: 101,
+    description: "Sealed airtight brass urn filled with pure Gangotri water, consecrated during Har Ki Pauri morning aarti. Lifetime sanctum preservation.",
+  },
+  {
+    id: "kashi_deepdan",
+    name: "Kashi Nitya Deepdan Seva (Dashashwamedh Ghat)",
+    hindiName: "काशी नित्य दीपदान सेवा (दशाश्वमेध घाट)",
+    price: 151,
+    description: "Akhand Ghee Diya lit on the sacred ghats of Kashi Vishwanath in devotee's Gotra name during evening Maha Aarti.",
+  },
+];
 
 export default function CartDrawer() {
   const router = useRouter();
+  const { devotee, addresses, addOrder } = useAccount();
   const {
     items,
     isCartOpen,
@@ -55,9 +82,40 @@ export default function CartDrawer() {
   const [gotra, setGotra] = useState(sankalp.gotra || "Kashyap");
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
+  const [selectedAddOnIds, setSelectedAddOnIds] = useState<string[]>([]);
   const [paymentMethod, setPaymentMethod] = useState<"upi" | "card" | "cod">("upi");
   const [isProcessing, setIsProcessing] = useState(false);
   const [confirmedOrderId, setConfirmedOrderId] = useState<string | null>(null);
+
+  // Auto-prefill devotee profile from AccountContext
+  useEffect(() => {
+    if (devotee) {
+      if (!fullName && devotee.fullName) setFullName(devotee.fullName);
+      if ((!gotra || gotra === "Kashyap") && devotee.primaryGotra) setGotra(devotee.primaryGotra);
+      if (!phone && devotee.phone) setPhone(devotee.phone);
+    }
+    if (addresses && addresses.length > 0 && !address) {
+      const def = addresses.find((a) => a.isDefault) || addresses[0];
+      if (def) {
+        setAddress(`${def.streetAddress}, ${def.city} - ${def.pincode}`);
+      }
+    }
+  }, [devotee, addresses]);
+
+  const handleToggleAddOn = (id: string) => {
+    if (typeof window !== "undefined") {
+      playTempleBell();
+    }
+    setSelectedAddOnIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const addOnsTotal = selectedAddOnIds.reduce((sum, id) => {
+    const found = AUSPICIOUS_ADDONS.find((a) => a.id === id);
+    return sum + (found ? found.price : 0);
+  }, 0);
+  const effectiveGrandTotal = grandTotal + addOnsTotal;
 
   if (!isCartOpen) return null;
 
@@ -88,16 +146,74 @@ export default function CartDrawer() {
     setIsProcessing(true);
 
     setTimeout(() => {
-      const generatedOrderId = `TS-${Math.floor(100000 + Math.random() * 900000)}`;
-      const completedOrder = {
+      const chosenAddOns = AUSPICIOUS_ADDONS.filter((a) => selectedAddOnIds.includes(a.id));
+      const destination = items[0]?.product.destination || items[0]?.product.templeName?.split(" ")[1] || "KASHI";
+      const generatedOrderId = `TS-PR-${Math.floor(100000 + Math.random() * 900000)}`;
+      const sealId = `VT-SEAL-${Math.floor(10000 + Math.random() * 90000)}-${destination.toUpperCase()}`;
+
+      const fullOrder: DevoteeOrder = {
         orderId: generatedOrderId,
-        date: new Date().toLocaleDateString("en-IN", {
+        orderType: "prasad",
+        templeName: items[0]?.product.templeName || "Shri Kashi Vishwanath Jyotirlinga Dham",
+        templeHindi: items[0]?.product.hindiTempleName || "श्री काशी विश्वनाथ ज्योतिर्लिंग धाम, वाराणसी",
+        deityName: items[0]?.product.spiritualSignificance?.split("•")[0]?.trim() || "Sacred Deities",
+        templeImage: items[0]?.product.images?.[0] || "/hero_kashi_temple.jpg",
+        orderDate: new Date().toLocaleDateString("en-IN", {
           day: "numeric",
           month: "short",
           year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
         }),
+        devoteeName: fullName + (sankalp.familyMembers ? ` & ${sankalp.familyMembers}` : ""),
+        devoteePhone: phone,
+        gotra,
+        occasion: sankalp.occasion || "Family Blessing & Wellbeing (पारिवारिक सुख-शांति एवं आरोग्य)",
+        destinationCity: pincodeCity ? `${pincodeCity}, India` : "Mumbai, Maharashtra",
+        destinationPincode: pincode,
+        address,
+        currentStatus: "Order Placed • Sanctum Blessing Scheduled",
+        currentStatusHindi: "आदेश स्वीकृत • गर्भगृह पूजन व संकल्प निर्धारित",
+        currentStepIndex: 1,
+        courierName: "Blue Dart Apex Air Priority (Food-Safe Express)",
+        awbNumber: `BD-${Math.floor(100000000 + Math.random() * 900000000)}IN`,
+        courierTrackingUrl: "https://www.bluedart.com/tracking",
+        estimatedDelivery: `${deliveryDays || 3} Days Express`,
+        tamperSealId: sealId,
+        amount: effectiveGrandTotal,
+        items: [
+          ...items.map((it) => ({
+            name: it.product.name,
+            hindiName: it.product.hindiName || it.product.name,
+            quantity: it.quantity,
+            weight: it.product.packageWeight || "400g Pavitra Prasad Box",
+            image: it.product.images?.[0],
+            shelfLife: it.product.shelfLifeDays ? `${it.product.shelfLifeDays} Days (Vacuum Sealed)` : "14 Days (Vacuum Sealed)",
+          })),
+          ...chosenAddOns.map((a) => ({
+            name: a.name,
+            hindiName: a.hindiName,
+            quantity: 1,
+            weight: "100g Consecrated Relic",
+            shelfLife: "Pavitra Lifetime Sanctorum",
+          })),
+        ],
+        addOns: chosenAddOns.map((a) => ({
+          id: a.id,
+          name: a.name,
+          hindiName: a.hindiName,
+          price: a.price,
+        })),
+      };
+
+      // Persist directly into AccountContext & localStorage
+      addOrder(fullOrder);
+
+      const completedOrder = {
+        orderId: generatedOrderId,
+        date: fullOrder.orderDate,
         items: [...items],
-        total: grandTotal,
+        total: effectiveGrandTotal,
         sankalp: {
           ...sankalp,
           devoteeName: fullName,
@@ -277,6 +393,67 @@ export default function CartDrawer() {
                   ))
                 )}
 
+                {/* Auspicious Seva Add-on (पावन अर्पण) */}
+                {items.length > 0 && (
+                  <div className="p-3.5 bg-[#FAF5EB] rounded-2xl border border-[#7A1B1B]/40 space-y-2.5 shadow-xs">
+                    <div className="flex items-center justify-between pb-1 border-b border-amber-200/80">
+                      <div className="flex items-center gap-1.5">
+                        <Sparkles className="w-4 h-4 text-[#D4AF37]" />
+                        <h4 className="text-xs font-bold text-[#7A1B1B] font-serif uppercase tracking-wider">
+                          ॥ पावन अर्पण • Auspicious Temple Add-ons ॥
+                        </h4>
+                      </div>
+                      <span className="text-[10px] text-amber-800 font-medium bg-amber-100/80 px-2 py-0.5 rounded-full border border-amber-300">
+                        अभिमंत्रित
+                      </span>
+                    </div>
+
+                    <div className="space-y-2">
+                      {AUSPICIOUS_ADDONS.map((addon) => {
+                        const isSelected = selectedAddOnIds.includes(addon.id);
+                        return (
+                          <button
+                            key={addon.id}
+                            type="button"
+                            onClick={() => handleToggleAddOn(addon.id)}
+                            className={`w-full p-2.5 rounded-xl border text-left transition cursor-pointer flex items-start justify-between gap-3 min-h-11 ${
+                              isSelected
+                                ? "bg-amber-100/90 border-[#D4AF37] ring-1 ring-[#D4AF37] shadow-sm"
+                                : "bg-white border-stone-200 hover:border-amber-300 hover:bg-stone-50"
+                            }`}
+                          >
+                            <div className="space-y-0.5 flex-1 min-w-0">
+                              <div className="flex items-center gap-2">
+                                <span
+                                  className={`w-4 h-4 rounded flex items-center justify-center border text-[10px] font-bold ${
+                                    isSelected
+                                      ? "bg-[#7A1B1B] border-[#7A1B1B] text-amber-100"
+                                      : "border-stone-400 bg-white"
+                                  }`}
+                                >
+                                  {isSelected && "✓"}
+                                </span>
+                                <span className="text-xs font-bold text-stone-900 leading-snug">
+                                  {addon.name}
+                                </span>
+                              </div>
+                              <span className="text-[10px] font-devanagari text-amber-900 block pl-6">
+                                {addon.hindiName}
+                              </span>
+                              <p className="text-[10px] text-stone-500 pl-6 leading-tight">
+                                {addon.description}
+                              </p>
+                            </div>
+                            <span className="text-xs font-bold text-[#E65100] shrink-0 pt-0.5">
+                              +₹{addon.price}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
                 {/* Gau Seva Contribution */}
                 {items.length > 0 && (
                   <div className="p-3.5 bg-amber-50/80 rounded-2xl border border-amber-300/80 space-y-2">
@@ -307,6 +484,40 @@ export default function CartDrawer() {
                     </div>
                   </div>
                 )}
+
+                {/* Sanctum Freshness & Holographic Tamper Seal Preview Badge */}
+                {items.length > 0 && (
+                  <div className="rounded-2xl p-3.5 bg-gradient-to-r from-[#3D0A0A] via-[#5C1010] to-[#3D0A0A] border-2 border-[#D4AF37] text-white shadow-md space-y-2">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <div className="w-7 h-7 rounded-lg bg-amber-400/20 border border-amber-300/60 flex items-center justify-center text-amber-300">
+                          <ShieldCheck className="w-4 h-4" />
+                        </div>
+                        <div>
+                          <span className="text-[10px] uppercase font-bold text-amber-300 tracking-wider block font-serif">
+                            ॥ गर्भगृह भोग सुरक्षा प्रतिज्ञा ॥
+                          </span>
+                          <span className="text-xs font-bold text-amber-100">
+                            Sanctum Freshness & Tamper-Proof Seal
+                          </span>
+                        </div>
+                      </div>
+                      <div className="bg-black/60 px-2 py-0.5 rounded-md border border-amber-400/50 text-[10px] font-mono text-amber-200 shadow-inner flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        <span>VT-SEAL-88941-KASHI</span>
+                      </div>
+                    </div>
+                    <p className="text-[11px] text-amber-100/90 leading-relaxed font-devanagari">
+                      मन्दिर से आपके पूजा घर तक महाप्रसाद की अक्षुण्ण पवित्रता एवं ताजगी सुनिश्चित करने हेतु अभिमंत्रित सुरक्षा मुहर।
+                    </p>
+                    <div className="flex flex-wrap gap-2 pt-1 border-t border-amber-500/30 text-[10px] text-amber-200 font-medium">
+                      <span>✓ 100% Satvik</span>
+                      <span>• Consecrated during Aarti</span>
+                      <span>• Food-Grade Nitrogen Flush</span>
+                      <span>• Untouched by Hand</span>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Step 1 Footer */}
@@ -317,6 +528,12 @@ export default function CartDrawer() {
                       <span>Prasad Offerings Subtotal:</span>
                       <span className="font-semibold text-stone-900">₹{subtotal}</span>
                     </div>
+                    {addOnsTotal > 0 && (
+                      <div className="flex justify-between text-amber-900 font-semibold">
+                        <span>Auspicious Add-ons (पावन अर्पण):</span>
+                        <span>+₹{addOnsTotal}</span>
+                      </div>
+                    )}
                     {gauSevaAmount > 0 && (
                       <div className="flex justify-between text-amber-900 font-medium">
                         <span>Gau Seva Contribution:</span>
@@ -335,7 +552,7 @@ export default function CartDrawer() {
                     </div>
                     <div className="flex justify-between pt-2 border-t border-amber-200 text-sm font-bold text-[#261612]">
                       <span>Total Payable:</span>
-                      <span className="text-xl font-black text-[#E65100]">₹{grandTotal}</span>
+                      <span className="text-xl font-black text-[#E65100]">₹{effectiveGrandTotal}</span>
                     </div>
                   </div>
 
@@ -560,6 +777,12 @@ export default function CartDrawer() {
                     <span>Prasad Items Subtotal:</span>
                     <span>₹{subtotal}</span>
                   </div>
+                  {addOnsTotal > 0 && (
+                    <div className="flex justify-between text-amber-900 font-semibold">
+                      <span>Auspicious Add-ons (पावन अर्पण):</span>
+                      <span>+₹{addOnsTotal}</span>
+                    </div>
+                  )}
                   {gauSevaAmount > 0 && (
                     <div className="flex justify-between text-amber-900 font-medium">
                       <span>Sacred Gau Seva Daan:</span>
@@ -574,7 +797,7 @@ export default function CartDrawer() {
                   </div>
                   <div className="flex justify-between pt-1.5 border-t border-amber-300 font-bold text-sm text-[#261612]">
                     <span>Total Dakshina:</span>
-                    <span className="text-lg text-[#E65100] font-black">₹{grandTotal}</span>
+                    <span className="text-lg text-[#E65100] font-black">₹{effectiveGrandTotal}</span>
                   </div>
                 </div>
               </div>
@@ -588,7 +811,7 @@ export default function CartDrawer() {
                 >
                   <Lock className="w-4 h-4 text-[#D4AF37]" />
                   <span>
-                    {isProcessing ? "Consecrating Order & Confirming..." : `Confirm & Pay ₹${grandTotal}`}
+                    {isProcessing ? "Consecrating Order & Confirming..." : `Confirm & Pay ₹${effectiveGrandTotal}`}
                   </span>
                 </button>
                 <button

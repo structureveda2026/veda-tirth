@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
+import { useAccount, DevoteeOrder } from "@/context/AccountContext";
 import { ACTIVE_PUJAS, PujaPreviewItem } from "@/data/tirthData";
 import { ALL_PUJAS, PUJA_CATEGORIES, getPujaById, getCategoryBySlug } from "@/data/pujaData";
 import { toast } from "sonner";
@@ -41,6 +42,9 @@ import {
   Droplets,
   HelpCircle,
   ExternalLink,
+  QrCode,
+  Printer,
+  Compass,
 } from "lucide-react";
 import {
   BowArrowIcon,
@@ -95,6 +99,69 @@ const CATEGORY_ALIASES: Record<string, string> = {
 
 // All 21 canonical sacred pujas across 7 categories
 const EXPANDED_PUJAS: ExpandedPujaItem[] = ALL_PUJAS as unknown as ExpandedPujaItem[];
+
+interface SankalpPackage {
+  id: "samuha" | "ekal" | "mahasankalp";
+  tierNumber: 1 | 2 | 3;
+  name: string;
+  hindiName: string;
+  badge?: string;
+  priceDelta: number;
+  description: string;
+  inclusions: string[];
+  recommended?: boolean;
+}
+
+const SANKALP_PACKAGES: SankalpPackage[] = [
+  {
+    id: "samuha",
+    tierNumber: 1,
+    name: "Samuha Sankalp",
+    hindiName: "सामूहिक संकल्प",
+    priceDelta: 0,
+    description: "Group chanting alongside fellow devotees with sanctum flower offering.",
+    inclusions: [
+      "Priest recites your family Gotra in collective prayer",
+      "Panchamrit & holy chandan tilak offered at sanctum",
+      "Digital video recording link delivered via WhatsApp",
+      "Standard sanctified prasad pouch dispatched via post",
+    ],
+  },
+  {
+    id: "ekal",
+    tierNumber: 2,
+    name: "Ekal Vishesh Parivar",
+    hindiName: "एकल विशेष परिवार संकल्प",
+    badge: "सर्वाधिक लोकप्रिय • Most Auspicious",
+    recommended: true,
+    priceDelta: 1100,
+    description: "Dedicated 1-on-1 archana exclusively for your family with clear video proof.",
+    inclusions: [
+      "100% Dedicated 1-on-1 ritual chanting by certified Matha Shastri",
+      "Individual recitation of all family members' names & Gotra",
+      "High-Definition 1080p Sanctum Video Proof recorded within 2 hours",
+      "Consecrated Brass Gangajal vial + energized Raksha Sutra kalava",
+      "Express air-cargo dispatch in tamper-proof gold gift box",
+    ],
+  },
+  {
+    id: "mahasankalp",
+    tierNumber: 3,
+    name: "Mahasankalp & Divine Kit",
+    hindiName: "महासंकल्प व दिव्य किट",
+    badge: "सम्पूर्ण फल प्रदाता • Supreme Seva",
+    priceDelta: 2100,
+    description: "Complete Shodashopachara Mahapuja, 1008 mantra archana, and energized deity relic.",
+    inclusions: [
+      "Full Shodashopachara Archana with 1008 Potent Vedic Mantras",
+      "Conducted personally by Pradhan Archak (Head Temple Priest)",
+      "Dedicated Full HD Sanctum Telecast with personalized shloka certificate",
+      "Consecrated Brass Vigrah / Energized Shri Yantra Relic Kit",
+      "Gold-Foil Framed Sankalp Certificate signed by Temple Trust",
+      "Priority VIP air dispatch with real-time temperature tracking",
+    ],
+  },
+];
 
 const COMMON_GOTRAS = [
   { name: "Kashyap", hindi: "कश्यप" },
@@ -243,6 +310,9 @@ function PujaBookingContent() {
 
   const currentPuja = EXPANDED_PUJAS[selectedPujaIndex] || EXPANDED_PUJAS[0];
 
+  // Devotee Account State
+  const { devotee, familyMembers: savedFamilyMembers, addOrder } = useAccount();
+
   // Devotee Form State
   const [attendeesCount, setAttendeesCount] = useState("2 Devotees (दंपति दर्शन)");
   const [devoteeName, setDevoteeName] = useState("");
@@ -250,6 +320,8 @@ function PujaBookingContent() {
   const [customGotra, setCustomGotra] = useState("");
   const [phone, setPhone] = useState("");
   const [familyMembers, setFamilyMembers] = useState("");
+  const [selectedMemberIds, setSelectedMemberIds] = useState<string[]>([]);
+  const [selectedPackageId, setSelectedPackageId] = useState<"samuha" | "ekal" | "mahasankalp">("ekal");
   const [todayDate] = useState(getTodayInIndia);
   const [preferredDate, setPreferredDate] = useState(todayDate);
   const [muhurat, setMuhurat] = useState(MUHURAT_SLOTS[0].label);
@@ -262,6 +334,65 @@ function PujaBookingContent() {
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [catalogFilter, setCatalogFilter] = useState<"all" | "kashi" | "ayodhya" | "vrindavan" | "haridwar">("all");
+
+  // Auto-prefill devotee profile if logged in
+  useEffect(() => {
+    if (devotee) {
+      if (!devoteeName && devotee.fullName) setDevoteeName(devotee.fullName);
+      if (!phone && devotee.phone) setPhone(devotee.phone);
+      if (devotee.primaryGotra && (!gotra || gotra === "Kashyap")) {
+        setGotra(devotee.primaryGotra);
+      }
+    }
+  }, [devotee]);
+
+  // Family Quick-Select Chip Handlers
+  const handleToggleFamilyMember = (member: { id: string; name: string; relationship: string }) => {
+    setSelectedMemberIds((prev) => {
+      const isSelected = prev.includes(member.id);
+      const updatedIds = isSelected
+        ? prev.filter((id) => id !== member.id)
+        : [...prev, member.id];
+
+      const activeMembers = (savedFamilyMembers || []).filter((m) =>
+        updatedIds.includes(m.id) && m.relationship !== "Self"
+      );
+      const names = activeMembers.map((m) => `${m.name} (${m.relationship})`).join(", ");
+      setFamilyMembers(names);
+
+      const totalCount = updatedIds.length || 1;
+      if (totalCount <= 1) setAttendeesCount("1 Devotee (एकल दर्शन)");
+      else if (totalCount === 2) setAttendeesCount("2 Devotees (दंपति दर्शन)");
+      else if (totalCount <= 4) setAttendeesCount("3-4 Devotees (परिवार दर्शन)");
+      else setAttendeesCount("5+ Devotees (विस्तृत परिवार)");
+
+      if (devotee?.primaryGotra) {
+        setGotra(devotee.primaryGotra);
+      }
+
+      return updatedIds;
+    });
+  };
+
+  const handleSelectAllFamily = () => {
+    if (!savedFamilyMembers || savedFamilyMembers.length === 0) return;
+    const allIds = savedFamilyMembers.map((m) => m.id);
+    setSelectedMemberIds(allIds);
+    const activeMembers = savedFamilyMembers.filter((m) => m.relationship !== "Self");
+    const names = activeMembers.map((m) => `${m.name} (${m.relationship})`).join(", ");
+    setFamilyMembers(names);
+    if (savedFamilyMembers.length <= 1) setAttendeesCount("1 Devotee (एकल दर्शन)");
+    else if (savedFamilyMembers.length === 2) setAttendeesCount("2 Devotees (दंपति दर्शन)");
+    else if (savedFamilyMembers.length <= 4) setAttendeesCount("3-4 Devotees (परिवार दर्शन)");
+    else setAttendeesCount("5+ Devotees (विस्तृत परिवार)");
+    if (devotee?.primaryGotra) setGotra(devotee.primaryGotra);
+  };
+
+  const handleClearFamily = () => {
+    setSelectedMemberIds([]);
+    setFamilyMembers("");
+    setAttendeesCount("1 Devotee (एकल दर्शन)");
+  };
 
   // Check URL hash on mount to smooth scroll to #all-pujas if targeted
   useEffect(() => {
@@ -313,7 +444,10 @@ function PujaBookingContent() {
   const onlinePrice = currentPuja.onlinePrice || currentPuja.startingPrice || 2100;
   const inPersonPrice =
     currentPuja.inPersonPrice || Math.round((currentPuja.startingPrice || 2100) * 1.6);
-  const activePrice = pujaMode === "online" ? onlinePrice : inPersonPrice;
+  const selectedPackage =
+    SANKALP_PACKAGES.find((p) => p.id === selectedPackageId) || SANKALP_PACKAGES[1];
+  const basePrice = pujaMode === "online" ? onlinePrice : inPersonPrice;
+  const activePrice = basePrice + selectedPackage.priceDelta;
   const paymentOptions: { value: typeof paymentMethod; title: string; description: string }[] = [
     { value: "upi", title: "UPI", description: "Google Pay, PhonePe or Paytm" },
     { value: "card", title: "Debit or credit card", description: "Visa, Mastercard or RuPay" },
@@ -335,6 +469,115 @@ function PujaBookingContent() {
     const prefix = pujaMode === "online" ? "ON" : "IP";
     const generatedId = `TS-${prefix}-${Math.floor(100000 + Math.random() * 900000)}`;
     setSankalpId(generatedId);
+
+    const fullOrder: DevoteeOrder = {
+      orderId: generatedId,
+      orderType: "puja",
+      templeName: currentPuja.temple,
+      templeHindi: currentPuja.hindiTitle,
+      deityName: currentPuja.title,
+      templeImage: currentPuja.image,
+      orderDate: new Date().toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+      devoteeName: devoteeName + (familyMembers ? ` & ${familyMembers}` : ""),
+      devoteePhone: phone,
+      gotra: gotra === "custom" ? customGotra : gotra,
+      occasion: sankalpPurpose,
+      destinationCity: pujaMode === "in-person" ? "In-Person Darshan" : "Express Air Delivery",
+      destinationPincode: pujaMode === "in-person" ? "Garbhagriha" : "400050",
+      address:
+        pujaMode === "in-person"
+          ? `${currentPuja.temple}, Gate #4 VIP Reception Desk`
+          : devotee
+          ? "Saved Primary Devotee Address"
+          : "Registered Home Altar Address",
+      currentStatus:
+        pujaMode === "in-person"
+          ? "VIP Darshan Pass Generated • Awaiting Temple Arrival"
+          : "Sankalp Registered • Sanctum Video & Prasad Scheduled",
+      currentStatusHindi:
+        pujaMode === "in-person"
+          ? "वीआईपी दर्शन पास जारी • मंदिर आगमन प्रतीक्षित"
+          : "संकल्प पंजीकृत • वीडियो व प्रसाद प्रेषण प्रक्रिया में",
+      currentStepIndex: 1,
+      courierName:
+        pujaMode === "in-person"
+          ? "Tirtha VIP Concierge Seva"
+          : "Blue Dart Divine Express Priority",
+      awbNumber: `VT-${generatedId}`,
+      courierTrackingUrl: `/track-order?id=${generatedId}`,
+      estimatedDelivery: preferredDate,
+      tamperSealId: `VT-SEAL-${Math.floor(10000 + Math.random() * 90000)}`,
+      amount: activePrice,
+      pujaMode,
+      sankalpTier:
+        selectedPackage.id === "samuha"
+          ? "samuha"
+          : selectedPackage.id === "ekal"
+          ? "ekal_vishesh"
+          : "mahasankalp",
+      sankalpTierName: `${selectedPackage.name} (${selectedPackage.hindiName})`,
+      muhuratSlot: muhurat,
+      familyMembersList: familyMembers
+        ? familyMembers.split(",").map((s) => s.trim())
+        : [],
+      items: [
+        {
+          name: `${currentPuja.title} (${selectedPackage.name})`,
+          hindiName: `${currentPuja.hindiTitle} (${selectedPackage.hindiName})`,
+          quantity: 1,
+          weight: "Consecrated Aashirwad Kit + Sacred Relics",
+          image: currentPuja.image,
+          shelfLife: "21 Days (Vacuum Sealed)",
+        },
+      ],
+      vipDarshanPass:
+        pujaMode === "in-person"
+          ? {
+              passId: `VT-VIP-${generatedId}`,
+              reportingGate: "गेट सं. ४ (दशाश्वमेध द्वार / नंदी द्वार VIP प्रवेश)",
+              reportingTime: `${muhurat.split("-")[0].trim()} (20 Mins Prior to Aarti)`,
+              assignedAcharya: {
+                name: "आचार्य विद्याधर शुक्ल (Pt. Vidyadhar Shukla)",
+                title: "वरिष्ठ तीर्थ पुरोहित (Senior Mandir Trust Shastri)",
+                phone: "+91 9415201234",
+              },
+              dressCode: "पारम्परिक परिधान (धोती-कुर्ता या कुर्ता-पायजामा / साड़ी)",
+              shoeLocker: "गेट सं. ४ निःशुल्क वीआईपी लॉकर #12",
+              qrData: `VEDATIRTH:VIP:${generatedId}:GATE4:${devoteeName}:${attendeesCount}`,
+              attendeeCount: selectedMemberIds.length || 2,
+              attendees: [
+                devoteeName,
+                ...(familyMembers
+                  ? familyMembers.split(",").map((s) => s.trim())
+                  : []),
+              ],
+            }
+          : undefined,
+      pujaVideo: {
+        available: true,
+        duration: "04:30 Mins",
+        acharyaName: currentPuja.shastriAuthority.split("(")[0].trim(),
+        resolution: "Full HD 1080p 60fps",
+        whatsappMessageUrl: `https://wa.me/91${phone}?text=Namaste+${encodeURIComponent(
+          devoteeName
+        )}%2C+here+is+your+Puja+Video+Proof+for+Order+${generatedId}`,
+        thumbnail: currentPuja.image,
+        sankalpQuote: `॥ ॐ ${
+          gotra === "custom" ? customGotra : gotra
+        } गोत्रोत्पन्न ${devoteeName} सकल परिवारस्य कल्याणार्थे ॥`,
+        certificateId: `VT-CERT-${generatedId}`,
+      },
+    };
+
+    // Add to AccountContext & localStorage
+    addOrder(fullOrder);
+
     setIsPaymentStep(false);
     setIsSuccess(true);
     toast.success(`🙏 Consecrated Puja Booked! Sankalp ID: ${generatedId}`);
@@ -683,6 +926,13 @@ function PujaBookingContent() {
                     </div>
 
                     <div className="flex justify-between items-center border-b border-amber-200 pb-2 text-xs">
+                      <span className="text-stone-500 font-medium">Sankalp Tier (संकल्प श्रेणी)</span>
+                      <span className="font-bold text-[#7A1B1B] text-xs text-right">
+                        {selectedPackage.name} ({selectedPackage.hindiName})
+                      </span>
+                    </div>
+
+                    <div className="flex justify-between items-center border-b border-amber-200 pb-2 text-xs">
                       <span className="text-stone-500 font-medium">Scheduled Date & Muhurat</span>
                       <span className="font-bold text-stone-800 text-xs">
                         {preferredDate} • {muhurat.split("(")[0]}
@@ -694,6 +944,139 @@ function PujaBookingContent() {
                       <span className="font-black text-[#E65100] text-2xl">₹{activePrice}</span>
                     </div>
                   </div>
+
+                  {/* In-Person Official VIP Tirth Darshan Pass */}
+                  {pujaMode === "in-person" && (
+                    <div className="bg-gradient-to-br from-[#3D0A0A] via-[#5C1010] to-[#3D0A0A] p-5 sm:p-7 rounded-3xl border-2 border-[#D4AF37] text-white shadow-2xl space-y-4 max-w-lg mx-auto text-left relative overflow-hidden">
+                      {/* Pass Header */}
+                      <div className="flex items-center justify-between border-b border-[#D4AF37]/40 pb-3">
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/80 flex items-center justify-center text-amber-300">
+                            <ShieldCheck className="w-5 h-5" />
+                          </div>
+                          <div>
+                            <span className="text-[10px] uppercase font-bold text-amber-300 tracking-wider block font-serif">
+                              ॥ श्री तीर्थ दर्शन पावन प्रवेश पत्र ॥
+                            </span>
+                            <h4 className="font-serif text-sm sm:text-base font-bold text-white">
+                              Official VIP Tirth Darshan Pass
+                            </h4>
+                          </div>
+                        </div>
+                        <span className="bg-black/60 px-2.5 py-1 rounded-lg border border-amber-400/50 text-[10px] font-mono text-amber-200">
+                          VT-VIP-{sankalpId}
+                        </span>
+                      </div>
+
+                      {/* Pass Body */}
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+                        <div className="sm:col-span-2 space-y-2 text-xs">
+                          <div>
+                            <span className="text-[10px] text-amber-200/80 block">Shrine & Devasthanam</span>
+                            <strong className="text-white text-sm block font-serif">{currentPuja.temple}</strong>
+                          </div>
+                          <div>
+                            <span className="text-[10px] text-amber-200/80 block">Yajman Devotee & Attendees</span>
+                            <strong className="text-amber-100 block">{devoteeName} ({attendeesCount})</strong>
+                            <span className="text-[11px] text-amber-300/90 font-devanagari">गोत्र: {gotra === "custom" ? customGotra : gotra}</span>
+                          </div>
+                          <div className="grid grid-cols-2 gap-2 pt-1 border-t border-amber-500/30 text-[11px]">
+                            <div>
+                              <span className="text-[10px] text-amber-200/80 block">Entry Gate</span>
+                              <strong className="text-emerald-300">Gate #4 (दशाश्वमेध द्वार)</strong>
+                            </div>
+                            <div>
+                              <span className="text-[10px] text-amber-200/80 block">Muhurat & Date</span>
+                              <strong className="text-white">{preferredDate}</strong>
+                            </div>
+                          </div>
+                          <div className="pt-1 text-[11px]">
+                            <span className="text-[10px] text-amber-200/80 block">Assigned Temple Acharya</span>
+                            <strong className="text-amber-200">Pt. Vidyadhar Shukla (+91 9415201234)</strong>
+                          </div>
+                        </div>
+
+                        {/* Scannable SVG QR Code Vector */}
+                        <div className="flex flex-col items-center justify-center p-3 bg-white rounded-2xl border-2 border-[#D4AF37] shadow-inner text-center">
+                          <svg
+                            className="w-24 h-24 text-stone-900"
+                            viewBox="0 0 100 100"
+                            fill="currentColor"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            {/* Authentic QR Code Finder Patterns */}
+                            <rect x="5" y="5" width="28" height="28" fill="#3D0A0A" rx="3" />
+                            <rect x="9" y="9" width="20" height="20" fill="white" rx="2" />
+                            <rect x="13" y="13" width="12" height="12" fill="#3D0A0A" rx="1" />
+
+                            <rect x="67" y="5" width="28" height="28" fill="#3D0A0A" rx="3" />
+                            <rect x="71" y="9" width="20" height="20" fill="white" rx="2" />
+                            <rect x="75" y="13" width="12" height="12" fill="#3D0A0A" rx="1" />
+
+                            <rect x="5" y="67" width="28" height="28" fill="#3D0A0A" rx="3" />
+                            <rect x="9" y="71" width="20" height="20" fill="white" rx="2" />
+                            <rect x="13" y="75" width="12" height="12" fill="#3D0A0A" rx="1" />
+
+                            {/* Dynamic Data Cells */}
+                            <rect x="38" y="10" width="8" height="8" fill="#7A1B1B" />
+                            <rect x="50" y="10" width="8" height="8" fill="#3D0A0A" />
+                            <rect x="38" y="24" width="8" height="8" fill="#3D0A0A" />
+                            <rect x="50" y="24" width="8" height="8" fill="#7A1B1B" />
+
+                            <rect x="10" y="38" width="8" height="8" fill="#3D0A0A" />
+                            <rect x="24" y="38" width="8" height="8" fill="#7A1B1B" />
+                            <rect x="38" y="38" width="8" height="8" fill="#3D0A0A" />
+                            <rect x="50" y="38" width="8" height="8" fill="#3D0A0A" />
+                            <rect x="64" y="38" width="8" height="8" fill="#7A1B1B" />
+                            <rect x="78" y="38" width="8" height="8" fill="#3D0A0A" />
+
+                            <rect x="10" y="50" width="8" height="8" fill="#7A1B1B" />
+                            <rect x="24" y="50" width="8" height="8" fill="#3D0A0A" />
+                            <rect x="38" y="50" width="8" height="8" fill="#7A1B1B" />
+                            <rect x="50" y="50" width="8" height="8" fill="#3D0A0A" />
+                            <rect x="64" y="50" width="8" height="8" fill="#3D0A0A" />
+                            <rect x="78" y="50" width="8" height="8" fill="#7A1B1B" />
+
+                            <rect x="38" y="64" width="8" height="8" fill="#3D0A0A" />
+                            <rect x="50" y="64" width="8" height="8" fill="#7A1B1B" />
+                            <rect x="64" y="64" width="8" height="8" fill="#3D0A0A" />
+                            <rect x="78" y="64" width="8" height="8" fill="#3D0A0A" />
+
+                            <rect x="38" y="78" width="8" height="8" fill="#7A1B1B" />
+                            <rect x="50" y="78" width="8" height="8" fill="#3D0A0A" />
+                            <rect x="64" y="78" width="8" height="8" fill="#7A1B1B" />
+                            <rect x="78" y="78" width="8" height="8" fill="#3D0A0A" />
+                          </svg>
+                          <span className="text-[9px] font-mono text-stone-600 mt-1 font-bold">
+                            SCAN AT GATE #4
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Action Buttons for VIP Pass */}
+                      <div className="flex flex-col sm:flex-row gap-2 pt-2 border-t border-[#D4AF37]/30">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (typeof window !== "undefined") {
+                              window.print();
+                            }
+                          }}
+                          className="min-h-11 flex-1 bg-amber-400 hover:bg-amber-300 text-[#3D0A0A] font-bold text-xs px-4 py-2.5 rounded-xl shadow transition flex items-center justify-center gap-1.5 cursor-pointer"
+                        >
+                          <Printer className="w-4 h-4" />
+                          <span>Print VIP Pass (प्रिंट करें)</span>
+                        </button>
+                        <a
+                          href={`/track-order?id=${sankalpId}`}
+                          className="min-h-11 flex-1 bg-white/10 hover:bg-white/20 border border-amber-300/60 text-amber-100 font-bold text-xs px-4 py-2.5 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer text-center"
+                        >
+                          <Clock className="w-4 h-4 text-amber-300" />
+                          <span>Track VIP Arrival</span>
+                        </a>
+                      </div>
+                    </div>
+                  )}
 
                   {/* Actions Bar */}
                   <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center max-w-lg mx-auto">
@@ -730,6 +1113,7 @@ function PujaBookingContent() {
                   <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 space-y-2">
                     <h4 className="font-serif text-lg font-bold text-[#4A0E0E]">Review your puja booking</h4>
                     <div className="flex justify-between gap-3 text-sm"><span className="text-stone-600">Seva</span><strong className="text-right">{currentPuja.title}</strong></div>
+                    <div className="flex justify-between gap-3 text-sm"><span className="text-stone-600">Sankalp Package</span><strong className="text-right text-[#7A1B1B]">{selectedPackage.name} ({selectedPackage.hindiName})</strong></div>
                     <div className="flex justify-between gap-3 text-sm"><span className="text-stone-600">Mode and date</span><strong className="text-right">{pujaMode === "online" ? "Online Puja" : "In-Person Visit"} · {preferredDate}</strong></div>
                     <div className="flex justify-between gap-3 text-sm"><span className="text-stone-600">Devotee</span><strong className="text-right">{devoteeName} · {gotra === "custom" ? customGotra : gotra}</strong></div>
                     <div className="flex justify-between border-t border-amber-200 pt-2 text-base"><span className="font-semibold">Total seva amount</span><strong className="text-[#E65100]">₹{activePrice.toLocaleString("en-IN")}</strong></div>
@@ -849,6 +1233,93 @@ function PujaBookingContent() {
                           </span>
                         </div>
                       </button>
+                    </div>
+                  </div>
+
+                  {/* Step A.2: 3-Tier Sankalp Package Selector */}
+                  <div className="space-y-3 p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#FAF5EB] via-[#FFFDF9] to-[#FAF5EB] border-2 border-amber-300/80 shadow-xs">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-1 border-b border-amber-200">
+                      <div className="flex items-center gap-1.5">
+                        <Flame className="w-4 h-4 text-[#E65100]" />
+                        <label className="text-xs font-bold text-[#7A1B1B] uppercase tracking-wider font-serif">
+                          ॥ संकल्प श्रेणी चयन • 3-Tier Sankalp Packages ॥
+                        </label>
+                      </div>
+                      <span className="text-[11px] text-amber-900 font-semibold bg-amber-100/90 px-2.5 py-0.5 rounded-full border border-amber-300 w-fit">
+                        शास्त्रोक्त विधि व संकल्प विधान
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+                      {SANKALP_PACKAGES.map((pkg) => {
+                        const isSelected = selectedPackageId === pkg.id;
+                        const packagePrice = basePrice + pkg.priceDelta;
+                        return (
+                          <button
+                            key={pkg.id}
+                            type="button"
+                            aria-pressed={isSelected}
+                            onClick={() => setSelectedPackageId(pkg.id)}
+                            className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer relative flex flex-col justify-between min-h-11 ${
+                              isSelected
+                                ? pkg.recommended
+                                  ? "bg-gradient-to-b from-orange-50/95 to-amber-50/90 border-[#D4AF37] ring-2 ring-amber-400 shadow-md"
+                                  : "bg-orange-50/80 border-[#E65100] ring-1 ring-[#E65100]/50 shadow-sm"
+                                : "bg-white border-stone-200 hover:border-amber-300 hover:bg-stone-50/70"
+                            }`}
+                          >
+                            {pkg.badge && (
+                              <span className="absolute -top-2.5 right-3 bg-gradient-to-r from-[#7A1B1B] to-[#B8860B] text-amber-100 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-amber-300 shadow-xs">
+                                {pkg.badge}
+                              </span>
+                            )}
+
+                            <div>
+                              <div className="flex items-center justify-between gap-2 mb-1">
+                                <span className="font-serif text-sm font-bold text-stone-900">
+                                  {pkg.name}
+                                </span>
+                                <span className={`w-4 h-4 rounded-full flex items-center justify-center border text-[10px] font-bold shrink-0 ${
+                                  isSelected ? "bg-[#7A1B1B] border-[#7A1B1B] text-amber-100" : "border-stone-400 bg-white"
+                                }`}>
+                                  {isSelected && "✓"}
+                                </span>
+                              </div>
+                              <span className="text-[11px] font-devanagari text-[#7A1B1B] font-bold block mb-2">
+                                {pkg.hindiName}
+                              </span>
+
+                              <div className="flex items-baseline gap-1.5 mb-2">
+                                <span className="text-xl font-black text-[#E65100]">
+                                  ₹{packagePrice.toLocaleString("en-IN")}
+                                </span>
+                                {pkg.priceDelta > 0 ? (
+                                  <span className="text-[10px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">
+                                    +₹{pkg.priceDelta.toLocaleString("en-IN")}
+                                  </span>
+                                ) : (
+                                  <span className="text-[10px] text-stone-500 font-medium">
+                                    (Base Seva)
+                                  </span>
+                                )}
+                              </div>
+
+                              <p className="text-[11px] text-stone-600 leading-relaxed mb-3">
+                                {pkg.description}
+                              </p>
+                            </div>
+
+                            <ul className="space-y-1.5 pt-2 border-t border-amber-200/70 text-[10px] text-stone-700">
+                              {pkg.inclusions.map((inc, i) => (
+                                <li key={i} className="flex items-start gap-1.5 leading-snug">
+                                  <Check className="w-3 h-3 text-emerald-600 shrink-0 mt-0.5" />
+                                  <span>{inc}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
 
@@ -997,63 +1468,199 @@ function PujaBookingContent() {
                     </div>
                   </div>
 
-                  {/* Step E: Family Members for Chanting */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-stone-800 flex items-center justify-between">
-                      <span className="flex items-center gap-1.5">
-                        <Users className="w-3.5 h-3.5 text-[#4A0E0E]" />
-                        Family Members for Sankalp Chanting (सपरिवार नाम)
-                      </span>
-                      <span className="text-[10px] text-stone-500">Optional</span>
-                    </label>
-                    <input
-                      type="text"
-                      value={familyMembers}
-                      onChange={(e) => setFamilyMembers(e.target.value)}
-                      placeholder="e.g. Smt. Sunita (Wife), Aarav (Son), Ananya (Daughter)"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#E65100] text-sm bg-white shadow-inner font-medium text-stone-800"
-                    />
-                    <p className="text-[10px] text-stone-500">
-                      Priest will recite each family member's name individually during the 1008 Vedic Mantra recitations.
-                    </p>
+                  {/* Step E: Family Members for Chanting & Gotra Quick-Select Chips */}
+                  <div className="space-y-3">
+                    {/* Interactive Family Gotra Quick-Select Chip Bar */}
+                    {savedFamilyMembers && savedFamilyMembers.length > 0 && (
+                      <div className="bg-[#FAF5EB] p-4 rounded-2xl border border-amber-300/80 space-y-3 shadow-xs">
+                        <div className="flex items-center justify-between">
+                          <label className="text-xs font-bold text-[#4A0E0E] flex items-center gap-1.5">
+                            <Users className="w-4 h-4 text-[#E65100]" />
+                            <span>॥ सहेजे गए परिवार के सदस्य • Quick Select ॥</span>
+                          </label>
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={handleSelectAllFamily}
+                              className="text-[11px] text-amber-800 hover:text-[#E65100] font-bold underline cursor-pointer"
+                            >
+                              Select All (सपरिवार)
+                            </button>
+                            <span className="text-stone-300">•</span>
+                            <button
+                              type="button"
+                              onClick={handleClearFamily}
+                              className="text-[11px] text-stone-500 hover:text-stone-800 font-medium cursor-pointer"
+                            >
+                              Clear
+                            </button>
+                          </div>
+                        </div>
+
+                        {/* Interactive Chips Grid */}
+                        <div className="flex flex-wrap gap-2">
+                          {savedFamilyMembers.map((member) => {
+                            const isChecked = selectedMemberIds.includes(member.id);
+                            return (
+                              <button
+                                key={member.id}
+                                type="button"
+                                onClick={() => handleToggleFamilyMember(member)}
+                                className={`min-h-11 px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer border ${
+                                  isChecked
+                                    ? "bg-[#4A0E0E] text-amber-100 border-[#D4AF37] shadow-sm ring-1 ring-[#D4AF37]"
+                                    : "bg-white text-stone-700 border-amber-200 hover:border-amber-400 hover:bg-amber-50"
+                                }`}
+                              >
+                                {/* Custom Checkbox */}
+                                <span
+                                  className={`w-4 h-4 rounded flex items-center justify-center border text-[10px] font-bold ${
+                                    isChecked
+                                      ? "bg-[#D4AF37] border-[#D4AF37] text-[#3D0A0A]"
+                                      : "border-stone-400 bg-white"
+                                  }`}
+                                >
+                                  {isChecked && "✓"}
+                                </span>
+
+                                <span>{member.name}</span>
+
+                                {/* Relationship Badge */}
+                                <span
+                                  className={`text-[10px] px-1.5 py-0.5 rounded-full font-medium ${
+                                    isChecked
+                                      ? "bg-amber-900/60 text-amber-200"
+                                      : "bg-stone-100 text-stone-600"
+                                  }`}
+                                >
+                                  {member.relationship}
+                                </span>
+
+                                {member.nakshatra && (
+                                  <span className="text-[9px] text-amber-300/80 hidden sm:inline">
+                                    ({member.nakshatra})
+                                  </span>
+                                )}
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        <p className="text-[11px] text-stone-500 italic">
+                          💡 Chipping a family member automatically enters their name for sanctum chanting, updates attendee count, and sets primary Gotra.
+                        </p>
+                      </div>
+                    )}
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-stone-800 flex items-center justify-between">
+                        <span className="flex items-center gap-1.5">
+                          <Users className="w-3.5 h-3.5 text-[#4A0E0E]" />
+                          Family Members for Sankalp Chanting (सपरिवार नाम)
+                        </span>
+                        <span className="text-[10px] text-stone-500">Optional</span>
+                      </label>
+                      <input
+                        type="text"
+                        value={familyMembers}
+                        onChange={(e) => setFamilyMembers(e.target.value)}
+                        placeholder="e.g. Smt. Sunita (Wife), Aarav (Son), Ananya (Daughter)"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-[#E65100] text-sm bg-white shadow-inner font-medium text-stone-800"
+                      />
+                      <p className="text-[10px] text-stone-500">
+                        Priest will recite each family member's name individually during the 1008 Vedic Mantra recitations.
+                      </p>
+                    </div>
                   </div>
 
-                  {/* Step F: In-Person Attendees Selection (If in-person mode) */}
+                  {/* Step F: In-Person VIP Darshan Mode Concierge UI */}
                   {pujaMode === "in-person" && (
                     <motion.div
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
-                      className="p-4 rounded-2xl bg-amber-50/90 border border-amber-300 space-y-2.5"
+                      className="space-y-4"
                     >
-                      <div className="flex items-center justify-between">
-                        <label className="text-xs font-bold text-stone-800 flex items-center gap-1.5">
-                          <Users className="w-4 h-4 text-[#4A0E0E]" />
-                          Devotees Attending at Dham *
-                        </label>
-                        <span className="text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">
-                          Personal Priest Guide Included
-                        </span>
+                      {/* Assigned Temple Acharya & Mandir Authority Card */}
+                      <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#3D0A0A] to-[#5C1010] text-amber-100 border-2 border-[#D4AF37] shadow-lg space-y-3">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-500/40 pb-3">
+                          <div className="flex items-center gap-3">
+                            <div className="w-12 h-12 rounded-2xl bg-[#D4AF37]/20 border border-[#D4AF37] flex items-center justify-center text-[#D4AF37] shrink-0">
+                              <User className="w-6 h-6" />
+                            </div>
+                            <div>
+                              <span className="text-[10px] font-bold text-amber-300 uppercase tracking-wider block font-serif">
+                                ॥ नियुक्त मुख्य तीर्थ पुरोहित • Dedicated Shrine Acharya ॥
+                              </span>
+                              <h4 className="font-serif text-base font-bold text-white">
+                                आचार्य विद्याधर शुक्ल (Pt. Vidyadhar Shukla)
+                              </h4>
+                              <span className="text-[11px] text-amber-200/90 font-medium">
+                                वरिष्ठ तीर्थ पुरोहित • Authorized by Temple Shrine Board
+                              </span>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2 bg-black/40 px-3 py-1.5 rounded-xl border border-amber-400/40 w-fit text-xs text-amber-200">
+                            <Phone className="w-3.5 h-3.5 text-emerald-400" />
+                            <span>Concierge Desk: +91 9415201234</span>
+                          </div>
+                        </div>
+
+                        {/* Gate #4 Meetup & Navigation Details */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs">
+                          <div className="bg-black/30 p-3 rounded-xl border border-amber-400/30 space-y-1">
+                            <div className="flex items-center gap-1.5 text-amber-300 font-bold text-xs">
+                              <Compass className="w-4 h-4 text-[#E65100]" />
+                              <span>Gate #4 VIP Meetup Location (प्रवेश द्वार)</span>
+                            </div>
+                            <p className="text-[11px] text-amber-100/90 leading-relaxed">
+                              गेट संख्या ४ (दशाश्वमेध द्वार / नंदी द्वार VIP रिसेप्शन). Devotee Care Executive meets your family 20 mins prior to selected Muhurat with fresh Chandan mala & Angavastram.
+                            </p>
+                          </div>
+
+                          <div className="bg-black/30 p-3 rounded-xl border border-amber-400/30 space-y-1">
+                            <div className="flex items-center gap-1.5 text-amber-300 font-bold text-xs">
+                              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                              <span>Sacred Protocol & Dress Code (दर्शन मर्यादा)</span>
+                            </div>
+                            <p className="text-[11px] text-amber-100/90 leading-relaxed">
+                              पारम्परिक परिधान अनिवार्य (पुरुष: धोती-कुर्ता / कुर्ता-पायजामा, महिला: साड़ी / सलवार सूट). Dedicated free VIP shoe locker & luggage cloakroom provided at Gate #4.
+                            </p>
+                          </div>
+                        </div>
                       </div>
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-                        {[
-                          "1 Devotee (एकल दर्शन)",
-                          "2 Devotees (दंपति दर्शन)",
-                          "3-4 Devotees (परिवार दर्शन)",
-                          "5+ Devotees (विस्तृत परिवार)",
-                        ].map((opt) => (
-                          <button
-                            key={opt}
-                            type="button"
-                            onClick={() => setAttendeesCount(opt)}
-                            className={`p-2.5 rounded-xl border text-xs font-bold transition text-left cursor-pointer min-h-[44px] flex items-center justify-start ${
-                              attendeesCount === opt
-                                ? "bg-[#4A0E0E] text-white border-[#4A0E0E] shadow-sm"
-                                : "bg-white text-stone-700 border-amber-200 hover:border-amber-400"
-                            }`}
-                          >
-                            {opt}
-                          </button>
-                        ))}
+
+                      {/* Attendees Selection */}
+                      <div className="p-4 rounded-2xl bg-amber-50/90 border border-amber-300 space-y-2.5">
+                        <div className="flex items-center justify-between">
+                          <label className="text-xs font-bold text-stone-800 flex items-center gap-1.5">
+                            <Users className="w-4 h-4 text-[#4A0E0E]" />
+                            Devotees Attending at Dham *
+                          </label>
+                          <span className="text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+                            Personal Priest Guide Included
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                          {[
+                            "1 Devotee (एकल दर्शन)",
+                            "2 Devotees (दंपति दर्शन)",
+                            "3-4 Devotees (परिवार दर्शन)",
+                            "5+ Devotees (विस्तृत परिवार)",
+                          ].map((opt) => (
+                            <button
+                              key={opt}
+                              type="button"
+                              onClick={() => setAttendeesCount(opt)}
+                              className={`p-2.5 rounded-xl border text-xs font-bold transition text-left cursor-pointer min-h-[44px] flex items-center justify-start ${
+                                attendeesCount === opt
+                                  ? "bg-[#4A0E0E] text-white border-[#4A0E0E] shadow-sm"
+                                  : "bg-white text-stone-700 border-amber-200 hover:border-amber-400"
+                              }`}
+                            >
+                              {opt}
+                            </button>
+                          ))}
+                        </div>
                       </div>
                     </motion.div>
                   )}

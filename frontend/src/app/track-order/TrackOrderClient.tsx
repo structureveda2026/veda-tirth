@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
 import { useCart } from "@/context/CartContext";
+import { useAccount } from "@/context/AccountContext";
 import { toast } from "sonner";
 import {
   Search,
@@ -69,7 +70,7 @@ interface DevoteeOrder {
   templeName: string;
   templeHindi: string;
   deityName: string;
-  templeImage: string;
+  templeImage?: string;
   orderDate: string;
   devoteeName: string;
   devoteePhone: string;
@@ -86,13 +87,17 @@ interface DevoteeOrder {
   courierTrackingUrl: string;
   estimatedDelivery: string;
   tamperSealId: string;
+  amount?: number;
+  pujaMode?: "online" | "in-person";
+  sankalpTier?: string;
+  sankalpTierName?: string;
   items: {
     name: string;
     hindiName: string;
     quantity: number;
     weight: string;
-    image: string;
-    shelfLife: string;
+    image?: string;
+    shelfLife?: string;
   }[];
   pujaVideo?: {
     available: boolean;
@@ -100,11 +105,116 @@ interface DevoteeOrder {
     acharyaName: string;
     resolution: string;
     whatsappMessageUrl: string;
-    thumbnail: string;
+    thumbnail?: string;
     sankalpQuote: string;
     certificateId: string;
   };
+  vipDarshanPass?: any;
+  addOns?: any[];
   timeline: TrackingTimelineStep[];
+}
+
+function generateTimelineForOrder(order: any): TrackingTimelineStep[] {
+  const isPuja = order.orderType === "puja";
+  const isInPerson = order.pujaMode === "in-person";
+
+  if (isInPerson) {
+    return [
+      {
+        stepNumber: "01",
+        title: "VIP Tirth Darshan Pass Generated & Consecrated",
+        hindiTitle: "वीआईपी तीर्थ दर्शन पास जारी व अभिमंत्रित",
+        time: `${order.orderDate} • Consecration Complete`,
+        location: `${order.templeName} Registration`,
+        priestOrOfficer: order.vipDarshanPass?.assignedAcharya?.name || "आचार्य विद्याधर शुक्ल",
+        desc: `Sankalp and priority entrance authorization issued for ${order.devoteeName} (Gotra: ${order.gotra}).`,
+        completed: true,
+        active: false,
+      },
+      {
+        stepNumber: "02",
+        title: "Reporting at Gate #4 VIP Meetup Point",
+        hindiTitle: "गेट सं. ४ नंदी द्वार आगमन (VIP Gate Reception)",
+        time: `${order.estimatedDelivery || "Scheduled Date"} • 20 mins prior to Aarti`,
+        location: `${order.templeName} Gate #4`,
+        priestOrOfficer: "Devotee Care Executive & Coordinator",
+        desc: "Meet assigned executive for Chandan tilak, Angavastram, and free shoe locker allotment.",
+        completed: order.currentStepIndex >= 2,
+        active: order.currentStepIndex === 2,
+        sealId: order.tamperSealId,
+      },
+      {
+        stepNumber: "03",
+        title: "Priority Sanctum Entry & Personal Gotra Archana",
+        hindiTitle: "गर्भगृह प्रवेश एवं व्यक्तिगत गोत्रोच्चार",
+        time: order.muhuratSlot || "Auspicious Muhurat",
+        location: `${order.templeName} Garbhagriha`,
+        priestOrOfficer: order.pujaVideo?.acharyaName || "Pt. Vidyadhar Shukla",
+        desc: `Head priest recites 1008 Vedic names with Bilva and Pushpa arpan for ${order.devoteeName}.`,
+        completed: order.currentStepIndex >= 3,
+        active: order.currentStepIndex === 3,
+      },
+      {
+        stepNumber: "04",
+        title: "Blessed Mahaprasad Thali Handover",
+        hindiTitle: "महाप्रसाद थाली व चरणामृत समर्पण",
+        time: "Post Aarti Consecration",
+        location: `${order.templeName} VIP Lounge`,
+        priestOrOfficer: "Head Temple Trust Sevadar",
+        desc: "Handover of energized silver coin/yantra relic, Gangotri Gangajal vial, and blessed fresh bhog.",
+        completed: order.currentStepIndex >= 4,
+        active: order.currentStepIndex === 4,
+      },
+    ];
+  }
+
+  return [
+    {
+      stepNumber: "01",
+      title: isPuja ? "Consecrated at Sanctum Sanctorum" : "Consecrated at Temple Altar",
+      hindiTitle: "गर्भगृह में सिद्ध व अभिमंत्रित (Sanctum Consecration)",
+      time: `${order.orderDate} • Mangala Aarti`,
+      location: `${order.templeName} Garbhagriha`,
+      priestOrOfficer: order.pujaVideo?.acharyaName || "Pt. Radheshyam Shastri",
+      desc: `Special Gotra Archana performed before the sanctum sanctorum in the name of ${order.devoteeName} (Gotra: ${order.gotra}).`,
+      completed: true,
+      active: false,
+    },
+    {
+      stepNumber: "02",
+      title: "Packed with Holy Gangajal & Raksha Sutra in Tamper-Proof Box",
+      hindiTitle: "खाद्य-सुरक्षित पैकिंग एवं गंगाजल संपुट (Tamper-Proof Vedic Packing)",
+      time: "Within 4 Hours of Aarti",
+      location: `${order.templeName} Seva Unit`,
+      priestOrOfficer: "Sevadar Govind Das (Sanctity Supervisor)",
+      desc: "Vacuum-sealed in moisture-barrier gold box with sealed Gangajal vial and energized Raksha Kalava.",
+      completed: order.currentStepIndex >= 2,
+      active: order.currentStepIndex === 2,
+      sealId: order.tamperSealId,
+    },
+    {
+      stepNumber: "03",
+      title: "Dispatched via Express Courier Partner",
+      hindiTitle: "मार्ग में (एक्सप्रेस कूरियर परिवहन) (Express Air Transit)",
+      time: "Scheduled Express Courier",
+      location: `${order.destinationCity} Logistics Hub`,
+      priestOrOfficer: order.courierName,
+      desc: `High-priority air cargo dispatch with AWB ${order.awbNumber}.`,
+      completed: order.currentStepIndex >= 3,
+      active: order.currentStepIndex === 3,
+    },
+    {
+      stepNumber: "04",
+      title: "Out for Delivery to Your Home Altar",
+      hindiTitle: "घर पर महाप्रसाद का पावन आगमन (Home Altar Arrival)",
+      time: `Expected ${order.estimatedDelivery}`,
+      location: order.address,
+      priestOrOfficer: "Devotee Express Dispatch Agent",
+      desc: "Courier delivery agent instructed to deliver with sanctity directly to family members.",
+      completed: order.currentStepIndex >= 4,
+      active: order.currentStepIndex === 4,
+    },
+  ];
 }
 
 const MOCK_ORDERS: Record<string, DevoteeOrder> = {
@@ -387,6 +497,7 @@ export default function TrackOrderClient() {
   const urlPhone = searchParams.get("phone");
 
   const { activeOrder } = useCart();
+  const { orders: contextOrders } = useAccount();
 
   // Search Input State
   const [searchInput, setSearchInput] = useState<string>("TS-KP-839211");
@@ -439,7 +550,7 @@ export default function TrackOrderClient() {
       setSearchInput(activeOrder.orderId);
       lookupOrder(activeOrder.orderId);
     }
-  }, [urlId, urlPhone, activeOrder]);
+  }, [urlId, urlPhone, activeOrder, contextOrders]);
 
   const lookupOrder = (id: string) => {
     setIsSearching(true);
@@ -447,8 +558,30 @@ export default function TrackOrderClient() {
 
     setTimeout(() => {
       const formatted = id.trim().toUpperCase();
+
+      // 1. Primary check: AccountContext orders (from localStorage)
+      const contextMatch = contextOrders.find(
+        (o) =>
+          o.orderId.toUpperCase() === formatted ||
+          o.orderId.toUpperCase() === `TS-${formatted}` ||
+          o.orderId.toUpperCase().replace(/[^A-Z0-9]/g, "") === formatted.replace(/[^A-Z0-9]/g, "")
+      );
+
+      if (contextMatch) {
+        const enriched: DevoteeOrder = {
+          ...contextMatch,
+          timeline: contextMatch.timeline || generateTimelineForOrder(contextMatch),
+        } as DevoteeOrder;
+        setCurrentOrder(enriched);
+        setIsSearching(false);
+        return;
+      }
+
+      // 2. Secondary check: Seeded Mock Orders
       if (MOCK_ORDERS[formatted]) {
         setCurrentOrder(MOCK_ORDERS[formatted]);
+        setIsSearching(false);
+        return;
       } else if (formatted.startsWith("AY") || formatted.includes("PUJA") || formatted.includes("PJ")) {
         // Fallback to Ayodhya Puja
         setCurrentOrder({
@@ -472,7 +605,30 @@ export default function TrackOrderClient() {
     setSearchError(null);
 
     setTimeout(() => {
-      const clean = phone.replace(/[^0-9]/g, "");
+      let clean = phone.replace(/\D/g, "");
+      if (clean.length > 10 && clean.startsWith("91")) clean = clean.slice(2);
+      else if (clean.length > 10 && clean.startsWith("0")) clean = clean.slice(1);
+
+      // 1. Primary check: AccountContext orders matching devotee phone
+      const matchingContextOrders = contextOrders.filter((o) => {
+        let oPhone = o.devoteePhone.replace(/\D/g, "");
+        if (oPhone.length > 10 && oPhone.startsWith("91")) oPhone = oPhone.slice(2);
+        else if (oPhone.length > 10 && oPhone.startsWith("0")) oPhone = oPhone.slice(1);
+        return oPhone === clean;
+      });
+
+      if (matchingContextOrders.length > 0) {
+        const latest = matchingContextOrders[0];
+        const enriched: DevoteeOrder = {
+          ...latest,
+          timeline: latest.timeline || generateTimelineForOrder(latest),
+        } as DevoteeOrder;
+        setCurrentOrder(enriched);
+        setIsSearching(false);
+        return;
+      }
+
+      // 2. Secondary check: mock phone numbers
       if (clean === "9415201234") {
         setCurrentOrder(MOCK_ORDERS["AY-PJ-540192"]);
       } else if (clean === "9810012345") {
@@ -492,7 +648,8 @@ export default function TrackOrderClient() {
       return;
     }
 
-    const isNumeric = /^[0-9]{10}$/.test(val.replace(/[^0-9]/g, ""));
+    const digits = val.replace(/[^0-9]/g, "");
+    const isNumeric = /^(?:91|0)?[0-9]{10}$/.test(digits);
     if (isNumeric) {
       lookupOrderByPhone(val);
     } else {
@@ -1033,7 +1190,7 @@ export default function TrackOrderClient() {
                     <div className="relative aspect-video bg-black flex items-center justify-center overflow-hidden group">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={currentOrder.pujaVideo.thumbnail}
+                        src={currentOrder.pujaVideo.thumbnail || currentOrder.templeImage || "/hero_kashi_temple.jpg"}
                         alt="Sanctum Puja Screen"
                         className={`w-full h-full object-cover transition-transform duration-1000 ${
                           isPlaying ? "scale-105" : "scale-100"
@@ -1041,23 +1198,29 @@ export default function TrackOrderClient() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/60 pointer-events-none" />
 
-                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
-                        <div className="bg-black/70 backdrop-blur-md px-3 py-1 rounded-full border border-[#D4AF37]/60 text-[11px] font-bold text-amber-300 flex items-center gap-1.5 shadow-md">
-                          <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
-                          <span>SANCTUM ARCHIVE • 1080P HD</span>
+                      {/* Continuous Consecration Watermark Overlay */}
+                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none z-20">
+                        <div className="bg-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#D4AF37]/80 text-[11px] font-bold text-amber-200 flex items-center gap-2 shadow-lg">
+                          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
+                          <span className="tracking-wider uppercase font-serif">
+                            ॥ LIVE SANCTUM TELECAST • VERIFIED SANKALP ID: {currentOrder.orderId} ॥
+                          </span>
                         </div>
-                        <span className="bg-black/70 backdrop-blur-md px-2.5 py-0.5 rounded-md font-mono text-[10px] text-stone-300 border border-white/10">
-                          {currentOrder.orderId}
-                        </span>
+                        <div className="hidden sm:flex items-center gap-2 bg-black/80 backdrop-blur-md px-3 py-1 rounded-lg border border-amber-400/40 text-[10px] text-amber-300 font-mono">
+                          <span>{currentOrder.templeName.split(" ")[1] || "Kashi"} Sanctum</span>
+                          <span>•</span>
+                          <span>1080p 60FPS</span>
+                        </div>
                       </div>
 
+                      {/* Sanctum Recitation Center Banner */}
                       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none max-w-md px-4">
-                        <div className="bg-black/75 backdrop-blur-md p-3 rounded-2xl border border-[#D4AF37]/50 shadow-2xl space-y-1">
+                        <div className="bg-black/80 backdrop-blur-md p-3.5 rounded-2xl border border-[#D4AF37]/60 shadow-2xl space-y-1">
                           <p className="font-devanagari text-xs font-bold text-amber-300">
-                            ॥ ॐ श्री रामचन्द्राय नमः ॥
+                            ॥ गर्भगृह नित्य महाभोग संकल्प ॥
                           </p>
                           <p className="text-[11px] font-bold text-white">
-                            Sankalp Recitation for Devotee:
+                            Yajman Devotee & Parivar:
                           </p>
                           <strong className="text-sm text-[#D4AF37] block font-serif">
                             {currentOrder.devoteeName}
@@ -1065,6 +1228,15 @@ export default function TrackOrderClient() {
                           <span className="text-[10px] text-amber-200/90 font-medium block">
                             Gotra: {currentOrder.gotra} • {currentOrder.occasion}
                           </span>
+                        </div>
+                      </div>
+
+                      {/* Subtle Corner Watermark Stamp */}
+                      <div className="absolute bottom-16 right-4 pointer-events-none z-20 opacity-85">
+                        <div className="bg-[#4A0E0E]/90 border border-[#D4AF37] px-2.5 py-1 rounded-md text-[9px] font-bold text-amber-200 tracking-widest uppercase flex items-center gap-1 shadow-md">
+                          <span>VEDATIRTH OFFICIAL SEAL</span>
+                          <span>•</span>
+                          <span className="font-mono">{currentOrder.tamperSealId || "VT-SEAL-AUTH"}</span>
                         </div>
                       </div>
 
@@ -1138,6 +1310,78 @@ export default function TrackOrderClient() {
             </motion.div>
           )}
 
+          {/* 1-Click WhatsApp Family Share Card */}
+          <div className="bg-gradient-to-br from-[#FAF5EB] via-[#FFFDF9] to-[#FAF5EB] rounded-3xl p-5 sm:p-7 border-2 border-[#D4AF37] shadow-xl space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-200 pb-3">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-2xl bg-[#25D366]/15 border border-[#25D366]/40 flex items-center justify-center shrink-0">
+                  <MessageSquare className="w-6 h-6 text-[#25D366]" />
+                </div>
+                <div>
+                  <span className="text-[11px] font-bold text-[#E65100] uppercase tracking-wider block font-devanagari">
+                    ॥ सपरिवार दर्शन साझा करें ॥
+                  </span>
+                  <h3 className="font-serif text-lg sm:text-xl font-extrabold text-[#4A0E0E]">
+                    Share Sanctum Darshan & Blessing with Family
+                  </h3>
+                </div>
+              </div>
+              <span className="text-xs text-stone-600 font-medium bg-amber-100/70 px-3 py-1 rounded-full border border-amber-300 w-fit">
+                1-Click Family Share
+              </span>
+            </div>
+
+            <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
+              Send the consecrated Sanctum video proof, Gotra recitation audio, and live prasad dispatch link to your family members and elders on WhatsApp with a single tap.
+            </p>
+
+            {/* Pre-formatted Message Preview */}
+            <div className="bg-white p-3.5 rounded-xl border border-amber-200/80 font-serif text-xs text-stone-800 leading-relaxed shadow-inner">
+              <p className="font-bold text-[#7A1B1B]">
+                🙏 जय श्री राम! / हर हर महादेव!
+              </p>
+              <p className="mt-1">
+                हमारे परिवार का पावन संकल्प <strong>{currentOrder.templeName}</strong> में सम्पन्न हुआ।
+              </p>
+              <p className="text-[11px] text-stone-600 mt-0.5">
+                मुख्य यजमान: <strong>{currentOrder.devoteeName}</strong> (गोत्र: {currentOrder.gotra}) • आदेश क्रमांक: {currentOrder.orderId}
+              </p>
+              <p className="text-[11px] text-emerald-700 mt-1 font-mono">
+                📹 गर्भगृह दर्शन व कूरियर ट्रैकिंग: https://vedatirth.com/track-order?id={currentOrder.orderId}
+              </p>
+            </div>
+
+            {/* Share Action Buttons */}
+            <div className="flex flex-col sm:flex-row gap-3 pt-1">
+              <a
+                href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
+                  `॥ ॐ नमः शिवाय ॥ जय श्री राम ॥\nहमारे परिवार का पावन संकल्प ${currentOrder.templeName} में सम्पन्न हुआ।\n\nमुख्य यजमान: ${currentOrder.devoteeName}\nगोत्र: ${currentOrder.gotra}\nआदेश क्रमांक: ${currentOrder.orderId}\nवर्तमान स्थिति: ${currentOrder.currentStatus}\n\n📹 गर्भगृह पूजा वीडियो व लाइव ट्रैकिंग देखें:\nhttps://vedatirth.com/track-order?id=${currentOrder.orderId}\n\n॥ शुभम् भवतु • हर हर महादेव ॥`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-11 flex-1 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold px-6 py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer text-sm sm:text-base border border-emerald-400"
+              >
+                <MessageSquare className="w-5 h-5 fill-white" />
+                <span>Share via WhatsApp (व्हाट्सएप पर भेजें)</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={() => {
+                  const text = `॥ ॐ नमः शिवाय ॥ जय श्री राम ॥\nहमारे परिवार का पावन संकल्प ${currentOrder.templeName} में सम्पन्न हुआ।\n\nमुख्य यजमान: ${currentOrder.devoteeName}\nगोत्र: ${currentOrder.gotra}\nआदेश क्रमांक: ${currentOrder.orderId}\n\n📹 गर्भगृह पूजा वीडियो व ट्रैकिंग देखें:\nhttps://vedatirth.com/track-order?id=${currentOrder.orderId}\n\n॥ शुभम् भवतु ॥`;
+                  if (navigator.clipboard) {
+                    navigator.clipboard.writeText(text);
+                  }
+                  toast.success("॥ पावन संदेश कॉपी हुआ ॥ Ready to share with family!");
+                }}
+                className="min-h-11 px-5 py-3 rounded-xl bg-white hover:bg-stone-50 border-2 border-amber-300 text-stone-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer shadow-xs"
+              >
+                <Copy className="w-4 h-4 text-[#E65100]" />
+                <span>Copy Blessing Link</span>
+              </button>
+            </div>
+          </div>
+
           {/* ============================================================== */}
           {/* FEATURE 3: Interactive Visual Temple Timeline (The 4 Steps)    */}
           {/* ============================================================== */}
@@ -1159,11 +1403,11 @@ export default function TrackOrderClient() {
 
             {/* Vertical/Horizontal Timeline */}
             <div className="space-y-8 relative pl-2 sm:pl-4">
-              {currentOrder.timeline.map((step, idx) => {
+              {(currentOrder.timeline || generateTimelineForOrder(currentOrder)).map((step, idx, arr) => {
                 return (
                   <div key={idx} className="relative flex items-start gap-4 sm:gap-6 group">
                     {/* Connecting Vertical Bar */}
-                    {idx < currentOrder.timeline.length - 1 && (
+                    {idx < arr.length - 1 && (
                       <div
                         className={`absolute left-5 sm:left-6 top-12 -bottom-8 w-1 sm:w-1.5 rounded-full transition-colors ${
                           step.completed

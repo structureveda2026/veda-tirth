@@ -75,6 +75,39 @@ export interface DevoteeOrder {
   tamperSealId: string;
   amount?: number;
   items: DevoteeOrderItem[];
+  
+  // Puja & Auspicious Seva Attributes
+  pujaMode?: "online" | "in-person";
+  sankalpTier?: "samuha" | "ekal_vishesh" | "mahasankalp";
+  sankalpTierName?: string;
+  muhuratSlot?: string;
+  familyMembersList?: string[];
+
+  // In-Person VIP Darshan Pass Details
+  vipDarshanPass?: {
+    passId: string;
+    reportingGate: string;
+    reportingTime: string;
+    assignedAcharya: {
+      name: string;
+      title: string;
+      phone: string;
+    };
+    dressCode: string;
+    shoeLocker: string;
+    qrData: string;
+    attendeeCount: number;
+    attendees: string[];
+  };
+
+  // Auspicious Seva Add-ons
+  addOns?: {
+    id: string;
+    name: string;
+    hindiName: string;
+    price: number;
+  }[];
+
   pujaVideo?: {
     available: boolean;
     duration: string;
@@ -85,6 +118,7 @@ export interface DevoteeOrder {
     sankalpQuote: string;
     certificateId: string;
   };
+  timeline?: any[];
 }
 
 export interface AccountContextType {
@@ -104,6 +138,9 @@ export interface AccountContextType {
   updateAddress: (id: string, address: Partial<SavedAddress>) => void;
   deleteAddress: (id: string) => void;
   setDefaultAddress: (id: string) => void;
+  addOrder: (order: DevoteeOrder) => void;
+  getOrderById: (orderId: string) => DevoteeOrder | undefined;
+  getOrdersByPhone: (phone: string) => DevoteeOrder[];
 }
 
 const DEFAULT_DEVOTEE: DevoteeProfile = {
@@ -362,7 +399,9 @@ export function AccountProvider({ children }: { children: ReactNode }) {
 
   const login = async (phone: string, otp: string): Promise<boolean> => {
     // Validate phone (10 digits) and OTP (any 6 digits or 123456)
-    const cleanedPhone = phone.replace(/\D/g, "");
+    let cleanedPhone = phone.replace(/\D/g, "");
+    if (cleanedPhone.length > 10 && cleanedPhone.startsWith("91")) cleanedPhone = cleanedPhone.slice(2);
+    else if (cleanedPhone.length > 10 && cleanedPhone.startsWith("0")) cleanedPhone = cleanedPhone.slice(1);
     if (cleanedPhone.length !== 10) return false;
     if (!otp || otp.length < 4) return false;
 
@@ -476,6 +515,36 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     });
   };
 
+  const addOrder = (newOrder: DevoteeOrder) => {
+    setOrders((prev) => {
+      const filtered = prev.filter(
+        (o) => o.orderId.toUpperCase() !== newOrder.orderId.toUpperCase()
+      );
+      const updated = [newOrder, ...filtered];
+      persistData(devotee, familyMembers, addresses, updated);
+      return updated;
+    });
+  };
+
+  const getOrderById = (orderId: string): DevoteeOrder | undefined => {
+    const cleanId = orderId.trim().toUpperCase();
+    return orders.find((o) => o.orderId.toUpperCase() === cleanId);
+  };
+
+  const getOrdersByPhone = (phone: string): DevoteeOrder[] => {
+    let clean = phone.replace(/\D/g, "");
+    if (!clean) return [];
+    if (clean.length > 10 && clean.startsWith("91")) clean = clean.slice(2);
+    else if (clean.length > 10 && clean.startsWith("0")) clean = clean.slice(1);
+
+    return orders.filter((o) => {
+      let oPhone = o.devoteePhone.replace(/\D/g, "");
+      if (oPhone.length > 10 && oPhone.startsWith("91")) oPhone = oPhone.slice(2);
+      else if (oPhone.length > 10 && oPhone.startsWith("0")) oPhone = oPhone.slice(1);
+      return oPhone === clean;
+    });
+  };
+
   return (
     <AccountContext.Provider
       value={{
@@ -495,6 +564,9 @@ export function AccountProvider({ children }: { children: ReactNode }) {
         updateAddress,
         deleteAddress,
         setDefaultAddress,
+        addOrder,
+        getOrderById,
+        getOrdersByPhone,
       }}
     >
       {children}
