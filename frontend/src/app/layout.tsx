@@ -77,6 +77,17 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://vedatirth.com",
   },
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
 };
 
 export default function RootLayout({
@@ -90,7 +101,11 @@ export default function RootLayout({
       className={`${marcellus.variable} ${plusJakarta.variable} ${notoDevanagari.variable}`}
     >
       <head>
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+        <link rel="shortcut icon" href="/favicon.ico" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         {/* Structured Data: Organization & Website Schema */}
         <script
           type="application/ld+json"
@@ -101,13 +116,13 @@ export default function RootLayout({
                 "@type": "ReligiousOrganization",
                 name: "VedaTirth Seva",
                 url: "https://vedatirth.com",
-                logo: "https://vedatirth.com/logo.png",
+                logo: "/veda-structure-icon.jpeg",
                 description:
                   "Authentic temple prasad delivery from Kashi Vishwanath, Ayodhya Ram Mandir, and Vrindavan with Vedic online puja booking.",
                 areaServed: "India",
                 contactPoint: {
                   "@type": "ContactPoint",
-                  telephone: "+91-1800-833-2847",
+                  telephone: "+91-96213-40116",
                   contactType: "Devotee Helpline",
                 },
               },

@@ -128,9 +128,11 @@ export default function Navbar() {
             {/* Logo */}
             <div className="flex items-center">
               <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group cursor-pointer">
-                <div className="relative w-8 h-8 sm:w-9.5 sm:h-9.5 rounded-full bg-gradient-to-br from-[#E65100] via-[#FF6F00] to-[#D4AF37] flex items-center justify-center shadow-md shadow-orange-900/20 ring-2 ring-[#D4AF37]/60 group-hover:scale-105 transition-transform flex-shrink-0">
-                  <KalashIcon className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-white" />
-                </div>
+                <img
+                  src="/veda-structure-icon.jpeg"
+                  alt="Veda Structure Logo"
+                  className="w-8 h-8 sm:w-9.5 sm:h-9.5 rounded-full object-cover shadow-md shadow-orange-900/20 ring-2 ring-[#D4AF37]/60 group-hover:scale-105 transition-transform flex-shrink-0"
+                />
                 <div className="flex flex-col min-w-0">
                   <span className="font-serif text-lg sm:text-xl font-bold tracking-tight text-[#261612] flex items-center gap-1.5 leading-none">
                     <span>Veda<span className="text-[#E65100]">Tirth</span></span>

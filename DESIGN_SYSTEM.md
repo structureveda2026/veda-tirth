@@ -51,6 +51,11 @@
   * `Blessed with Holy Gangajal` (Teal & Ivory)
 * **Shadows:** Warm amber/gold soft glows (`shadow-[0_4px_25px_rgba(212,175,55,0.12)]`).
 * **Corner Radius:** Refined rounded curves (`rounded-xl` to `rounded-2xl`).
+* **Iconography Standard (Strict React Icons Policy):**
+  * **No AI Icons & No Emojis:** Never use AI-generated icons, synthetic clipart, or raw emojis anywhere in the project.
+  * **Installed Library Only (`lucide-react`):** All standard icons must strictly be imported from `lucide-react`.
+  * **Spiritual Sacred Motifs:** Traditional temple icons must use dedicated SVG components in `VedicIcons.tsx` (`DiyaIcon`, `OmIcon`, `KalashIcon`, `LotusIcon`).
+  * **Styling:** Standard stroke 1.5px/2px, explicit sizing (`w-3.5 h-3.5`, `w-4 h-4`, etc.), dynamic color inheritance (`text-[#D4AF37]`, `text-amber-500`, `currentColor`).
 
 ---
 
@@ -61,12 +66,12 @@ To ensure that both tech-savvy youth and elderly devotees (माता-पि�
 ### A. Frictionless 3-Step Ordering Journey
 1. **Discover by Sacred Tirth:** Intuitive visual selector for Kashi, Ayodhya, and Vrindavan with authentic temple imagery.
 2. **Transparent "What's in the Box" Visual Breakdown:**
-   * Instead of long confusing paragraphs, use clear icon chips:
-     * 🍯 250g Authentic Banarasi Peda / Mathura Peda
-     * 🪔 50ml Sealed Sacred Ganga Jal / Yamuna Jal
-     * 📿 Blessed Rudraksha Bead / Tulsi Mala
-     * 🌸 Belpatra / Tulsi Leaves from sanctum sanctorum
-     * 📜 Personalized Family Blessing Certificate
+   * Instead of long confusing paragraphs, use clear icon chips with React icons / SVGs:
+     * `Package` 250g Authentic Banarasi Peda / Mathura Peda
+     * `DiyaIcon` 50ml Sealed Sacred Ganga Jal / Yamuna Jal
+     * `Sparkles` Blessed Rudraksha Bead / Tulsi Mala
+     * `Flower2` Belpatra / Tulsi Leaves from sanctum sanctorum
+     * `Scroll` Personalized Family Blessing Certificate
 3. **Instant PIN-Code & Freshness Checker:**
    * Devotee enters their 6-digit PIN code to instantly see:
      * *“Delivers in 2-3 Days to Mumbai (400001) with Freshness Guarantee”*

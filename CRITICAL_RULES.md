@@ -65,10 +65,18 @@
 
 ---
 
-## 8. Standard Library Iconography Mandate (नो एआई आइकन्स नीति)
-- **STRICT PROHIBITION:** **DO NOT USE AI-GENERATED ICONS, GLOSSY 3D CLIPART, OR WEIRD SYNTHETIC GRAPHICS.**
-- **MANDATORY PATTERN:** Exclusively use established, clean production React icon libraries (`lucide-react`, `react-icons`) and pure geometric SVG icons (`VedicIcons.tsx`).
-- Icons must have consistent stroke widths (1.5px / 2px), inherit theme colors gracefully (`currentColor`), maintain crisp responsive scalability, and align with enterprise UI design systems.
+## 8. Standard Library Iconography Mandate (नो एआई / इमोजी आइकन्स नीति - React Icons Only)
+- **STRICT PROHIBITION:** **DO NOT USE AI-GENERATED ICONS, RAW UNSTRUCTURED EMOJIS (e.g. 🪔, 📞, 🌸, 🍯, ✓, etc.), GLOSSY 3D CLIPART, OR SYNTHETIC GRAPHICS ANYWHERE IN THE PROJECT.**
+  - **No Emojis:** Do not use raw system emojis in UI elements, badges, cards, headings, helper text, buttons, or summaries.
+  - **No AI Icons / Synthetic Clipart:** Do not use AI-generated vector or raster graphics as replacement for icons.
+- **MANDATORY PATTERN:** **EXCLUSIVELY USE THE INSTALLED REACT ICON LIBRARY (`lucide-react`) AND PURE GEOMETRIC VEDIC SVG ICONS (`VedicIcons.tsx`).**
+  - All icons across the entire project must be imported directly from the already-installed React icon library: `lucide-react` (e.g., `PhoneCall`, `CheckCircle2`, `Sparkles`, `ArrowRight`, `ShieldCheck`, `Flame`, `Calendar`, etc.).
+  - For traditional sacred motifs not present in `lucide-react`, use vetted geometric SVG components defined in `frontend/src/components/VedicIcons.tsx` (e.g. `DiyaIcon`, `OmIcon`, `KalashIcon`, `LotusIcon`).
+- **Styling Requirements:**
+  - Icons must have consistent stroke widths (1.5px / 2px).
+  - Inherit theme colors cleanly via Tailwind classes (`text-[#D4AF37]`, `text-amber-400`, `text-emerald-500`, `currentColor`).
+  - Maintain crisp responsive scalability (`w-3.5 h-3.5`, `w-4 h-4`, `w-5 h-5`).
+  - Keep styling uniform and aligned with the enterprise Vedic design system.
 
 ---
 

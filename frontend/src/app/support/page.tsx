@@ -362,16 +362,18 @@ export default function DevoteeSupportPage() {
         "@type": "Organization",
         "@id": "https://vedatirth.com/#organization",
         name: "VedaTirth Seva",
-        url: "https://vedatirth.com",
-        logo: "https://vedatirth.com/logo.png",
+        url: "https://www.vedastructure.com/",
+        logo: "/veda-structure-icon.jpeg",
         sameAs: [
-          "https://www.facebook.com/vedatirth",
-          "https://www.instagram.com/vedatirth",
+          "https://www.youtube.com/@vedastructure",
+          "https://www.instagram.com/vedastructure.official/",
+          "https://www.linkedin.com/in/veda-structure-ba7517355/",
+          "https://www.facebook.com/vedastructure/",
         ],
         contactPoint: [
           {
             "@type": "ContactPoint",
-            telephone: "+91-1800-833-2847",
+            telephone: "+91-96213-40116",
             contactType: "Devotee Support & Helpdesk",
             areaServed: "IN",
             availableLanguage: [
@@ -401,7 +403,7 @@ export default function DevoteeSupportPage() {
           },
           {
             "@type": "ContactPoint",
-            telephone: "+91-98765-43210",
+            telephone: "+91-96213-40116",
             contactType: "WhatsApp Devotee Helpline",
             areaServed: ["IN", "US", "GB", "CA", "AE", "AU"],
             availableLanguage: ["Hindi", "English"],
@@ -674,7 +676,7 @@ export default function DevoteeSupportPage() {
                     Written Seva Inquiries
                   </p>
                   <h3 className="font-serif text-lg sm:text-xl lg:text-2xl font-black text-[#261612] break-all">
-                    seva@vedatirth.org
+                    support@vedastructure.com
                   </h3>
                   <p className="font-devanagari text-xs text-[#7A1B1B] font-bold mt-0.5">
                     ईमेल सेवा • आधिकारिक पत्राचार
@@ -694,7 +696,7 @@ export default function DevoteeSupportPage() {
 
               <div className="pt-6">
                 <a
-                  href="mailto:seva@vedatirth.org?subject=Devotee%20Seva%20Inquiry%20-%20VedaTirth"
+                  href="mailto:support@vedastructure.com?subject=Devotee%20Seva%20Inquiry%20-%20VedaStructure"
                   className="w-full bg-[#4A0E0E] hover:bg-[#380A0A] text-amber-200 font-bold py-3 px-4 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 text-sm border border-[#D4AF37]/50 cursor-pointer"
                 >
                   <Mail className="w-4 h-4" />
