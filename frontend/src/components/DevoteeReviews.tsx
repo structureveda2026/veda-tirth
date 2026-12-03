@@ -111,10 +111,6 @@ export default function DevoteeReviews() {
         
         {/* Header - Compact Spacing */}
         <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-7 space-y-1.5">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-100 to-orange-100 text-[#7A1B1B] text-[11px] font-bold uppercase tracking-wider border border-[#D4AF37]">
-            <Heart className="w-3.5 h-3.5 text-[#E65100]" />
-            Blessed Devotee Experiences • भक्तों के पावन अनुभव
-          </div>
           <h2 className="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-[#261612]">
             Blessed by Over <span className="gold-foil-text font-black">50,000+ Families</span> Across India
           </h2>

@@ -14,6 +14,7 @@ import {
   getCategoryBySlug,
   getPujaById,
 } from "@/data/pujaData";
+import { getChadhavaByDestination } from "@/data/chadhavaData";
 import {
   CheckCircle2,
   Clock,
@@ -148,11 +149,28 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
   // Accordion state
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
+  // Relevant Chadhava offerings for this temple
+  const templeChadhava = getChadhavaByDestination(offering.destination);
+  const [selectedChadhavaIds, setSelectedChadhavaIds] = useState<string[]>([]);
+
+  const toggleChadhava = (chadhavaId: string) => {
+    setSelectedChadhavaIds((prev) =>
+      prev.includes(chadhavaId)
+        ? prev.filter((item) => item !== chadhavaId)
+        : [...prev, chadhavaId]
+    );
+  };
+
+  const chadhavaTotal = selectedChadhavaIds.reduce((sum, chId) => {
+    const found = templeChadhava.find((c) => c.id === chId);
+    return sum + (found ? found.price : 0);
+  }, 0);
+
   // Dynamic price calculation
   const currentPrice =
-    selectedMode === "online"
+    (selectedMode === "online"
       ? selectedPackage.price
-      : offering.inPersonPrice || selectedPackage.price + 1500;
+      : offering.inPersonPrice || selectedPackage.price + 1500) + chadhavaTotal;
 
   // Related offerings in same category or dham
   const relatedOfferings = ALL_PUJAS.filter(
@@ -176,7 +194,11 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
     }
   };
 
-  const bookingHref = `/puja-booking?puja=${offering.id}&mode=${selectedMode}&package=${selectedPackage.id}`;
+  const chadhavaQuery =
+    selectedChadhavaIds.length > 0
+      ? `&chadhava=${encodeURIComponent(selectedChadhavaIds.join(","))}`
+      : "";
+  const bookingHref = `/puja-booking?puja=${offering.id}&mode=${selectedMode}&package=${selectedPackage.id}${chadhavaQuery}`;
 
   return (
     <div className="min-h-screen bg-[#FFFDF9] text-stone-900 flex flex-col font-sans">
@@ -243,10 +265,13 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                   <MandirIcon className="w-3.5 h-3.5 text-[#E65100]" />
                   <span className="truncate">{offering.temple}</span>
                 </span>
-                <span className="inline-flex items-center gap-1 font-semibold text-[#7A1B1B] bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200/80">
+                <Link
+                  href={`/tirthas/${offering.destination}`}
+                  className="inline-flex items-center gap-1 font-semibold text-[#7A1B1B] bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200/80 hover:border-[#D4AF37] transition"
+                >
                   {destination.icon}
                   <span>{destination.name}</span>
-                </span>
+                </Link>
                 <span className="inline-flex items-center gap-1 font-medium text-stone-700 bg-stone-100 px-2.5 py-1 rounded-md border border-stone-200">
                   <Clock className="w-3 h-3 text-stone-500" />
                   <span>{offering.duration}</span>
@@ -427,42 +452,133 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
               </div>
             )}
 
-            {/* H. Prasad Inclusions Shipped to Devotee's Home Altar */}
+            {/* H. Relevant Temple Chadhava Offerings */}
+            {templeChadhava.length > 0 && (
+              <div className="space-y-3 pt-1">
+                <div className="flex items-center justify-between">
+                  <h2 className="font-serif text-lg font-bold text-stone-900 flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-[#E65100]" />
+                    <span>Temple Chadhava Offerings • चढ़ावा सेवा</span>
+                  </h2>
+                  <span className="text-xs text-stone-500">
+                    Optional add-ons for {destination.name}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {templeChadhava.map((item) => {
+                    const isChecked = selectedChadhavaIds.includes(item.id);
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => toggleChadhava(item.id)}
+                        className={`text-left p-3 rounded-xl border transition flex items-start gap-3 ${
+                          isChecked
+                            ? "bg-amber-50/80 border-[#E65100] ring-1 ring-[#E65100]/30"
+                            : "bg-white border-stone-200 hover:border-amber-300"
+                        }`}
+                      >
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                          className="w-14 h-14 rounded-lg object-cover shrink-0 border border-stone-200"
+                        />
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-start justify-between gap-2">
+                            <p className="text-xs font-bold text-stone-900 leading-snug">
+                              {item.name}
+                            </p>
+                            <span className="text-xs font-bold text-[#E65100] shrink-0">
+                              +₹{item.price}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-stone-500 mt-0.5 line-clamp-2">
+                            {item.description}
+                          </p>
+                          <span
+                            className={`inline-block mt-1.5 text-[10px] font-semibold px-2 py-0.5 rounded ${
+                              isChecked
+                                ? "bg-[#E65100] text-white"
+                                : "bg-stone-100 text-stone-700"
+                            }`}
+                          >
+                            {isChecked ? "Selected for Booking" : "Add Chadhava"}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* I. Available Schedule & Muhurat */}
+            <div className="space-y-3 pt-1">
+              <h2 className="font-serif text-lg font-bold text-stone-900 flex items-center gap-2">
+                <Calendar className="w-4 h-4 text-[#E65100]" />
+                <span>Available Temple Schedule • पूजा समय</span>
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                <div className="p-3 bg-white rounded-xl border border-stone-200">
+                  <p className="font-bold text-stone-900">Morning Mangala</p>
+                  <p className="text-stone-500 mt-0.5">06:00 AM – 08:30 AM IST</p>
+                </div>
+                <div className="p-3 bg-white rounded-xl border border-stone-200">
+                  <p className="font-bold text-stone-900">Madhyahna Bhog</p>
+                  <p className="text-stone-500 mt-0.5">11:30 AM – 01:00 PM IST</p>
+                </div>
+                <div className="p-3 bg-white rounded-xl border border-stone-200">
+                  <p className="font-bold text-stone-900">Sandhya Aarti</p>
+                  <p className="text-stone-500 mt-0.5">06:30 PM – 08:30 PM IST</p>
+                </div>
+              </div>
+            </div>
+
+            {/* J. Prasad Information */}
             <div className="space-y-3 pt-1">
               <div className="flex items-center justify-between">
                 <h2 className="font-serif text-lg font-bold text-stone-900 flex items-center gap-2">
                   <Package className="w-4 h-4 text-[#E65100]" />
-                  <span>What You Receive in Prasad Box • मन्दिर महाप्रसाद</span>
+                  <span>Prasad Information • मन्दिर महाप्रसाद</span>
                 </h2>
                 <span className="text-xs text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                  Doorstep Delivery
+                  {offering.includesPrasad ? "Physical Prasad Included" : "Digital Sankalp Only"}
                 </span>
               </div>
 
               <div className="bg-white rounded-xl border border-stone-200/90 shadow-2xs p-4 space-y-3">
-                {offering.prasadSummary && (
-                  <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200/70 text-xs text-stone-800 font-medium">
-                    <span className="font-bold text-[#7A1B1B]">Summary: </span>
-                    <span>{offering.prasadSummary}</span>
-                  </div>
-                )}
+                {offering.includesPrasad ? (
+                  <>
+                    {offering.prasadSummary && (
+                      <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200/70 text-xs text-stone-800 font-medium">
+                        <span className="font-bold text-[#7A1B1B]">Summary: </span>
+                        <span>{offering.prasadSummary}</span>
+                      </div>
+                    )}
 
-                <div className="space-y-2 text-xs sm:text-sm">
-                  {offering.prasadItems?.map((item, idx) => (
-                    <div key={idx} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <span className="text-stone-800 font-medium">{item}</span>
+                    <div className="space-y-2 text-xs sm:text-sm">
+                      {offering.prasadItems?.map((item, idx) => (
+                        <div key={idx} className="flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                          <span className="text-stone-800 font-medium">{item}</span>
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
 
-                <div className="pt-2 border-t border-stone-100 flex items-center justify-between text-[11px] text-stone-500">
-                  <span className="flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Pure Desi Ghee Satvik Kitchen</span>
-                  </span>
-                  <span>Dispatched in 24–48h via Express Courier</span>
-                </div>
+                    <div className="pt-2 border-t border-stone-100 flex items-center justify-between text-[11px] text-stone-500">
+                      <span className="flex items-center gap-1">
+                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                        <span>Pure Desi Ghee Satvik Kitchen</span>
+                      </span>
+                      <span>Delivery details collected in booking step</span>
+                    </div>
+                  </>
+                ) : (
+                  <p className="text-xs sm:text-sm text-stone-600">
+                    This ritual is performed as a temple Sankalp and video seva. Physical Prasad box delivery is not included, so no shipping address is required during booking.
+                  </p>
+                )}
               </div>
             </div>
 
@@ -607,9 +723,19 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                                     </span>
                                   )}
                                 </div>
-                                <p className="text-[11px] text-stone-600 mt-0.5 line-clamp-1">
+                                <p className="text-[11px] text-stone-600 mt-0.5">
                                   {pkg.description}
                                 </p>
+                                {isSelected && pkg.features && pkg.features.length > 0 && (
+                                  <ul className="mt-2 space-y-1 border-t border-amber-200/60 pt-2">
+                                    {pkg.features.map((feat, fIdx) => (
+                                      <li key={fIdx} className="flex items-center gap-1.5 text-[11px] text-stone-700">
+                                        <Check className="w-3 h-3 text-emerald-600 shrink-0" />
+                                        <span>{feat}</span>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                )}
                               </div>
                               <div className="text-right shrink-0">
                                 <span className="font-black text-sm sm:text-base text-[#E65100]">

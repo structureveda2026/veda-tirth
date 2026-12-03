@@ -363,7 +363,7 @@ export default function DevoteeSupportPage() {
         "@id": "https://vedatirth.com/#organization",
         name: "VedaTirth Seva",
         url: "https://www.vedastructure.com/",
-        logo: "/veda-structure-icon.jpeg",
+        logo: "/veda-structure-logo.avif",
         sameAs: [
           "https://www.youtube.com/@vedastructure",
           "https://www.instagram.com/vedastructure.official/",
@@ -480,7 +480,7 @@ export default function DevoteeSupportPage() {
 
           {/* Royal Headline */}
           <div className="space-y-1 sm:space-y-2 max-w-4xl mx-auto">
-            <h1 className="font-serif text-lg xs:text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
+            <h1 className="font-serif text-lg xs:text-xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight">
               <span className="sm:hidden">
                 <span className="gold-foil-text">Devotee Satsang</span> & Temple Helpdesk
               </span>
@@ -570,7 +570,7 @@ export default function DevoteeSupportPage() {
                   <p className="text-xs font-bold text-stone-500 uppercase tracking-wider">
                     Official WhatsApp Helpdesk
                   </p>
-                  <h3 className="font-serif text-2xl font-black text-[#261612]">
+                  <h3 className="font-serif text-2xl font-bold text-[#261612]">
                     +91 98765 43210
                   </h3>
                   <p className="font-devanagari text-xs text-[#7A1B1B] font-bold mt-0.5">
@@ -622,7 +622,7 @@ export default function DevoteeSupportPage() {
                   <p className="text-xs font-bold text-stone-500 uppercase tracking-wider">
                     National Devotee Helpline
                   </p>
-                  <h3 className="font-serif text-2xl font-black text-[#261612]">
+                  <h3 className="font-serif text-2xl font-bold text-[#261612]">
                     1800-VEDA-TIRTH
                   </h3>
                   <p className="text-xs text-stone-500 font-mono font-semibold">
@@ -675,7 +675,7 @@ export default function DevoteeSupportPage() {
                   <p className="text-xs font-bold text-stone-500 uppercase tracking-wider">
                     Written Seva Inquiries
                   </p>
-                  <h3 className="font-serif text-lg sm:text-xl lg:text-2xl font-black text-[#261612] break-all">
+                  <h3 className="font-serif text-lg sm:text-xl lg:text-2xl font-bold text-[#261612] break-all">
                     support@vedastructure.com
                   </h3>
                   <p className="font-devanagari text-xs text-[#7A1B1B] font-bold mt-0.5">

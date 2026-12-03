@@ -839,7 +839,7 @@ export default function CartDrawer() {
                   <span className="text-xs font-bold text-[#E65100] uppercase tracking-widest font-devanagari">
                     ॥ शुभम् भवतु • संकल्प सिद्धः ॥
                   </span>
-                  <h4 className="font-serif text-xl sm:text-2xl font-black text-[#261612]">
+                  <h4 className="font-serif text-xl sm:text-2xl font-bold text-[#261612]">
                     Sacred Booking Confirmed!
                   </h4>
                   <p className="text-xs text-stone-600 max-w-xs mx-auto">

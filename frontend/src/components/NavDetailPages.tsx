@@ -4,7 +4,9 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import { DESTINATIONS, ACTIVE_PUJAS } from "@/data/tirthData";
+import { DESTINATIONS, ACTIVE_PUJAS, PRASAD_PRODUCTS } from "@/data/tirthData";
+import { ALL_PUJAS, TirthDestination } from "@/data/pujaData";
+import { getChadhavaByDestination } from "@/data/chadhavaData";
 import {
   ArrowRight,
   CheckCircle2,
@@ -38,7 +40,9 @@ export function TirthDetailPage({ id }: { id: string }) {
   const destination = DESTINATIONS.find((item) => item.id === id);
   if (!destination) return <MissingPage />;
 
-  const pujas = ACTIVE_PUJAS.filter((item) => item.destination === id);
+  const pujas = ALL_PUJAS.filter((item) => item.destination === id);
+  const chadhavaList = getChadhavaByDestination(id as TirthDestination);
+  const prasadList = PRASAD_PRODUCTS.filter((item) => item.destination === id);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   // Authentic Dham-specific factual data
@@ -330,7 +334,7 @@ export function TirthDetailPage({ id }: { id: string }) {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             {pujas.map((puja) => (
               <div
                 key={puja.id}
@@ -400,6 +404,94 @@ export function TirthDetailPage({ id }: { id: string }) {
               </div>
             ))}
           </div>
+
+          {/* Connected Chadhava Offerings at this Dham */}
+          {chadhavaList.length > 0 && (
+            <div className="mt-10 pt-8 border-t border-stone-200">
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <p className="text-[11px] font-bold text-[#E65100] uppercase tracking-wider">
+                    Sacred Offerings
+                  </p>
+                  <h2 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
+                    Chadhava Offerings for {destination.name}
+                  </h2>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {chadhavaList.map((ch) => (
+                  <div
+                    key={ch.id}
+                    className="bg-white rounded-xl border border-stone-200 p-3.5 flex flex-col justify-between gap-3"
+                  >
+                    <div className="space-y-2">
+                      <img
+                        src={ch.image}
+                        alt={ch.name}
+                        className="w-full h-28 rounded-lg object-cover border border-stone-100"
+                      />
+                      <div>
+                        <p className="text-xs font-bold text-stone-900 leading-snug">{ch.name}</p>
+                        <p className="text-[11px] text-stone-500 mt-0.5 line-clamp-2">{ch.description}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between pt-2 border-t border-stone-100">
+                      <span className="text-sm font-bold text-[#E65100]">₹{ch.price}</span>
+                      <Link
+                        href={`/puja-booking?puja=${pujas[0]?.id || ""}&chadhava=${ch.id}`}
+                        className="text-xs font-semibold text-[#7A1B1B] hover:text-[#E65100] underline underline-offset-2"
+                      >
+                        Offer with Puja →
+                      </Link>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Connected Prasad at this Dham */}
+          {prasadList.length > 0 && (
+            <div className="mt-10 pt-8 border-t border-stone-200">
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <p className="text-[11px] font-bold text-[#E65100] uppercase tracking-wider">
+                    Temple Prasad
+                  </p>
+                  <h2 className="font-serif text-xl sm:text-2xl font-bold text-stone-900">
+                    Consecrated Prasad from {destination.name}
+                  </h2>
+                </div>
+                <Link
+                  href="/prasad"
+                  className="text-xs font-bold text-[#7A1B1B] hover:text-[#E65100] flex items-center gap-1"
+                >
+                  <span>All Prasad</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {prasadList.map((prasad) => (
+                  <Link
+                    key={prasad.id}
+                    href={`/prasad/${prasad.slug}`}
+                    className="bg-white rounded-xl border border-stone-200 hover:border-[#D4AF37] p-3.5 flex items-center gap-3 transition"
+                  >
+                    <img
+                      src={prasad.images[0]}
+                      alt={prasad.name}
+                      className="w-16 h-16 rounded-lg object-cover border border-stone-100 shrink-0"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-bold text-stone-900 truncate">{prasad.name}</p>
+                      <p className="text-xs text-stone-500 truncate">{prasad.templeName}</p>
+                      <p className="text-sm font-bold text-[#E65100] mt-1">₹{prasad.price}</p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 

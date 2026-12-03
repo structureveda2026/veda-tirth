@@ -127,20 +127,12 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-14 sm:h-16">
             {/* Logo */}
             <div className="flex items-center">
-              <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group cursor-pointer">
+              <Link href="/" className="flex items-center group cursor-pointer">
                 <img
-                  src="/veda-structure-icon.jpeg"
+                  src="/veda-structure-logo.avif"
                   alt="Veda Structure Logo"
-                  className="w-8 h-8 sm:w-9.5 sm:h-9.5 rounded-full object-cover shadow-md shadow-orange-900/20 ring-2 ring-[#D4AF37]/60 group-hover:scale-105 transition-transform flex-shrink-0"
+                  className="h-9 sm:h-12 w-auto object-contain flex-shrink-0 group-hover:opacity-90 transition-opacity"
                 />
-                <div className="flex flex-col min-w-0">
-                  <span className="font-serif text-lg sm:text-xl font-bold tracking-tight text-[#261612] flex items-center gap-1.5 leading-none">
-                    <span>Veda<span className="text-[#E65100]">Tirth</span></span>
-                  </span>
-                  <span className="text-[9px] sm:text-[10px] font-medium text-stone-500 tracking-wide truncate mt-0.5 hidden xs:block">
-                    Sacred Temple Prasad & Vedic Puja
-                  </span>
-                </div>
               </Link>
             </div>
 
@@ -181,9 +173,11 @@ export default function Navbar() {
                       onClick={() => setDesktopDropdown(null)}
                       className="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-amber-50/80 transition border border-transparent hover:border-amber-200"
                     >
-                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-700 to-amber-900 text-amber-100 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition">
-                        <TrishulIcon className="w-5 h-5 text-amber-200" />
-                      </div>
+                      <img
+                        src="/hero_kashi_temple.jpg"
+                        alt="Shri Kashi Vishwanath Dham"
+                        className="w-10 h-10 rounded-xl object-cover border border-[#D4AF37]/70 flex-shrink-0 group-hover:scale-105 transition"
+                      />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between">
                           <p className="font-serif font-bold text-sm text-[#261612] group-hover:text-[#E65100] transition">
@@ -204,9 +198,11 @@ export default function Navbar() {
                       onClick={() => setDesktopDropdown(null)}
                       className="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-amber-50/80 transition border border-transparent hover:border-amber-200"
                     >
-                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-600 to-amber-800 text-amber-100 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition">
-                        <BowArrowIcon className="w-5 h-5 text-amber-200" />
-                      </div>
+                      <img
+                        src="/hero_ayodhya_ram_mandir_altar.jpg"
+                        alt="Shri Ayodhya Dham"
+                        className="w-10 h-10 rounded-xl object-cover border border-[#D4AF37]/70 flex-shrink-0 group-hover:scale-105 transition"
+                      />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between">
                           <p className="font-serif font-bold text-sm text-[#261612] group-hover:text-[#E65100] transition">
@@ -227,9 +223,11 @@ export default function Navbar() {
                       onClick={() => setDesktopDropdown(null)}
                       className="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-amber-50/80 transition border border-transparent hover:border-amber-200"
                     >
-                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-700 to-teal-900 text-amber-100 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition">
-                        <PeacockFeatherIcon className="w-5 h-5 text-amber-200" />
-                      </div>
+                      <img
+                        src="/hero_vrindavan_banke_bihari_altar.jpg"
+                        alt="Shri Vrindavan Dham"
+                        className="w-10 h-10 rounded-xl object-cover border border-[#D4AF37]/70 flex-shrink-0 group-hover:scale-105 transition"
+                      />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between">
                           <p className="font-serif font-bold text-sm text-[#261612] group-hover:text-[#E65100] transition">
@@ -250,9 +248,11 @@ export default function Navbar() {
                       onClick={() => setDesktopDropdown(null)}
                       className="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-amber-50/80 transition border border-transparent hover:border-amber-200"
                     >
-                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-700 to-cyan-900 text-amber-100 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition">
-                        <KalashIcon className="w-5 h-5 text-cyan-200" />
-                      </div>
+                      <img
+                        src="/hero_haridwar_ganga_aarti_altar.jpg"
+                        alt="Shri Haridwar & Rishikesh Dham"
+                        className="w-10 h-10 rounded-xl object-cover border border-[#D4AF37]/70 flex-shrink-0 group-hover:scale-105 transition"
+                      />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between">
                           <p className="font-serif font-bold text-sm text-[#261612] group-hover:text-[#E65100] transition">
@@ -319,9 +319,11 @@ export default function Navbar() {
                       onClick={() => setDesktopDropdown(null)}
                       className="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-amber-50/80 cursor-pointer transition border border-transparent hover:border-amber-200"
                     >
-                      <div className="w-10 h-10 rounded-xl bg-amber-100 text-[#7A1B1B] flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition">
-                        <TrishulIcon className="w-5 h-5 text-[#7A1B1B]" />
-                      </div>
+                      <img
+                        src="/hero_kashi_temple.jpg"
+                        alt="Maha Rudrabhishek Kashi"
+                        className="w-10 h-10 rounded-xl object-cover border border-[#D4AF37]/70 flex-shrink-0 group-hover:scale-105 transition"
+                      />
                       <div className="flex-1 min-w-0">
                         <p className="font-serif font-bold text-sm text-[#261612] group-hover:text-[#E65100] transition">
                           Maha Rudrabhishek (Kashi)
@@ -337,9 +339,11 @@ export default function Navbar() {
                       onClick={() => setDesktopDropdown(null)}
                       className="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-amber-50/80 cursor-pointer transition border border-transparent hover:border-amber-200"
                     >
-                      <div className="w-10 h-10 rounded-xl bg-orange-100 text-[#E65100] flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition">
-                        <BowArrowIcon className="w-5 h-5 text-[#E65100]" />
-                      </div>
+                      <img
+                        src="/hero_ayodhya_ram_mandir_altar.jpg"
+                        alt="Ram Lalla Sahasranama Ayodhya"
+                        className="w-10 h-10 rounded-xl object-cover border border-[#D4AF37]/70 flex-shrink-0 group-hover:scale-105 transition"
+                      />
                       <div className="flex-1 min-w-0">
                         <p className="font-serif font-bold text-sm text-[#261612] group-hover:text-[#E65100] transition">
                           Ram Lalla Sahasranama (Ayodhya)
@@ -355,9 +359,11 @@ export default function Navbar() {
                       onClick={() => setDesktopDropdown(null)}
                       className="group flex items-start gap-3 p-2.5 rounded-xl hover:bg-amber-50/80 cursor-pointer transition border border-transparent hover:border-amber-200"
                     >
-                      <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition">
-                        <PeacockFeatherIcon className="w-5 h-5 text-emerald-800" />
-                      </div>
+                      <img
+                        src="/hero_vrindavan_banke_bihari_altar.jpg"
+                        alt="Banke Bihari Shringar Vrindavan"
+                        className="w-10 h-10 rounded-xl object-cover border border-[#D4AF37]/70 flex-shrink-0 group-hover:scale-105 transition"
+                      />
                       <div className="flex-1 min-w-0">
                         <p className="font-serif font-bold text-sm text-[#261612] group-hover:text-[#E65100] transition">
                           Banke Bihari Shringar (Vrindavan)
@@ -506,7 +512,11 @@ export default function Navbar() {
                         onClick={closeMobileMenu}
                         className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-lg text-xs font-semibold text-stone-700 hover:bg-amber-100/60"
                       >
-                        <TrishulIcon className="w-4 h-4 text-[#7A1B1B]" />
+                        <img
+                          src="/hero_kashi_temple.jpg"
+                          alt="Shri Kashi Vishwanath Dham"
+                          className="w-8 h-8 rounded-lg object-cover border border-[#D4AF37]/70 shrink-0"
+                        />
                         <div>
                           <p className="font-serif">Shri Kashi Vishwanath Dham</p>
                           <p className="text-[10px] text-stone-500 font-normal">Banarasi Lal Peda & Ganga Jal</p>
@@ -518,7 +528,11 @@ export default function Navbar() {
                         onClick={closeMobileMenu}
                         className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-lg text-xs font-semibold text-stone-700 hover:bg-amber-100/60"
                       >
-                        <BowArrowIcon className="w-4 h-4 text-[#E65100]" />
+                        <img
+                          src="/hero_ayodhya_ram_mandir_altar.jpg"
+                          alt="Shri Ayodhya Dham"
+                          className="w-8 h-8 rounded-lg object-cover border border-[#D4AF37]/70 shrink-0"
+                        />
                         <div>
                           <p className="font-serif">Shri Ayodhya Dham (Ram Lalla)</p>
                           <p className="text-[10px] text-stone-500 font-normal">Besan Laddoo & Charan Paduka</p>
@@ -530,7 +544,11 @@ export default function Navbar() {
                         onClick={closeMobileMenu}
                         className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-lg text-xs font-semibold text-stone-700 hover:bg-amber-100/60"
                       >
-                        <PeacockFeatherIcon className="w-4 h-4 text-emerald-700" />
+                        <img
+                          src="/hero_vrindavan_banke_bihari_altar.jpg"
+                          alt="Shri Vrindavan Dham"
+                          className="w-8 h-8 rounded-lg object-cover border border-[#D4AF37]/70 shrink-0"
+                        />
                         <div>
                           <p className="font-serif">Shri Vrindavan Dham (Banke Bihari)</p>
                           <p className="text-[10px] text-stone-500 font-normal">Mathura Peda & Brajraj Chandan</p>
@@ -542,7 +560,11 @@ export default function Navbar() {
                         onClick={closeMobileMenu}
                         className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-lg text-xs font-semibold text-stone-700 hover:bg-amber-100/60"
                       >
-                        <KalashIcon className="w-4 h-4 text-teal-700" />
+                        <img
+                          src="/hero_haridwar_ganga_aarti_altar.jpg"
+                          alt="Shri Haridwar Dham"
+                          className="w-8 h-8 rounded-lg object-cover border border-[#D4AF37]/70 shrink-0"
+                        />
                         <div>
                           <p className="font-serif">Shri Haridwar & Rishikesh Dham</p>
                           <p className="text-[10px] text-stone-500 font-normal">Brahma Kund Gangajal & Chandi Devi Prasad</p>
@@ -585,7 +607,11 @@ export default function Navbar() {
                         onClick={closeMobileMenu}
                         className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-lg text-xs font-semibold text-stone-700 hover:bg-amber-100/60 cursor-pointer"
                       >
-                        <TrishulIcon className="w-4 h-4 text-[#7A1B1B]" />
+                        <img
+                          src="/hero_kashi_temple.jpg"
+                          alt="Maha Rudrabhishek Kashi"
+                          className="w-8 h-8 rounded-lg object-cover border border-[#D4AF37]/70 shrink-0"
+                        />
                         <div>
                           <p className="font-serif">Maha Rudrabhishek (Kashi)</p>
                           <p className="text-[10px] text-emerald-700 font-medium">₹2100 • Video Sankalp</p>
@@ -597,7 +623,11 @@ export default function Navbar() {
                         onClick={closeMobileMenu}
                         className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-lg text-xs font-semibold text-stone-700 hover:bg-amber-100/60 cursor-pointer"
                       >
-                        <BowArrowIcon className="w-4 h-4 text-[#E65100]" />
+                        <img
+                          src="/hero_ayodhya_ram_mandir_altar.jpg"
+                          alt="Ram Lalla Sahasranama Ayodhya"
+                          className="w-8 h-8 rounded-lg object-cover border border-[#D4AF37]/70 shrink-0"
+                        />
                         <div>
                           <p className="font-serif">Ram Lalla Sahasranama (Ayodhya)</p>
                           <p className="text-[10px] text-emerald-700 font-medium">₹1501 • Video Darshan</p>
@@ -609,7 +639,11 @@ export default function Navbar() {
                         onClick={closeMobileMenu}
                         className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-lg text-xs font-semibold text-stone-700 hover:bg-amber-100/60 cursor-pointer"
                       >
-                        <PeacockFeatherIcon className="w-4 h-4 text-emerald-800" />
+                        <img
+                          src="/hero_vrindavan_banke_bihari_altar.jpg"
+                          alt="Banke Bihari Shringar Vrindavan"
+                          className="w-8 h-8 rounded-lg object-cover border border-[#D4AF37]/70 shrink-0"
+                        />
                         <div>
                           <p className="font-serif">Banke Bihari Shringar (Vrindavan)</p>
                           <p className="text-[10px] text-emerald-700 font-medium">₹3100 • Daily Rajbhog Darshan</p>

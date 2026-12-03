@@ -75,10 +75,6 @@ export default function PrasadCatalog({
         {/* Header & Filter Controls - Compact Spacing */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-6 gap-4 border-b border-amber-200/60 pb-5">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-100 to-orange-100 text-[#7A1B1B] text-[11px] font-bold uppercase tracking-wider border border-[#D4AF37]">
-              <Flame className="w-3.5 h-3.5 text-[#E65100]" />
-              Sacred Prasad Offerings • सिद्ध महाप्रसाद भण्डार
-            </div>
             <h2 className="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-[#261612] tracking-tight leading-snug">
               Consecrated <span className="gold-foil-text font-black">Tirth Prasad</span> Store
             </h2>
@@ -93,61 +89,81 @@ export default function PrasadCatalog({
               <button
                 type="button"
                 onClick={() => handleTabChange("all")}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all flex-shrink-0 cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 pl-2 pr-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all flex-shrink-0 cursor-pointer ${
                   activeTab === "all"
                     ? "bg-gradient-to-r from-[#7A1B1B] to-[#961F1F] text-amber-100 shadow-xs ring-1 ring-[#D4AF37]"
                     : "text-stone-700 hover:text-[#7A1B1B] hover:bg-white/80"
                 }`}
               >
-                <KalashIcon className="w-3.5 h-3.5" />
+                <img
+                  src="/hero_consecrated_prasad_thali.jpg"
+                  alt="All Dhams"
+                  className="w-5 h-5 rounded-full object-cover shrink-0 border border-amber-300/70"
+                />
                 <span>All ({PRASAD_PRODUCTS.length})</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleTabChange("kashi")}
-                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all flex-shrink-0 cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 pl-2 pr-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all flex-shrink-0 cursor-pointer ${
                   activeTab === "kashi"
                     ? "bg-gradient-to-r from-[#7A1B1B] to-[#961F1F] text-amber-100 shadow-xs ring-1 ring-[#D4AF37]"
                     : "text-stone-700 hover:text-[#7A1B1B] hover:bg-white/80"
                 }`}
               >
-                <TrishulIcon className="w-3.5 h-3.5 text-amber-300" />
+                <img
+                  src="/hero_kashi_temple.jpg"
+                  alt="Kashi"
+                  className="w-5 h-5 rounded-full object-cover shrink-0 border border-amber-300/70"
+                />
                 <span>Kashi</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleTabChange("ayodhya")}
-                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all flex-shrink-0 cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 pl-2 pr-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all flex-shrink-0 cursor-pointer ${
                   activeTab === "ayodhya"
                     ? "bg-gradient-to-r from-[#7A1B1B] to-[#961F1F] text-amber-100 shadow-xs ring-1 ring-[#D4AF37]"
                     : "text-stone-700 hover:text-[#7A1B1B] hover:bg-white/80"
                 }`}
               >
-                <BowArrowIcon className="w-3.5 h-3.5 text-amber-300" />
+                <img
+                  src="/hero_ayodhya_ram_mandir_altar.jpg"
+                  alt="Ayodhya"
+                  className="w-5 h-5 rounded-full object-cover shrink-0 border border-amber-300/70"
+                />
                 <span>Ayodhya</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleTabChange("vrindavan")}
-                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all flex-shrink-0 cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 pl-2 pr-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all flex-shrink-0 cursor-pointer ${
                   activeTab === "vrindavan"
                     ? "bg-gradient-to-r from-[#7A1B1B] to-[#961F1F] text-amber-100 shadow-xs ring-1 ring-[#D4AF37]"
                     : "text-stone-700 hover:text-[#7A1B1B] hover:bg-white/80"
                 }`}
               >
-                <PeacockFeatherIcon className="w-3.5 h-3.5 text-amber-300" />
+                <img
+                  src="/hero_vrindavan_banke_bihari_altar.jpg"
+                  alt="Vrindavan"
+                  className="w-5 h-5 rounded-full object-cover shrink-0 border border-amber-300/70"
+                />
                 <span>Vrindavan</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleTabChange("haridwar")}
-                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all flex-shrink-0 cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 pl-2 pr-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all flex-shrink-0 cursor-pointer ${
                   activeTab === "haridwar"
                     ? "bg-gradient-to-r from-[#7A1B1B] to-[#961F1F] text-amber-100 shadow-xs ring-1 ring-[#D4AF37]"
                     : "text-stone-700 hover:text-[#7A1B1B] hover:bg-white/80"
                 }`}
               >
-                <KalashIcon className="w-3.5 h-3.5 text-amber-300" />
+                <img
+                  src="/hero_haridwar_ganga_aarti_altar.jpg"
+                  alt="Haridwar"
+                  className="w-5 h-5 rounded-full object-cover shrink-0 border border-amber-300/70"
+                />
                 <span>Haridwar</span>
               </button>
             </div>
@@ -179,78 +195,41 @@ export default function PrasadCatalog({
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
-                  {/* Badges on Image */}
-                  <div className="absolute top-2.5 left-2.5 flex flex-col gap-1 z-10">
-                    {product.badge && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold bg-[#D4AF37] text-[#480D0D] px-2.5 py-0.5 rounded-full shadow-xs">
-                        <Sparkles className="w-2.5 h-2.5" /> {product.badge}
+                  {/* Badge on Image */}
+                  {product.badge && (
+                    <div className="absolute top-2.5 left-2.5 z-10">
+                      <span className="inline-flex items-center text-[10px] font-bold bg-[#FFFDF9]/95 text-[#7A1B1B] px-2.5 py-0.5 rounded-md border border-[#D4AF37]/60 shadow-xs">
+                        {product.badge}
                       </span>
-                    )}
-                    <span className="inline-flex items-center gap-1 text-[9px] font-bold bg-emerald-900/90 text-emerald-100 px-2 py-0.5 rounded-full backdrop-blur-xs border border-emerald-400/30">
-                      <ShieldCheck className="w-2.5 h-2.5 text-emerald-300" /> 100% Mandir Sourced
-                    </span>
-                  </div>
+                    </div>
+                  )}
 
-                  {/* Rating Pill */}
-                  <div className="absolute top-2.5 right-2.5 bg-black/65 backdrop-blur-xs text-amber-300 text-[11px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 border border-amber-300/40 shadow-xs z-10">
-                    <Star className="w-3 h-3 fill-amber-300" />
-                    <span>{product.rating}</span>
-                    <span className="text-stone-300 font-normal text-[10px]">({product.reviewCount})</span>
-                  </div>
-
-                  {/* Bottom Image Overlay: Weight & Shelf Life */}
-                  <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-white text-[11px] z-10">
+                  {/* Weight Overlay */}
+                  <div className="absolute bottom-2 left-2.5 text-white text-[11px] z-10">
                     <span className="bg-black/60 backdrop-blur-xs px-2 py-0.5 rounded font-medium border border-white/20">
-                      Net: {product.packageWeight}
-                    </span>
-                    <span className="bg-black/60 backdrop-blur-xs px-2 py-0.5 rounded flex items-center gap-1 font-medium border border-white/20">
-                      <Clock className="w-3 h-3 text-amber-300" /> {product.shelfLifeDays}d Freshness
+                      {product.packageWeight}
                     </span>
                   </div>
                 </Link>
 
                 {/* Card Body - Compact Spacing */}
-                <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between space-y-3">
+                <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                   <div className="space-y-1.5">
-                    <div className="flex items-center justify-between">
-                      <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#7A1B1B] truncate max-w-[200px]">
-                        {product.templeName}
-                      </p>
-                      <span className="text-[9px] font-bold bg-amber-100 text-[#7A1B1B] px-1.5 py-0.5 rounded">
-                        FSSAI Pure Satvik
-                      </span>
-                    </div>
+                    <p className="text-[11px] font-semibold text-[#7A1B1B] truncate">
+                      {product.templeName}
+                    </p>
 
                     <Link href={`/prasad/${product.slug}`} className="block group/title">
                       <h3 className="font-serif text-base sm:text-lg font-bold text-stone-900 group-hover/title:text-[#E65100] transition-colors leading-snug">
                         {product.name}
                       </h3>
-                      <p className="font-devanagari text-[11px] font-bold text-[#8B0000] mt-0.5">
+                      <p className="font-devanagari text-xs font-medium text-[#7A1B1B] mt-0.5">
                         {product.hindiName}
                       </p>
                     </Link>
                     <p className="text-xs text-stone-600 line-clamp-2 leading-relaxed">
                       {product.shortDesc}
                     </p>
-
-                    {/* Sacred Inclusions Compact Preview */}
-                    <div className="pt-1.5 space-y-1 border-t border-amber-100">
-                      <p className="text-[10px] font-bold text-stone-700 uppercase tracking-wider flex items-center gap-1">
-                        <Package className="w-3 h-3 text-[#D4AF37]" />
-                        <span>Consecrated Inclusions:</span>
-                      </p>
-                      <div className="flex flex-col gap-0.5">
-                        {product.inclusions.slice(0, 2).map((inc, i) => (
-                          <div
-                            key={i}
-                            className="flex items-center gap-1.5 text-[11px] text-stone-800 bg-amber-50/70 px-2 py-0.5 rounded border border-amber-200/50"
-                          >
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#E65100] shrink-0" />
-                            <span className="truncate font-medium">{inc.title}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
                   </div>
 
                   {/* Pricing & Single-Row Action Buttons */}

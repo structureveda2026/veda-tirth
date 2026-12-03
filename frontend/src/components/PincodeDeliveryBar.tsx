@@ -38,7 +38,7 @@ export default function PincodeDeliveryBar() {
               </div>
               <div className="space-y-1">
                 <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-                  <h3 className="font-serif font-black text-white text-sm sm:text-base lg:text-lg tracking-tight drop-shadow-md">
+                  <h3 className="font-serif font-bold text-white text-sm sm:text-base lg:text-lg tracking-tight drop-shadow-md">
                     Check Delivery to Your City
                   </h3>
                   <span className="font-devanagari text-[11px] sm:text-xs font-bold text-amber-300">

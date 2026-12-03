@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
-import { Marcellus, Plus_Jakarta_Sans, Noto_Serif_Devanagari } from "next/font/google";
+import { Lora, DM_Sans, Noto_Serif_Devanagari } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import { AccountProvider } from "@/context/AccountContext";
 import SmoothScroll from "@/components/SmoothScroll";
 import { Toaster } from "sonner";
 
-const marcellus = Marcellus({
-  weight: "400",
+const lora = Lora({
+  weight: ["500", "600", "700"],
   subsets: ["latin"],
-  variable: "--font-marcellus",
+  variable: "--font-lora",
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const dmSans = DM_Sans({
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
@@ -98,7 +99,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${marcellus.variable} ${plusJakarta.variable} ${notoDevanagari.variable}`}
+      className={`${lora.variable} ${dmSans.variable} ${notoDevanagari.variable}`}
     >
       <head>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -116,7 +117,7 @@ export default function RootLayout({
                 "@type": "ReligiousOrganization",
                 name: "VedaTirth Seva",
                 url: "https://vedatirth.com",
-                logo: "/veda-structure-icon.jpeg",
+                logo: "/veda-structure-logo.avif",
                 description:
                   "Authentic temple prasad delivery from Kashi Vishwanath, Ayodhya Ram Mandir, and Vrindavan with Vedic online puja booking.",
                 areaServed: "India",

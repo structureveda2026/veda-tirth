@@ -914,7 +914,7 @@ export default function TrackOrderClient() {
                   </div>
 
                   <div className="flex items-baseline gap-3 flex-wrap">
-                    <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-white">
+                    <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white">
                       Order #{currentOrder.orderId}
                     </h2>
                     <button
@@ -1026,7 +1026,7 @@ export default function TrackOrderClient() {
                   <div className="space-y-1.5">
                     <div>
                       <span className="text-xs text-stone-600 block">Expected at Home Altar:</span>
-                      <p className="font-serif text-lg sm:text-xl font-black text-emerald-800 leading-tight">
+                      <p className="font-serif text-lg sm:text-xl font-bold text-emerald-800 leading-tight">
                         {currentOrder.estimatedDelivery}
                       </p>
                     </div>
@@ -1110,7 +1110,7 @@ export default function TrackOrderClient() {
                     <span>SANCTUM SANKALP VIDEO PROOF READY</span>
                   </div>
 
-                  <h3 className="font-serif text-xl sm:text-2xl lg:text-3xl font-extrabold text-white leading-tight">
+                  <h3 className="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-white leading-tight">
                     Watch Your Garbhagriha Puja Sankalp Video
                   </h3>
 
@@ -1321,7 +1321,7 @@ export default function TrackOrderClient() {
                   <span className="text-[11px] font-bold text-[#E65100] uppercase tracking-wider block font-devanagari">
                     ॥ सपरिवार दर्शन साझा करें ॥
                   </span>
-                  <h3 className="font-serif text-lg sm:text-xl font-extrabold text-[#4A0E0E]">
+                  <h3 className="font-serif text-lg sm:text-xl font-bold text-[#4A0E0E]">
                     Share Sanctum Darshan & Blessing with Family
                   </h3>
                 </div>
@@ -1391,7 +1391,7 @@ export default function TrackOrderClient() {
                 <span className="text-xs uppercase tracking-widest font-bold text-[#E65100]">
                   Sanctified Dispatch Protocol
                 </span>
-                <h3 className="font-serif text-xl sm:text-2xl font-extrabold text-[#4A0E0E] flex items-center gap-2">
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#4A0E0E] flex items-center gap-2">
                   <DiyaIcon className="w-5 h-5 text-[#E65100]" />
                   <span>Interactive Temple Journey (पवित्र प्रेषण यात्रा)</span>
                 </h3>
@@ -1541,7 +1541,7 @@ export default function TrackOrderClient() {
               <span className="text-xs uppercase tracking-widest font-bold text-[#E65100]">
                 Devotee Seva & Support
               </span>
-              <h3 className="font-serif text-2xl sm:text-3xl font-extrabold text-[#4A0E0E]">
+              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#4A0E0E]">
                 Need Help with Your Sacred Dispatch?
               </h3>
               <p className="font-devanagari text-sm text-[#7A1B1B]">
@@ -1589,7 +1589,7 @@ export default function TrackOrderClient() {
                   <span className="text-[11px] uppercase tracking-wider text-amber-200 font-bold block">
                     Toll-Free Devotee Helpline
                   </span>
-                  <strong className="text-base sm:text-lg block leading-tight font-serif font-black text-amber-300">
+                  <strong className="text-base sm:text-lg block leading-tight font-serif font-bold text-amber-300">
                     1800-VEDA-TIRTH
                   </strong>
                   <span className="text-xs text-stone-200 truncate block">

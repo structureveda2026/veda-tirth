@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 import Navbar from "@/components/Navbar";
@@ -511,10 +511,6 @@ export default function TirthasPage() {
   // Active filter tab
   const [activeDhamFilter, setActiveDhamFilter] = useState<string>("all");
 
-  // Sticky navbar observer state
-  const [isStickyActive, setIsStickyActive] = useState(false);
-  const stickyRef = useRef<HTMLDivElement>(null);
-
   // FAQ open/close accordion state
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
@@ -524,18 +520,6 @@ export default function TirthasPage() {
 
   // Order Prasad Quick Feedback Toast
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-
-  // Monitor scroll for sticky Dham bar
-  useEffect(() => {
-    const handleScroll = () => {
-      if (stickyRef.current) {
-        const top = stickyRef.current.getBoundingClientRect().top;
-        setIsStickyActive(top <= 75);
-      }
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -643,182 +627,67 @@ export default function TirthasPage() {
         {/* Ambient Divine Glow Diya Orbs */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-amber-500/15 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-3 sm:space-y-3.5">
-          {/* Mangalacharan Sacred Invocation Banner */}
-          <div className="inline-flex items-center justify-center gap-1.5 sm:gap-3 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-[#D4AF37]/80 text-amber-200 text-xs sm:text-sm font-semibold shadow-lg mx-auto">
-            <DiyaIcon className="w-3.5 h-3.5 text-[#D4AF37] animate-pulse flex-shrink-0" />
-            <span className="font-devanagari tracking-wider font-bold text-[#D4AF37]">
-              <span className="sm:hidden">॥ भारत के चार परम पावन महातीर्थ ॥</span>
-              <span className="hidden sm:inline">ॐ नमः शिवाय । सियावर रामचंद्र की जय । राधे राधे । हर हर गंगे</span>
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-4">
+          <h1 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight drop-shadow-lg">
+            Sacred Tirth Dhaams of{" "}
+            <span className="bg-gradient-to-r from-amber-200 via-amber-300 to-[#D4AF37] bg-clip-text text-transparent font-black">
+              Holy Bharat
             </span>
-            <DiyaIcon className="w-3.5 h-3.5 text-[#D4AF37] animate-pulse flex-shrink-0 hidden sm:inline" />
-          </div>
+          </h1>
 
-          {/* Majestic Royal Heading */}
-          <div className="space-y-1 sm:space-y-2 max-w-4xl mx-auto">
-            <h1 className="font-serif text-xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight drop-shadow-lg">
-              Sacred Tirth Dhaams{" "}
-              <span className="bg-gradient-to-r from-amber-200 via-amber-300 to-[#D4AF37] bg-clip-text text-transparent font-black drop-shadow-md">
-                of Holy Bharat
-              </span>
-            </h1>
-            <p className="font-devanagari text-xs sm:text-sm md:text-base text-amber-200 font-semibold tracking-wide drop-shadow-md">
-              <span className="sm:hidden">अखण्डमण्डलाकारं व्याप्तं येन चराचरम्</span>
-              <span className="hidden sm:inline">अखण्डमण्डलाकारं व्याप्तं येन चराचरम् । भारत के परम पावन महातीर्थ द्वार</span>
-            </p>
-          </div>
-
-          <p className="hidden sm:block max-w-2xl mx-auto text-xs sm:text-sm text-stone-100 leading-relaxed font-sans drop-shadow-sm font-medium">
-            Journey through the primordial spiritual sanctuaries of Sanatana Dharma. Experience authentic daily
-            sanctum Aarti schedules, direct temple-sourced prasad delivery with untouched holy Gangajal, and
-            perform personal family Gotra Sankalp pujas directly at the deity's lotus feet.
+          <p className="max-w-2xl mx-auto text-xs sm:text-sm text-stone-100 leading-relaxed font-sans drop-shadow-sm">
+            Explore daily sanctum Aarti timings, temple Prasad offerings, and online Gotra Sankalp Pujas across Kashi, Ayodhya, Vrindavan, and Haridwar.
           </p>
 
-          {/* 4 Grand Pillars Summary Badges (Desktop/Tablet) */}
-          <div className="hidden sm:grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 max-w-5xl mx-auto pt-2 sm:pt-3">
-            <div className="bg-black/65 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-[#D4AF37]/50 text-left space-y-1 hover:border-[#D4AF37] shadow-lg transition">
-              <div className="flex items-center gap-2 text-[#D4AF37]">
-                <TrishulIcon className="w-4 h-4" />
-                <span className="font-serif font-bold text-xs uppercase tracking-wider text-amber-200">
-                  Kashi Vishwanath
-                </span>
-              </div>
-              <p className="font-devanagari text-xs text-amber-100/90">
-                मोक्ष दायिनी गंगा धारा • ज्योतिर्लिंग
-              </p>
-            </div>
-
-            <div className="bg-black/65 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-[#D4AF37]/50 text-left space-y-1 hover:border-[#D4AF37] shadow-lg transition">
-              <div className="flex items-center gap-2 text-amber-300">
-                <BowArrowIcon className="w-4 h-4" />
-                <span className="font-serif font-bold text-xs uppercase tracking-wider text-amber-200">
-                  Ayodhya Dham
-                </span>
-              </div>
-              <p className="font-devanagari text-xs text-amber-100/90">
-                श्री राम लला जन्मभूमि • पावन सरयू
-              </p>
-            </div>
-
-            <div className="bg-black/65 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-[#D4AF37]/50 text-left space-y-1 hover:border-[#D4AF37] shadow-lg transition">
-              <div className="flex items-center gap-2 text-emerald-400">
-                <PeacockFeatherIcon className="w-4 h-4" />
-                <span className="font-serif font-bold text-xs uppercase tracking-wider text-amber-200">
-                  Vrindavan Dham
-                </span>
-              </div>
-              <p className="font-devanagari text-xs text-amber-100/90">
-                ठाकुर बांके बिहारी • छप्पन भोग
-              </p>
-            </div>
-
-            <div className="bg-black/65 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-[#D4AF37]/50 text-left space-y-1 hover:border-[#D4AF37] shadow-lg transition">
-              <div className="flex items-center gap-2 text-cyan-300">
-                <KalashIcon className="w-4 h-4" />
-                <span className="font-serif font-bold text-xs uppercase tracking-wider text-amber-200">
-                  Haridwar Ganga Dwar
-                </span>
-              </div>
-              <p className="font-devanagari text-xs text-amber-100/90">
-                हर की पौड़ी ब्रह्मकुंड • महा गंगा आरती
-              </p>
-            </div>
-          </div>
-
-          {/* Quick Action Buttons */}
-          <div className="flex flex-row items-center justify-center gap-2 sm:gap-3.5 pt-1 sm:pt-2">
+          <div className="flex items-center justify-center pt-1">
             <button
               onClick={() => scrollToDham("kashi")}
-              className="bg-gradient-to-r from-[#D4AF37] via-amber-400 to-[#D4AF37] hover:from-amber-400 hover:to-amber-300 text-[#4A0E0E] font-bold px-4 sm:px-6 py-2 sm:py-3 rounded-xl text-xs sm:text-sm shadow-xl hover:shadow-amber-500/20 transition-all flex items-center gap-1.5 sm:gap-2 cursor-pointer"
+              className="bg-gradient-to-r from-[#D4AF37] via-amber-400 to-[#D4AF37] hover:from-amber-400 hover:to-amber-300 text-[#4A0E0E] font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg transition-all flex items-center gap-2 cursor-pointer"
             >
               <span>Explore The 4 Holy Dhaams</span>
-              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <ArrowRight className="w-4 h-4" />
             </button>
-            <a
-              href="#tirth-faqs"
-              className="hidden sm:flex bg-black/30 hover:bg-black/40 text-amber-200 border border-[#D4AF37]/60 font-semibold px-5 py-3 rounded-xl text-xs sm:text-sm transition items-center gap-2 cursor-pointer"
-            >
-              <Info className="w-4 h-4 text-[#D4AF37]" />
-              <span>Pilgrim Guidelines & FAQs</span>
-            </a>
           </div>
         </div>
       </section>
 
-      {/* 4. Sticky Interactive Dham Navigator Tabs */}
-      <div
-        ref={stickyRef}
-        className={`sticky top-[58px] sm:top-[68px] z-40 w-full transition-all duration-300 ${
-          isStickyActive
-            ? "bg-[#FFFDF9]/95 backdrop-blur-md shadow-md border-b-2 border-[#D4AF37]"
-            : "bg-[#F7F1E5] border-b border-[#D4AF37]/30"
-        }`}
-      >
+      {/* 4. Interactive Dham Navigator Tabs */}
+      <div className="w-full bg-[#F7F1E5] border-b border-[#D4AF37]/30">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
           <div className="flex items-center space-x-1.5 sm:space-x-2 flex-nowrap min-w-max">
             <span className="text-xs font-bold text-[#7A1B1B] uppercase tracking-wider hidden lg:inline mr-2 flex-shrink-0">
               Select Holy Dham:
             </span>
 
-            <button
-              onClick={() => scrollToDham("all")}
-              className={`px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
-                activeDhamFilter === "all"
-                  ? "bg-[#4A0E0E] text-white shadow-md ring-2 ring-[#D4AF37]"
-                  : "bg-white hover:bg-amber-50 text-stone-700 border border-stone-200"
-              }`}
-            >
-              <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span>All 4 Dhaams (समस्त धाम)</span>
-            </button>
-
-            <button
-              onClick={() => scrollToDham("kashi")}
-              className={`px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
-                activeDhamFilter === "kashi"
-                  ? "bg-[#4A0E0E] text-white shadow-md ring-2 ring-[#D4AF37]"
-                  : "bg-white hover:bg-amber-50 text-stone-700 border border-stone-200"
-              }`}
-            >
-              <TrishulIcon className="w-3.5 h-3.5 text-amber-500" />
-              <span>Kashi Vishwanath</span>
-            </button>
-
-            <button
-              onClick={() => scrollToDham("ayodhya")}
-              className={`px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
-                activeDhamFilter === "ayodhya"
-                  ? "bg-[#4A0E0E] text-white shadow-md ring-2 ring-[#D4AF37]"
-                  : "bg-white hover:bg-amber-50 text-stone-700 border border-stone-200"
-              }`}
-            >
-              <BowArrowIcon className="w-3.5 h-3.5 text-orange-500" />
-              <span>Ayodhya Ram Mandir</span>
-            </button>
-
-            <button
-              onClick={() => scrollToDham("vrindavan")}
-              className={`px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
-                activeDhamFilter === "vrindavan"
-                  ? "bg-[#4A0E0E] text-white shadow-md ring-2 ring-[#D4AF37]"
-                  : "bg-white hover:bg-amber-50 text-stone-700 border border-stone-200"
-              }`}
-            >
-              <PeacockFeatherIcon className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Vrindavan Banke Bihari</span>
-            </button>
-
-            <button
-              onClick={() => scrollToDham("haridwar")}
-              className={`px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
-                activeDhamFilter === "haridwar"
-                  ? "bg-[#4A0E0E] text-white shadow-md ring-2 ring-[#D4AF37]"
-                  : "bg-white hover:bg-amber-50 text-stone-700 border border-stone-200"
-              }`}
-            >
-              <KalashIcon className="w-3.5 h-3.5 text-teal-600" />
-              <span>Haridwar & Rishikesh</span>
-            </button>
+            {[
+              { id: "all", label: "All 4 Dhaams (समस्त धाम)", image: "/hero_vedic_altar_banner.jpg" },
+              { id: "kashi", label: "Kashi Vishwanath", image: "/hero_kashi_temple.jpg" },
+              { id: "ayodhya", label: "Ayodhya Ram Mandir", image: "/hero_ayodhya_ram_mandir_altar.jpg" },
+              { id: "vrindavan", label: "Vrindavan Banke Bihari", image: "/hero_vrindavan_banke_bihari_altar.jpg" },
+              { id: "haridwar", label: "Haridwar & Rishikesh", image: "/hero_haridwar_ganga_aarti_altar.jpg" },
+            ].map((dham) => {
+              const isActive = activeDhamFilter === dham.id;
+              return (
+                <button
+                  key={dham.id}
+                  onClick={() => scrollToDham(dham.id)}
+                  className={`pl-2 pr-3 sm:pr-4 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+                    isActive
+                      ? "bg-[#4A0E0E] text-white shadow-md ring-2 ring-[#D4AF37]"
+                      : "bg-white hover:bg-amber-50 text-stone-700 border border-stone-200"
+                  }`}
+                >
+                  <img
+                    src={dham.image}
+                    alt={dham.label}
+                    className={`w-6 h-6 rounded-full object-cover shrink-0 border ${
+                      isActive ? "border-[#D4AF37]" : "border-amber-200"
+                    }`}
+                  />
+                  <span>{dham.label}</span>
+                </button>
+              );
+            })}
           </div>
 
           <div className="hidden sm:flex items-center gap-2 flex-shrink-0">
@@ -874,7 +743,7 @@ export default function TirthasPage() {
                   </div>
 
                   <div>
-                    <h2 className="font-serif text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+                    <h2 className="font-serif text-2xl sm:text-4xl font-bold text-white leading-tight">
                       {dham.title}
                     </h2>
                     <p className="font-devanagari text-lg sm:text-xl text-amber-300 font-bold mt-1">
@@ -1235,7 +1104,7 @@ export default function TirthasPage() {
                       <div className="flex flex-col sm:flex-row lg:flex-col items-center gap-3 w-full lg:w-auto">
                         <div className="text-center lg:text-right">
                           <p className="text-[11px] text-amber-200/70 uppercase">Starting From</p>
-                          <p className="font-serif text-2xl font-black text-[#D4AF37]">
+                          <p className="font-serif text-2xl font-bold text-[#D4AF37]">
                             ₹{dhamPuja.startingPrice}
                           </p>
                         </div>

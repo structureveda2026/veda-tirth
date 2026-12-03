@@ -48,10 +48,6 @@ export default function PavitraProcessTimeline() {
         
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8 space-y-2.5">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-100 to-orange-100 text-[#7A1B1B] text-xs font-bold uppercase tracking-wider border border-[#D4AF37]">
-            <Sparkles className="w-3.5 h-3.5 text-[#E65100]" />
-            Sanctity & Trust Protocol • पवित्रता एवं शुद्धता प्रमाण
-          </div>
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#261612]">
             How Sacred Prasad Reaches <span className="gold-foil-text font-black">Your Home Altar</span>
           </h2>
@@ -70,7 +66,7 @@ export default function PavitraProcessTimeline() {
                 className="relative bg-white rounded-xl p-3.5 sm:p-4 border border-[#D4AF37]/40 hover:border-[#D4AF37] shadow-2xs hover:shadow-sm transition-all duration-200 flex flex-col justify-between group"
               >
                 {/* Step Number Gold Watermark */}
-                <span className="absolute top-2.5 right-3.5 text-3xl sm:text-4xl font-black text-amber-200/40 font-serif group-hover:text-amber-300/60 transition-colors">
+                <span className="absolute top-2.5 right-3.5 text-3xl sm:text-4xl font-bold text-amber-200/40 font-serif group-hover:text-amber-300/60 transition-colors">
                   {item.step}
                 </span>
 

@@ -58,10 +58,6 @@ export default function VedicTrustAndFaqSection() {
         
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-6 space-y-2">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-100 to-orange-100 text-[#7A1B1B] text-xs font-bold uppercase tracking-wider border border-[#D4AF37] shadow-xs">
-            <HelpCircle className="w-3.5 h-3.5 text-[#E65100]" />
-            Sanctity Assurance & Devotee FAQ • पवित्रता एवं समाधान
-          </div>
           <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#261612]">
             Frequently Asked <span className="gold-foil-text font-black">Devotee Questions</span>
           </h2>

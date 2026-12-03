@@ -194,7 +194,7 @@ export default function HeroSection() {
         </div>
 
         {/* Crisp Main Headline - Clean, High Legibility with Drop Shadow */}
-        <h1 className="font-serif text-2xl xs:text-2xl sm:text-4xl md:text-[2.65rem] lg:text-[2.85rem] font-extrabold tracking-tight text-white leading-[1.25] max-w-3xl mx-auto drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)]">
+        <h1 className="font-serif text-2xl xs:text-2xl sm:text-4xl md:text-[2.65rem] lg:text-[2.85rem] font-bold tracking-tight text-white leading-[1.25] max-w-3xl mx-auto drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)]">
           <span className="sm:hidden">
             <span className="gold-foil-text font-black drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)]">
               Sacred Prasad,

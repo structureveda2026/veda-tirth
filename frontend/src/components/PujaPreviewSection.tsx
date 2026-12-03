@@ -28,10 +28,6 @@ export default function PujaPreviewSection() {
         
         {/* Section Header - Compact Spacing */}
         <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-7 space-y-1.5">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-100 to-orange-100 text-[#7A1B1B] text-[11px] font-bold uppercase tracking-wider border border-[#D4AF37]">
-            <Flame className="w-3.5 h-3.5 text-[#E65100]" />
-            Live Vedic Puja & Sankalp • नित्य वैदिक पूजा सेवा
-          </div>
           <h2 className="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-[#261612]">
             Book <span className="gold-foil-text font-black">Sacred Vedic Puja</span> with Gotra Sankalp
           </h2>
@@ -78,27 +74,14 @@ export default function PujaPreviewSection() {
 
               {/* Puja Body - Compact Spacing */}
               <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between space-y-3">
-                <div className="space-y-2">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#7A1B1B] bg-amber-50/80 px-2 py-0.5 rounded border border-amber-200/60">
-                    <span>Sanctum:</span>
-                    <strong className="text-stone-900 truncate">{puja.temple}</strong>
-                  </div>
+                <div className="space-y-1.5">
+                  <p className="text-xs font-semibold text-[#7A1B1B] truncate">
+                    {puja.temple}
+                  </p>
 
                   <p className="text-xs text-stone-600 leading-relaxed line-clamp-2">
                     {puja.description}
                   </p>
-
-                  {/* Puja Inclusions List - Compact 2 Items */}
-                  <div className="space-y-1 pt-1.5 border-t border-amber-100">
-                    <div className="flex items-center gap-1.5 text-[11px] text-stone-800 font-medium">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-                      <span className="truncate">Gotra & Family Sankalp by Vedic Brahmins</span>
-                    </div>
-                    <div className="flex items-center gap-1.5 text-[11px] text-stone-800 font-medium">
-                      <Video className="w-3.5 h-3.5 text-[#E65100] shrink-0" />
-                      <span className="truncate">1080p WhatsApp Video Proof & Prasad Kit</span>
-                    </div>
-                  </div>
                 </div>
 
                 {/* Pricing & Single-Row Active Booking Buttons */}

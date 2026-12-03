@@ -36,10 +36,6 @@ export default function TirthDestinationCards({
         
         {/* Section Header - Compact Spacing */}
         <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-7 space-y-1.5">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-100 to-orange-100 text-[#7A1B1B] text-[11px] font-bold uppercase tracking-wider border border-[#D4AF37]">
-            <Sparkles className="w-3.5 h-3.5 text-[#E65100]" />
-            Sacred Pilgrimage Dham • पवित्र तीर्थ द्वार
-          </div>
           <h2 className="font-serif text-xl sm:text-2xl lg:text-3xl font-bold text-[#261612]">
             Shop Prasad by <span className="gold-foil-text font-black">Sacred Tirth</span>
           </h2>
@@ -73,19 +69,6 @@ export default function TirthDestinationCards({
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
 
-                  {/* Top Badges */}
-                  <div className="absolute top-2.5 left-2.5">
-                    <span className="font-devanagari text-[10px] font-bold text-amber-200 bg-black/60 backdrop-blur-xs px-2.5 py-0.5 rounded-full border border-amber-300/40">
-                      {dest.mantra}
-                    </span>
-                  </div>
-
-                  <div className="absolute top-2.5 right-2.5">
-                    <span className="text-[10px] font-bold text-amber-100 bg-[#7A1B1B]/90 backdrop-blur-xs px-2 py-0.5 rounded-full border border-[#D4AF37]/50">
-                      {dest.pilgrimCountYearly} Pilgrims/yr
-                    </span>
-                  </div>
-
                   {/* Bottom Image Title */}
                   <div className="absolute bottom-2.5 left-3 right-3">
                     <p className="text-white font-serif text-lg sm:text-xl font-bold tracking-tight drop-shadow-sm leading-tight">
@@ -97,68 +80,17 @@ export default function TirthDestinationCards({
                   </div>
                 </div>
 
-                {/* Card Body - Compact Padding & Single-Row Buttons */}
-                <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between space-y-3">
-                  <div className="space-y-2">
-                    {/* Deity & Aarti Line */}
-                    <div className="space-y-1 border-b border-amber-100/80 pb-2">
-                      <div className="flex items-center gap-1.5 text-xs font-semibold text-[#7A1B1B]">
-                        <MapPin className="w-3.5 h-3.5 text-[#E65100] shrink-0" />
-                        <span className="truncate">Deity: <strong className="text-stone-900 font-bold">{dest.mainDeity}</strong></span>
-                      </div>
-                      <div className="flex items-center gap-1 text-[11px] text-stone-500 font-medium">
-                        <Clock className="w-3 h-3 text-[#D4AF37] shrink-0" />
-                        <span className="truncate">{aartiSchedule}</span>
-                      </div>
+                {/* Card Body - Clean & Concise */}
+                <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
+                  <div className="space-y-1.5">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-[#7A1B1B]">
+                      <MapPin className="w-3.5 h-3.5 text-[#E65100] shrink-0" />
+                      <span className="truncate">{dest.mainDeity}</span>
                     </div>
 
                     <p className="text-xs text-stone-600 leading-relaxed line-clamp-2">
                       {dest.description}
                     </p>
-
-                    {/* Features Badges - Compact Tag Row */}
-                    <div className="pt-0.5 flex flex-wrap gap-1">
-                      {dest.id === "kashi" && (
-                        <>
-                          <span className="text-[11px] bg-amber-50 text-amber-950 px-2 py-0.5 rounded border border-amber-200 font-medium inline-flex items-center gap-1">
-                            <TrishulIcon className="w-3 h-3 text-[#7A1B1B]" /> Lal Peda
-                          </span>
-                          <span className="text-[11px] bg-teal-50 text-teal-950 px-2 py-0.5 rounded border border-teal-200 font-medium inline-flex items-center gap-1">
-                            <Droplets className="w-3 h-3 text-teal-700" /> Ganga Jal & Bhasma
-                          </span>
-                        </>
-                      )}
-                      {dest.id === "ayodhya" && (
-                        <>
-                          <span className="text-[11px] bg-orange-50 text-orange-950 px-2 py-0.5 rounded border border-orange-200 font-medium inline-flex items-center gap-1">
-                            <BowArrowIcon className="w-3 h-3 text-[#E65100]" /> Besan Laddoo
-                          </span>
-                          <span className="text-[11px] bg-amber-50 text-amber-950 px-2 py-0.5 rounded border border-amber-200 font-medium inline-flex items-center gap-1">
-                            <Sparkles className="w-3 h-3 text-amber-600" /> Sarayu Jal
-                          </span>
-                        </>
-                      )}
-                      {dest.id === "vrindavan" && (
-                        <>
-                          <span className="text-[11px] bg-emerald-50 text-emerald-950 px-2 py-0.5 rounded border border-emerald-200 font-medium inline-flex items-center gap-1">
-                            <PeacockFeatherIcon className="w-3 h-3 text-emerald-700" /> Mathura Peda
-                          </span>
-                          <span className="text-[11px] bg-amber-50 text-amber-950 px-2 py-0.5 rounded border border-amber-200 font-medium inline-flex items-center gap-1">
-                            <DiyaIcon className="w-3 h-3 text-amber-600" /> Brajraj Sandalwood
-                          </span>
-                        </>
-                      )}
-                      {dest.id === "haridwar" && (
-                        <>
-                          <span className="text-[11px] bg-teal-50 text-teal-950 px-2 py-0.5 rounded border border-teal-200 font-medium inline-flex items-center gap-1">
-                            <Droplets className="w-3 h-3 text-teal-700" /> Brahma Kund Jal
-                          </span>
-                          <span className="text-[11px] bg-amber-50 text-amber-950 px-2 py-0.5 rounded border border-amber-200 font-medium inline-flex items-center gap-1">
-                            <Sparkles className="w-3 h-3 text-amber-600" /> Raksha Sutra
-                          </span>
-                        </>
-                      )}
-                    </div>
                   </div>
 
                   {/* Dual Action: Strictly Single-Row Buttons (No 2-Row Breaking) */}
