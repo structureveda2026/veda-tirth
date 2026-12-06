@@ -89,7 +89,7 @@ const TEMPLE_OFFICES: TempleOffice[] = [
       "Daily Bhasma Aarti consecration, authentic Dashashwamedh Ghat Gangajal crystal collection, Banarasi Pure Desi Ghee Lal Peda inspection & packaging.",
     landmarks: "Opposite Shri Annapurna Temple, 2-minute walk from Dashashwamedh Ghat entrance.",
     icon: <TrishulIcon className="w-5 h-5 text-amber-300" />,
-    accentColor: "from-amber-900/80 via-stone-900 to-black",
+    accentColor: "from-[#7A1B1B] via-[#5E1212] to-[#3D0C0C]",
   },
   {
     id: "ayodhya",
@@ -108,7 +108,7 @@ const TEMPLE_OFFICES: TempleOffice[] = [
       "Consecration at Ram Janmabhoomi sanctum, sacred Sarayu Jal bottling, Hanuman Garhi Sindoor Seva, Satvik Besan Ladoo dispatch within 3 hours of Bhog.",
     landmarks: "Main Ram Path Promenade, Adjacent to Sugriva Fort Complex.",
     icon: <BowArrowIcon className="w-5 h-5 text-amber-300" />,
-    accentColor: "from-orange-950/80 via-stone-900 to-black",
+    accentColor: "from-[#BF360C] via-[#7A1B1B] to-[#5E1212]",
   },
   {
     id: "vrindavan",
@@ -127,7 +127,7 @@ const TEMPLE_OFFICES: TempleOffice[] = [
       "Gir Cow A2 Desi Ghee Mathura Peda, energized Braj Raj holy soil, sacred Tulsi Mala consecration, and Yamuna Jal blessings.",
     landmarks: "200 meters from Mandir Gate No. 2, near Radha Vallabh Chowk.",
     icon: <PeacockFeatherIcon className="w-5 h-5 text-amber-300" />,
-    accentColor: "from-emerald-950/80 via-stone-900 to-black",
+    accentColor: "from-[#166534] via-[#0F5132] to-[#0B3B24]",
   },
 ];
 
@@ -806,7 +806,7 @@ export default function DevoteeSupportPage() {
                   </div>
 
                   {/* Sacred Mantra Vignette */}
-                  <div className="p-3 bg-black/40 border border-[#D4AF37]/40 rounded-xl backdrop-blur-xs">
+                  <div className="p-3 bg-[#261612]/35 border border-[#D4AF37]/50 rounded-xl backdrop-blur-xs">
                     <p className="font-devanagari text-xs sm:text-sm font-bold text-amber-200 text-center tracking-wide">
                       {selectedOffice.mantra}
                     </p>

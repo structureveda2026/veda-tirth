@@ -1,14 +1,19 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, Suspense } from "react";
+import React, { useState, useEffect, useMemo, useRef, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
 import { useAccount } from "@/context/AccountContext";
-import { ALL_PUJAS, PujaOffering, PujaOfferingPackage, TirthDestination } from "@/data/pujaData";
-import { getChadhavaByDestination, ChadhavaOffering } from "@/data/chadhavaData";
+import {
+  ALL_PUJAS,
+  PujaOffering,
+  getPackagePrice,
+  getPujaRitualType,
+} from "@/data/pujaData";
+import { getChadhavaByDestination } from "@/data/chadhavaData";
 import { toast } from "sonner";
 import {
   MapPin,
@@ -17,1599 +22,1505 @@ import {
   CheckCircle2,
   User,
   Users,
-  Heart,
   Phone,
+  Mail,
   ArrowRight,
   ArrowLeft,
-  Package,
   Check,
   Flame,
   Plus,
-  Minus,
-  Trash2,
-  Edit3,
+  X,
   ShieldCheck,
-  Copy,
-  Download,
-  AlertCircle,
-  Video,
   Sparkles,
+  AlertCircle,
+  Package,
+  Video,
 } from "lucide-react";
 
-const BOOKING_STEPS = [
-  { id: 1, title: "Package", fullTitle: "Select Package" },
-  { id: 2, title: "Devotee", fullTitle: "Devotee Info" },
-  { id: 3, title: "Family", fullTitle: "Family Members" },
-  { id: 4, title: "Sankalp", fullTitle: "Sankalp Details" },
-  { id: 5, title: "Chadhava", fullTitle: "Chadhava Offerings" },
-  { id: 6, title: "Prasad", fullTitle: "Prasad Delivery" },
-  { id: 7, title: "Review", fullTitle: "Booking Review" },
-  { id: 8, title: "Payment", fullTitle: "Confirmation & Payment" },
+const DRAFT_STORAGE_KEY = "vedatirth_puja_booking_draft_v1";
+
+const TIME_SLOTS = [
+  { id: "morning", label: "Morning Mangala (06:00 AM – 08:30 AM)", cutoffHour: 8 },
+  { id: "noon", label: "Madhyahna Bhog (11:30 AM – 01:00 PM)", cutoffHour: 13 },
+  { id: "evening", label: "Sandhya Aarti (06:30 PM – 08:30 PM)", cutoffHour: 20 },
 ];
 
-const DESTINATION_NAMES: Record<TirthDestination, string> = {
-  kashi: "Kashi (Varanasi), UP",
-  ayodhya: "Ayodhya Dham, UP",
-  vrindavan: "Vrindavan Dham, UP",
-  haridwar: "Haridwar, Uttarakhand",
-};
-
-const COMMON_GOTRAS = [
-  "Kashyap",
-  "Bhardwaj",
-  "Vashishta",
-  "Shandilya",
-  "Garg",
-  "Gautam",
-  "Parashar",
-  "Kaushik",
-  "Unknown (Kashyap)",
-];
-
-const SANKALP_PURPOSES = [
-  "Family Wellbeing & Peace",
+const SANKALP_WISHES = [
   "Health & Longevity",
-  "Career & Business Growth",
-  "Education & Child Blessing",
-  "Graha Shanti & Dosh Nivaran",
+  "Prosperity & Career",
+  "Marriage & Relationships",
+  "Peace & Spiritual Growth",
   "Pitru Shanti",
 ];
 
-const MUHURAT_SLOTS = [
-  { label: "Morning Mangala Aarti", time: "06:00 AM – 08:30 AM" },
-  { label: "Madhyahna Bhog Aarti", time: "11:30 AM – 01:00 PM" },
-  { label: "Evening Sandhya Aarti", time: "06:30 PM – 08:30 PM" },
-];
-
-function getTodayInIndia(): string {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Asia/Kolkata",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(new Date());
-  const dateParts = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
-  return `${dateParts.year}-${dateParts.month}-${dateParts.day}`;
-}
-
-interface FamilyEntry {
-  id: string;
-  name: string;
-  gotra: string;
+function getTodayIso(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
 }
 
 function PujaBookingContent() {
   const searchParams = useSearchParams();
-  const pujaParam = searchParams.get("puja");
-  const modeParam = searchParams.get("mode");
-  const packageParam = searchParams.get("package");
-  const chadhavaParam = searchParams.get("chadhava");
+  const { isAuthenticated, devotee, familyMembers: savedFamily, addresses, addOrder } = useAccount();
 
-  const { devotee, familyMembers: savedFamilyMembers, addresses } = useAccount();
+  const [hydrated, setHydrated] = useState(false);
+  const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
+  const [bookingConfirmed, setBookingConfirmed] = useState(false);
+  const [confirmedOrderId, setConfirmedOrderId] = useState("");
 
-  // Active Step (1 to 8)
-  const [currentStep, setCurrentStep] = useState<number>(1);
-  const [maxVisitedStep, setMaxVisitedStep] = useState<number>(1);
+  // Mode & Puja & Package
+  const [mode, setMode] = useState<"online" | "in-person">("online");
+  const [selectedPujaId, setSelectedPujaId] = useState<string>(ALL_PUJAS[0].id);
+  const [selectedPackageId, setSelectedPackageId] = useState<string>("");
 
-  // Selected Puja
-  const initialPuja = useMemo(() => {
-    if (pujaParam) {
-      const target = pujaParam.trim().toLowerCase();
-      const found = ALL_PUJAS.find(
-        (p) =>
-          p.id.toLowerCase() === target ||
-          p.slug?.toLowerCase() === target ||
-          p.aliases?.some((a) => a.toLowerCase() === target)
-      );
-      if (found) return found;
-    }
-    return ALL_PUJAS[0];
-  }, [pujaParam]);
+  // Step 1: Date & Slot
+  const [pujaDate, setPujaDate] = useState<string>("");
+  const [pujaSlot, setPujaSlot] = useState<string>("");
 
-  const [selectedPujaId, setSelectedPujaId] = useState<string>(initialPuja.id);
-  const currentPuja: PujaOffering = useMemo(
-    () => ALL_PUJAS.find((p) => p.id === selectedPujaId) || ALL_PUJAS[0],
+  // Step 2: Devotee, Family, Sankalp + Pitru/Dosh fields
+  const [devoteeName, setDevoteeName] = useState("");
+  const [devoteePhone, setDevoteePhone] = useState("");
+  const [devoteeEmail, setDevoteeEmail] = useState("");
+  const [gotra, setGotra] = useState("");
+  const [familyMemberInput, setFamilyMemberInput] = useState("");
+  const [familyList, setFamilyList] = useState<string[]>([]);
+  const [sankalpWish, setSankalpWish] = useState(SANKALP_WISHES[0]);
+
+  // Pitru fields
+  const [ancestorName, setAncestorName] = useState("");
+  const [ancestorRelation, setAncestorRelation] = useState("");
+  const [ancestorTithi, setAncestorTithi] = useState("");
+
+  // Dosh fields
+  const [birthDate, setBirthDate] = useState("");
+  const [birthTime, setBirthTime] = useState("");
+  const [birthPlace, setBirthPlace] = useState("");
+
+  // Step 3: Chadhava + Prasad / In-Person Visit
+  const [selectedChadhavaIds, setSelectedChadhavaIds] = useState<string[]>([]);
+  const [wantPrasadShipping, setWantPrasadShipping] = useState<boolean>(false);
+  const [recipientName, setRecipientName] = useState("");
+  const [recipientPhone, setRecipientPhone] = useState("");
+  const [addressLine, setAddressLine] = useState("");
+  const [city, setCity] = useState("");
+  const [pincode, setPincode] = useState("");
+  const [attendeeCount, setAttendeeCount] = useState<number>(2);
+
+  // Inline Errors
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const formRef = useRef<HTMLDivElement>(null);
+
+  const selectedPuja: PujaOffering = useMemo(
+    () => ALL_PUJAS.find((p) => p.id === selectedPujaId || p.slug === selectedPujaId) || ALL_PUJAS[0],
     [selectedPujaId]
   );
 
-  // Step 1: Mode & Package
-  const [pujaMode, setPujaMode] = useState<"online" | "in-person">(
-    modeParam === "in-person" ? "in-person" : "online"
+  const ritualType = useMemo(() => getPujaRitualType(selectedPuja), [selectedPuja]);
+
+  const packages = selectedPuja.packages || [];
+  const selectedPackage = useMemo(
+    () => packages.find((p) => p.id === selectedPackageId) || packages.find((p) => p.recommended) || packages[0],
+    [packages, selectedPackageId]
   );
-  const [selectedPackageId, setSelectedPackageId] = useState<string>("");
 
-  useEffect(() => {
-    const pkgs = currentPuja.packages || [];
-    if (packageParam && pkgs.some((p) => p.id === packageParam)) {
-      setSelectedPackageId(packageParam);
-    } else if (!pkgs.some((p) => p.id === selectedPackageId)) {
-      const rec = pkgs.find((p) => p.recommended) || pkgs[0];
-      setSelectedPackageId(rec ? rec.id : "default");
-    }
-  }, [currentPuja, packageParam, selectedPackageId]);
-
-  const selectedPackage: PujaOfferingPackage = useMemo(() => {
-    const found = currentPuja.packages?.find((p) => p.id === selectedPackageId);
-    if (found) return found;
-    return (
-      currentPuja.packages?.[0] || {
-        id: "default",
-        name: "Standard Sankalp Seva",
-        price: currentPuja.onlinePrice || currentPuja.startingPrice,
-        description: "Individual Sankalp performed in your family Gotra.",
-        features: ["Gotra Sankalp", "Temple Samagri", "Video Recording"],
-      }
-    );
-  }, [currentPuja, selectedPackageId]);
-
-  // Step 2: Devotee Information
-  const [devoteeName, setDevoteeName] = useState("");
-  const [gotra, setGotra] = useState("Kashyap");
-  const [customGotra, setCustomGotra] = useState("");
-  const [mobile, setMobile] = useState("");
-  const [email, setEmail] = useState("");
-  const [devoteeCity, setDevoteeCity] = useState("");
-  const [devoteeState, setDevoteeState] = useState("");
-
-  useEffect(() => {
-    if (devotee) {
-      if (!devoteeName && devotee.fullName) setDevoteeName(devotee.fullName);
-      if (!mobile && devotee.phone) setMobile(devotee.phone);
-      if (!email && devotee.email) setEmail(devotee.email);
-      if (devotee.primaryGotra && gotra === "Kashyap") setGotra(devotee.primaryGotra);
-    }
-  }, [devotee]);
-
-  // Step 3: Family Members
-  const [familyList, setFamilyList] = useState<FamilyEntry[]>([]);
-  const [newMemberName, setNewMemberName] = useState("");
-  const [newMemberGotra, setNewMemberGotra] = useState("");
-
-  // Step 4: Sankalp Details
-  const [todayDate] = useState(getTodayInIndia);
-  const [preferredDate, setPreferredDate] = useState(todayDate);
-  const [muhurat, setMuhurat] = useState(MUHURAT_SLOTS[0].label);
-  const [sankalpPurpose, setSankalpPurpose] = useState(SANKALP_PURPOSES[0]);
-  const [specialPrayer, setSpecialPrayer] = useState("");
-  const [additionalInstructions, setAdditionalInstructions] = useState("");
-
-  // Step 5: Chadhava / Offerings (strictly filtered by currentPuja.destination)
   const templeChadhava = useMemo(
-    () => getChadhavaByDestination(currentPuja.destination),
-    [currentPuja.destination]
+    () => getChadhavaByDestination(selectedPuja.destination),
+    [selectedPuja.destination]
   );
 
-  const [chadhavaQuantities, setChadhavaQuantities] = useState<Record<string, number>>(() => {
-    if (!chadhavaParam) return {};
-    const initial: Record<string, number> = {};
-    chadhavaParam.split(",").forEach((id) => {
-      const trimmed = id.trim();
-      if (trimmed) initial[trimmed] = 1;
-    });
-    return initial;
-  });
+  const chadhavaTotal = useMemo(
+    () =>
+      selectedChadhavaIds.reduce((sum, id) => {
+        const found = templeChadhava.find((c) => c.id === id);
+        return sum + (found ? found.price : 0);
+      }, 0),
+    [selectedChadhavaIds, templeChadhava]
+  );
 
-  // Reset chadhava selection when switching to a Puja in a different destination
+  const packageDakshina = selectedPackage ? getPackagePrice(selectedPackage, mode) : 0;
+  const totalDakshina = packageDakshina + chadhavaTotal;
+
+  const isPreselectedPuja = Boolean(searchParams.get("puja"));
+
+  // Hydrate from sessionStorage & URL query params
   useEffect(() => {
-    setChadhavaQuantities((prev) => {
-      const validIds = new Set(templeChadhava.map((c) => c.id));
-      const next: Record<string, number> = {};
-      Object.entries(prev).forEach(([id, qty]) => {
-        if (validIds.has(id) && qty > 0) next[id] = qty;
-      });
-      return next;
-    });
-  }, [templeChadhava]);
+    let loadedDraft: Record<string, unknown> | null = null;
+    try {
+      const raw = sessionStorage.getItem(DRAFT_STORAGE_KEY);
+      if (raw) loadedDraft = JSON.parse(raw);
+    } catch {
+      // ignore
+    }
 
-  const updateChadhavaQty = (item: ChadhavaOffering, delta: number) => {
-    setChadhavaQuantities((prev) => {
-      const current = prev[item.id] || 0;
-      const nextQty = Math.max(0, Math.min(item.maxQuantity, current + delta));
-      const updated = { ...prev };
-      if (nextQty === 0) {
-        delete updated[item.id];
-      } else {
-        updated[item.id] = nextQty;
+    const qPuja = searchParams.get("puja");
+    const qMode = searchParams.get("mode");
+    const qPkg = searchParams.get("package");
+    const qChadhava = searchParams.get("chadhava");
+
+    if (loadedDraft && (!qPuja || loadedDraft.selectedPujaId === qPuja)) {
+      if (typeof loadedDraft.step === "number" && loadedDraft.step >= 1 && loadedDraft.step <= 4) {
+        setStep(loadedDraft.step as 1 | 2 | 3 | 4);
       }
-      return updated;
-    });
+      if (loadedDraft.mode === "online" || loadedDraft.mode === "in-person") setMode(loadedDraft.mode);
+      if (typeof loadedDraft.selectedPujaId === "string") setSelectedPujaId(loadedDraft.selectedPujaId);
+      if (typeof loadedDraft.selectedPackageId === "string") setSelectedPackageId(loadedDraft.selectedPackageId);
+      if (typeof loadedDraft.pujaDate === "string") setPujaDate(loadedDraft.pujaDate);
+      if (typeof loadedDraft.pujaSlot === "string") setPujaSlot(loadedDraft.pujaSlot);
+      if (typeof loadedDraft.devoteeName === "string") setDevoteeName(loadedDraft.devoteeName);
+      if (typeof loadedDraft.devoteePhone === "string") setDevoteePhone(loadedDraft.devoteePhone);
+      if (typeof loadedDraft.devoteeEmail === "string") setDevoteeEmail(loadedDraft.devoteeEmail);
+      if (typeof loadedDraft.gotra === "string") setGotra(loadedDraft.gotra);
+      if (Array.isArray(loadedDraft.familyList)) setFamilyList(loadedDraft.familyList as string[]);
+      if (typeof loadedDraft.sankalpWish === "string") setSankalpWish(loadedDraft.sankalpWish);
+      if (typeof loadedDraft.ancestorName === "string") setAncestorName(loadedDraft.ancestorName);
+      if (typeof loadedDraft.ancestorRelation === "string") setAncestorRelation(loadedDraft.ancestorRelation);
+      if (typeof loadedDraft.ancestorTithi === "string") setAncestorTithi(loadedDraft.ancestorTithi);
+      if (typeof loadedDraft.birthDate === "string") setBirthDate(loadedDraft.birthDate);
+      if (typeof loadedDraft.birthTime === "string") setBirthTime(loadedDraft.birthTime);
+      if (typeof loadedDraft.birthPlace === "string") setBirthPlace(loadedDraft.birthPlace);
+      if (Array.isArray(loadedDraft.selectedChadhavaIds)) setSelectedChadhavaIds(loadedDraft.selectedChadhavaIds as string[]);
+      if (typeof loadedDraft.wantPrasadShipping === "boolean") setWantPrasadShipping(loadedDraft.wantPrasadShipping);
+      if (typeof loadedDraft.recipientName === "string") setRecipientName(loadedDraft.recipientName);
+      if (typeof loadedDraft.recipientPhone === "string") setRecipientPhone(loadedDraft.recipientPhone);
+      if (typeof loadedDraft.addressLine === "string") setAddressLine(loadedDraft.addressLine);
+      if (typeof loadedDraft.city === "string") setCity(loadedDraft.city);
+      if (typeof loadedDraft.pincode === "string") setPincode(loadedDraft.pincode);
+      if (typeof loadedDraft.attendeeCount === "number") setAttendeeCount(loadedDraft.attendeeCount);
+    }
+
+    if (qPuja) {
+      const found = ALL_PUJAS.find((p) => p.id === qPuja || p.slug === qPuja);
+      if (found) setSelectedPujaId(found.id);
+    }
+    if (qMode === "online" || qMode === "in-person") {
+      setMode(qMode);
+    }
+    if (qPkg) {
+      setSelectedPackageId(qPkg);
+    }
+    if (qChadhava) {
+      setSelectedChadhavaIds(qChadhava.split(",").filter(Boolean));
+    }
+
+    setHydrated(true);
+  }, [searchParams]);
+
+  // Set default Sankalp wish for Pitru pujas
+  useEffect(() => {
+    if (ritualType === "pitru" && sankalpWish !== "Pitru Shanti") {
+      setSankalpWish("Pitru Shanti");
+    }
+  }, [ritualType]);
+
+  // Prefill ONLY from logged-in user's own profile & saved address (never hardcoded demo data)
+  useEffect(() => {
+    if (!hydrated || !isAuthenticated || !devotee) return;
+    setDevoteeName((prev) => prev || devotee.fullName);
+    setDevoteePhone((prev) => prev || devotee.phone);
+    setGotra((prev) => prev || devotee.primaryGotra || "");
+    if (addresses.length > 0) {
+      const defAddr = addresses.find((a) => a.isDefault) || addresses[0];
+      if (defAddr) {
+        setRecipientName((prev) => prev || defAddr.fullName);
+        setRecipientPhone((prev) => prev || defAddr.phone);
+        setAddressLine((prev) => prev || defAddr.streetAddress);
+        setCity((prev) => prev || defAddr.city);
+        setPincode((prev) => prev || defAddr.pincode);
+      }
+    }
+  }, [hydrated, isAuthenticated, devotee, addresses]);
+
+  // Persist draft in sessionStorage
+  useEffect(() => {
+    if (!hydrated || bookingConfirmed) return;
+    try {
+      sessionStorage.setItem(
+        DRAFT_STORAGE_KEY,
+        JSON.stringify({
+          step,
+          mode,
+          selectedPujaId,
+          selectedPackageId,
+          pujaDate,
+          pujaSlot,
+          devoteeName,
+          devoteePhone,
+          devoteeEmail,
+          gotra,
+          familyList,
+          sankalpWish,
+          ancestorName,
+          ancestorRelation,
+          ancestorTithi,
+          birthDate,
+          birthTime,
+          birthPlace,
+          selectedChadhavaIds,
+          wantPrasadShipping,
+          recipientName,
+          recipientPhone,
+          addressLine,
+          city,
+          pincode,
+          attendeeCount,
+        })
+      );
+    } catch {
+      // ignore
+    }
+  }, [
+    hydrated,
+    bookingConfirmed,
+    step,
+    mode,
+    selectedPujaId,
+    selectedPackageId,
+    pujaDate,
+    pujaSlot,
+    devoteeName,
+    devoteePhone,
+    devoteeEmail,
+    gotra,
+    familyList,
+    sankalpWish,
+    ancestorName,
+    ancestorRelation,
+    ancestorTithi,
+    birthDate,
+    birthTime,
+    birthPlace,
+    selectedChadhavaIds,
+    wantPrasadShipping,
+    recipientName,
+    recipientPhone,
+    addressLine,
+    city,
+    pincode,
+    attendeeCount,
+  ]);
+
+  const todayIso = getTodayIso();
+  const currentHour = new Date().getHours();
+
+  const isSlotDisabled = (slotId: string, cutoffHour: number) => {
+    if (ritualType === "festival") return false;
+    if (pujaDate === todayIso) {
+      return currentHour >= cutoffHour;
+    }
+    return false;
   };
 
-  // Step 6: Prasad Delivery
-  const [sameAsDevotee, setSameAsDevotee] = useState(true);
-  const [prasadReceiverName, setPrasadReceiverName] = useState("");
-  const [prasadMobile, setPrasadMobile] = useState("");
-  const [prasadAddress, setPrasadAddress] = useState("");
-  const [prasadPincode, setPrasadPincode] = useState("");
-  const [prasadCity, setPrasadCity] = useState("");
-  const [prasadState, setPrasadState] = useState("");
+  const focusFirstError = (newErrors: Record<string, string>) => {
+    const firstKey = Object.keys(newErrors)[0];
+    if (!firstKey) return;
+    setTimeout(() => {
+      const el = document.getElementById(`field-${firstKey}`);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.focus();
+      }
+    }, 50);
+  };
 
-  useEffect(() => {
-    if (addresses && addresses.length > 0 && !prasadAddress) {
-      const def = addresses.find((a) => a.isDefault) || addresses[0];
-      if (def) {
-        setPrasadAddress(def.streetAddress + (def.landmark ? `, ${def.landmark}` : ""));
-        setPrasadPincode(def.pincode || "");
-        setPrasadCity(def.city || "");
-        setPrasadState(def.state || "");
+  const validateStep1 = (): boolean => {
+    const nextErrors: Record<string, string> = {};
+    if (ritualType !== "festival") {
+      if (!pujaDate) {
+        nextErrors.pujaDate = "Please select a puja date / कृपया पूजा की तिथि चुनें";
+      } else if (pujaDate < todayIso) {
+        nextErrors.pujaDate = "Past dates cannot be selected / पुरानी तिथि मान्य नहीं है";
       }
     }
-  }, [addresses]);
-
-  useEffect(() => {
-    if (sameAsDevotee) {
-      if (devoteeName) setPrasadReceiverName(devoteeName);
-      if (mobile) setPrasadMobile(mobile);
-      if (devoteeCity && !prasadCity) setPrasadCity(devoteeCity);
-      if (devoteeState && !prasadState) setPrasadState(devoteeState);
+    if (!pujaSlot) {
+      nextErrors.pujaSlot = "Please select a muhurat slot / कृपया मुहूर्त समय चुनें";
     }
-  }, [sameAsDevotee, devoteeName, mobile, devoteeCity, devoteeState]);
-
-  // Calculations
-  const packagePrice =
-    pujaMode === "online"
-      ? selectedPackage.price
-      : currentPuja.inPersonPrice || selectedPackage.price + 1500;
-
-  const selectedChadhavaItems = useMemo(() => {
-    return templeChadhava
-      .filter((item) => (chadhavaQuantities[item.id] || 0) > 0)
-      .map((item) => ({
-        ...item,
-        quantity: chadhavaQuantities[item.id],
-        lineTotal: item.price * chadhavaQuantities[item.id],
-      }));
-  }, [templeChadhava, chadhavaQuantities]);
-
-  const chadhavaTotal = selectedChadhavaItems.reduce((sum, item) => sum + item.lineTotal, 0);
-  const deliveryCharges = 0; // Included when Prasad is part of the Puja
-  const finalTotal = packagePrice + chadhavaTotal + deliveryCharges;
-
-  const resolvedGotra = gotra === "custom" ? customGotra.trim() || "Kashyap" : gotra;
-
-  // Step Validation
-  const validateStep = (step: number): boolean => {
-    if (step === 2) {
-      if (!devoteeName.trim()) {
-        toast.error("Please enter the Primary Devotee's full name.");
-        return false;
-      }
-      if (gotra === "custom" && !customGotra.trim()) {
-        toast.error("Please enter your Gotra or select 'Unknown (Kashyap)'.");
-        return false;
-      }
-      if (!/^[6-9]\d{9}$/.test(mobile.trim())) {
-        toast.error("Please enter a valid 10-digit Indian mobile number.");
-        return false;
-      }
-      if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-        toast.error("Please enter a valid email address or leave it blank.");
-        return false;
-      }
-      if (!devoteeCity.trim() || !devoteeState.trim()) {
-        toast.error("Please enter your City and State.");
-        return false;
-      }
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      focusFirstError(nextErrors);
+      return false;
     }
-
-    if (step === 4) {
-      if (!preferredDate) {
-        toast.error("Please select a preferred Puja date.");
-        return false;
-      }
-      if (!sankalpPurpose.trim()) {
-        toast.error("Please select or enter your Puja Sankalp purpose.");
-        return false;
-      }
-    }
-
-    if (step === 6 && currentPuja.includesPrasad) {
-      if (!prasadReceiverName.trim()) {
-        toast.error("Please enter the Prasad receiver's name.");
-        return false;
-      }
-      if (!/^[6-9]\d{9}$/.test(prasadMobile.trim())) {
-        toast.error("Please enter a valid 10-digit mobile number for Prasad delivery.");
-        return false;
-      }
-      if (!prasadAddress.trim()) {
-        toast.error("Please enter the full delivery address for Prasad.");
-        return false;
-      }
-      if (!/^\d{6}$/.test(prasadPincode.trim())) {
-        toast.error("Please enter a valid 6-digit PIN code.");
-        return false;
-      }
-      if (!prasadCity.trim() || !prasadState.trim()) {
-        toast.error("Please enter delivery City and State.");
-        return false;
-      }
-    }
-
     return true;
   };
 
-  const goToStep = (targetStep: number) => {
-    if (targetStep > currentStep) {
-      for (let s = currentStep; s < targetStep; s++) {
-        if (!validateStep(s)) return;
+  const validateStep2 = (): boolean => {
+    const nextErrors: Record<string, string> = {};
+    if (!devoteeName.trim()) {
+      nextErrors.devoteeName = "Enter devotee name / कृपया यजमान का नाम लिखें";
+    }
+    const cleanPhone = devoteePhone.replace(/\D/g, "");
+    if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
+      nextErrors.devoteePhone = "Enter valid 10-digit Indian mobile / 10 अंकों का मान्य मोबाइल नंबर लिखें";
+    }
+    if (ritualType === "pitru") {
+      if (!ancestorName.trim()) {
+        nextErrors.ancestorName = "Enter ancestor name / पूर्वज का नाम लिखें";
+      }
+      if (!ancestorRelation.trim()) {
+        nextErrors.ancestorRelation = "Enter relation / संबंध लिखें";
       }
     }
-    setCurrentStep(targetStep);
-    setMaxVisitedStep((prev) => Math.max(prev, targetStep));
-    if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    if (ritualType === "dosh") {
+      if (!birthDate) {
+        nextErrors.birthDate = "Enter birth date / जन्म तिथि लिखें";
+      }
+      if (!birthPlace.trim()) {
+        nextErrors.birthPlace = "Enter birth place / जन्म स्थान लिखें";
+      }
     }
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      focusFirstError(nextErrors);
+      return false;
+    }
+    return true;
   };
 
-  const handleAddFamilyMember = () => {
-    if (!newMemberName.trim()) {
-      toast.error("Enter a family member's name.");
+  const needsPrasadAddress =
+    selectedPuja.includesPrasad && (mode === "online" || wantPrasadShipping);
+
+  const validateStep3 = (): boolean => {
+    const nextErrors: Record<string, string> = {};
+    if (needsPrasadAddress) {
+      if (!recipientName.trim()) {
+        nextErrors.recipientName = "Enter recipient name / प्राप्तकर्ता का नाम लिखें";
+      }
+      const cleanRPhone = recipientPhone.replace(/\D/g, "");
+      if (!/^[6-9]\d{9}$/.test(cleanRPhone)) {
+        nextErrors.recipientPhone = "Enter valid 10-digit mobile / 10 अंकों का मान्य नंबर लिखें";
+      }
+      if (!addressLine.trim()) {
+        nextErrors.addressLine = "Enter delivery address / पूरा पता लिखें";
+      }
+      if (!city.trim()) {
+        nextErrors.city = "Enter city / शहर का नाम लिखें";
+      }
+      if (!/^\d{6}$/.test(pincode.trim())) {
+        nextErrors.pincode = "Enter valid 6-digit PIN / 6 अंकों का पिन कोड लिखें";
+      }
+    }
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      focusFirstError(nextErrors);
+      return false;
+    }
+    return true;
+  };
+
+  const handleContinue = () => {
+    if (step === 1 && validateStep1()) setStep(2);
+    else if (step === 2 && validateStep2()) setStep(3);
+    else if (step === 3 && validateStep3()) setStep(4);
+  };
+
+  const addFamilyMember = () => {
+    const trimmed = familyMemberInput.trim();
+    if (!trimmed) return;
+    const exists = familyList.some((m) => m.toLowerCase() === trimmed.toLowerCase());
+    if (exists) {
+      toast.error("Duplicate family member / यह नाम पहले से जुड़ा है");
       return;
     }
-    setFamilyList((prev) => [
-      ...prev,
-      {
-        id: `fam-${Date.now()}`,
-        name: newMemberName.trim(),
-        gotra: newMemberGotra.trim() || resolvedGotra,
-      },
-    ]);
-    setNewMemberName("");
-    setNewMemberGotra("");
+    setFamilyList((prev) => [...prev, trimmed]);
+    setFamilyMemberInput("");
   };
 
-  const handleRemoveFamilyMember = (id: string) => {
-    setFamilyList((prev) => prev.filter((m) => m.id !== id));
+  const copySameAsDevotee = () => {
+    setRecipientName(devoteeName);
+    setRecipientPhone(devoteePhone);
+    toast.success("Copied devotee name & phone");
   };
 
-  const buildBookingPayload = () => ({
-    puja: {
-      id: currentPuja.id,
-      title: currentPuja.title,
-      temple: currentPuja.temple,
-      destination: currentPuja.destination,
-      mode: pujaMode,
-      preferredDate,
-      muhurat,
-    },
-    package: {
-      id: selectedPackage.id,
-      name: selectedPackage.name,
-      price: packagePrice,
-    },
-    devotee: {
-      name: devoteeName.trim(),
-      gotra: resolvedGotra,
-      mobile: mobile.trim(),
-      email: email.trim() || null,
-      city: devoteeCity.trim(),
-      state: devoteeState.trim(),
-    },
-    familyMembers: familyList.map(({ name, gotra: memberGotra }) => ({
-      name,
-      gotra: memberGotra,
-    })),
-    sankalp: {
-      purpose: sankalpPurpose.trim(),
-      specialPrayer: specialPrayer.trim() || null,
-      additionalInstructions: additionalInstructions.trim() || null,
-    },
-    chadhava: selectedChadhavaItems.map((c) => ({
-      id: c.id,
-      name: c.name,
-      quantity: c.quantity,
-      unitPrice: c.price,
-      lineTotal: c.lineTotal,
-    })),
-    prasadDelivery: currentPuja.includesPrasad
-      ? {
-          included: true,
-          receiverName: prasadReceiverName.trim(),
-          mobile: prasadMobile.trim(),
-          address: prasadAddress.trim(),
-          pincode: prasadPincode.trim(),
-          city: prasadCity.trim(),
-          state: prasadState.trim(),
-        }
-      : { included: false },
-    pricing: {
-      packagePrice,
-      chadhavaTotal,
-      deliveryCharges,
-      finalTotal,
-      currency: "INR",
-    },
-  });
-
-  const handleCopySummary = () => {
-    const payload = buildBookingPayload();
-    navigator.clipboard?.writeText(JSON.stringify(payload, null, 2));
-    toast.success("Booking summary copied to clipboard.");
+  const toggleChadhava = (id: string) => {
+    setSelectedChadhavaIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
   };
 
-  const handleDownloadSummary = () => {
-    const payload = buildBookingPayload();
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `vedatirth-booking-summary-${currentPuja.id}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
+  const handleConfirmBooking = () => {
+    const orderId = `VT-${Math.floor(100000 + Math.random() * 900000)}`;
+    setConfirmedOrderId(orderId);
+
+    addOrder({
+      orderId,
+      orderType: "puja",
+      templeName: selectedPuja.temple,
+      templeHindi: selectedPuja.hindiTitle,
+      deityName: selectedPuja.deity,
+      templeImage: selectedPuja.image,
+      orderDate: new Date().toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      }),
+      devoteeName: devoteeName.trim(),
+      devoteePhone: devoteePhone.trim(),
+      gotra: gotra.trim() || "Kashyap",
+      occasion: sankalpWish,
+      destinationCity: needsPrasadAddress ? city.trim() : selectedPuja.destination,
+      destinationPincode: needsPrasadAddress ? pincode.trim() : "000000",
+      address: needsPrasadAddress
+        ? `${addressLine.trim()}, ${city.trim()} - ${pincode.trim()}`
+        : `In-Person Temple Visit (${selectedPuja.temple})`,
+      currentStatus: "Request Received",
+      currentStatusHindi: "अनुरोध प्राप्त",
+      currentStepIndex: 1,
+      courierName: mode === "online" ? "WhatsApp & Prasad Courier" : "In-Person Temple Seva",
+      awbNumber: orderId,
+      courierTrackingUrl: "/track-order",
+      estimatedDelivery:
+        ritualType === "festival"
+          ? selectedPuja.fixedFestivalDate || "Festival Tithi"
+          : pujaDate,
+      tamperSealId: `SEAL-${orderId}`,
+      amount: totalDakshina,
+      pujaMode: mode,
+      sankalpTierName: selectedPackage?.name,
+      muhuratSlot: pujaSlot,
+      familyMembersList: familyList,
+      items: [
+        {
+          name: `${selectedPuja.title} (${selectedPackage?.name || "Sankalp"})`,
+          hindiName: selectedPuja.hindiTitle,
+          quantity: 1,
+          weight: mode === "online" ? "Online Sankalp" : `In-Person (${attendeeCount} Devotees)`,
+          image: selectedPuja.image,
+        },
+      ],
+    });
+
+    try {
+      sessionStorage.removeItem(DRAFT_STORAGE_KEY);
+    } catch {
+      // ignore
+    }
+
+    setBookingConfirmed(true);
+    toast.success("Booking request submitted! Our team will contact you on WhatsApp.");
   };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FDFBF7] text-[#261612]">
       <Navbar />
 
-      {/* Top Breadcrumb & Progress Header */}
-      <div className="bg-[#FAF5EB] border-b border-amber-200/70 py-4 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600">
-            <nav className="flex items-center gap-1.5">
-              <Link href="/" className="hover:text-[#E65100]">Home</Link>
-              <span>/</span>
-              <Link href="/all-pujas" className="hover:text-[#E65100]">Pujas</Link>
-              <span>/</span>
-              <Link href={`/pujas/${currentPuja.id}`} className="hover:text-[#E65100] truncate max-w-[160px]">
-                {currentPuja.title}
-              </Link>
-              <span>/</span>
-              <span className="font-semibold text-[#7A1B1B]">Booking</span>
-            </nav>
-            <span className="text-xs font-semibold text-[#7A1B1B]">
-              Step {currentStep} of {BOOKING_STEPS.length}: {BOOKING_STEPS[currentStep - 1].fullTitle}
-            </span>
+      {/* Compact Top Header */}
+      <section className="bg-gradient-to-r from-[#5E1212] via-[#7A1B1B] to-[#5E1212] text-white py-5 border-b border-[#D4AF37]/50">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            {isPreselectedPuja && (
+              <img
+                src={selectedPuja.image}
+                alt={selectedPuja.title}
+                className="w-12 h-12 rounded-xl object-cover border border-[#D4AF37]/70 shrink-0"
+              />
+            )}
+            <div>
+              <p className="text-[11px] font-bold text-amber-200 uppercase tracking-wider">
+                {mode === "online" ? "Online Sankalp" : "In-Person Mandir Seva"}
+              </p>
+              <h1 className="font-serif text-xl sm:text-2xl font-bold leading-snug">
+                {selectedPuja.title}
+              </h1>
+              <p className="text-xs text-amber-100/90 flex items-center gap-1">
+                <MapPin className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <span>{selectedPuja.temple}</span>
+              </p>
+            </div>
           </div>
 
-          {/* 8-Step Progress Indicator (Desktop) */}
-          <div className="hidden md:grid grid-cols-8 gap-1.5">
-            {BOOKING_STEPS.map((step) => {
-              const isCurrent = step.id === currentStep;
-              const isCompleted = step.id < currentStep;
-              const isClickable = step.id <= maxVisitedStep;
-              return (
-                <button
-                  key={step.id}
-                  type="button"
-                  disabled={!isClickable}
-                  onClick={() => isClickable && goToStep(step.id)}
-                  className={`flex flex-col items-center p-2 rounded-lg border text-center transition ${
-                    isCurrent
-                      ? "bg-[#7A1B1B] text-white border-[#7A1B1B] shadow-xs"
-                      : isCompleted
-                      ? "bg-white text-emerald-800 border-emerald-300 hover:border-emerald-500"
-                      : "bg-white/60 text-stone-400 border-stone-200 cursor-not-allowed"
-                  }`}
-                >
-                  <span
-                    className={`w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center mb-1 ${
-                      isCurrent
-                        ? "bg-[#D4AF37] text-[#261612]"
-                        : isCompleted
-                        ? "bg-emerald-100 text-emerald-800"
-                        : "bg-stone-100 text-stone-500"
+          {!isPreselectedPuja && (
+            <div className="sm:w-64">
+              <select
+                aria-label="Select Puja"
+                value={selectedPuja.id}
+                onChange={(e) => {
+                  setSelectedPujaId(e.target.value);
+                  setSelectedPackageId("");
+                  setErrors({});
+                }}
+                className="w-full min-h-[44px] rounded-xl bg-white/10 border border-[#D4AF37]/60 text-white text-xs font-bold px-3 py-2 focus:outline-none"
+              >
+                {ALL_PUJAS.map((p) => (
+                  <option key={p.id} value={p.id} className="text-[#261612]">
+                    {p.title}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 4-Step Progress Bar */}
+      {!bookingConfirmed && (
+        <div className="bg-[#FAF5EB] border-b border-[#E8DFCE] py-3">
+          <div className="max-w-4xl mx-auto px-4">
+            <div className="grid grid-cols-4 gap-1.5 sm:gap-3">
+              {[
+                { id: 1, label: "1. Package & Date" },
+                { id: 2, label: "2. Devotee & Sankalp" },
+                { id: 3, label: mode === "in-person" ? "3. Visit & Chadhava" : "3. Chadhava & Prasad" },
+                { id: 4, label: "4. Review & Pay" },
+              ].map((s) => {
+                const active = step === s.id;
+                const done = step > s.id;
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => {
+                      if (s.id < step) setStep(s.id as 1 | 2 | 3 | 4);
+                    }}
+                    className={`min-h-[44px] px-2 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 border transition ${
+                      active
+                        ? "bg-[#7A1B1B] text-amber-100 border-[#D4AF37]"
+                        : done
+                        ? "bg-[#ECFDF5] text-[#166534] border-emerald-300 cursor-pointer"
+                        : "bg-white text-[#786861] border-[#E8DFCE]"
                     }`}
                   >
-                    {isCompleted ? <Check className="w-3 h-3" /> : step.id}
-                  </span>
-                  <span className="text-[11px] font-semibold leading-tight truncate w-full">
-                    {step.title}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Mobile Progress Bar */}
-          <div className="md:hidden space-y-1.5">
-            <div className="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
-              <div
-                className="h-full bg-[#E65100] transition-all duration-300"
-                style={{ width: `${(currentStep / BOOKING_STEPS.length) * 100}%` }}
-              />
-            </div>
-            <div className="flex justify-between text-[11px] font-medium text-stone-600">
-              <span>{BOOKING_STEPS[currentStep - 1].fullTitle}</span>
-              <span>{Math.round((currentStep / BOOKING_STEPS.length) * 100)}%</span>
+                    {done && <Check className="w-3 h-3 shrink-0" />}
+                    <span className="truncate">{s.label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
-      </div>
+      )}
 
-      {/* Main Content Grid */}
-      <main className="flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          {/* LEFT: Active Step Form */}
-          <div className="lg:col-span-8 bg-white rounded-2xl border border-stone-200/90 shadow-xs p-5 sm:p-7 space-y-6">
-            {/* STEP 1: SELECT PACKAGE */}
-            {currentStep === 1 && (
-              <div className="space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-100 pb-4">
-                  <div>
-                    <h1 className="font-serif text-xl sm:text-2xl font-bold text-[#261612]">
-                      Step 1: Select Puja & Package
-                    </h1>
-                    <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
-                      Choose your preferred participation mode and Sankalp package.
-                    </p>
-                  </div>
-                  <Link
-                    href="/all-pujas"
-                    className="text-xs font-semibold text-[#E65100] hover:underline shrink-0"
-                  >
-                    Change Puja
-                  </Link>
-                </div>
+      {/* Main Content */}
+      <main ref={formRef} className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-28 md:pb-10">
+        {bookingConfirmed ? (
+          <div className="bg-white rounded-2xl border-2 border-[#D4AF37] p-6 sm:p-8 text-center space-y-5 shadow-md max-w-2xl mx-auto">
+            <div className="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+              <CheckCircle2 className="w-8 h-8" />
+            </div>
+            <div>
+              <h2 className="font-serif text-2xl font-bold text-[#261612]">
+                Puja Request Received
+              </h2>
+              <p className="text-sm text-[#59443D] mt-1">
+                Reference ID: <strong className="text-[#7A1B1B]">{confirmedOrderId}</strong>
+              </p>
+            </div>
 
-                {/* Selected Puja Switcher */}
-                <div className="p-4 rounded-xl bg-[#FAF6EE] border border-amber-200/80 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                  <img
-                    src={currentPuja.image}
-                    alt={currentPuja.title}
-                    className="w-full sm:w-24 h-32 sm:h-20 rounded-lg object-cover border border-stone-200 shrink-0"
-                  />
-                  <div className="flex-1 min-w-0 space-y-1">
-                    <p className="text-[11px] font-semibold text-[#7A1B1B] uppercase tracking-wider">
-                      {currentPuja.deity}
-                    </p>
-                    <h2 className="font-serif text-base sm:text-lg font-bold text-[#261612]">
-                      {currentPuja.title}
-                    </h2>
-                    <p className="text-xs text-stone-600 flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#E65100] shrink-0" />
-                      <span>{currentPuja.temple} • {DESTINATION_NAMES[currentPuja.destination]}</span>
-                    </p>
-                  </div>
-                </div>
+            <div className="p-4 rounded-xl bg-[#FFF9EE] border border-[#D4AF37] text-sm font-semibold text-[#7A1B1B]">
+              Online payment coming soon, our team will contact you on WhatsApp ({devoteePhone}) to complete your Dakshina and confirm your Muhurat.
+            </div>
 
-                {/* Quick Puja Selector */}
-                <div className="space-y-1.5">
-                  <label htmlFor="puja-select" className="text-xs font-semibold text-stone-700 block">
-                    Selected Puja Ritual
-                  </label>
-                  <select
-                    id="puja-select"
-                    value={selectedPujaId}
-                    onChange={(e) => setSelectedPujaId(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 bg-white text-sm text-[#261612] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
-                  >
-                    {ALL_PUJAS.map((p) => (
-                      <option key={p.id} value={p.id}>
-                        {p.title} — {p.temple} (₹{p.startingPrice})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                {/* Mode Selector */}
-                <div className="space-y-2">
-                  <label className="text-xs font-semibold text-stone-700 block">
-                    Participation Mode
-                  </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setPujaMode("online")}
-                      className={`p-3.5 rounded-xl border text-left transition flex items-start gap-3 ${
-                        pujaMode === "online"
-                          ? "bg-amber-50/70 border-[#E65100] ring-1 ring-[#E65100]"
-                          : "bg-white border-stone-200 hover:border-stone-300"
-                      }`}
-                    >
-                      <Video className="w-5 h-5 text-[#E65100] shrink-0 mt-0.5" />
-                      <div>
-                        <p className="text-sm font-bold text-[#261612]">Online Sankalp Seva</p>
-                        <p className="text-xs text-stone-500 mt-0.5">
-                          Performed on your behalf with video recording shared via WhatsApp.
-                        </p>
-                      </div>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setPujaMode("in-person")}
-                      className={`p-3.5 rounded-xl border text-left transition flex items-start gap-3 ${
-                        pujaMode === "in-person"
-                          ? "bg-amber-50/70 border-[#E65100] ring-1 ring-[#E65100]"
-                          : "bg-white border-stone-200 hover:border-stone-300"
-                      }`}
-                    >
-                      <MapPin className="w-5 h-5 text-[#7A1B1B] shrink-0 mt-0.5" />
-                      <div>
-                        <p className="text-sm font-bold text-[#261612]">In-Person Temple Visit</p>
-                        <p className="text-xs text-stone-500 mt-0.5">
-                          Attend in person at the temple with coordinated priest assistance.
-                        </p>
-                      </div>
-                    </button>
-                  </div>
-                </div>
-
-                {/* Packages List */}
-                <div className="space-y-3">
-                  <label className="text-xs font-semibold text-stone-700 block">
-                    Select Puja Package
-                  </label>
-                  <div className="space-y-3">
-                    {(currentPuja.packages || []).map((pkg) => {
-                      const isSelected = selectedPackage.id === pkg.id;
-                      const displayPrice =
-                        pujaMode === "online"
-                          ? pkg.price
-                          : currentPuja.inPersonPrice || pkg.price + 1500;
-                      return (
-                        <button
-                          key={pkg.id}
-                          type="button"
-                          onClick={() => setSelectedPackageId(pkg.id)}
-                          className={`w-full text-left p-4 rounded-xl border transition ${
-                            isSelected
-                              ? "bg-amber-50/80 border-[#E65100] ring-2 ring-[#E65100]/25"
-                              : "bg-white border-stone-200 hover:border-amber-300"
-                          }`}
-                        >
-                          <div className="flex items-start justify-between gap-3">
-                            <div className="space-y-1">
-                              <div className="flex items-center gap-2">
-                                <span className="font-serif text-base font-bold text-[#261612]">
-                                  {pkg.name}
-                                </span>
-                                {pkg.recommended && (
-                                  <span className="text-[10px] font-bold bg-[#E65100] text-white px-2 py-0.5 rounded">
-                                    Recommended
-                                  </span>
-                                )}
-                              </div>
-                              <p className="text-xs text-stone-600">{pkg.description}</p>
-                            </div>
-                            <div className="text-right shrink-0">
-                              <span className="text-lg font-bold text-[#E65100]">
-                                ₹{displayPrice.toLocaleString("en-IN")}
-                              </span>
-                            </div>
-                          </div>
-
-                          {pkg.features && pkg.features.length > 0 && (
-                            <ul className="mt-3 pt-3 border-t border-stone-200/70 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                              {pkg.features.map((feat, idx) => (
-                                <li key={idx} className="flex items-center gap-1.5 text-xs text-stone-700">
-                                  <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                                  <span>{feat}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* STEP 2: DEVOTEE INFORMATION */}
-            {currentStep === 2 && (
-              <div className="space-y-5">
-                <div className="border-b border-stone-100 pb-4">
-                  <h1 className="font-serif text-xl sm:text-2xl font-bold text-[#261612]">
-                    Step 2: Devotee Information
-                  </h1>
-                  <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
-                    Enter the primary devotee details for the Sankalp recitation and booking updates.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="sm:col-span-2 space-y-1.5">
-                    <label className="text-xs font-semibold text-stone-700 block">
-                      Primary Devotee Full Name <span className="text-red-600">*</span>
+            <div className="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+              <Link
+                href="/track-order"
+                className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#7A1B1B] text-white font-bold text-sm inline-flex items-center justify-center gap-2"
+              >
+                <span>Track Request</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/"
+                className="min-h-[44px] px-6 py-2.5 rounded-xl border border-[#E8DFCE] text-[#59443D] font-bold text-sm inline-flex items-center justify-center"
+              >
+                Return Home
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* Left Form Column */}
+            <div className="lg:col-span-8 space-y-5">
+              {/* STEP 1: PACKAGE + DATE/SLOT */}
+              {step === 1 && (
+                <div className="space-y-5">
+                  {/* Mode Switcher */}
+                  <div className="bg-white rounded-2xl border border-[#E8DFCE] p-4 space-y-2.5">
+                    <label className="block text-xs font-bold text-[#261612] uppercase tracking-wider">
+                      Participation Mode
                     </label>
-                    <input
-                      type="text"
-                      value={devoteeName}
-                      onChange={(e) => setDevoteeName(e.target.value)}
-                      placeholder="e.g. Rajesh Kumar Sharma"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-stone-700 block">
-                      Mobile Number (WhatsApp) <span className="text-red-600">*</span>
-                    </label>
-                    <input
-                      type="tel"
-                      maxLength={10}
-                      value={mobile}
-                      onChange={(e) => setMobile(e.target.value.replace(/\D/g, ""))}
-                      placeholder="10-digit mobile number"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-stone-700 block">
-                      Email Address <span className="text-stone-400 font-normal">(Optional)</span>
-                    </label>
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="name@example.com"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-stone-700 block">
-                      City <span className="text-red-600">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      value={devoteeCity}
-                      onChange={(e) => setDevoteeCity(e.target.value)}
-                      placeholder="e.g. Pune"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-stone-700 block">
-                      State <span className="text-red-600">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      value={devoteeState}
-                      onChange={(e) => setDevoteeState(e.target.value)}
-                      placeholder="e.g. Maharashtra"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
-                    />
-                  </div>
-                </div>
-
-                {/* Gotra Selector */}
-                <div className="space-y-2 pt-2">
-                  <label className="text-xs font-semibold text-stone-700 block">
-                    Family Gotra <span className="text-red-600">*</span>
-                  </label>
-                  <div className="flex flex-wrap gap-2">
-                    {COMMON_GOTRAS.map((g) => (
+                    <div className="grid grid-cols-2 gap-2.5">
                       <button
-                        key={g}
                         type="button"
-                        onClick={() => setGotra(g)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
-                          gotra === g
-                            ? "bg-[#7A1B1B] text-white border-[#7A1B1B]"
-                            : "bg-stone-50 text-stone-700 border-stone-200 hover:border-amber-300"
+                        onClick={() => setMode("online")}
+                        className={`min-h-[44px] px-3 py-2 rounded-xl border-2 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer ${
+                          mode === "online"
+                            ? "bg-[#FFF9EE] border-[#E65100] text-[#7A1B1B]"
+                            : "bg-white border-[#E8DFCE] text-[#59443D]"
                         }`}
                       >
-                        {g}
+                        <Video className="w-4 h-4 shrink-0" />
+                        <span>Online Sankalp</span>
                       </button>
-                    ))}
-                    <button
-                      type="button"
-                      onClick={() => setGotra("custom")}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
-                        gotra === "custom"
-                          ? "bg-[#7A1B1B] text-white border-[#7A1B1B]"
-                          : "bg-stone-50 text-stone-700 border-stone-200 hover:border-amber-300"
-                      }`}
-                    >
-                      Other Gotra
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() => setMode("in-person")}
+                        className={`min-h-[44px] px-3 py-2 rounded-xl border-2 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer ${
+                          mode === "in-person"
+                            ? "bg-[#FFF9EE] border-[#E65100] text-[#7A1B1B]"
+                            : "bg-white border-[#E8DFCE] text-[#59443D]"
+                        }`}
+                      >
+                        <MapPin className="w-4 h-4 shrink-0" />
+                        <span>In-Person Mandir</span>
+                      </button>
+                    </div>
                   </div>
 
-                  {gotra === "custom" && (
-                    <input
-                      type="text"
-                      value={customGotra}
-                      onChange={(e) => setCustomGotra(e.target.value)}
-                      placeholder="Enter your family Gotra"
-                      className="mt-2 w-full sm:w-80 px-3.5 py-2 rounded-lg border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
-                    />
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* STEP 3: FAMILY MEMBERS */}
-            {currentStep === 3 && (
-              <div className="space-y-5">
-                <div className="border-b border-stone-100 pb-4">
-                  <h1 className="font-serif text-xl sm:text-2xl font-bold text-[#261612]">
-                    Step 3: Family Members for Sankalp
-                  </h1>
-                  <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
-                    Add family members whose names should be included during the Sankalp chanting (optional).
-                  </p>
-                </div>
-
-                {/* Quick add from saved account members */}
-                {savedFamilyMembers && savedFamilyMembers.length > 0 && (
-                  <div className="p-3.5 rounded-xl bg-[#FAF6EE] border border-amber-200/80 space-y-2">
-                    <p className="text-xs font-semibold text-[#7A1B1B]">
-                      Quick Add from Saved Family Profile:
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {savedFamilyMembers.map((m) => {
-                        const alreadyAdded = familyList.some(
-                          (f) => f.name.toLowerCase() === m.name.toLowerCase()
-                        );
+                  {/* Package Selection */}
+                  <div className="bg-white rounded-2xl border border-[#E8DFCE] p-4 sm:p-5 space-y-3">
+                    <h2 className="font-serif text-lg font-bold text-[#261612]">
+                      Select Package ({mode === "online" ? "Online" : "In-Person"})
+                    </h2>
+                    <div className="space-y-2.5">
+                      {packages.map((pkg) => {
+                        const isSelected = selectedPackage?.id === pkg.id;
+                        const pkgPrice = getPackagePrice(pkg, mode);
                         return (
                           <button
-                            key={m.id}
+                            key={pkg.id}
                             type="button"
-                            disabled={alreadyAdded}
-                            onClick={() =>
-                              setFamilyList((prev) => [
-                                ...prev,
-                                { id: `saved-${m.id}-${Date.now()}`, name: m.name, gotra: resolvedGotra },
-                              ])
-                            }
-                            className={`px-3 py-1 rounded-lg text-xs font-medium border transition ${
-                              alreadyAdded
-                                ? "bg-emerald-50 text-emerald-700 border-emerald-200 cursor-default"
-                                : "bg-white text-stone-700 border-stone-300 hover:border-[#E65100]"
+                            onClick={() => setSelectedPackageId(pkg.id)}
+                            className={`w-full text-left p-4 rounded-xl border-2 transition cursor-pointer flex items-start justify-between gap-3 ${
+                              isSelected
+                                ? "bg-[#FFF9EE] border-[#E65100] shadow-xs"
+                                : "bg-white border-[#E8DFCE] hover:border-[#D4AF37]"
                             }`}
                           >
-                            {alreadyAdded ? `✓ ${m.name}` : `+ ${m.name} (${m.relationship})`}
+                            <div className="space-y-1">
+                              <p className="font-bold text-sm sm:text-base text-[#261612]">
+                                {pkg.name}
+                              </p>
+                              <p className="text-xs text-[#59443D]">{pkg.description}</p>
+                            </div>
+                            <div className="text-right shrink-0">
+                              <span className="text-[10px] text-[#786861] block uppercase font-semibold">
+                                Dakshina
+                              </span>
+                              <span className="text-lg font-black text-[#E65100]">
+                                ₹{pkgPrice.toLocaleString("en-IN")}
+                              </span>
+                            </div>
                           </button>
                         );
                       })}
                     </div>
                   </div>
-                )}
 
-                {/* Add Family Member Form */}
-                <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-                  <div className="sm:col-span-5 space-y-1">
-                    <label className="text-xs font-semibold text-stone-700 block">
-                      Member Name
-                    </label>
-                    <input
-                      type="text"
-                      value={newMemberName}
-                      onChange={(e) => setNewMemberName(e.target.value)}
-                      placeholder="e.g. Sunita Sharma"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
-                    />
-                  </div>
-                  <div className="sm:col-span-4 space-y-1">
-                    <label className="text-xs font-semibold text-stone-700 block">
-                      Gotra <span className="text-stone-400 font-normal">(Defaults to {resolvedGotra})</span>
-                    </label>
-                    <input
-                      type="text"
-                      value={newMemberGotra}
-                      onChange={(e) => setNewMemberGotra(e.target.value)}
-                      placeholder={resolvedGotra}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
-                    />
-                  </div>
-                  <div className="sm:col-span-3">
-                    <button
-                      type="button"
-                      onClick={handleAddFamilyMember}
-                      className="w-full py-2.5 px-4 rounded-lg bg-[#7A1B1B] hover:bg-[#581010] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition"
-                    >
-                      <Plus className="w-4 h-4" />
-                      <span>Add Member</span>
-                    </button>
+                  {/* Date & Muhurat Slot */}
+                  <div className="bg-white rounded-2xl border border-[#E8DFCE] p-4 sm:p-5 space-y-4">
+                    <h2 className="font-serif text-lg font-bold text-[#261612]">
+                      Select Puja Date &amp; Slot
+                    </h2>
+
+                    {ritualType === "festival" ? (
+                      <div className="p-3.5 rounded-xl bg-[#FAF5EB] border border-[#D4AF37]/60 text-xs sm:text-sm">
+                        <p className="font-bold text-[#7A1B1B]">
+                          Fixed Festival Date:{" "}
+                          {selectedPuja.fixedFestivalDate || "Fixed Panchang Tithi (Confirmed on WhatsApp)"}
+                        </p>
+                        <p className="text-xs text-[#59443D] mt-0.5">
+                          Festival pujas are performed only on the designated Panchang tithi.
+                        </p>
+                      </div>
+                    ) : (
+                      <div>
+                        <label
+                          htmlFor="field-pujaDate"
+                          className="block text-xs font-bold text-[#261612] mb-1.5"
+                        >
+                          Preferred Puja Date *
+                        </label>
+                        <div className="relative">
+                          <Calendar className="w-4 h-4 text-[#786861] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                          <input
+                            id="field-pujaDate"
+                            type="date"
+                            min={todayIso}
+                            value={pujaDate}
+                            onChange={(e) => {
+                              setPujaDate(e.target.value);
+                              setPujaSlot("");
+                              setErrors((prev) => ({ ...prev, pujaDate: "" }));
+                            }}
+                            className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl border border-[#E8DFCE] text-sm focus:outline-none focus:border-[#E65100]"
+                          />
+                        </div>
+                        {errors.pujaDate && (
+                          <p className="text-xs text-red-700 font-semibold mt-1 flex items-center gap-1">
+                            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                            <span>{errors.pujaDate}</span>
+                          </p>
+                        )}
+                      </div>
+                    )}
+
+                    <div>
+                      <label className="block text-xs font-bold text-[#261612] mb-1.5">
+                        Select Muhurat Slot *
+                      </label>
+                      <div id="field-pujaSlot" tabIndex={-1} className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        {TIME_SLOTS.map((slot) => {
+                          const disabled = isSlotDisabled(slot.id, slot.cutoffHour);
+                          const isSelected = pujaSlot === slot.label;
+                          return (
+                            <button
+                              key={slot.id}
+                              type="button"
+                              disabled={disabled}
+                              onClick={() => {
+                                setPujaSlot(slot.label);
+                                setErrors((prev) => ({ ...prev, pujaSlot: "" }));
+                              }}
+                              className={`min-h-[48px] p-3 rounded-xl border text-left text-xs font-bold transition ${
+                                disabled
+                                  ? "bg-stone-100 text-stone-400 border-stone-200 cursor-not-allowed line-through"
+                                  : isSelected
+                                  ? "bg-[#FFF9EE] border-[#E65100] text-[#7A1B1B] cursor-pointer"
+                                  : "bg-white border-[#E8DFCE] text-[#261612] hover:border-[#D4AF37] cursor-pointer"
+                              }`}
+                            >
+                              <Clock className="w-3.5 h-3.5 mb-1 text-[#E65100]" />
+                              <span>{slot.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                      {errors.pujaSlot && (
+                        <p className="text-xs text-red-700 font-semibold mt-1 flex items-center gap-1">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                          <span>{errors.pujaSlot}</span>
+                        </p>
+                      )}
+                    </div>
                   </div>
                 </div>
+              )}
 
-                {/* Added Members List */}
-                {familyList.length === 0 ? (
-                  <div className="p-6 rounded-xl border border-dashed border-stone-300 text-center text-xs text-stone-500">
-                    No additional family members added yet. You can add members above or continue with just the primary devotee.
-                  </div>
-                ) : (
-                  <div className="space-y-2">
-                    {familyList.map((member, index) => (
-                      <div
-                        key={member.id}
-                        className="flex items-center justify-between p-3 rounded-lg bg-stone-50 border border-stone-200"
+              {/* STEP 2: DEVOTEE + FAMILY + SANKALP */}
+              {step === 2 && (
+                <div className="bg-white rounded-2xl border border-[#E8DFCE] p-4 sm:p-6 space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#FAF5EB] pb-3">
+                    <h2 className="font-serif text-lg sm:text-xl font-bold text-[#261612]">
+                      Devotee, Family &amp; Sankalp
+                    </h2>
+                    {!isAuthenticated && (
+                      <Link
+                        href="/account/login"
+                        className="text-xs font-bold text-[#E65100] hover:underline"
                       >
-                        <div className="flex items-center gap-3">
-                          <span className="w-6 h-6 rounded-full bg-amber-100 text-[#7A1B1B] text-xs font-bold flex items-center justify-center">
-                            {index + 1}
-                          </span>
-                          <div>
-                            <p className="text-sm font-semibold text-[#261612]">{member.name}</p>
-                            <p className="text-xs text-stone-500">Gotra: {member.gotra}</p>
-                          </div>
-                        </div>
+                        Booking as Guest • Login →
+                      </Link>
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="field-devoteeName" className="block text-xs font-bold mb-1">
+                        Primary Devotee Name *
+                      </label>
+                      <div className="relative">
+                        <User className="w-4 h-4 text-[#786861] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                        <input
+                          id="field-devoteeName"
+                          type="text"
+                          value={devoteeName}
+                          onChange={(e) => {
+                            setDevoteeName(e.target.value);
+                            setErrors((prev) => ({ ...prev, devoteeName: "" }));
+                          }}
+                          placeholder="Full Name"
+                          className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl border border-[#E8DFCE] text-sm focus:outline-none focus:border-[#E65100]"
+                        />
+                      </div>
+                      {errors.devoteeName && (
+                        <p className="text-xs text-red-700 font-semibold mt-1">{errors.devoteeName}</p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label htmlFor="field-devoteePhone" className="block text-xs font-bold mb-1">
+                        Mobile / WhatsApp Number *
+                      </label>
+                      <div className="relative">
+                        <Phone className="w-4 h-4 text-[#786861] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                        <input
+                          id="field-devoteePhone"
+                          type="tel"
+                          maxLength={10}
+                          value={devoteePhone}
+                          onChange={(e) => {
+                            setDevoteePhone(e.target.value.replace(/\D/g, ""));
+                            setErrors((prev) => ({ ...prev, devoteePhone: "" }));
+                          }}
+                          placeholder="10-digit Indian mobile"
+                          className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl border border-[#E8DFCE] text-sm focus:outline-none focus:border-[#E65100]"
+                        />
+                      </div>
+                      {errors.devoteePhone && (
+                        <p className="text-xs text-red-700 font-semibold mt-1">{errors.devoteePhone}</p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="field-devoteeEmail" className="block text-xs font-bold mb-1">
+                        Email (Optional)
+                      </label>
+                      <div className="relative">
+                        <Mail className="w-4 h-4 text-[#786861] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                        <input
+                          id="field-devoteeEmail"
+                          type="email"
+                          value={devoteeEmail}
+                          onChange={(e) => setDevoteeEmail(e.target.value)}
+                          placeholder="Optional email for receipt"
+                          className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl border border-[#E8DFCE] text-sm focus:outline-none focus:border-[#E65100]"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <div className="flex items-center justify-between mb-1">
+                        <label htmlFor="field-gotra" className="text-xs font-bold">
+                          Family Gotra
+                        </label>
                         <button
                           type="button"
-                          onClick={() => handleRemoveFamilyMember(member.id)}
-                          aria-label={`Remove ${member.name}`}
-                          className="text-stone-400 hover:text-red-600 p-1.5 transition"
+                          onClick={() => setGotra("Kashyap")}
+                          className="text-[11px] font-bold text-[#E65100] hover:underline cursor-pointer"
                         >
-                          <Trash2 className="w-4 h-4" />
+                          Don&apos;t know? Select Kashyap
                         </button>
                       </div>
-                    ))}
+                      <input
+                        id="field-gotra"
+                        type="text"
+                        value={gotra}
+                        onChange={(e) => setGotra(e.target.value)}
+                        placeholder="e.g. Kashyap, Bharadwaj"
+                        className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E8DFCE] text-sm focus:outline-none focus:border-[#E65100]"
+                      />
+                    </div>
                   </div>
-                )}
-              </div>
-            )}
 
-            {/* STEP 4: SANKALP DETAILS */}
-            {currentStep === 4 && (
-              <div className="space-y-5">
-                <div className="border-b border-stone-100 pb-4">
-                  <h1 className="font-serif text-xl sm:text-2xl font-bold text-[#261612]">
-                    Step 4: Sankalp & Schedule Details
-                  </h1>
-                  <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
-                    Specify your preferred date, Muhurat, and personal Sankalp intention.
-                  </p>
-                </div>
+                  {/* Saved Family Profile (ONLY for logged-in users with saved members) */}
+                  {isAuthenticated && savedFamily.length > 0 && (
+                    <div className="p-3 rounded-xl bg-[#FAF5EB] border border-[#E8DFCE] space-y-2">
+                      <p className="text-xs font-bold text-[#7A1B1B]">
+                        Add from Your Saved Family Profile:
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {savedFamily.map((fm) => (
+                          <button
+                            key={fm.id}
+                            type="button"
+                            onClick={() => {
+                              if (!familyList.some((m) => m.toLowerCase() === fm.name.toLowerCase())) {
+                                setFamilyList((prev) => [...prev, fm.name]);
+                              }
+                            }}
+                            className="min-h-[36px] px-3 py-1 rounded-full bg-white border border-[#D4AF37] text-xs font-semibold text-[#261612] cursor-pointer"
+                          >
+                            + {fm.name}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-stone-700 block">
-                      Preferred Puja Date <span className="text-red-600">*</span>
+                  {/* Family Members Chips (with duplicate check) */}
+                  <div>
+                    <label className="block text-xs font-bold mb-1">
+                      Additional Family Members (Optional)
                     </label>
-                    <input
-                      type="date"
-                      min={todayDate}
-                      value={preferredDate}
-                      onChange={(e) => setPreferredDate(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-stone-700 block">
-                      Preferred Muhurat Slot
-                    </label>
-                    <select
-                      value={muhurat}
-                      onChange={(e) => setMuhurat(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
-                    >
-                      {MUHURAT_SLOTS.map((slot) => (
-                        <option key={slot.label} value={slot.label}>
-                          {slot.label} ({slot.time})
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <label className="text-xs font-semibold text-stone-700 block">
-                    Puja Purpose / Sankalp <span className="text-red-600">*</span>
-                  </label>
-                  <div className="flex flex-wrap gap-2">
-                    {SANKALP_PURPOSES.map((purpose) => (
+                    <div className="flex gap-2">
+                      <div className="relative flex-1">
+                        <Users className="w-4 h-4 text-[#786861] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                        <input
+                          type="text"
+                          value={familyMemberInput}
+                          onChange={(e) => setFamilyMemberInput(e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter") {
+                              e.preventDefault();
+                              addFamilyMember();
+                            }
+                          }}
+                          placeholder="Add family member name"
+                          className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl border border-[#E8DFCE] text-sm focus:outline-none focus:border-[#E65100]"
+                        />
+                      </div>
                       <button
-                        key={purpose}
                         type="button"
-                        onClick={() => setSankalpPurpose(purpose)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
-                          sankalpPurpose === purpose
-                            ? "bg-[#7A1B1B] text-white border-[#7A1B1B]"
-                            : "bg-stone-50 text-stone-700 border-stone-200 hover:border-amber-300"
-                        }`}
+                        onClick={addFamilyMember}
+                        className="min-h-[44px] px-4 rounded-xl bg-[#FAF5EB] border border-[#D4AF37] text-[#7A1B1B] font-bold text-xs inline-flex items-center gap-1 cursor-pointer"
                       >
-                        {purpose}
+                        <Plus className="w-4 h-4" />
+                        <span>Add</span>
                       </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-stone-700 block">
-                    Special Prayer or Intention <span className="text-stone-400 font-normal">(Optional)</span>
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={specialPrayer}
-                    onChange={(e) => setSpecialPrayer(e.target.value)}
-                    placeholder="Share any specific prayer or family occasion you would like remembered in the Sankalp..."
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-stone-700 block">
-                    Additional Instructions <span className="text-stone-400 font-normal">(Optional)</span>
-                  </label>
-                  <textarea
-                    rows={2}
-                    value={additionalInstructions}
-                    onChange={(e) => setAdditionalInstructions(e.target.value)}
-                    placeholder="Pronunciation notes, preferred language, or special requests..."
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
-                  />
-                </div>
-              </div>
-            )}
-
-            {/* STEP 5: CHADHAVA / OFFERINGS */}
-            {currentStep === 5 && (
-              <div className="space-y-5">
-                <div className="border-b border-stone-100 pb-4">
-                  <h1 className="font-serif text-xl sm:text-2xl font-bold text-[#261612]">
-                    Step 5: Temple Chadhava Offerings
-                  </h1>
-                  <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
-                    Select optional sacred offerings specific to{" "}
-                    <strong className="text-[#7A1B1B]">{DESTINATION_NAMES[currentPuja.destination]}</strong>.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {templeChadhava.map((item) => {
-                    const qty = chadhavaQuantities[item.id] || 0;
-                    return (
-                      <div
-                        key={item.id}
-                        className={`rounded-xl border p-3.5 flex flex-col justify-between gap-3 transition ${
-                          qty > 0
-                            ? "bg-amber-50/70 border-[#E65100] ring-1 ring-[#E65100]/30"
-                            : "bg-white border-stone-200"
-                        }`}
-                      >
-                        <div className="flex items-start gap-3">
-                          <img
-                            src={item.image}
-                            alt={item.name}
-                            className="w-16 h-16 rounded-lg object-cover border border-stone-200 shrink-0"
-                          />
-                          <div className="flex-1 min-w-0">
-                            <span className="text-[10px] font-semibold text-stone-500 uppercase">
-                              {item.category}
-                            </span>
-                            <h3 className="text-sm font-bold text-[#261612] leading-snug">
-                              {item.name}
-                            </h3>
-                            <p className="text-xs text-stone-500 mt-0.5 line-clamp-2">
-                              {item.description}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center justify-between pt-2 border-t border-stone-100">
-                          <span className="text-base font-bold text-[#E65100]">
-                            ₹{item.price.toLocaleString("en-IN")}
-                          </span>
-
-                          {qty === 0 ? (
+                    </div>
+                    {familyList.length > 0 && (
+                      <div className="flex flex-wrap gap-2 mt-2">
+                        {familyList.map((member) => (
+                          <span
+                            key={member}
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF9EE] border border-[#D4AF37] text-xs font-semibold"
+                          >
+                            <span>{member}</span>
                             <button
                               type="button"
-                              onClick={() => updateChadhavaQty(item, 1)}
-                              className="px-3.5 py-1.5 rounded-lg bg-[#FAF6EE] hover:bg-amber-100 text-[#7A1B1B] border border-amber-300 text-xs font-semibold transition"
+                              onClick={() => setFamilyList((prev) => prev.filter((m) => m !== member))}
+                              className="text-[#7A1B1B] cursor-pointer"
                             >
-                              + Add Offering
+                              <X className="w-3.5 h-3.5" />
                             </button>
-                          ) : (
-                            <div className="flex items-center gap-2 bg-white border border-[#E65100] rounded-lg px-2 py-1">
-                              <button
-                                type="button"
-                                onClick={() => updateChadhavaQty(item, -1)}
-                                aria-label={`Decrease ${item.name} quantity`}
-                                className="p-0.5 text-[#E65100] hover:bg-amber-50 rounded"
-                              >
-                                <Minus className="w-3.5 h-3.5" />
-                              </button>
-                              <span className="text-xs font-bold w-5 text-center">{qty}</span>
-                              <button
-                                type="button"
-                                onClick={() => updateChadhavaQty(item, 1)}
-                                aria-label={`Increase ${item.name} quantity`}
-                                className="p-0.5 text-[#E65100] hover:bg-amber-50 rounded"
-                              >
-                                <Plus className="w-3.5 h-3.5" />
-                              </button>
-                            </div>
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Dynamic Pitru Puja Fields */}
+                  {ritualType === "pitru" && (
+                    <div className="p-4 rounded-xl bg-[#FAF5EB] border border-[#D4AF37]/60 space-y-3">
+                      <h3 className="text-sm font-bold text-[#7A1B1B]">
+                        Pitru Tarpan / Ancestor Details
+                      </h3>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                          <label htmlFor="field-ancestorName" className="block text-xs font-bold mb-1">
+                            Ancestor Name *
+                          </label>
+                          <input
+                            id="field-ancestorName"
+                            type="text"
+                            value={ancestorName}
+                            onChange={(e) => {
+                              setAncestorName(e.target.value);
+                              setErrors((prev) => ({ ...prev, ancestorName: "" }));
+                            }}
+                            placeholder="e.g. Late Shri ..."
+                            className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#E8DFCE] bg-white text-sm"
+                          />
+                          {errors.ancestorName && (
+                            <p className="text-xs text-red-700 font-semibold mt-1">{errors.ancestorName}</p>
+                          )}
+                        </div>
+                        <div>
+                          <label htmlFor="field-ancestorRelation" className="block text-xs font-bold mb-1">
+                            Relation *
+                          </label>
+                          <input
+                            id="field-ancestorRelation"
+                            type="text"
+                            value={ancestorRelation}
+                            onChange={(e) => {
+                              setAncestorRelation(e.target.value);
+                              setErrors((prev) => ({ ...prev, ancestorRelation: "" }));
+                            }}
+                            placeholder="Father / Grandfather"
+                            className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#E8DFCE] bg-white text-sm"
+                          />
+                          {errors.ancestorRelation && (
+                            <p className="text-xs text-red-700 font-semibold mt-1">{errors.ancestorRelation}</p>
+                          )}
+                        </div>
+                        <div>
+                          <label htmlFor="field-ancestorTithi" className="block text-xs font-bold mb-1">
+                            Death Tithi (Optional)
+                          </label>
+                          <input
+                            id="field-ancestorTithi"
+                            type="text"
+                            value={ancestorTithi}
+                            onChange={(e) => setAncestorTithi(e.target.value)}
+                            placeholder="e.g. Amavasya / Shukla Paksha"
+                            className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#E8DFCE] bg-white text-sm"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Dynamic Dosh Puja Fields */}
+                  {ritualType === "dosh" && (
+                    <div className="p-4 rounded-xl bg-[#FAF5EB] border border-[#D4AF37]/60 space-y-3">
+                      <h3 className="text-sm font-bold text-[#7A1B1B]">
+                        Kundali / Birth Details for Dosh Nivaran
+                      </h3>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                          <label htmlFor="field-birthDate" className="block text-xs font-bold mb-1">
+                            Birth Date *
+                          </label>
+                          <input
+                            id="field-birthDate"
+                            type="date"
+                            value={birthDate}
+                            onChange={(e) => {
+                              setBirthDate(e.target.value);
+                              setErrors((prev) => ({ ...prev, birthDate: "" }));
+                            }}
+                            className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#E8DFCE] bg-white text-sm"
+                          />
+                          {errors.birthDate && (
+                            <p className="text-xs text-red-700 font-semibold mt-1">{errors.birthDate}</p>
+                          )}
+                        </div>
+                        <div>
+                          <label htmlFor="field-birthTime" className="block text-xs font-bold mb-1">
+                            Birth Time (Optional)
+                          </label>
+                          <input
+                            id="field-birthTime"
+                            type="time"
+                            value={birthTime}
+                            onChange={(e) => setBirthTime(e.target.value)}
+                            className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#E8DFCE] bg-white text-sm"
+                          />
+                        </div>
+                        <div>
+                          <label htmlFor="field-birthPlace" className="block text-xs font-bold mb-1">
+                            Birth Place *
+                          </label>
+                          <input
+                            id="field-birthPlace"
+                            type="text"
+                            value={birthPlace}
+                            onChange={(e) => {
+                              setBirthPlace(e.target.value);
+                              setErrors((prev) => ({ ...prev, birthPlace: "" }));
+                            }}
+                            placeholder="City, State"
+                            className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#E8DFCE] bg-white text-sm"
+                          />
+                          {errors.birthPlace && (
+                            <p className="text-xs text-red-700 font-semibold mt-1">{errors.birthPlace}</p>
                           )}
                         </div>
                       </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            {/* STEP 6: PRASAD DELIVERY */}
-            {currentStep === 6 && (
-              <div className="space-y-5">
-                <div className="border-b border-stone-100 pb-4">
-                  <h1 className="font-serif text-xl sm:text-2xl font-bold text-[#261612]">
-                    Step 6: Prasad Delivery Details
-                  </h1>
-                  <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
-                    {currentPuja.includesPrasad
-                      ? "Provide the Indian delivery address where the sanctified Prasad box should be shipped."
-                      : "Physical Prasad delivery is not included with this ritual."}
-                  </p>
-                </div>
-
-                {!currentPuja.includesPrasad ? (
-                  <div className="p-5 rounded-xl bg-[#FAF6EE] border border-amber-200 flex items-start gap-3">
-                    <Package className="w-5 h-5 text-[#7A1B1B] shrink-0 mt-0.5" />
-                    <div className="space-y-1">
-                      <p className="text-sm font-bold text-[#261612]">
-                        No Shipping Address Required
-                      </p>
-                      <p className="text-xs sm:text-sm text-stone-600">
-                        This Puja is a temple Sankalp and video seva without physical Prasad dispatch. Click Continue to review your booking.
-                      </p>
                     </div>
-                  </div>
-                ) : (
-                  <div className="space-y-4">
-                    <label className="inline-flex items-center gap-2 text-xs font-medium text-stone-700 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={sameAsDevotee}
-                        onChange={(e) => setSameAsDevotee(e.target.checked)}
-                        className="rounded border-stone-300 text-[#E65100] focus:ring-[#D4AF37]"
-                      />
-                      <span>Receiver is same as Primary Devotee ({devoteeName || "Devotee"})</span>
+                  )}
+
+                  {/* Sankalp Objective */}
+                  <div>
+                    <label className="block text-xs font-bold mb-1.5">
+                      Sankalp Objective / Purpose
                     </label>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-1.5">
-                        <label className="text-xs font-semibold text-stone-700 block">
-                          Receiver Name <span className="text-red-600">*</span>
-                        </label>
-                        <input
-                          type="text"
-                          value={prasadReceiverName}
-                          onChange={(e) => setPrasadReceiverName(e.target.value)}
-                          placeholder="Full name of receiver"
-                          className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
-                        />
-                      </div>
-
-                      <div className="space-y-1.5">
-                        <label className="text-xs font-semibold text-stone-700 block">
-                          Receiver Mobile Number <span className="text-red-600">*</span>
-                        </label>
-                        <input
-                          type="tel"
-                          maxLength={10}
-                          value={prasadMobile}
-                          onChange={(e) => setPrasadMobile(e.target.value.replace(/\D/g, ""))}
-                          placeholder="10-digit mobile number"
-                          className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
-                        />
-                      </div>
-
-                      <div className="sm:col-span-2 space-y-1.5">
-                        <label className="text-xs font-semibold text-stone-700 block">
-                          Full Delivery Address <span className="text-red-600">*</span>
-                        </label>
-                        <textarea
-                          rows={2}
-                          value={prasadAddress}
-                          onChange={(e) => setPrasadAddress(e.target.value)}
-                          placeholder="House/Flat No., Building, Street, Locality, Landmark"
-                          className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
-                        />
-                      </div>
-
-                      <div className="space-y-1.5">
-                        <label className="text-xs font-semibold text-stone-700 block">
-                          PIN Code <span className="text-red-600">*</span>
-                        </label>
-                        <input
-                          type="text"
-                          maxLength={6}
-                          value={prasadPincode}
-                          onChange={(e) => setPrasadPincode(e.target.value.replace(/\D/g, ""))}
-                          placeholder="6-digit PIN code"
-                          className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
-                        />
-                      </div>
-
-                      <div className="space-y-1.5">
-                        <label className="text-xs font-semibold text-stone-700 block">
-                          City <span className="text-red-600">*</span>
-                        </label>
-                        <input
-                          type="text"
-                          value={prasadCity}
-                          onChange={(e) => setPrasadCity(e.target.value)}
-                          placeholder="City"
-                          className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
-                        />
-                      </div>
-
-                      <div className="sm:col-span-2 space-y-1.5">
-                        <label className="text-xs font-semibold text-stone-700 block">
-                          State <span className="text-red-600">*</span>
-                        </label>
-                        <input
-                          type="text"
-                          value={prasadState}
-                          onChange={(e) => setPrasadState(e.target.value)}
-                          placeholder="State"
-                          className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* STEP 7: BOOKING REVIEW */}
-            {currentStep === 7 && (
-              <div className="space-y-5">
-                <div className="border-b border-stone-100 pb-4">
-                  <h1 className="font-serif text-xl sm:text-2xl font-bold text-[#261612]">
-                    Step 7: Review Your Booking
-                  </h1>
-                  <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
-                    Verify all details carefully before proceeding. Click Edit on any section to make changes.
-                  </p>
-                </div>
-
-                {/* Puja & Package */}
-                <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-stone-500">
-                      Puja & Package
-                    </h3>
-                    <button
-                      type="button"
-                      onClick={() => goToStep(1)}
-                      className="text-xs font-semibold text-[#E65100] hover:underline flex items-center gap-1"
-                    >
-                      <Edit3 className="w-3 h-3" /> Edit
-                    </button>
-                  </div>
-                  <p className="font-serif text-base font-bold text-[#261612]">{currentPuja.title}</p>
-                  <p className="text-xs text-stone-600">{currentPuja.temple}</p>
-                  <div className="flex items-center justify-between text-xs pt-1">
-                    <span className="font-semibold text-[#7A1B1B]">
-                      {selectedPackage.name} ({pujaMode === "online" ? "Online Sankalp" : "In-Person"})
-                    </span>
-                    <span className="font-bold text-[#261612]">₹{packagePrice.toLocaleString("en-IN")}</span>
-                  </div>
-                </div>
-
-                {/* Devotee & Family */}
-                <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-stone-500">
-                      Devotee & Family
-                    </h3>
-                    <div className="flex items-center gap-3">
-                      <button
-                        type="button"
-                        onClick={() => goToStep(2)}
-                        className="text-xs font-semibold text-[#E65100] hover:underline flex items-center gap-1"
-                      >
-                        <Edit3 className="w-3 h-3" /> Edit Devotee
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => goToStep(3)}
-                        className="text-xs font-semibold text-[#E65100] hover:underline flex items-center gap-1"
-                      >
-                        <Edit3 className="w-3 h-3" /> Edit Family
-                      </button>
-                    </div>
-                  </div>
-                  <div className="text-xs space-y-1 text-stone-700">
-                    <p><strong>Primary Devotee:</strong> {devoteeName} (Gotra: {resolvedGotra})</p>
-                    <p><strong>Contact:</strong> {mobile}{email ? ` • ${email}` : ""}</p>
-                    <p><strong>Location:</strong> {devoteeCity}, {devoteeState}</p>
-                    {familyList.length > 0 && (
-                      <p>
-                        <strong>Family Members:</strong>{" "}
-                        {familyList.map((m) => `${m.name} (${m.gotra})`).join(", ")}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                {/* Sankalp Details */}
-                <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-stone-500">
-                      Sankalp & Schedule
-                    </h3>
-                    <button
-                      type="button"
-                      onClick={() => goToStep(4)}
-                      className="text-xs font-semibold text-[#E65100] hover:underline flex items-center gap-1"
-                    >
-                      <Edit3 className="w-3 h-3" /> Edit
-                    </button>
-                  </div>
-                  <div className="text-xs space-y-1 text-stone-700">
-                    <p><strong>Date & Muhurat:</strong> {preferredDate} • {muhurat}</p>
-                    <p><strong>Sankalp Purpose:</strong> {sankalpPurpose}</p>
-                    {specialPrayer && <p><strong>Special Prayer:</strong> {specialPrayer}</p>}
-                    {additionalInstructions && <p><strong>Instructions:</strong> {additionalInstructions}</p>}
-                  </div>
-                </div>
-
-                {/* Chadhava */}
-                <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-stone-500">
-                      Chadhava Offerings
-                    </h3>
-                    <button
-                      type="button"
-                      onClick={() => goToStep(5)}
-                      className="text-xs font-semibold text-[#E65100] hover:underline flex items-center gap-1"
-                    >
-                      <Edit3 className="w-3 h-3" /> Edit
-                    </button>
-                  </div>
-                  {selectedChadhavaItems.length === 0 ? (
-                    <p className="text-xs text-stone-500">No additional Chadhava offerings selected.</p>
-                  ) : (
-                    <div className="space-y-1.5 text-xs">
-                      {selectedChadhavaItems.map((c) => (
-                        <div key={c.id} className="flex justify-between text-stone-700">
-                          <span>{c.name} × {c.quantity}</span>
-                          <span className="font-semibold">₹{c.lineTotal.toLocaleString("en-IN")}</span>
-                        </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                      {SANKALP_WISHES.map((wish) => (
+                        <button
+                          key={wish}
+                          type="button"
+                          onClick={() => setSankalpWish(wish)}
+                          className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                            sankalpWish === wish
+                              ? "bg-[#FFF9EE] border-[#E65100] text-[#7A1B1B]"
+                              : "bg-white border-[#E8DFCE] text-[#59443D]"
+                          }`}
+                        >
+                          {wish}
+                        </button>
                       ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* STEP 3: CHADHAVA + PRASAD ADDRESS / IN-PERSON VISIT INFO */}
+              {step === 3 && (
+                <div className="space-y-5">
+                  {/* Optional Chadhava Add-ons */}
+                  {templeChadhava.length > 0 && (
+                    <div className="bg-white rounded-2xl border border-[#E8DFCE] p-4 sm:p-5 space-y-3">
+                      <h2 className="font-serif text-lg font-bold text-[#261612]">
+                        Optional Temple Chadhava
+                      </h2>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {templeChadhava.slice(0, 4).map((item) => {
+                          const checked = selectedChadhavaIds.includes(item.id);
+                          return (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={() => toggleChadhava(item.id)}
+                              className={`min-h-[56px] p-3 rounded-xl border text-left flex items-center justify-between gap-2 cursor-pointer transition ${
+                                checked
+                                  ? "bg-[#FFF9EE] border-[#E65100]"
+                                  : "bg-white border-[#E8DFCE] hover:border-[#D4AF37]"
+                              }`}
+                            >
+                              <div className="min-w-0">
+                                <p className="text-xs font-bold text-[#261612] truncate">{item.name}</p>
+                                <p className="text-[11px] text-[#786861] truncate">{item.category}</p>
+                              </div>
+                              <span className="text-xs font-black text-[#E65100] shrink-0">
+                                +₹{item.price}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Mode-Aware In-Person Visit Info */}
+                  {mode === "in-person" && (
+                    <div className="bg-white rounded-2xl border border-[#E8DFCE] p-4 sm:p-5 space-y-4">
+                      <h2 className="font-serif text-lg font-bold text-[#261612]">
+                        In-Person Temple Visit Info
+                      </h2>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-[#FAF5EB] p-4 rounded-xl border border-[#E8DFCE]">
+                        <div>
+                          <span className="font-bold text-[#7A1B1B] block">Meeting Point / Address</span>
+                          <span className="text-[#59443D]">
+                            {selectedPuja.visitInfo?.meetingPoint ||
+                              `${selectedPuja.temple} (Exact gate details shared by coordinator)`}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="font-bold text-[#7A1B1B] block">Reporting Time</span>
+                          <span className="text-[#59443D]">
+                            {selectedPuja.visitInfo?.reportingTime ||
+                              "30 mins before selected Muhurat slot"}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="font-bold text-[#7A1B1B] block">ID Required</span>
+                          <span className="text-[#59443D]">
+                            {selectedPuja.visitInfo?.idRequired ||
+                              "Valid Government Photo ID (Aadhaar / Passport)"}
+                          </span>
+                        </div>
+                        <div>
+                          <label htmlFor="field-attendees" className="font-bold text-[#7A1B1B] block mb-1">
+                            Number of Attendees
+                          </label>
+                          <input
+                            id="field-attendees"
+                            type="number"
+                            min={1}
+                            max={15}
+                            value={attendeeCount}
+                            onChange={(e) => setAttendeeCount(Math.max(1, Number(e.target.value) || 1))}
+                            className="w-24 min-h-[36px] px-2.5 py-1 rounded-lg border border-[#E8DFCE] bg-white text-sm font-bold"
+                          />
+                        </div>
+                      </div>
+
+                      {selectedPuja.includesPrasad && (
+                        <label className="flex items-center gap-2.5 text-xs font-bold text-[#261612] cursor-pointer pt-1">
+                          <input
+                            type="checkbox"
+                            checked={wantPrasadShipping}
+                            onChange={(e) => setWantPrasadShipping(e.target.checked)}
+                            className="w-4 h-4 accent-[#E65100]"
+                          />
+                          <span>Also ship Prasad box to my home address</span>
+                        </label>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Prasad Delivery Address (Empty by default; only prefilled if logged in user has saved address) */}
+                  {needsPrasadAddress && (
+                    <div className="bg-white rounded-2xl border border-[#E8DFCE] p-4 sm:p-5 space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h2 className="font-serif text-lg font-bold text-[#261612] flex items-center gap-2">
+                          <Package className="w-4 h-4 text-[#E65100]" />
+                          <span>Prasad Delivery Address</span>
+                        </h2>
+                        <button
+                          type="button"
+                          onClick={copySameAsDevotee}
+                          className="text-xs font-bold text-[#E65100] hover:underline cursor-pointer"
+                        >
+                          Same as devotee (Name &amp; Phone)
+                        </button>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label htmlFor="field-recipientName" className="block text-xs font-bold mb-1">
+                            Recipient Name *
+                          </label>
+                          <input
+                            id="field-recipientName"
+                            type="text"
+                            value={recipientName}
+                            onChange={(e) => {
+                              setRecipientName(e.target.value);
+                              setErrors((prev) => ({ ...prev, recipientName: "" }));
+                            }}
+                            placeholder="Recipient Full Name"
+                            className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E8DFCE] text-sm"
+                          />
+                          {errors.recipientName && (
+                            <p className="text-xs text-red-700 font-semibold mt-1">{errors.recipientName}</p>
+                          )}
+                        </div>
+                        <div>
+                          <label htmlFor="field-recipientPhone" className="block text-xs font-bold mb-1">
+                            Delivery Mobile *
+                          </label>
+                          <input
+                            id="field-recipientPhone"
+                            type="tel"
+                            maxLength={10}
+                            value={recipientPhone}
+                            onChange={(e) => {
+                              setRecipientPhone(e.target.value.replace(/\D/g, ""));
+                              setErrors((prev) => ({ ...prev, recipientPhone: "" }));
+                            }}
+                            placeholder="10-digit mobile"
+                            className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E8DFCE] text-sm"
+                          />
+                          {errors.recipientPhone && (
+                            <p className="text-xs text-red-700 font-semibold mt-1">{errors.recipientPhone}</p>
+                          )}
+                        </div>
+                      </div>
+
+                      <div>
+                        <label htmlFor="field-addressLine" className="block text-xs font-bold mb-1">
+                          House / Street / Locality *
+                        </label>
+                        <input
+                          id="field-addressLine"
+                          type="text"
+                          value={addressLine}
+                          onChange={(e) => {
+                            setAddressLine(e.target.value);
+                            setErrors((prev) => ({ ...prev, addressLine: "" }));
+                          }}
+                          placeholder="Full street address"
+                          className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E8DFCE] text-sm"
+                        />
+                        {errors.addressLine && (
+                          <p className="text-xs text-red-700 font-semibold mt-1">{errors.addressLine}</p>
+                        )}
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-3">
+                        <div>
+                          <label htmlFor="field-city" className="block text-xs font-bold mb-1">
+                            City *
+                          </label>
+                          <input
+                            id="field-city"
+                            type="text"
+                            value={city}
+                            onChange={(e) => {
+                              setCity(e.target.value);
+                              setErrors((prev) => ({ ...prev, city: "" }));
+                            }}
+                            placeholder="City"
+                            className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E8DFCE] text-sm"
+                          />
+                          {errors.city && (
+                            <p className="text-xs text-red-700 font-semibold mt-1">{errors.city}</p>
+                          )}
+                        </div>
+                        <div>
+                          <label htmlFor="field-pincode" className="block text-xs font-bold mb-1">
+                            6-Digit PIN Code *
+                          </label>
+                          <input
+                            id="field-pincode"
+                            type="text"
+                            maxLength={6}
+                            value={pincode}
+                            onChange={(e) => {
+                              setPincode(e.target.value.replace(/\D/g, ""));
+                              setErrors((prev) => ({ ...prev, pincode: "" }));
+                            }}
+                            placeholder="6-digit PIN"
+                            className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E8DFCE] text-sm"
+                          />
+                          {errors.pincode && (
+                            <p className="text-xs text-red-700 font-semibold mt-1">{errors.pincode}</p>
+                          )}
+                        </div>
+                      </div>
                     </div>
                   )}
                 </div>
+              )}
 
-                {/* Prasad Delivery */}
-                {currentPuja.includesPrasad && (
-                  <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-xs font-bold uppercase tracking-wider text-stone-500">
-                        Prasad Delivery Address
-                      </h3>
-                      <button
-                        type="button"
-                        onClick={() => goToStep(6)}
-                        className="text-xs font-semibold text-[#E65100] hover:underline flex items-center gap-1"
-                      >
-                        <Edit3 className="w-3 h-3" /> Edit
-                      </button>
-                    </div>
-                    <div className="text-xs text-stone-700 space-y-0.5">
-                      <p className="font-semibold">{prasadReceiverName} ({prasadMobile})</p>
-                      <p>{prasadAddress}</p>
-                      <p>{prasadCity}, {prasadState} – {prasadPincode}</p>
-                    </div>
-                  </div>
-                )}
+              {/* STEP 4: REVIEW & PAY */}
+              {step === 4 && (
+                <div className="bg-white rounded-2xl border border-[#E8DFCE] p-5 sm:p-6 space-y-5">
+                  <h2 className="font-serif text-xl font-bold text-[#261612]">
+                    Review Your Sankalp Booking
+                  </h2>
 
-                {/* Total Breakdown */}
-                <div className="p-4 rounded-xl bg-[#FAF6EE] border border-amber-300 space-y-2 text-sm">
-                  <div className="flex justify-between text-xs text-stone-600">
-                    <span>Puja Package ({selectedPackage.name})</span>
-                    <span>₹{packagePrice.toLocaleString("en-IN")}</span>
-                  </div>
-                  <div className="flex justify-between text-xs text-stone-600">
-                    <span>Chadhava Offerings</span>
-                    <span>₹{chadhavaTotal.toLocaleString("en-IN")}</span>
-                  </div>
-                  <div className="flex justify-between text-xs text-stone-600">
-                    <span>Prasad Delivery</span>
-                    <span>{currentPuja.includesPrasad ? "Included (₹0)" : "Not applicable"}</span>
-                  </div>
-                  <div className="pt-2 border-t border-amber-200 flex justify-between font-bold text-base text-[#261612]">
-                    <span>Final Payable Total</span>
-                    <span className="text-[#E65100]">₹{finalTotal.toLocaleString("en-IN")}</span>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* STEP 8: CONFIRMATION / PAYMENT (FRONTEND-READY HANDOFF) */}
-            {currentStep === 8 && (
-              <div className="space-y-6">
-                <div className="border-b border-stone-100 pb-4">
-                  <h1 className="font-serif text-xl sm:text-2xl font-bold text-[#261612]">
-                    Step 8: Payment & Booking Submission
-                  </h1>
-                  <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
-                    Your booking details are complete and ready for payment gateway handoff.
-                  </p>
-                </div>
-
-                {/* Honest Backend/Payment Status Notice */}
-                <div className="p-4 sm:p-5 rounded-xl bg-amber-50 border border-amber-300 flex items-start gap-3">
-                  <AlertCircle className="w-5 h-5 text-[#E65100] shrink-0 mt-0.5" />
-                  <div className="space-y-1.5 text-xs sm:text-sm text-stone-800">
-                    <p className="font-bold text-[#7A1B1B]">
-                      Payment Gateway & Backend Persistence Pending Integration
-                    </p>
-                    <p className="text-xs text-stone-700 leading-relaxed">
-                      This frontend booking journey is complete and validated. Live online payment (UPI/Card) and order confirmation require connecting the NestJS backend APIs (<code className="bg-white px-1 py-0.5 rounded border border-amber-200">POST /api/bookings</code>, <code className="bg-white px-1 py-0.5 rounded border border-amber-200">POST /api/payments/create-order</code>, <code className="bg-white px-1 py-0.5 rounded border border-amber-200">POST /api/payments/verify</code>). No simulated payment or placeholder order ID has been generated.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Summary Box */}
-                <div className="p-4 rounded-xl bg-white border border-stone-200 space-y-3">
-                  <div className="flex items-center justify-between border-b border-stone-100 pb-2">
-                    <span className="text-xs font-semibold text-stone-500 uppercase">Booking Summary</span>
-                    <span className="text-lg font-bold text-[#E65100]">
-                      ₹{finalTotal.toLocaleString("en-IN")}
-                    </span>
-                  </div>
-                  <div className="text-xs text-stone-700 space-y-1">
-                    <p><strong>Puja:</strong> {currentPuja.title} ({currentPuja.temple})</p>
-                    <p><strong>Package:</strong> {selectedPackage.name}</p>
-                    <p><strong>Primary Devotee:</strong> {devoteeName} • Gotra: {resolvedGotra}</p>
-                    <p><strong>Schedule:</strong> {preferredDate} • {muhurat}</p>
-                    {selectedChadhavaItems.length > 0 && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm bg-[#FAF5EB] p-4 rounded-xl border border-[#E8DFCE]">
+                    <div className="space-y-1.5">
+                      <p className="font-bold text-[#7A1B1B] uppercase text-[11px]">Puja &amp; Schedule</p>
+                      <p><strong>Puja:</strong> {selectedPuja.title}</p>
+                      <p><strong>Mode:</strong> {mode === "online" ? "Online Sankalp" : `In-Person (${attendeeCount} attendees)`}</p>
+                      <p><strong>Package:</strong> {selectedPackage?.name}</p>
                       <p>
-                        <strong>Chadhava:</strong>{" "}
-                        {selectedChadhavaItems.map((c) => `${c.name} (×${c.quantity})`).join(", ")}
+                        <strong>Date:</strong>{" "}
+                        {ritualType === "festival"
+                          ? selectedPuja.fixedFestivalDate || "Fixed Panchang Tithi"
+                          : pujaDate}
                       </p>
-                    )}
-                    {currentPuja.includesPrasad && (
-                      <p>
-                        <strong>Prasad Delivery:</strong> {prasadReceiverName}, {prasadCity} – {prasadPincode}
-                      </p>
-                    )}
+                      <p><strong>Slot:</strong> {pujaSlot}</p>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <p className="font-bold text-[#7A1B1B] uppercase text-[11px]">Devotee &amp; Sankalp</p>
+                      <p><strong>Name:</strong> {devoteeName}</p>
+                      <p><strong>Mobile:</strong> {devoteePhone}</p>
+                      <p><strong>Email:</strong> {devoteeEmail.trim() || "Not provided"}</p>
+                      <p><strong>Gotra:</strong> {gotra.trim() || "Kashyap"}</p>
+                      <p><strong>Purpose:</strong> {sankalpWish}</p>
+                      {familyList.length > 0 && (
+                        <p><strong>Family:</strong> {familyList.join(", ")}</p>
+                      )}
+                    </div>
+                  </div>
+
+                  {ritualType === "pitru" && (
+                    <div className="text-xs bg-amber-50 p-3 rounded-xl border border-amber-200">
+                      <strong>Pitru Details:</strong> {ancestorName} ({ancestorRelation})
+                      {ancestorTithi ? ` • Tithi: ${ancestorTithi}` : ""}
+                    </div>
+                  )}
+
+                  {ritualType === "dosh" && (
+                    <div className="text-xs bg-amber-50 p-3 rounded-xl border border-amber-200">
+                      <strong>Birth Details:</strong> {birthDate} {birthTime ? `at ${birthTime}` : ""} • {birthPlace}
+                    </div>
+                  )}
+
+                  {needsPrasadAddress && (
+                    <div className="text-xs bg-white p-3.5 rounded-xl border border-[#E8DFCE]">
+                      <strong>Prasad Delivery:</strong> {recipientName} ({recipientPhone}) — {addressLine}, {city} - {pincode}
+                    </div>
+                  )}
+
+                  <div className="p-4 rounded-xl bg-[#FFF9EE] border border-[#D4AF37] text-xs sm:text-sm text-[#7A1B1B] font-semibold">
+                    Online payment coming soon, our team will contact you on WhatsApp to confirm your Sankalp and share payment details.
                   </div>
                 </div>
+              )}
 
-                {/* Export / Copy Actions for Handoff */}
-                <div className="flex flex-wrap gap-3">
+              {/* Desktop Navigation Buttons */}
+              <div className="hidden md:flex items-center justify-between pt-2">
+                {step > 1 ? (
                   <button
                     type="button"
-                    onClick={handleCopySummary}
-                    className="px-4 py-2.5 rounded-lg bg-[#7A1B1B] hover:bg-[#581010] text-white text-xs font-semibold flex items-center gap-2 transition"
-                  >
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>Copy Booking Payload (JSON)</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleDownloadSummary}
-                    className="px-4 py-2.5 rounded-lg bg-[#FAF6EE] hover:bg-amber-100 text-[#7A1B1B] border border-amber-300 text-xs font-semibold flex items-center gap-2 transition"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>Download Booking Summary</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => goToStep(7)}
-                    className="px-4 py-2.5 rounded-lg bg-white hover:bg-stone-50 text-stone-700 border border-stone-300 text-xs font-semibold transition"
-                  >
-                    Back to Review
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {/* Step Navigation Footer */}
-            {currentStep < 8 && (
-              <div className="pt-5 border-t border-stone-200 flex items-center justify-between gap-3">
-                {currentStep > 1 ? (
-                  <button
-                    type="button"
-                    onClick={() => goToStep(currentStep - 1)}
-                    className="px-4 py-2.5 rounded-lg border border-stone-300 text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition"
+                    onClick={() => setStep((step - 1) as 1 | 2 | 3 | 4)}
+                    className="min-h-[44px] px-5 py-2.5 rounded-xl border border-[#E8DFCE] bg-white text-sm font-bold text-[#59443D] inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <ArrowLeft className="w-4 h-4" />
                     <span>Back</span>
                   </button>
                 ) : (
-                  <Link
-                    href={`/pujas/${currentPuja.id}`}
-                    className="px-4 py-2.5 rounded-lg border border-stone-300 text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition"
-                  >
-                    <ArrowLeft className="w-4 h-4" />
-                    <span>Puja Details</span>
-                  </Link>
+                  <div />
                 )}
 
+                {step < 4 ? (
+                  <button
+                    type="button"
+                    onClick={handleContinue}
+                    className="min-h-[46px] px-7 py-2.5 rounded-xl bg-gradient-to-r from-[#E65100] to-[#BF360C] text-white font-bold text-sm inline-flex items-center gap-2 shadow-md cursor-pointer"
+                  >
+                    <span>Continue</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleConfirmBooking}
+                    className="min-h-[46px] px-7 py-2.5 rounded-xl bg-[#166534] hover:bg-[#14532D] text-white font-bold text-sm inline-flex items-center gap-2 shadow-md cursor-pointer"
+                  >
+                    <Flame className="w-4 h-4 text-amber-200" />
+                    <span>Confirm Booking Request (₹{totalDakshina.toLocaleString("en-IN")})</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Right Column: Booking Summary (Single Pricing Source) */}
+            <aside className="lg:col-span-4 bg-[#FAF5EB] rounded-2xl border border-[#D4AF37]/70 p-5 space-y-4 lg:sticky lg:top-20">
+              <h3 className="font-serif text-lg font-bold text-[#261612] flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-[#E65100]" />
+                <span>Booking Summary</span>
+              </h3>
+
+              <div className="bg-white rounded-xl p-3.5 border border-[#E8DFCE] text-xs space-y-1.5">
+                <p className="font-bold text-[#7A1B1B]">{selectedPuja.title}</p>
+                <p className="text-[#59443D]">{selectedPackage?.name}</p>
+                <p className="text-[#786861]">
+                  Mode: {mode === "online" ? "Online Sankalp" : "In-Person Mandir"}
+                </p>
+              </div>
+
+              <div className="space-y-1.5 text-sm border-t border-[#E8DFCE] pt-3">
+                <div className="flex justify-between text-[#59443D]">
+                  <span>Package Dakshina</span>
+                  <span>₹{packageDakshina.toLocaleString("en-IN")}</span>
+                </div>
+                {chadhavaTotal > 0 && (
+                  <div className="flex justify-between text-[#59443D]">
+                    <span>Chadhava Add-ons</span>
+                    <span>₹{chadhavaTotal.toLocaleString("en-IN")}</span>
+                  </div>
+                )}
+                <div className="flex justify-between font-black text-lg text-[#261612] pt-2 border-t border-[#E8DFCE]">
+                  <span>Dakshina</span>
+                  <span className="text-[#E65100]">₹{totalDakshina.toLocaleString("en-IN")}</span>
+                </div>
+              </div>
+
+              <p className="text-[11px] text-[#786861] flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#166534] shrink-0" />
+                <span>Includes Puja Samagri &amp; Purohit Dakshina</span>
+              </p>
+            </aside>
+          </div>
+        )}
+      </main>
+
+      {/* Mobile Sticky Bottom Bar (Total + Continue/Confirm) */}
+      {!bookingConfirmed && (
+        <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#1E0808]/95 backdrop-blur-md border-t border-[#D4AF37]/60 px-4 py-2.5 shadow-2xl">
+          <div className="flex items-center justify-between gap-3 max-w-md mx-auto">
+            <div>
+              <span className="text-[10px] text-amber-200/80 uppercase font-semibold block">
+                Dakshina
+              </span>
+              <span className="text-lg font-black text-amber-300">
+                ₹{totalDakshina.toLocaleString("en-IN")}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              {step > 1 && (
                 <button
                   type="button"
-                  onClick={() => goToStep(currentStep + 1)}
-                  className="px-6 py-2.5 rounded-lg bg-[#E65100] hover:bg-[#BF360C] text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-xs transition"
+                  onClick={() => setStep((step - 1) as 1 | 2 | 3 | 4)}
+                  className="min-h-[44px] px-3 rounded-xl border border-amber-300/40 text-amber-100 text-xs font-bold cursor-pointer"
                 >
-                  <span>
-                    {currentStep === 7 ? "Proceed to Payment Step" : "Save & Continue"}
-                  </span>
-                  <ArrowRight className="w-4 h-4" />
+                  Back
                 </button>
-              </div>
-            )}
+              )}
+              <button
+                type="button"
+                onClick={step < 4 ? handleContinue : handleConfirmBooking}
+                className="min-h-[44px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#E65100] to-[#BF360C] text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow cursor-pointer"
+              >
+                <span>{step < 4 ? "Continue" : "Confirm Request"}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
-
-          {/* RIGHT: Sticky Live Booking Summary */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-20 bg-white rounded-2xl border border-amber-200/90 shadow-xs p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-stone-100 pb-3">
-              <h2 className="font-serif text-base font-bold text-[#261612]">
-                Booking Summary
-              </h2>
-              <span className="text-[11px] font-semibold text-[#7A1B1B] bg-amber-50 px-2 py-0.5 rounded">
-                {pujaMode === "online" ? "Online Sankalp" : "In-Person"}
-              </span>
-            </div>
-
-            <div className="flex items-start gap-3">
-              <img
-                src={currentPuja.image}
-                alt={currentPuja.title}
-                className="w-14 h-14 rounded-lg object-cover border border-stone-200 shrink-0"
-              />
-              <div className="min-w-0">
-                <p className="font-serif text-sm font-bold text-[#261612] leading-snug">
-                  {currentPuja.title}
-                </p>
-                <p className="text-[11px] text-stone-500 mt-0.5 truncate">
-                  {currentPuja.temple}
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-2 pt-2 border-t border-stone-100 text-xs">
-              <div className="flex justify-between text-stone-700">
-                <span>{selectedPackage.name}</span>
-                <span className="font-semibold">₹{packagePrice.toLocaleString("en-IN")}</span>
-              </div>
-
-              {selectedChadhavaItems.map((item) => (
-                <div key={item.id} className="flex justify-between text-stone-600">
-                  <span className="truncate pr-2">{item.name} × {item.quantity}</span>
-                  <span className="font-medium shrink-0">₹{item.lineTotal.toLocaleString("en-IN")}</span>
-                </div>
-              ))}
-
-              <div className="flex justify-between text-stone-600">
-                <span>Prasad Delivery</span>
-                <span>{currentPuja.includesPrasad ? "Included" : "N/A"}</span>
-              </div>
-            </div>
-
-            <div className="pt-3 border-t border-stone-200 flex items-baseline justify-between">
-              <span className="text-xs font-semibold text-stone-600">Total Dakshina</span>
-              <span className="text-xl font-bold text-[#E65100]">
-                ₹{finalTotal.toLocaleString("en-IN")}
-              </span>
-            </div>
-
-            <div className="pt-2 border-t border-stone-100 space-y-1.5 text-[11px] text-stone-500">
-              <p className="flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                <span>Performed in your family Gotra</span>
-              </p>
-              <p className="flex items-center gap-1.5">
-                <Phone className="w-3.5 h-3.5 text-[#E65100] shrink-0" />
-                <span>Support: 1800-VEDA-TIRTH</span>
-              </p>
-            </div>
-          </aside>
         </div>
-      </main>
+      )}
 
       <VedicFooter />
       <CartDrawer />
@@ -1619,13 +1530,7 @@ function PujaBookingContent() {
 
 export default function PujaBookingPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-[#FDFBF7] flex items-center justify-center text-stone-600 text-sm font-serif">
-          Loading Puja Booking...
-        </div>
-      }
-    >
+    <Suspense fallback={<div className="min-h-screen bg-[#FDFBF7]" />}>
       <PujaBookingContent />
     </Suspense>
   );

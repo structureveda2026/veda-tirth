@@ -11,17 +11,15 @@ import { playTempleBell } from "@/lib/vedicAudio";
 export default function MobileStickyBar() {
   const pathname = usePathname();
   const { totalItems, setIsCartOpen } = useCart();
-  const [bellRinging, setBellRinging] = useState(false);
 
-  const handleRingBell = () => {
-    setBellRinging(true);
-    playTempleBell();
-    setTimeout(() => setBellRinging(false), 900);
-  };
+  // Hide bottom nav on detail pages and booking flow where a dedicated sticky booking bar is shown
+  if (pathname.startsWith("/pujas/") || pathname.startsWith("/puja-booking")) {
+    return null;
+  }
 
   const isPrasadActive = pathname === "/prasad";
-  const isPujaActive = pathname.startsWith("/puja-booking") || pathname.startsWith("/all-pujas");
-  const isTirthActive = pathname.startsWith("/tirthas");
+  const isPujaActive = pathname.startsWith("/all-pujas");
+  const isChadhavaActive = pathname.startsWith("/chadhava");
   const isTrackActive = pathname.startsWith("/track-order");
 
   return (
@@ -62,22 +60,22 @@ export default function MobileStickyBar() {
           <span className="text-[10px] font-bold mt-0.5 tracking-tight font-serif">प्रसाद • Prasad</span>
         </Link>
 
-        {/* 3. Center Sanctum Bell Action */}
-        <div className="flex flex-col items-center justify-center -mt-5 flex-1">
-          <button
-            type="button"
-            onClick={handleRingBell}
-            aria-label="Ring Temple Bell (मन्दिर घंटी)"
-            className={`w-12 h-12 rounded-full bg-gradient-to-br from-[#E65100] via-[#FF6F00] to-[#D4AF37] border-2 border-amber-200 shadow-xl flex items-center justify-center text-white transition-transform active:scale-90 cursor-pointer ${
-              bellRinging ? "animate-bounce ring-4 ring-amber-400/50" : "hover:scale-105"
+        {/* 3. Center Sacred Chadhava Action */}
+        <Link
+          href="/chadhava"
+          className="flex flex-col items-center justify-center -mt-5 flex-1"
+        >
+          <span
+            className={`w-12 h-12 rounded-full bg-gradient-to-br from-[#E65100] via-[#FF6F00] to-[#D4AF37] border-2 border-amber-200 shadow-xl flex items-center justify-center text-white transition-transform ${
+              isChadhavaActive ? "ring-4 ring-amber-400/50 scale-105" : "hover:scale-105"
             }`}
           >
-            <TempleBellIcon className={`w-6 h-6 text-white ${bellRinging ? "rotate-12" : ""}`} />
-          </button>
-          <span className="text-[9px] font-extrabold text-amber-200 mt-1 uppercase tracking-wider">
-            {bellRinging ? "ॐ नमः" : "घंटी • Bell"}
+            <DiyaIcon className="w-6 h-6 text-white" />
           </span>
-        </div>
+          <span className="text-[9px] font-extrabold text-amber-200 mt-1 uppercase tracking-wider">
+            चढ़ावा • Chadhava
+          </span>
+        </Link>
 
         {/* 4. Sacred Thali (Cart Drawer) */}
         <button

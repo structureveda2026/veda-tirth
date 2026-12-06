@@ -5,7 +5,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
-import { ALL_PUJAS, PUJA_CATEGORIES, PujaOffering, TirthDestination } from "@/data/pujaData";
+import { ALL_PUJAS, PUJA_CATEGORIES, PujaOffering, TirthDestination, getPujaStartingDakshina } from "@/data/pujaData";
 import {
   MapPin,
   Clock,
@@ -58,7 +58,7 @@ function PujaCard({
   puja: PujaOffering;
   badgeLabel?: string;
 }) {
-  const startingPrice = puja.startingPrice || puja.onlinePrice;
+  const startingPrice = getPujaStartingDakshina(puja);
   const location = DESTINATION_LABELS[puja.destination] || "Sacred Tirth Dham";
   const tagText = badgeLabel || (puja.tags?.[0] ?? puja.tag);
 
@@ -119,7 +119,7 @@ function PujaCard({
         <div className="pt-3 border-t border-stone-100 space-y-3">
           <div className="flex items-baseline justify-between">
             <div>
-              <span className="text-[11px] text-stone-500 block">Starting Dakshina</span>
+              <span className="text-[11px] text-stone-500 block">Dakshina</span>
               <span className="text-lg font-bold text-[#261612]">
                 ₹{startingPrice.toLocaleString("en-IN")}
               </span>
@@ -391,23 +391,25 @@ function AllPujasContent() {
             </section>
 
             {/* Special & Upcoming Pujas */}
-            <section className="space-y-4">
-              <div className="flex items-end justify-between border-b border-stone-200 pb-3">
-                <div>
-                  <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#261612]">
-                    Special & Auspicious Sevas
-                  </h2>
-                  <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
-                    Dedicated Deepdaan, Mahamrityunjaya Jaap, and Path rituals for upcoming tithis.
-                  </p>
+            {specialPujas.length > 0 && (
+              <section className="space-y-4">
+                <div className="flex items-end justify-between border-b border-stone-200 pb-3">
+                  <div>
+                    <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#261612]">
+                      Special & Auspicious Sevas
+                    </h2>
+                    <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
+                      Dedicated Deepdaan, Mahamrityunjaya Jaap, and Path rituals for upcoming tithis.
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {specialPujas.map((puja) => (
-                  <PujaCard key={`spec-${puja.id}`} puja={puja} badgeLabel="Special" />
-                ))}
-              </div>
-            </section>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {specialPujas.map((puja) => (
+                    <PujaCard key={`spec-${puja.id}`} puja={puja} badgeLabel="Special" />
+                  ))}
+                </div>
+              </section>
+            )}
 
             {/* Recommended Pujas */}
             <section className="space-y-4">

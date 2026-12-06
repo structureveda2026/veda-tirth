@@ -39,9 +39,26 @@ export interface PujaOfferingPackage {
   name: string;
   hindiName?: string;
   price: number;
+  inPersonPrice?: number;
   description: string;
   features: string[];
   recommended?: boolean;
+}
+
+export type PujaRitualType = "standard" | "pitru" | "dosh" | "festival";
+
+export interface PujaVisitInfo {
+  meetingPoint: string;
+  reportingTime: string;
+  idRequired: string;
+  maxAttendeesNote: string;
+}
+
+export interface PujaVerifiedFlags {
+  fssaiVerified?: boolean;
+  vipDarshanToken?: boolean;
+  templeDigitalRecord?: boolean;
+  secureUpi?: boolean;
 }
 
 export interface PujaOffering {
@@ -53,6 +70,11 @@ export interface PujaOffering {
   destination: TirthDestination;
   categorySlug: PujaCategorySlug;
   category?: PujaCategorySlug; // alias
+  pujaType?: PujaRitualType;
+  nextAvailableDate?: string;
+  fixedFestivalDate?: string;
+  visitInfo?: PujaVisitInfo;
+  verifiedFlags?: PujaVerifiedFlags;
   duration: string;
   startingPrice: number;
   onlinePrice: number;
@@ -647,13 +669,13 @@ export const ALL_PUJAS: PujaOffering[] = [
     deityHindiName: "श्री काशी विश्वनाथ ज्योतिर्लिंग",
     benefits: [
       "Pacifies adverse planetary transits and destroys severe doshas",
-      "Invokes Mahadev's shield against untimely accidents and chronic diseases",
+      "Invokes Mahadev's spiritual strength, inner calm, and protection",
       "Brings immense peace of mind, sharp intellect, and spiritual elevation",
       "Pure Desi Cow Ghee Kashi Lal Peda and Holy Gangajal box shipped home",
     ],
     spiritualBenefits: [
       "Pacifies adverse planetary transits and destroys severe doshas",
-      "Invokes Mahadev's shield against untimely accidents and chronic diseases",
+      "Invokes Mahadev's spiritual strength, inner calm, and protection",
       "Brings immense peace of mind, sharp intellect, and spiritual elevation",
       "Pure Desi Cow Ghee Kashi Lal Peda and Holy Gangajal box shipped home",
     ],
@@ -712,6 +734,7 @@ export const ALL_PUJAS: PujaOffering[] = [
         id: "individual",
         name: "Single Devotee Rudrabhishek",
         price: 2100,
+        inPersonPrice: 2900,
         description: "1 Devotee Sankalp with 11 Anuvakas recitation, video proof, and prasad.",
         features: ["1 Devotee Gotra Sankalp", "Kashi Lal Peda (250g)", "Dashashwamedh Gangajal vial", "1080p Video Recording"],
       },
@@ -719,15 +742,17 @@ export const ALL_PUJAS: PujaOffering[] = [
         id: "family",
         name: "Parivar Maha Rudrabhishek",
         price: 3500,
+        inPersonPrice: 4900,
         description: "Complete family Gotra sankalp with copper Shiva Yantra and double prasad.",
         features: ["Up to 6 Family Members Chanted", "Kashi Lal Peda (500g)", "Sanctified Jyotirlinga Bhasma", "Copper Shiva Yantra"],
         recommended: true,
       },
       {
         id: "grand",
-        name: "Laghu Rudra 11 Shastris",
+        name: "Maha Rudrabhishek (11 Shastris)",
         price: 7500,
-        description: "High-order ritual recited by 11 Rigvedic priests simultaneously with silver coin.",
+        inPersonPrice: 9500,
+        description: "Extended Rudrabhishek recited by 11 priests with silver Shiva coin (distinct from standalone Laghu Rudra puja).",
         features: ["11 Initiated Priests Chanting", "Silver Shiva Coin & Rudraksha", "Extended 2.5 hr Abhishekam", "Comprehensive blessing certificate"],
       },
     ],
@@ -1639,13 +1664,13 @@ export const ALL_PUJAS: PujaOffering[] = [
     deityMantra: "॥ ॐ शतमानं भवति शतायुः पुरुषः शतेन्द्रिय आयुष्येवेन्द्रिये प्रतितिष्ठति ॥",
     deityHindiName: "भगवान शिव एवं आयुष्य देवता",
     benefits: [
-      "Bestows divine longevity, vibrant health, and shields from sudden accidents",
+      "Bestows spiritual strength, peace of mind, and auspicious blessings",
       "Sharpens intellectual capacity and removes birthday-year astrological hurdles",
       "Energizes the personal natal star (Janma Nakshatra) with positive vibrations",
       "Kashi Lal Peda, sanctified Bhasma, and Birthday Ashirwad Patra shipped home",
     ],
     spiritualBenefits: [
-      "Bestows divine longevity, vibrant health, and shields from sudden accidents",
+      "Bestows spiritual strength, peace of mind, and auspicious blessings",
       "Sharpens intellectual capacity and removes birthday-year astrological hurdles",
       "Energizes the personal natal star (Janma Nakshatra) with positive vibrations",
       "Kashi Lal Peda, sanctified Bhasma, and Birthday Ashirwad Patra shipped home",
@@ -2012,13 +2037,13 @@ export const ALL_PUJAS: PujaOffering[] = [
     benefits: [
       "Eliminates matrimonial delays and attracts highly compatible life partners",
       "Calms explosive temper, impulsive anger, and family friction",
-      "Protects from accidents, burns, and sudden surgeries",
+      "Promotes peace, emotional balance, and relief from Mangal Dosha obstacles",
       "Hanuman Garhi Boondi Laddoo, red sindoor, and copper Mangal yantra delivered home",
     ],
     spiritualBenefits: [
       "Eliminates matrimonial delays and attracts highly compatible life partners",
       "Calms explosive temper, impulsive anger, and family friction",
-      "Protects from accidents, burns, and sudden surgeries",
+      "Promotes peace, emotional balance, and relief from Mangal Dosha obstacles",
       "Hanuman Garhi Boondi Laddoo, red sindoor, and copper Mangal yantra delivered home",
     ],
     samagri: [
@@ -2135,13 +2160,13 @@ export const ALL_PUJAS: PujaOffering[] = [
     deityHindiName: "भगवान विश्वनाथ एवं पितृगण",
     benefits: [
       "Delivers three generations of departed ancestors to higher spiritual realms",
-      "Cures persistent Pitru Dosh afflictions, domestic sadness, and recurring grief",
+      "Invokes ancestral peace, domestic harmony, and relief from Pitru Dosha",
       "Restores unblocked financial flow, family health, and healthy progeny",
       "Consecrated Pitru Ashirwad Gangajal flask, dry fruit panchamrit, and certificate delivered home",
     ],
     spiritualBenefits: [
       "Delivers three generations of departed ancestors to higher spiritual realms",
-      "Cures persistent Pitru Dosh afflictions, domestic sadness, and recurring grief",
+      "Invokes ancestral peace, domestic harmony, and relief from Pitru Dosha",
       "Restores unblocked financial flow, family health, and healthy progeny",
       "Consecrated Pitru Ashirwad Gangajal flask, dry fruit panchamrit, and certificate delivered home",
     ],
@@ -2375,13 +2400,13 @@ export const ALL_PUJAS: PujaOffering[] = [
     deityHindiName: "भगवान विष्णुपद",
     benefits: [
       "Highest scriptural merit for ancestral peace, freeing souls from cycle of rebirth",
-      "Guarantees permanent satisfaction of ancestors as stated in the Puranas",
+      "Traditional ancestral Tarpan ceremony performed in devotion to ancestors as described in the Puranas",
       "Removes curses of unfulfilled shraddha rites and ancestral neglect",
       "Gaya Vishnupad consecrated tilak, sacred pinda token, and certificate delivered home",
     ],
     spiritualBenefits: [
       "Highest scriptural merit for ancestral peace, freeing souls from cycle of rebirth",
-      "Guarantees permanent satisfaction of ancestors as stated in the Puranas",
+      "Traditional ancestral Tarpan ceremony performed in devotion to ancestors as described in the Puranas",
       "Removes curses of unfulfilled shraddha rites and ancestral neglect",
       "Gaya Vishnupad consecrated tilak, sacred pinda token, and certificate delivered home",
     ],
@@ -2812,6 +2837,7 @@ export const ALL_PUJAS: PujaOffering[] = [
         id: "grand",
         name: "Maha Janmotsav Chhatra Seva",
         price: 4900,
+        inPersonPrice: 6700,
         description: "Extended midday archana with silver Ram Janmabhoomi commemorative coin.",
         features: ["Senior Archaks recitation", "Silver Ram Mandir Coin", "Grand Ayodhya Hamper (600g)", "Festive Sanskrit Certificate"],
       },
@@ -2894,4 +2920,69 @@ export function getAllCategories(): PujaCategory[] {
  */
 export function getAllPujas(): PujaOffering[] {
   return ALL_PUJAS;
+}
+
+/**
+ * Single pricing source for all Puja cards, detail sidebars, booking summary, and review.
+ * Never returns a flat in-person price across different packages.
+ */
+export function getPackagePrice(
+  pkg: PujaOfferingPackage,
+  mode: "online" | "in-person"
+): number {
+  if (mode === "online") {
+    return pkg.price;
+  }
+  if (typeof pkg.inPersonPrice === "number" && pkg.inPersonPrice > 0) {
+    return pkg.inPersonPrice;
+  }
+  return Math.round((pkg.price * 1.35) / 100) * 100 + 100;
+}
+
+/**
+ * Minimum Dakshina for a puja in a given mode, derived from its packages.
+ */
+export function getPujaStartingDakshina(
+  puja: PujaOffering,
+  mode: "online" | "in-person" = "online"
+): number {
+  if (puja.packages && puja.packages.length > 0) {
+    return Math.min(...puja.packages.map((pkg) => getPackagePrice(pkg, mode)));
+  }
+  return mode === "online"
+    ? puja.onlinePrice || puja.startingPrice
+    : puja.inPersonPrice || Math.round(((puja.onlinePrice || puja.startingPrice) * 1.35) / 100) * 100 + 100;
+}
+
+/**
+ * Infer ritual type (standard, pitru, dosh, festival) for dynamic Sankalp fields and date rules.
+ */
+export function getPujaRitualType(puja: PujaOffering): PujaRitualType {
+  if (puja.pujaType) return puja.pujaType;
+  const id = puja.id.toLowerCase();
+  if (
+    id.includes("tarpan") ||
+    id.includes("pitru") ||
+    id.includes("gaya") ||
+    puja.categorySlug === "pind-daan-shraddha"
+  ) {
+    return "pitru";
+  }
+  if (
+    id.includes("kaal-sarp") ||
+    id.includes("mangal-dosh") ||
+    id.includes("navgrah") ||
+    id.includes("janmadin") ||
+    puja.categorySlug === "dosh-nivaran-tirth-puja"
+  ) {
+    return "dosh";
+  }
+  if (
+    id.includes("shivratri") ||
+    id.includes("ram-navami") ||
+    puja.categorySlug === "festive-auspicious-occasion"
+  ) {
+    return "festival";
+  }
+  return "standard";
 }

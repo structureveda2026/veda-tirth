@@ -3,13 +3,12 @@
 import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import PincodeDeliveryBar from "@/components/PincodeDeliveryBar";
-import TirthDestinationCards from "@/components/TirthDestinationCards";
+import QuickCategoryPills from "@/components/QuickCategoryPills";
+import ChadhavaPreviewSection from "@/components/ChadhavaPreviewSection";
+import PujaPreviewSection from "@/components/PujaPreviewSection";
 import PrasadCatalog from "@/components/PrasadCatalog";
 import PavitraProcessTimeline from "@/components/PavitraProcessTimeline";
-import PujaPreviewSection from "@/components/PujaPreviewSection";
 import DevoteeReviews from "@/components/DevoteeReviews";
-import VedicTrustAndFaqSection from "@/components/VedicTrustAndFaqSection";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
 
@@ -18,40 +17,33 @@ export default function Home() {
 
   return (
     <main className="min-h-screen flex flex-col pb-0">
-      {/* 1. Header & Navigation */}
+      {/* Header & Navigation */}
       <Navbar />
 
-      {/* 2. Hero Section - Grand Cinema Scale with Vivid Sacred Video */}
+      {/* 1. Hero: Upcoming Auspicious Puja + Quick Category Pills */}
       <HeroSection />
+      <QuickCategoryPills />
 
-      {/* 3. Live Pincode Freshness & Delivery Checker Card (Directly Below Hero) */}
-      <PincodeDeliveryBar />
+      {/* 2. Sacred Chadhava Offerings (₹101–₹501 micro-donations) */}
+      <ChadhavaPreviewSection />
 
-      {/* 4. Shop by Tirth Destinations (Kashi, Ayodhya, Vrindavan) */}
-      <TirthDestinationCards
-        activeFilter={selectedDestination}
-        onSelectDestination={(id) => setSelectedDestination(id)}
-      />
+      {/* 3. Popular Temple Pujas (Kashi, Ayodhya, Vrindavan, Haridwar) */}
+      <PujaPreviewSection />
 
-      {/* 5. Complete Sacred Prasad Catalog */}
+      {/* 4. Consecrated Prasad Boxes (Top 4 Bestsellers) */}
       <PrasadCatalog
         selectedDestination={selectedDestination}
         onDestinationChange={(dest) => setSelectedDestination(dest)}
+        limit={4}
       />
 
-      {/* 6. Sanctity & Quality Assurance Timeline */}
+      {/* 5. 3-Step Process (Vedic Sankalp -> WhatsApp Video Darshan -> Prasad Delivery) */}
       <PavitraProcessTimeline />
 
-      {/* 7. Online Puja Booking & Gotra Sankalp */}
-      <PujaPreviewSection />
-
-      {/* 8. Devotee Reviews & Blessed Family Experiences */}
+      {/* 6. Devotee Testimonials & Video Proof */}
       <DevoteeReviews />
 
-      {/* 9. Sanctity Assurance & Devotee FAQ Accordion */}
-      <VedicTrustAndFaqSection />
-
-      {/* 10. Sacred Vedic Footer */}
+      {/* 7. Footer with Temple Trust credentials */}
       <VedicFooter />
 
       {/* Interactive Drawers */}

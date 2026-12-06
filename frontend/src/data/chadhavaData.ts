@@ -6,17 +6,80 @@ export interface ChadhavaOffering {
   id: string;
   name: string;
   hindiName: string;
-  destination: TirthDestination;
+  deityName?: string;
+  destination: TirthDestination | "shani-shingnapur";
   templeName: string;
+  templeLocation?: string;
   category: ChadhavaCategory;
   price: number;
   image: string;
   description: string;
   maxQuantity: number;
+  featured?: boolean;
 }
 
 export const CHADHAVA_OFFERINGS: ChadhavaOffering[] = [
-  // Kashi Vishwanath Dham
+  // Featured Sacred Chadhava Offerings (₹101 - ₹251)
+  {
+    id: "kashi-bilva-gangajal",
+    name: "Bilva Patra & Ganga Jal Arpan",
+    hindiName: "बिल्वपत्र एवं गंगाजल अर्पण",
+    deityName: "Bhagwan Shiva (Jyotirlinga)",
+    destination: "kashi",
+    templeName: "Shri Kashi Vishwanath Mandir",
+    templeLocation: "Varanasi, Uttar Pradesh",
+    category: "Pushpa & Patra",
+    price: 151,
+    image: "/hero_kashi_temple.jpg",
+    description: "Fresh tripartite Bilva leaves and sacred Gangajal offered directly at the Kashi Vishwanath sanctum.",
+    maxQuantity: 11,
+    featured: true,
+  },
+  {
+    id: "ayodhya-hanuman-sindoor",
+    name: "Chola & Sindoor Arpan",
+    hindiName: "चोला एवं सिन्दूर अर्पण",
+    deityName: "Sankatmochan Hanuman Ji",
+    destination: "ayodhya",
+    templeName: "Ayodhya Hanuman Garhi",
+    templeLocation: "Ayodhya Dham, Uttar Pradesh",
+    category: "Vastra & Shringar",
+    price: 251,
+    image: "/prasad_hanuman_garhi.jpg",
+    description: "Jasmine oil, sacred orange Sindoor, and Chola offered to Sankatmochan Hanuman Ji at Hanuman Garhi.",
+    maxQuantity: 5,
+    featured: true,
+  },
+  {
+    id: "haridwar-ganga-deepdaan",
+    name: "Ganga Aarti Deep Daan",
+    hindiName: "गंगा आरती दीप दान",
+    deityName: "Maa Ganga",
+    destination: "haridwar",
+    templeName: "Har Ki Pauri Brahma Kund",
+    templeLocation: "Haridwar, Uttarakhand",
+    category: "Deepdaan & Aarti",
+    price: 101,
+    image: "/hero_haridwar_ganga_aarti_altar.jpg",
+    description: "Pure ghee leaf-diya lit and floated on Maa Ganga during the evening Sandhya Aarti.",
+    maxQuantity: 21,
+    featured: true,
+  },
+  {
+    id: "shani-shingnapur-tel-abhishek",
+    name: "Shani Tel Abhishek",
+    hindiName: "शनि देव तैल अभिषेक",
+    deityName: "Shri Shani Dev",
+    destination: "shani-shingnapur",
+    templeName: "Shani Shingnapur Swayambhu Dham",
+    templeLocation: "Ahmednagar, Maharashtra",
+    category: "Deepdaan & Aarti",
+    price: 201,
+    image: "/hero_vedic_altar_banner.jpg",
+    description: "Sacred mustard oil (Til/Sarso Tel) and black sesame offering for Shani Dosha peace and protection.",
+    maxQuantity: 5,
+    featured: true,
+  },
   {
     id: "kashi-belpatra-archana",
     name: "108 Bilva Patra & Dhatura Arpan",

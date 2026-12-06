@@ -28,11 +28,13 @@ import { toast } from "sonner";
 interface PrasadCatalogProps {
   selectedDestination?: string;
   onDestinationChange?: (dest: string) => void;
+  limit?: number;
 }
 
 export default function PrasadCatalog({
   selectedDestination = "all",
   onDestinationChange,
+  limit,
 }: PrasadCatalogProps) {
   const { addToCart } = useCart();
   const [activeTab, setActiveTab] = useState<string>(selectedDestination);
@@ -49,6 +51,8 @@ export default function PrasadCatalog({
     activeTab === "all"
       ? PRASAD_PRODUCTS
       : PRASAD_PRODUCTS.filter((p) => p.destination === activeTab);
+
+  const displayedProducts = limit ? filteredProducts.slice(0, limit) : filteredProducts;
 
   const handleAddToCart = (product: PrasadItem) => {
     addToCart(product, 1);
@@ -82,6 +86,16 @@ export default function PrasadCatalog({
               Hygienically prepared in pure Desi Cow Ghee, consecrated at the altar, and vacuum-sealed.
             </p>
           </div>
+
+          {limit ? (
+            <Link
+              href="/prasad"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#7A1B1B] hover:text-[#E65100] transition min-h-[44px] shrink-0"
+            >
+              <span>Explore All Prasad</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          ) : null}
 
           {/* Filter Pills - Responsive Scrollable Bar */}
           <div className="overflow-x-auto no-scrollbar pb-1">
@@ -170,9 +184,15 @@ export default function PrasadCatalog({
           </div>
         </div>
 
-        {/* Product Grid - Compact Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          {filteredProducts.map((product) => {
+        {/* Product Grid - 4-Card Row on Homepage when limit is set */}
+        <div
+          className={
+            limit
+              ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+              : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"
+          }
+        >
+          {displayedProducts.map((product) => {
             const isAdded = addedAnimationId === product.id;
             const discountPercent = Math.round(
               ((product.originalPrice - product.price) / product.originalPrice) * 100
@@ -223,9 +243,6 @@ export default function PrasadCatalog({
                       <h3 className="font-serif text-base sm:text-lg font-bold text-stone-900 group-hover/title:text-[#E65100] transition-colors leading-snug">
                         {product.name}
                       </h3>
-                      <p className="font-devanagari text-xs font-medium text-[#7A1B1B] mt-0.5">
-                        {product.hindiName}
-                      </p>
                     </Link>
                     <p className="text-xs text-stone-600 line-clamp-2 leading-relaxed">
                       {product.shortDesc}
@@ -249,11 +266,11 @@ export default function PrasadCatalog({
                       </span>
                     </div>
 
-                    {/* Action Buttons - Compact & Single-Row Text */}
-                    <div className="grid grid-cols-2 gap-1.5 pt-0.5">
+                    {/* Action Buttons - Compact & Single-Row Text (44px touch targets) */}
+                    <div className="grid grid-cols-2 gap-2 pt-0.5">
                       <Link
                         href={`/prasad/${product.slug}`}
-                        className="inline-flex items-center justify-center gap-1 w-full min-h-[36px] h-9 text-xs px-2 whitespace-nowrap rounded-md font-semibold border border-stone-300 bg-white hover:bg-amber-50 text-[#7A1B1B] hover:border-[#D4AF37] transition shadow-xs"
+                        className="inline-flex items-center justify-center gap-1 w-full min-h-[44px] text-xs px-2 whitespace-nowrap rounded-lg font-semibold border border-stone-300 bg-white hover:bg-amber-50 text-[#7A1B1B] hover:border-[#D4AF37] transition shadow-xs"
                       >
                         <span className="whitespace-nowrap">View Details</span>
                         <ArrowRight className="w-3 h-3 text-[#E65100] shrink-0" />
@@ -264,7 +281,7 @@ export default function PrasadCatalog({
                         variant={isAdded ? "default" : "luxury"}
                         onClick={() => handleAddToCart(product)}
                         className={cn(
-                          "w-full min-h-[36px] h-9 text-xs px-2 whitespace-nowrap font-bold",
+                          "w-full min-h-[44px] text-xs px-2 whitespace-nowrap font-bold rounded-lg",
                           isAdded && "bg-emerald-700 text-white hover:bg-emerald-800"
                         )}
                       >
@@ -287,6 +304,18 @@ export default function PrasadCatalog({
             );
           })}
         </div>
+
+        {limit && filteredProducts.length > limit && (
+          <div className="mt-6 text-center">
+            <Link
+              href="/prasad"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-xl bg-white hover:bg-[#FFF9EE] text-[#7A1B1B] font-bold text-sm border border-[#D4AF37] shadow-xs transition"
+            >
+              <span>View All {filteredProducts.length} Consecrated Prasad Boxes</span>
+              <ArrowRight className="w-4 h-4 text-[#E65100]" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { useAccount } from "@/context/AccountContext";
 import { downloadSankalpCertificate } from "@/lib/certificateGenerator";
@@ -32,7 +32,176 @@ import {
 } from "@/components/icons/VedicIcons";
 
 export default function AccountOverviewPage() {
-  const { devotee, familyMembers, addresses, orders, isAuthenticated } = useAccount();
+  const { devotee, familyMembers, addresses, orders, isAuthenticated, isLoaded, login, getOrderById, getOrdersByPhone } = useAccount();
+
+  const [phoneInput, setPhoneInput] = useState("");
+  const [otpSent, setOtpSent] = useState(false);
+  const [otpInput, setOtpInput] = useState("");
+  const [lookupInput, setLookupInput] = useState("");
+  const [lookupResult, setLookupResult] = useState<string | null>(null);
+
+  const handleSendOtp = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleaned = phoneInput.replace(/\D/g, "");
+    if (cleaned.length < 10) {
+      toast.error("Please enter a valid 10-digit mobile number");
+      return;
+    }
+    setOtpSent(true);
+    toast.success(`OTP sent to +91 ${cleaned.slice(-10)} (Demo OTP: 123456)`);
+  };
+
+  const handleVerifyOtp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const ok = await login(phoneInput, otpInput);
+    if (ok) {
+      toast.success("Phone verified! Welcome to your Veda Tirth Devotee Account.");
+    } else {
+      toast.error("Please enter a valid 4-6 digit OTP");
+    }
+  };
+
+  const handleGuestLookup = (e: React.FormEvent) => {
+    e.preventDefault();
+    const query = lookupInput.trim();
+    if (!query) return;
+    const byId = getOrderById(query);
+    if (byId) {
+      setLookupResult(`Found Order ${byId.orderId}: ${byId.templeName} — Status: ${byId.currentStatus}`);
+      return;
+    }
+    const byPhone = getOrdersByPhone(query);
+    if (byPhone.length > 0) {
+      setLookupResult(`Found ${byPhone.length} booking(s) for ${query}. Latest: ${byPhone[0].orderId} (${byPhone[0].currentStatus})`);
+      return;
+    }
+    setLookupResult("No bookings found for this Order ID or Phone Number.");
+  };
+
+  if (isLoaded && !isAuthenticated) {
+    return (
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Phone-Number OTP Login */}
+        <div className="bg-white rounded-2xl border border-[#E8DFCE] p-6 space-y-4 shadow-xs">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-wider text-[#E65100]">
+              Devotee Login
+            </span>
+            <h2 className="font-serif text-2xl font-bold text-[#261612] mt-1">
+              Sign in with Mobile OTP
+            </h2>
+            <p className="text-xs text-[#59443D] mt-1">
+              Access your Sankalp videos, family Gotra registry, and Prasad orders.
+            </p>
+          </div>
+
+          {!otpSent ? (
+            <form onSubmit={handleSendOtp} className="space-y-4">
+              <div>
+                <label className="block text-xs font-bold text-[#261612] mb-1.5">
+                  Mobile / WhatsApp Number
+                </label>
+                <input
+                  type="tel"
+                  required
+                  value={phoneInput}
+                  onChange={(e) => setPhoneInput(e.target.value)}
+                  placeholder="10-digit mobile number"
+                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E8DFCE] text-sm focus:outline-none focus:border-[#E65100]"
+                />
+              </div>
+              <button
+                type="submit"
+                className="w-full min-h-[46px] rounded-xl bg-gradient-to-r from-[#E65100] to-[#BF360C] text-white font-bold text-sm cursor-pointer"
+              >
+                Send Verification OTP
+              </button>
+            </form>
+          ) : (
+            <form onSubmit={handleVerifyOtp} className="space-y-4">
+              <div>
+                <label className="block text-xs font-bold text-[#261612] mb-1.5">
+                  Enter 6-Digit OTP (sent to {phoneInput})
+                </label>
+                <input
+                  type="text"
+                  required
+                  maxLength={6}
+                  value={otpInput}
+                  onChange={(e) => setOtpInput(e.target.value.replace(/\D/g, ""))}
+                  placeholder="e.g. 123456"
+                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E8DFCE] text-sm tracking-widest font-bold focus:outline-none focus:border-[#E65100]"
+                />
+              </div>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setOtpSent(false)}
+                  className="min-h-[44px] px-4 rounded-xl border border-[#E8DFCE] text-xs font-bold text-[#59443D] cursor-pointer"
+                >
+                  Change Number
+                </button>
+                <button
+                  type="submit"
+                  className="flex-1 min-h-[46px] rounded-xl bg-[#7A1B1B] text-white font-bold text-sm cursor-pointer"
+                >
+                  Verify &amp; Sign In
+                </button>
+              </div>
+            </form>
+          )}
+        </div>
+
+        {/* Clean Guest Order Tracking Lookup */}
+        <div className="bg-[#FAF5EB] rounded-2xl border border-[#D4AF37]/60 p-6 space-y-4">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-wider text-[#7A1B1B]">
+              No Login Needed
+            </span>
+            <h2 className="font-serif text-2xl font-bold text-[#261612] mt-1">
+              Guest Order &amp; Sankalp Lookup
+            </h2>
+            <p className="text-xs text-[#59443D] mt-1">
+              Check your Puja video or Prasad dispatch status using your Order ID or Phone Number.
+            </p>
+          </div>
+
+          <form onSubmit={handleGuestLookup} className="space-y-3">
+            <input
+              type="text"
+              required
+              value={lookupInput}
+              onChange={(e) => setLookupInput(e.target.value)}
+              placeholder="Enter Order ID (e.g. VT-...) or 10-digit Phone"
+              className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E8DFCE] bg-white text-sm focus:outline-none focus:border-[#E65100]"
+            />
+            <button
+              type="submit"
+              className="w-full min-h-[44px] rounded-xl bg-[#7A1B1B] hover:bg-[#5E1212] text-white font-bold text-sm cursor-pointer"
+            >
+              Track Booking Status
+            </button>
+          </form>
+
+          {lookupResult && (
+            <div className="p-3.5 rounded-xl bg-white border border-[#D4AF37] text-xs font-semibold text-[#261612]">
+              {lookupResult}
+            </div>
+          )}
+
+          <div className="pt-2 border-t border-[#E8DFCE]">
+            <Link
+              href="/track-order"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E65100] hover:underline"
+            >
+              <span>Open Full Live Order Tracker</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   // Compute spiritual metrics from live state
   const totalPujas = orders.filter((o) => o.orderType === "puja").length;
@@ -46,7 +215,7 @@ export default function AccountOverviewPage() {
     try {
       toast.info("Generating high-resolution Gold-Foil Sankalp Certificate...");
       await downloadSankalpCertificate({
-        devoteeName: devotee?.fullName || "Rameshwar Dayal Sharma",
+        devoteeName: devotee?.fullName || "Vedic Devotee",
         gotra: devotee?.primaryGotra || "Kashyap",
         occasion: "Samastha Parivar Arogya, Shanti & Lakshmi Kalyan",
         familyMembers: familyMembers.map((m) => m.name).join(", "),
@@ -75,10 +244,10 @@ export default function AccountOverviewPage() {
               </span>
             </div>
             <h2 className="text-lg sm:text-xl font-bold font-serif text-[#3D140C] mt-1">
-              {devotee?.fullName || "Rameshwar Dayal Sharma"}
+              {devotee?.fullName || "Vedic Devotee"}
             </h2>
             <p className="text-xs text-stone-600 mt-0.5">
-              WhatsApp: +91 {devotee?.phone || "9876543210"} • Email: {devotee?.email || "devotee@vedatirth.org"}
+              WhatsApp: +91 {devotee?.phone || "Not linked"} {devotee?.email ? `• Email: ${devotee.email}` : ""}
             </p>
           </div>
 

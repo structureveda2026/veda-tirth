@@ -144,59 +144,18 @@ export interface AccountContextType {
 }
 
 const DEFAULT_DEVOTEE: DevoteeProfile = {
-  id: "devotee-rameshwar-01",
-  fullName: "Rameshwar Dayal Sharma",
-  phone: "9876543210",
-  email: "rameshwar.sharma@vedatirth.org",
+  id: "devotee-guest",
+  fullName: "Vedic Devotee",
+  phone: "",
+  email: "",
   primaryGotra: "Kashyap",
-  customGotra: "",
-  kuldevi: "Maa Durga Bhavani",
-  kuldevta: "Devadhidev Mahadev (Lord Shiva)",
-  nakshatra: "Rohini",
-  rashi: "Vrishabha (Taurus)",
-  isVerified: true,
-  memberSince: "Kartika Maas 2024",
+  isVerified: false,
+  memberSince: "2026",
 };
 
-const DEFAULT_FAMILY_MEMBERS: FamilyMember[] = [
-  { id: "fm-1", name: "Rameshwar Dayal Sharma", relationship: "Self", nakshatra: "Rohini", rashi: "Vrishabha" },
-  { id: "fm-2", name: "Sharda Devi Sharma", relationship: "Spouse", nakshatra: "Pushya", rashi: "Karka" },
-  { id: "fm-3", name: "Raghav Sharma", relationship: "Son", nakshatra: "Swati", rashi: "Tula" },
-  { id: "fm-4", name: "Ananya Sharma", relationship: "Daughter", nakshatra: "Revati", rashi: "Meena" },
-];
+const DEFAULT_FAMILY_MEMBERS: FamilyMember[] = [];
 
-const DEFAULT_ADDRESSES: SavedAddress[] = [
-  {
-    id: "addr-1",
-    label: "Home",
-    isDefault: true,
-    fullName: "Rameshwar Dayal Sharma",
-    phone: "9876543210",
-    streetAddress: "Flat 402, Shanti Kunj Apartments, Hill Road, Bandra West",
-    landmark: "Near Mehboob Studio",
-    city: "Mumbai",
-    state: "Maharashtra",
-    pincode: "400050",
-    deliveryInstructions: "Deliver with Sanctity: Hand over directly to family member, do not place on floor.",
-    sanctityPackaging: true,
-    callBeforeArrival: true,
-  },
-  {
-    id: "addr-2",
-    label: "Temple/Altar",
-    isDefault: false,
-    fullName: "Rameshwar Dayal Sharma",
-    phone: "9876543210",
-    streetAddress: "C-24, Ganga View Enclave, Bhelupur",
-    landmark: "Behind Sankat Mochan Mandir",
-    city: "Varanasi",
-    state: "Uttar Pradesh",
-    pincode: "221001",
-    deliveryInstructions: "Auspicious morning delivery preferred for temple pooja altar.",
-    sanctityPackaging: true,
-    callBeforeArrival: false,
-  },
-];
+const DEFAULT_ADDRESSES: SavedAddress[] = [];
 
 const DEFAULT_ORDERS: DevoteeOrder[] = [
   {
@@ -332,10 +291,10 @@ const DATA_KEY = "vedatirth_account_data";
 const AccountContext = createContext<AccountContextType | undefined>(undefined);
 
 export function AccountProvider({ children }: { children: ReactNode }) {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(true);
-  const [devotee, setDevotee] = useState<DevoteeProfile | null>(DEFAULT_DEVOTEE);
-  const [familyMembers, setFamilyMembers] = useState<FamilyMember[]>(DEFAULT_FAMILY_MEMBERS);
-  const [addresses, setAddresses] = useState<SavedAddress[]>(DEFAULT_ADDRESSES);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [devotee, setDevotee] = useState<DevoteeProfile | null>(null);
+  const [familyMembers, setFamilyMembers] = useState<FamilyMember[]>([]);
+  const [addresses, setAddresses] = useState<SavedAddress[]>([]);
   const [orders, setOrders] = useState<DevoteeOrder[]>(DEFAULT_ORDERS);
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
 
@@ -345,28 +304,18 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       const storedAuth = localStorage.getItem(AUTH_KEY);
       const storedData = localStorage.getItem(DATA_KEY);
 
-      if (storedAuth !== null) {
-        setIsAuthenticated(storedAuth === "true");
-      } else {
-        // First visit: seed default authenticated demo experience
-        localStorage.setItem(AUTH_KEY, "true");
+      if (storedAuth === "true") {
         setIsAuthenticated(true);
+      } else {
+        setIsAuthenticated(false);
       }
 
       if (storedData) {
         const parsed = JSON.parse(storedData);
-        if (parsed.devotee) setDevotee(parsed.devotee);
+        if (parsed.devotee && storedAuth === "true") setDevotee(parsed.devotee);
         if (parsed.familyMembers) setFamilyMembers(parsed.familyMembers);
         if (parsed.addresses) setAddresses(parsed.addresses);
         if (parsed.orders) setOrders(parsed.orders);
-      } else {
-        const initialData = {
-          devotee: DEFAULT_DEVOTEE,
-          familyMembers: DEFAULT_FAMILY_MEMBERS,
-          addresses: DEFAULT_ADDRESSES,
-          orders: DEFAULT_ORDERS,
-        };
-        localStorage.setItem(DATA_KEY, JSON.stringify(initialData));
       }
     } catch {
       // Fallback silently
@@ -410,14 +359,18 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       localStorage.setItem(AUTH_KEY, "true");
     } catch {}
 
-    // If logging in with different phone, update devotee phone
-    setDevotee((prev) => {
-      const updated = prev
-        ? { ...prev, phone: cleanedPhone }
-        : { ...DEFAULT_DEVOTEE, phone: cleanedPhone };
-      persistData(updated, familyMembers, addresses, orders);
-      return updated;
-    });
+    // Update devotee profile for the verified phone number
+    const newProfile: DevoteeProfile = {
+      id: `devotee-${cleanedPhone}`,
+      fullName: devotee?.fullName && devotee.fullName !== "Rameshwar Dayal Sharma" ? devotee.fullName : `Devotee (${cleanedPhone.slice(-4)})`,
+      phone: cleanedPhone,
+      email: devotee?.email || "",
+      primaryGotra: devotee?.primaryGotra || "Kashyap",
+      isVerified: true,
+      memberSince: new Date().toLocaleDateString("en-IN", { month: "short", year: "numeric" }),
+    };
+    setDevotee(newProfile);
+    persistData(newProfile, familyMembers, addresses, orders);
 
     return true;
   };
