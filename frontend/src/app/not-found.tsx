@@ -10,37 +10,37 @@ export default function NotFound() {
       <Navbar />
 
       <main className="flex-1 flex items-center justify-center px-4 py-16 sm:py-24">
-        <div className="max-w-md w-full text-center space-y-6 bg-white p-6 sm:p-8 rounded-3xl border-2 border-[#D9A441]/50 shadow-xl">
-          <div className="w-16 h-16 rounded-[8px] bg-[#FFF8DB] border border-[#D9A441] flex items-center justify-center mx-auto text-[#C62828] shadow-inner">
-            <KalashIcon className="w-8 h-8 text-[#D9A441]" />
+        <div className="max-w-md w-full text-center space-y-6 bg-white p-6 sm:p-8 rounded-2xl border border-[#E5E5E5] shadow-sm">
+          <div className="w-16 h-16 rounded-[12px] bg-[#FFF8DB] border border-[#E5E5E5] flex items-center justify-center mx-auto text-[#111111]">
+            <KalashIcon className="w-8 h-8 text-[#111111]" />
           </div>
 
           <div className="space-y-2">
-            <span className="text-[14px] font-bold uppercase tracking-widest text-[#C62828]">
-              ॥ ४०४ • पृष्ठ अनुपलब्ध ॥
+            <span className="text-[14px] font-medium text-[#555555]">
+              404
             </span>
-            <h1 className="font-sans text-2xl sm:text-3xl font-bold text-[#C62828]">
-              Sacred Page Not Found
+            <h1 className="font-sans text-2xl sm:text-3xl font-bold text-[#111111]">
+              Page not found
             </h1>
             <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
-              The sacred sanctum page or ritual offering you are seeking could not be found or may have been relocated.
+              The page you are looking for could not be found or may have been moved.
             </p>
           </div>
 
           <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               href="/"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#C62828] text-[#111111] font-bold text-[14px] hover:bg-[#C62828] transition shadow-md min-h-11"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[15px] transition min-h-11"
             >
-              <Home className="w-4 h-4 text-[#D9A441]" />
-              मुख्य पृष्ठ (Home)
+              <Home className="w-4 h-4 text-[#111111]" />
+              Home
             </Link>
             <Link
               href="/all-pujas"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-[#D9A441] bg-[#FFF8DB] text-[#C62828] font-bold text-[14px] hover:bg-[#FFF8DB] transition min-h-11"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[10px] border border-[#111111] bg-[#FFFFFF] text-[#111111] font-semibold text-[15px] hover:bg-[#FFF8DB] transition min-h-11"
             >
-              <DiyaIcon className="w-4 h-4 text-[#D9A441]" />
-              सभी पूजा (All Pujas)
+              <DiyaIcon className="w-4 h-4 text-[#111111]" />
+              All Pujas
             </Link>
           </div>
         </div>

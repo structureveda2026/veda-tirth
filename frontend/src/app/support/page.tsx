@@ -492,12 +492,12 @@ export default function DevoteeSupportPage() {
             <div className="bg-[#FFFFFF] rounded-[12px] border border-[#EAEAEA] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(17,17,17,0.04)] p-5 flex flex-col justify-between space-y-4">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="w-11 h-11 rounded-[10px] bg-[#ECFDF5] border border-[#166534]/20 text-[#166534] flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-[10px] bg-[#FFF8DB] border border-[#E5E5E5] text-[#111111] flex items-center justify-center">
                     <svg className="w-5 h-5" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
                       <path d="M16.002 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.352.616 4.648 1.787 6.672L2.667 29.333l6.832-1.792A13.28 13.28 0 0 0 16.002 29.333C23.36 29.333 29.333 23.36 29.333 16c0-7.36-5.973-13.333-13.331-13.333zm0 24.448a11.07 11.07 0 0 1-5.643-1.544l-.405-.24-4.053 1.064 1.083-3.952-.264-.421A11.065 11.065 0 0 1 4.907 16c0-6.117 4.976-11.093 11.095-11.093S27.093 9.883 27.093 16s-4.976 11.115-11.091 11.115zm6.085-8.304c-.333-.168-1.973-.973-2.277-1.085-.304-.112-.528-.168-.752.168-.224.336-.864 1.085-1.059 1.309-.195.224-.389.253-.723.085-.333-.168-1.408-.517-2.683-1.653-.992-.885-1.661-1.979-1.856-2.312-.195-.336-.021-.517.147-.685.152-.149.333-.389.501-.584.168-.195.224-.336.336-.56.112-.224.056-.419-.027-.584-.083-.168-.752-1.811-1.032-2.48-.272-.651-.549-.563-.752-.573-.195-.011-.419-.011-.643-.011-.224 0-.587.083-.893.419-.307.336-1.173 1.147-1.173 2.795s1.203 3.24 1.371 3.464c.168.224 2.368 3.616 5.736 5.069.803.347 1.429.555 1.917.709.805.256 1.539.219 2.117.133.645-.096 1.973-.805 2.253-1.584.28-.779.28-1.445.195-1.584-.083-.141-.307-.224-.64-.392z" />
                     </svg>
                   </div>
-                  <span className="text-[14px] leading-[20px] font-semibold px-2.5 py-0.5 rounded-[6px] bg-[#ECFDF5] text-[#166534] border border-[#166534]/20">
+                  <span className="text-[14px] leading-[20px] font-semibold px-2.5 py-0.5 rounded-[6px] bg-[#FFF8DB] text-[#111111] border border-[#E5E5E5]">
                     Instant Chat
                   </span>
                 </div>
@@ -656,7 +656,7 @@ export default function DevoteeSupportPage() {
 
           {/* Search Bar for Elder Devotees */}
           <div className="relative max-w-xl mx-auto">
-            <Search className="w-5 h-5 text-[#D9A441] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-5 h-5 text-[#555555] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
@@ -701,7 +701,7 @@ export default function DevoteeSupportPage() {
           <div className="space-y-3 pt-2">
             {filteredFaqs.length === 0 ? (
               <div className="text-center py-10 bg-white rounded-2xl border border-[#EAEAEA] p-6 space-y-2">
-                <AlertCircle className="w-8 h-8 text-[#D9A441] mx-auto" />
+                <AlertCircle className="w-8 h-8 text-[#555555] mx-auto" />
                 <p className="font-bold text-[#555555] text-sm">No matching questions found.</p>
                 <p className="text-[14px] text-[#555555]">
                   Try searching for another keyword or ask our Sevak directly on WhatsApp.
@@ -764,7 +764,7 @@ export default function DevoteeSupportPage() {
                         
                         {/* Shastric Trust Highlight Pill */}
                         <div className="p-2.5 rounded-xl bg-[#FFF8DB] border border-[#EAEAEA] text-[14px] sm:text-[14px] font-semibold text-[#C62828] flex items-center gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                          <CheckCircle2 className="w-4 h-4 text-[#111111] flex-shrink-0" />
                           <span>{faq.highlight}</span>
                         </div>
                       </div>
@@ -804,16 +804,14 @@ export default function DevoteeSupportPage() {
           
           {/* Section Header */}
           <div className="text-center space-y-2">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[8px] bg-[#FFF8DB] border border-[#D9A441] text-[#C62828] text-[14px] font-bold uppercase tracking-wider">
-              <FileText className="w-3.5 h-3.5 text-[#C62828]" />
-              Official Seva Desk • निवेदन पत्र
-            </div>
+            <p className="text-[14px] font-medium text-[#555555]">
+              Inquiry form
+            </p>
             <h2 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111111]">
-              Submit Devotee <span className="text-[#D9A441] font-black">Inquiry & Seva Request</span>
+              Submit Inquiry &amp; Seva Request
             </h2>
             <p className="text-[#555555] text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-              Every inquiry receives an official Seva Reference ID tracked directly by our
-              temple archakas. We reply via WhatsApp, phone, or email within 2-4 hours.
+              We reply via WhatsApp, phone, or email within 2–4 hours.
             </p>
           </div>
 
@@ -821,13 +819,13 @@ export default function DevoteeSupportPage() {
           <div className="veda-card rounded-3xl p-4 sm:p-8 shadow-2xl relative overflow-hidden">
             {/* Auspicious Watermark */}
             <div className="absolute right-0 bottom-0 opacity-5 pointer-events-none p-6">
-              <OmIcon className="w-56 h-56 text-[#D9A441]" />
+              <OmIcon className="w-56 h-56 text-[#555555]" />
             </div>
 
             {formSubmitted ? (
               /* Success State with Reference ID */
               <div className="text-center py-6 sm:py-10 space-y-6 relative z-10">
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-[8px] bg-emerald-100 border-2 border-emerald-500 text-emerald-600 flex items-center justify-center mx-auto shadow-lg animate-bounce">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-[8px] bg-[#FFF8DB] border border-[#E5E5E5] text-[#111111] flex items-center justify-center mx-auto shadow-lg animate-bounce">
                   <CheckCircle2 className="w-9 h-9 sm:w-11 sm:h-11" />
                 </div>
 
@@ -860,7 +858,7 @@ export default function DevoteeSupportPage() {
                     >
                       {copiedRef ? (
                         <>
-                          <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          <Check className="w-3.5 h-3.5 text-[#111111]" />
                           <span>Copied</span>
                         </>
                       ) : (
@@ -922,7 +920,7 @@ export default function DevoteeSupportPage() {
                   <div className="space-y-1.5">
                     <label className="text-[14px] sm:text-sm font-bold text-[#111111] flex items-center justify-between">
                       <span>WhatsApp Mobile Number *</span>
-                      <span className="text-[14px] text-emerald-600 font-semibold">For instant resolution</span>
+                      <span className="text-[14px] text-[#111111] font-semibold">For instant resolution</span>
                     </label>
                     <input
                       type="tel"

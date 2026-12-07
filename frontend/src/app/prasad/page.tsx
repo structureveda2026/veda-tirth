@@ -479,8 +479,7 @@ export default function PrasadPage() {
               <span>Seva Helpline: +91 96213 40116</span>
             </a>
             <div className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[8px] bg-[#FFFFFF] border border-[#E5E5E5] text-[14px] font-semibold text-[#111111]">
-              <span className="w-2 h-2 rounded-[8px] bg-emerald-400 animate-ping" />
-              <span>19,000+ PIN Codes</span>
+              <span>Pan-India Delivery</span>
             </div>
           </div>
         </div>
@@ -512,19 +511,14 @@ export default function PrasadPage() {
       <section className="relative text-white py-10 sm:py-14 md:py-16 px-4 sm:px-6 lg:px-8 border-b-2 border-[#D9A441]/50 overflow-hidden bg-[#1E0C08]">
         <img
           src="/banner_prasad_hero.jpg"
-          alt="Consecrated Tirth Prasad Offering"
+          alt="Tirth Prasad"
           className="absolute inset-0 w-full h-full object-cover object-center opacity-95"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/30 to-black/50" />
 
         <div className="max-w-4xl mx-auto relative z-10 text-center space-y-3">
-          <p className="font-devanagari text-[14px] sm:text-sm font-semibold text-[#FFD21F] tracking-wide">
-            ॥ सिद्ध महाप्रसाद भण्डार ॥
-          </p>
-
           <h1 className="font-sans text-2xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight drop-shadow-md">
-            Consecrated Tirth{" "}
-            <span className="text-[#F5D77F]">Prasad Store</span>
+            Tirth Prasad
           </h1>
 
           <p className="text-[#EAEAEA] text-[14px] sm:text-sm md:text-base leading-relaxed max-w-2xl mx-auto">
@@ -819,7 +813,7 @@ export default function PrasadPage() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pt-2 border-t border-[#EAEAEA] text-[14px] sm:text-sm text-[#555555]">
             <div className="flex items-center gap-2">
               <span className="font-bold text-[#111111]">
-                Showing {filteredProducts.length} of {PRASAD_PRODUCTS.length} Consecrated Offerings
+                Showing {showAllProducts ? filteredProducts.length : Math.min(6, filteredProducts.length)} of {filteredProducts.length}
               </span>
               {activeDhamTab !== "all" && (
                 <span className="px-2 py-0.5 rounded-[8px] bg-[#FFF8DB] text-[#C62828] font-bold text-[14px] border border-[#D9A441]">
@@ -828,13 +822,14 @@ export default function PrasadPage() {
               )}
             </div>
 
-            <div className="flex items-center gap-2 text-[14px] sm:text-[14px] text-[#555555]">
-              <MapPin className="w-3.5 h-3.5 text-[#C62828]" />
-              <span>
-                Delivering to <strong>{pincodeCity || "India"}</strong> ({pincode}):{" "}
-                <span className="text-emerald-700 font-bold">Dispatch within {deliveryDays || 2} Days</span>
-              </span>
-            </div>
+            {pincodeCity && (
+              <div className="flex items-center gap-2 text-[14px] text-[#555555]">
+                <MapPin className="w-3.5 h-3.5 text-[#111111]" />
+                <span>
+                  Delivering to <strong className="text-[#111111]">{pincodeCity}</strong>
+                </span>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -966,22 +961,22 @@ export default function PrasadPage() {
                           onClick={(e) => handleAddToCart(product, e)}
                           className={`w-full py-2.5 px-3 rounded-lg font-bold text-[14px] shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 whitespace-nowrap min-h-[38px] h-10 ${
                             isAdded
-                              ? "bg-emerald-700 text-white shadow-emerald-700/20 ring-1 ring-emerald-500"
+                              ? "bg-[#111111] text-[#FFD21F]"
                               : "bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111]"
                           }`}
                         >
                           {isAdded ? (
                             <>
-                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-200 shrink-0" />
-                              <span className="whitespace-nowrap font-extrabold">
-                                Added to Sacred Thali
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#FFD21F] shrink-0" />
+                              <span className="whitespace-nowrap font-semibold">
+                                Added to cart
                               </span>
                             </>
                           ) : (
                             <>
                               <ShoppingBag className="w-3.5 h-3.5 text-[#111111] shrink-0" />
                               <span className="whitespace-nowrap">
-                                Add to Sacred Thali
+                                Add to cart
                               </span>
                             </>
                           )}

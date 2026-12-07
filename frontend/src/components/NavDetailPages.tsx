@@ -173,7 +173,7 @@ export function TirthDetailPage({ id }: { id: string }) {
                 {destination.name}
               </h1>
 
-              <p className="font-sacred text-[15px] text-[#555555] font-medium">
+              <p className="font-sans text-[15px] text-[#555555] font-medium">
                 ॥ {destination.mantra} ॥ {destination.tagline}
               </p>
 
@@ -283,7 +283,7 @@ export function TirthDetailPage({ id }: { id: string }) {
             <ul className="mt-3 space-y-2 text-[14px] sm:text-sm text-[#555555]">
               {specifics.prasadHighlights.map((h, idx) => (
                 <li key={idx} className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#111111] flex-shrink-0 mt-0.5" />
                   <span>{h}</span>
                 </li>
               ))}
@@ -293,7 +293,7 @@ export function TirthDetailPage({ id }: { id: string }) {
           {/* Box 3: Sanctity & Archaka Credentials */}
           <div className="bg-white rounded-xl border border-[#EAEAEA] shadow-sm p-4 sm:p-5">
             <div className="flex items-center gap-2 text-[#111111] font-sans font-bold text-sm sm:text-base border-b border-[#EAEAEA] pb-2.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-700" />
+              <ShieldCheck className="w-4 h-4 text-[#111111]" />
               <span>Pavitra & Vedic Assurance</span>
             </div>
             <p className="mt-3 text-[14px] sm:text-sm text-[#555555] leading-relaxed">
@@ -301,11 +301,11 @@ export function TirthDetailPage({ id }: { id: string }) {
             </p>
             <div className="mt-4 pt-3 border-t border-[#EAEAEA] text-[14px] text-[#555555] space-y-1">
               <p className="flex items-center gap-1.5 font-medium text-[#555555]">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#111111]" />
                 100% Satvik Desi Cow Ghee Preparation
               </p>
               <p className="flex items-center gap-1.5 font-medium text-[#555555]">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#111111]" />
                 Personalized Gotra & Family Sankalp
               </p>
             </div>
@@ -366,8 +366,8 @@ export function TirthDetailPage({ id }: { id: string }) {
                   </p>
 
                   <div className="mt-3.5 pt-3 border-t border-[#EAEAEA] flex flex-wrap items-center gap-3 text-[14px] text-[#555555]">
-                    <span className="flex items-center gap-1 text-emerald-800 font-medium">
-                      <Video className="w-3.5 h-3.5 text-emerald-600" />
+                    <span className="flex items-center gap-1 text-[#111111] font-medium">
+                      <Video className="w-3.5 h-3.5 text-[#111111]" />
                       WhatsApp Video Proof
                     </span>
                     <span className="text-[#EAEAEA]">•</span>
@@ -744,7 +744,7 @@ export function PujaDetailPage({ id }: { id: string }) {
                 <span className="text-[14px] text-[#555555] uppercase font-semibold block">
                   Video Proof
                 </span>
-                <span className="font-bold text-emerald-800 mt-0.5 block">
+                <span className="font-bold text-[#111111] mt-0.5 block">
                   WhatsApp 1080p
                 </span>
               </div>
@@ -760,7 +760,7 @@ export function PujaDetailPage({ id }: { id: string }) {
 
             {/* Authentic Priest Authority */}
             <div className="flex items-start gap-3 p-3.5 rounded-xl bg-[#FFF8DB] border border-[#D9A441]/50 text-[14px] sm:text-sm text-[#111111]">
-              <Award className="w-5 h-5 text-[#D9A441] flex-shrink-0 mt-0.5" />
+              <Award className="w-5 h-5 text-[#111111] flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold text-[#111111]">Vedic Archaka Authority</p>
                 <p className="text-[#555555] mt-0.5 leading-relaxed text-[14px]">
@@ -801,7 +801,7 @@ export function PujaDetailPage({ id }: { id: string }) {
               <div className="bg-white rounded-xl border border-[#EAEAEA] shadow-2xs p-4 space-y-2 text-[14px] sm:text-sm">
                 {details.prasadItems.map((item, idx) => (
                   <div key={idx} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#111111] flex-shrink-0 mt-0.5" />
                     <span className="text-[#111111] font-medium">{item}</span>
                   </div>
                 ))}
@@ -879,26 +879,26 @@ export function PujaDetailPage({ id }: { id: string }) {
                       ₹{puja.onlinePrice.toLocaleString("en-IN")}
                     </span>
                   </div>
-                  <span className="text-[14px] text-emerald-800 font-bold bg-emerald-50 px-2.5 py-1 rounded-[8px] border border-emerald-200">
+                  <span className="text-[14px] text-[#111111] font-semibold bg-[#FFF8DB] px-2.5 py-1 rounded-[8px] border border-[#E5E5E5]">
                     All Inclusive
                   </span>
                 </div>
 
                 <div className="space-y-2 text-[14px] text-[#555555]">
                   <p className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#111111] flex-shrink-0" />
                     <span>Personalized Gotra & Family Sankalp recitation</span>
                   </p>
                   <p className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#111111] flex-shrink-0" />
                     <span>1080p Sankalp video proof shared on WhatsApp</span>
                   </p>
                   <p className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#111111] flex-shrink-0" />
                     <span>Consecrated Prasad box delivered to doorstep</span>
                   </p>
                   <p className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#111111] flex-shrink-0" />
                     <span>Includes complete Puja Samagri & Purohit Dakshina</span>
                   </p>
                 </div>
@@ -915,7 +915,7 @@ export function PujaDetailPage({ id }: { id: string }) {
 
                 <div className="pt-2 text-center">
                   <p className="text-[14px] text-[#555555] flex items-center justify-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#111111]" />
                     <span>Need priest assistance? Call +91 96213 40116</span>
                   </p>
                 </div>

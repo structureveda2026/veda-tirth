@@ -75,7 +75,7 @@ export default function AccountOrdersPage() {
       return <BowArrowIcon className="w-4 h-4 text-[#B33925]" />;
     }
     if (templeName.toLowerCase().includes("bihari") || templeName.toLowerCase().includes("vrindavan")) {
-      return <PeacockFeatherIcon className="w-4 h-4 text-emerald-700" />;
+      return <PeacockFeatherIcon className="w-4 h-4 text-[#111111]" />;
     }
     return <KalashIcon className="w-4 h-4 text-[#555555]" />;
   };
@@ -84,7 +84,7 @@ export default function AccountOrdersPage() {
     if (stepIndex === 4 || status.toLowerCase().includes("delivered")) {
       return (
         <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[6px] text-[14px] font-semibold bg-[#FFF8DB] text-[#111111] border border-[#E5E5E5] whitespace-nowrap">
-          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
+          <CheckCircle2 className="w-3.5 h-3.5 text-[#111111]" />
           Delivered to Home Altar • पावन आगमन
         </span>
       );
@@ -224,7 +224,7 @@ export default function AccountOrdersPage() {
                               {item.hindiName} • {item.weight}
                             </p>
                             {item.shelfLife && (
-                              <p className="text-[14px] text-emerald-700 mt-0.5">
+                              <p className="text-[14px] text-[#111111] mt-0.5">
                                 ✓ Shelf-life: {item.shelfLife}
                               </p>
                             )}
@@ -260,7 +260,7 @@ export default function AccountOrdersPage() {
                       <p className="text-[14px] text-[#555555] mt-1">
                         Seal ID: <strong className="font-mono text-[#C62828]">{order.tamperSealId}</strong>
                       </p>
-                      <p className="text-[14px] font-bold text-emerald-800 mt-1.5">
+                      <p className="text-[14px] font-bold text-[#111111] mt-1.5">
                         ETA: {order.estimatedDelivery}
                       </p>
                     </div>
@@ -276,7 +276,7 @@ export default function AccountOrdersPage() {
                   <div className="mt-4 p-4 rounded-xl bg-[#240606] text-[#111111] border border-[#D9A441]/60 shadow-inner space-y-3">
                     <div className="flex items-center justify-between pb-2 border-b border-[#EAEAEA]">
                       <div className="flex items-center gap-2">
-                        <Video className="w-4 h-4 text-[#D9A441]" />
+                        <Video className="w-4 h-4 text-[#111111]" />
                         <h4 className="text-[14px] sm:text-sm font-bold font-sans text-[#111111]">
                           1080p Sanctum Puja Video Darshan • गर्भगृह दर्शन प्रमाण
                         </h4>
@@ -353,7 +353,7 @@ export default function AccountOrdersPage() {
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFFFF] hover:bg-[#FFF8DB] text-[#111111] border border-[#D9A441] hover:shadow-sm text-[14px] font-bold transition-all whitespace-nowrap disabled:opacity-50"
                       title="Download authentic Gold-Foil Sankalp Certificate PNG"
                     >
-                      <Award className="w-3.5 h-3.5 text-[#D9A441]" />
+                      <Award className="w-3.5 h-3.5 text-[#111111]" />
                       <span className="whitespace-nowrap">
                         {downloadingId === order.orderId
                           ? "Generating..."

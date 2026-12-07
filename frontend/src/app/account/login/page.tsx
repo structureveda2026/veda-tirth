@@ -142,7 +142,7 @@ function DevoteeLoginContent() {
         <div className="mb-6 p-4 rounded-xl bg-[#FFF8DB] border border-[#D9A441]/50 shadow-sm">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-[#111111] shrink-0" />
               <div>
                 <p className="text-[14px] text-[#111111] font-bold">
                   Currently Signed In as {devotee.fullName} (+91 {devotee.phone})
@@ -210,7 +210,7 @@ function DevoteeLoginContent() {
 
               {/* Trust Promise */}
               <div className="p-3 rounded-[10px] bg-[#FFF8DB] border border-[#EAEAEA] flex items-start gap-2 text-[14px] text-[#555555]">
-                <ShieldCheck className="w-4 h-4 text-[#166534] shrink-0 mt-0.5" />
+                <ShieldCheck className="w-4 h-4 text-[#111111] shrink-0 mt-0.5" />
                 <p className="leading-[22px]">
                   <strong className="text-[#111111]">Privacy Promise:</strong> We only send Puja video proofs and dispatch updates via WhatsApp / SMS.
                 </p>

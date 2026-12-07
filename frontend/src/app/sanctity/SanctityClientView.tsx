@@ -2,1061 +2,223 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { SHOW_UNVERIFIED_CLAIMS } from "@/data/siteConfig";
-import { useCart } from "@/context/CartContext";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
 import {
   ShieldCheck,
-  CheckCircle2,
-  Award,
-  Sparkles,
-  Clock,
+  Flame,
+  Package,
   Video,
-  PhoneCall,
-  FileText,
-  Lock,
-  Heart,
   ArrowRight,
   ChevronRight,
   ChevronDown,
-  Download,
-  Droplets,
-  Eye,
-  Play,
-  Volume2,
-  Check,
-  Flame,
-  Star,
-  ExternalLink,
-  Info,
-  Calendar,
-  Share2,
+  PhoneCall,
 } from "lucide-react";
-import {
-  TrishulIcon,
-  BowArrowIcon,
-  PeacockFeatherIcon,
-  KalashIcon,
-  DiyaIcon,
-  OmIcon,
-  MandirIcon,
-  LotusIcon,
-  TempleBellIcon,
-  ShankhIcon,
-} from "@/components/icons/VedicIcons";
 
-// ============================================================================
-// DATA STRUCTURES
-// ============================================================================
-
-interface LabReportTab {
-  id: "microbial" | "ghee" | "chemical" | "vacuum";
-  title: string;
-  hindiTitle: string;
-  badge: string;
-  testStandard: string;
-  nablLab: string;
-  metrics: {
-    parameter: string;
-    fssaiLimit: string;
-    vedaTirthResult: string;
-    status: "pass" | "exceeds";
-  }[];
-  verdict: string;
-}
-
-const LAB_REPORTS: LabReportTab[] = [
+const PILLARS = [
   {
-    id: "microbial",
-    title: "Microbiological Safety Test",
-    hindiTitle: "सूक्ष्मजैविक सुरक्षा परीक्षण",
-    badge: "100% Sterile & Pathogen-Free",
-    testStandard: "IS 5401 / IS 5887 (Part 1 & 3)",
-    nablLab: "Vedic Analytical NABL Lab #TC-8492 (Govt. Approved)",
-    metrics: [
-      { parameter: "Total Coliform Count", fssaiLimit: "Max 10 CFU/g", vedaTirthResult: "Absent (< 1 CFU/g)", status: "pass" },
-      { parameter: "Salmonella & Shigella", fssaiLimit: "Absent in 25g", vedaTirthResult: "Zero Detected (Negative)", status: "pass" },
-      { parameter: "Escherichia coli (E. coli)", fssaiLimit: "Absent in 1g", vedaTirthResult: "Zero Detected (Negative)", status: "pass" },
-      { parameter: "Yeast & Mold Count", fssaiLimit: "Max 50 CFU/g", vedaTirthResult: "< 5 CFU/g (Satvik Safe)", status: "pass" },
-      { parameter: "Aflatoxin (B1, B2, G1, G2)", fssaiLimit: "Max 15 µg/kg", vedaTirthResult: "Nil (< 0.1 µg/kg)", status: "pass" },
-    ],
-    verdict: "Batch certified 100% microbiologically safe for immediate prasad sevan across all age groups including infants and elders.",
+    badge: "Pillar 1 · प्रथम स्तम्भ",
+    title: "Temple Sourced",
+    line: "Offerings are arranged directly at Kashi, Ayodhya, Vrindavan, and Haridwar.",
+    icon: Flame,
   },
   {
-    id: "ghee",
-    title: "Pure Desi Cow Ghee (Bilona) Audit",
-    hindiTitle: "शुद्ध पारम्परिक बिलोना गोघृत परीक्षण",
-    badge: "A2 Gir Cow Churned • Zero Adulteration",
-    testStandard: "FSSAI Compendium / Agmark Special Grade",
-    nablLab: "National Dairy & Satvik Standards Authority #AG-1102",
-    metrics: [
-      { parameter: "Baudouin Test (Vanaspati/Palm Oil)", fssaiLimit: "Negative", vedaTirthResult: "Negative (Confirmed Zero Palm Oil)", status: "pass" },
-      { parameter: "Reichert-Meissl (RM) Value", fssaiLimit: "Min 28.0", vedaTirthResult: "29.8 (Exceeds Pure Cow Ghee Norm)", status: "pass" },
-      { parameter: "Polenske Value", fssaiLimit: "1.0 - 2.0", vedaTirthResult: "1.65 (Optimal Butterfat Balance)", status: "pass" },
-      { parameter: "Free Fatty Acids (as Oleic Acid)", fssaiLimit: "Max 1.4%", vedaTirthResult: "0.22% (Ultra-Fresh Bilona)", status: "pass" },
-      { parameter: "A2 Beta-Casein Protein Marker", fssaiLimit: "Presence Verified", vedaTirthResult: "100% Indigenous Bos Indicus Allele", status: "pass" },
-    ],
-    verdict: "Crafted exclusively from curd of grass-fed desi Gir & Sahiwal cows using ancient wooden bilona churning. No chemical refinement.",
+    badge: "Pillar 2 · द्वितीय स्तम्भ",
+    title: "Pure Cow Ghee",
+    line: "Prepared in A2 Desi Cow Ghee with traditional satvik ingredients.",
+    icon: ShieldCheck,
   },
   {
-    id: "chemical",
-    title: "Heavy Metal & Synthetic Additives Screening",
-    hindiTitle: "विषाक्त धातु एवं रसायन रहित प्रमाणन",
-    badge: "Zero Lead • Zero Synthetic Dyes",
-    testStandard: "ICP-MS / AOAC 2015.01",
-    nablLab: "Geo-Vedic Toxicology & Purity Centre #NABL-9921",
-    metrics: [
-      { parameter: "Lead (Pb)", fssaiLimit: "Max 2.5 mg/kg", vedaTirthResult: "Undetected (< 0.01 mg/kg)", status: "pass" },
-      { parameter: "Arsenic (As)", fssaiLimit: "Max 1.1 mg/kg", vedaTirthResult: "Undetected (< 0.01 mg/kg)", status: "pass" },
-      { parameter: "Cadmium (Cd)", fssaiLimit: "Max 1.0 mg/kg", vedaTirthResult: "Undetected (< 0.005 mg/kg)", status: "pass" },
-      { parameter: "Artificial Food Colour (Tartrazine/Sunset)", fssaiLimit: "Permitted Max 100ppm", vedaTirthResult: "0% Added (Pure Kesar & Haldi Only)", status: "pass" },
-      { parameter: "Chemical Preservatives (Benzoate/Sorbate)", fssaiLimit: "Class II Preservatives", vedaTirthResult: "0.0% (Completely Preservative-Free)", status: "pass" },
-    ],
-    verdict: "All offerings are colored naturally with pure Kashmiri saffron (Kesar) and organic turmeric. No petroleum-derived food dyes.",
+    badge: "Pillar 3 · तृतीय स्तम्भ",
+    title: "Gotra Sankalp",
+    line: "Temple priests recite your family name and Gotra during the ritual.",
+    icon: Video,
   },
   {
-    id: "vacuum",
-    title: "High-Barrier Vacuum Packaging Integrity",
-    hindiTitle: "निर्वात स्वर्ण-पात्र एवं ताजगी परीक्षण",
-    badge: "30-Day Freshness Guarantee",
-    testStandard: "ASTM F1929 / ASTM D3078 Leak Test",
-    nablLab: "Advanced Barrier Packaging Laboratory #PKG-7740",
-    metrics: [
-      { parameter: "Residual Headspace Oxygen (O2)", fssaiLimit: "< 2.0%", vedaTirthResult: "0.42% (Ultra-Inert Nitrogen Seal)", status: "pass" },
-      { parameter: "Moisture Vapor Transmission Rate (MVTR)", fssaiLimit: "< 0.5 g/m²/day", vedaTirthResult: "0.08 g/m²/day (Gold Foil Barrier)", status: "pass" },
-      { parameter: "Hermetic Bubble Emission Test", fssaiLimit: "Zero Bubbles at -50 kPa", vedaTirthResult: "100% Pass (No Micro-Punctures)", status: "pass" },
-      { parameter: "Aroma Retention Index (30 Days)", fssaiLimit: "Min 85%", vedaTirthResult: "99.4% (Fresh Temple Sanctum Aroma)", status: "pass" },
-      { parameter: "Tamper Hologram Delamination Force", fssaiLimit: "> 15 N/25mm", vedaTirthResult: "Destructive Tamper-Evident Void Seal", status: "pass" },
-    ],
-    verdict: "Maintains consecrated aarti freshness, crispness, and aroma for 30 days without any refrigeration or artificial stabilizing additives.",
+    badge: "Pillar 4 · चतुर्थ स्तम्भ",
+    title: "Tamper-Evident Seal",
+    line: "Each box is packed cleanly and sealed before doorstep dispatch.",
+    icon: Package,
+  },
+];
+
+const SANCTITY_FAQS = [
+  {
+    q: "Are the prasad offerings prepared without onion or garlic?",
+    a: "Yes. All prasad items follow satvik preparation guidelines using desi cow ghee, dry fruits, and traditional ingredients with no onion or garlic.",
+  },
+  {
+    q: "How is my family Gotra included in the puja?",
+    a: "During booking, you enter your family name and Gotra. The priest recites those details during the sankalp before the ritual begins.",
+  },
+  {
+    q: "How do I receive my puja video?",
+    a: "A recording of the sankalp and aarti is shared on your registered WhatsApp number after the ritual concludes.",
+  },
+  {
+    q: "What if the parcel seal is damaged on arrival?",
+    a: "Contact our support team with a photo of the parcel and we will arrange a replacement.",
   },
 ];
 
 export default function SanctityClientView() {
-  const { openPujaBooking, setIsTrackOrderOpen } = useCart();
-  const [activeLabTab, setActiveLabTab] = useState<LabReportTab["id"]>("microbial");
-  const [selectedReportForModal, setSelectedReportForModal] = useState<LabReportTab | null>(null);
-  const [isVideoPlaying, setIsVideoPlaying] = useState<boolean>(false);
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
-
-  const currentTab = LAB_REPORTS.find((r) => r.id === activeLabTab) || LAB_REPORTS[0];
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#111111] selection:bg-[#FFD21F]/40 selection:text-[#111111]">
-      {/* 1. Header & Navigation */}
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#111111]">
       <Navbar />
 
       <main className="flex-1">
-        {/* ==================================================================
-            1. HERO BANNER WITH TEMPLE PHOTO
-            ================================================================== */}
-        <section className="relative overflow-hidden bg-[#111111] text-white py-6 sm:py-8 border-b border-[#EAEAEA]">
-          <div className="absolute inset-0 pointer-events-none overflow-hidden">
-            <img
-              src="/hero_kashi_temple.jpg"
-              alt="Shri Kashi Vishwanath Sanctum"
-              className="w-full h-full object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-[#111111]/68" />
-          </div>
+        {/* 1. Hero Banner */}
+        <section className="relative bg-[#111111] text-white py-8 sm:py-10 px-4 sm:px-6 lg:px-8 border-b border-[#E5E5E5] overflow-hidden">
+          <img
+            src="/hero_kashi_temple.jpg"
+            alt="Kashi Temple Altar"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-[#111111]/70 pointer-events-none" />
 
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-5">
-            {/* Breadcrumb Navigation */}
-            <nav aria-label="Breadcrumb" className="hidden sm:flex items-center justify-center gap-2 text-[14px] text-white/85">
-              <Link href="/" className="hover:text-[#FFD21F] transition flex items-center gap-1">
-                <span>Home</span>
+          <div className="max-w-4xl mx-auto relative z-10 text-center space-y-3">
+            <nav className="flex items-center justify-center gap-2 text-[14px] text-white/85">
+              <Link href="/" className="hover:text-[#FFD21F] transition">
+                Home
               </Link>
-              <ChevronRight className="w-4 h-4 text-[#FFD21F]" />
-              <span className="text-white font-semibold">Sanctity Guarantee &amp; Purity</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+              <span className="text-white font-semibold">Sanctity Guarantee</span>
             </nav>
 
-            {/* Top Crest */}
-            <div className="text-center space-y-3">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[6px] bg-[#FFD21F] text-[#111111]">
-                <DiyaIcon className="w-4 h-4 text-[#111111] flex-shrink-0" />
-                <span className="font-devanagari text-[14px] font-semibold text-[#111111]">
-                  ॥ पवित्रता परमो धर्मः ॥
-                </span>
-                <span className="hidden sm:inline text-[14px] text-[#111111] font-medium">
-                  • Purity is the Highest Dharma
-                </span>
-              </div>
+            <h1 className="font-sans text-[30px] leading-[38px] sm:text-[40px] sm:leading-[48px] font-bold text-white tracking-[-0.01em]">
+              Sanctity &amp; Purity Standards
+            </h1>
 
-              <h1 className="font-sans text-[30px] leading-[38px] sm:text-[40px] sm:leading-[48px] font-bold tracking-[-0.01em] text-white max-w-4xl mx-auto">
-                Sanctity Guarantee &amp; Vedic Purity Protocol
-              </h1>
+            <p className="text-[16px] leading-[26px] text-white/90 max-w-2xl mx-auto">
+              Every puja sankalp and temple prasad box follows a clear four-part standard from preparation to delivery.
+            </p>
+          </div>
+        </section>
 
-              <p className="font-sans text-[16px] leading-[26px] text-white/90 max-w-2xl mx-auto">
-                Sanctum-sourced offerings crafted in pure A2 Bilona cow ghee and vacuum-sealed with Kashi Gangajal.
+        {/* 2. 4 Short Pillar Cards (No decorative quarter-circle covering badges) */}
+        <section className="py-10 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-8 space-y-1.5">
+            <p className="text-[14px] font-medium text-[#555555]">
+              Our four pillars
+            </p>
+            <h2 className="font-sans text-[24px] leading-[32px] sm:text-[28px] sm:leading-[36px] font-bold text-[#111111]">
+              How We Maintain Purity
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {PILLARS.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <div
+                  key={pillar.badge}
+                  className="bg-[#FFFFFF] rounded-[12px] border border-[#E5E5E5] hover:border-[#D9A441] p-5 flex flex-col gap-3 shadow-[0_2px_8px_rgba(17,17,17,0.04)] transition-colors"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-block text-[14px] font-semibold bg-[#FFF8DB] text-[#111111] border border-[#E5E5E5] px-2.5 py-0.5 rounded-[6px] whitespace-nowrap">
+                      {pillar.badge}
+                    </span>
+                    <span className="w-8 h-8 rounded-[8px] bg-[#FFF8DB] border border-[#E5E5E5] flex items-center justify-center shrink-0">
+                      <Icon className="w-4 h-4 text-[#111111]" />
+                    </span>
+                  </div>
+
+                  <h3 className="font-sans text-[18px] leading-[26px] font-semibold text-[#111111]">
+                    {pillar.title}
+                  </h3>
+
+                  <p className="text-[14px] leading-[22px] text-[#555555]">
+                    {pillar.line}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* 3. 4 FAQs */}
+        <section className="py-10 sm:py-12 px-4 sm:px-6 lg:px-8 bg-[#FFF8DB] border-y border-[#E5E5E5]">
+          <div className="max-w-3xl mx-auto space-y-6">
+            <div className="text-center space-y-1">
+              <p className="text-[14px] font-medium text-[#555555]">
+                Common questions
               </p>
-            </div>
-
-            {/* Quick Action Ribbon */}
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-              <a
-                href="#sacred-pillars"
-                className="min-h-[44px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold px-6 py-2.5 rounded-[10px] text-[16px] flex items-center gap-2 transition-colors"
-              >
-                <span>Read 4 Pillars of Purity</span>
-                <ChevronDown className="w-4 h-4" />
-              </a>
-            </div>
-
-          </div>
-        </section>
-
-        {/* ==================================================================
-            2. THE 4 SACRED PILLARS OF PURITY (DETAILED BREAKDOWN)
-            ================================================================== */}
-        <section id="sacred-pillars" className="py-5 sm:py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-          
-          <div className="text-center space-y-3 max-w-3xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[8px] bg-[#FFF8DB] border border-[#D9A441]/40 text-[#C62828] text-[14px] font-bold">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#C62828]" />
-              <span>THE 4 SACRED PILLARS • चतुर्विध पवित्रता स्तम्भ</span>
-            </div>
-            <h2 className="font-sans text-2xl sm:text-3xl md:text-4xl font-bold text-[#111111]">
-              How Every Offering Remains 100% Satvik & Divine
-            </h2>
-            <p className="text-sm sm:text-base text-[#555555] leading-relaxed">
-              We understand that consecrated prasad is not mere food — it is the living blessing of Bhagwan. Our rigorous Vedic standard ensures complete transparency from sanctum arpanam to your home altar.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-            
-            {/* Pillar 1: 100% Mandir Sourced */}
-            <div className="veda-card rounded-xl p-3.5 sm:p-4 flex flex-col justify-between relative overflow-hidden bg-[#FFFFFF] shadow-xs">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-[#FFD21F] rounded-bl-full pointer-events-none" />
-              
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <div className="w-8 h-8 rounded-lg bg-[#FFD21F] to-[#111111] text-[#111111] flex items-center justify-center shadow-xs">
-                    <MandirIcon className="w-4 h-4" />
-                  </div>
-                  <span className="text-[14px] font-extrabold text-[#C62828] bg-[#FFF8DB] border border-[#EAEAEA] px-2.5 py-0.5 rounded-[8px]">
-                    Pillar I • प्रथम स्तम्भ
-                  </span>
-                </div>
-
-                <div>
-                  <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111] leading-tight">
-                    100% Mandir Sourced
-                  </h3>
-                  <p className="font-devanagari text-[14px] font-semibold text-[#C62828] mt-0.5">
-                    सीधे मंदिर गर्भगृह से मंगल आरती उपरांत अर्पण
-                  </p>
-                </div>
-
-                <p className="text-[14px] text-[#555555] leading-snug">
-                  Every gram of prasad is procured daily from authorized temple trust sanctum kitchens during morning Mangala Aarti. Zero commercial intermediaries.
-                </p>
-
-                <div className="p-2 rounded-lg bg-[#FFF8DB] border border-[#EAEAEA] space-y-1">
-                  <p className="text-[14px] font-bold text-[#C62828] uppercase tracking-wider flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3 text-[#166534]" />
-                    <span>Authorized Sanctum Sources:</span>
-                  </p>
-                  <ul className="text-[14px] text-[#555555] space-y-0.5">
-                    <li className="flex items-center gap-1.5">
-                      <TrishulIcon className="w-3 h-3 text-[#C62828] shrink-0" />
-                      <span><strong>Kashi:</strong> Kashi Vishwanath Trust Sewa Bhandar</span>
-                    </li>
-                    <li className="flex items-center gap-1.5">
-                      <BowArrowIcon className="w-3 h-3 text-[#C62828] shrink-0" />
-                      <span><strong>Ayodhya:</strong> Ram Janmabhoomi Teerth Kshetra</span>
-                    </li>
-                    <li className="flex items-center gap-1.5">
-                      <PeacockFeatherIcon className="w-3 h-3 text-[#111111] shrink-0" />
-                      <span><strong>Vrindavan:</strong> Banke Bihari Goswami Parivar</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <div className="pt-2 mt-2 border-t border-[#EAEAEA] flex items-center justify-between text-[14px] text-[#555555]">
-                <span className="flex items-center gap-1 text-[#111111] font-semibold">
-                  <Check className="w-3 h-3" /> Daily Trust Seal
-                </span>
-                <span className="font-mono text-[14px]">Dispatch: Same Day</span>
-              </div>
-            </div>
-
-            {/* Pillar 2: Pure Desi Cow Ghee (Bilona) */}
-            <div className="veda-card rounded-xl p-3.5 sm:p-4 flex flex-col justify-between relative overflow-hidden bg-[#FFFFFF] shadow-xs">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-[#FFD21F] rounded-bl-full pointer-events-none" />
-
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <div className="w-8 h-8 rounded-lg bg-[#FFD21F] text-[#111111] flex items-center justify-center shadow-xs">
-                    <Flame className="w-4 h-4" />
-                  </div>
-                  <span className="text-[14px] font-extrabold text-[#C62828] bg-[#FFF8DB] border border-[#E5E5E5] px-2.5 py-0.5 rounded-[8px]">
-                    Pillar II • द्वितीय स्तम्भ
-                  </span>
-                </div>
-
-                <div>
-                  <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111] leading-tight">
-                    Pure Desi Cow Ghee (Bilona)
-                  </h3>
-                  <p className="font-devanagari text-[14px] font-semibold text-[#C62828] mt-0.5">
-                    पारम्परिक बिलोना विधि • शून्य मिलावट • शून्य पाम तेल
-                  </p>
-                </div>
-
-                <p className="text-[14px] text-[#555555] leading-snug">
-                  Handcrafted from curd of grass-fed A2 Gir and Sahiwal cows using wooden churners before sunrise. Zero palm oil, zero artificial essences.
-                </p>
-
-                <div className="p-2 rounded-lg bg-[#FFF8DB] border border-[#EAEAEA] space-y-1">
-                  <p className="text-[14px] font-bold text-[#C62828] uppercase tracking-wider flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3 text-[#166534]" />
-                    <span>Vedic Culinary Principles:</span>
-                  </p>
-                  <ul className="text-[14px] text-[#555555] space-y-0.5">
-                    <li className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-[8px] bg-[#C62828] shrink-0" />
-                      <span><strong>Bilona Churned:</strong> Cultured dahi, not industrial cream</span>
-                    </li>
-                    <li className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-[8px] bg-[#C62828] shrink-0" />
-                      <span><strong>Strict Satvik:</strong> Zero onion, garlic, gelatin, alcohol</span>
-                    </li>
-                    <li className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-[8px] bg-[#C62828] shrink-0" />
-                      <span><strong>Kashmiri Kesar:</strong> Pure saffron threads & green cardamom</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <div className="pt-2 mt-2 border-t border-[#EAEAEA] flex items-center justify-between text-[14px] text-[#555555]">
-                <span className="flex items-center gap-1 text-[#111111] font-semibold">
-                  <Check className="w-3 h-3" /> Baudouin Test Passed
-                </span>
-                <span className="font-mono text-[14px]">RM Value: 29.8</span>
-              </div>
-            </div>
-
-            {/* Pillar 3: Certified Vedic Brahmins */}
-            <div className="veda-card rounded-xl p-3.5 sm:p-4 flex flex-col justify-between relative overflow-hidden bg-[#FFFFFF] shadow-xs">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-[#FFD21F] rounded-bl-full pointer-events-none" />
-
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <div className="w-8 h-8 rounded-lg bg-[#FFD21F] to-[#991B1B] text-[#111111] flex items-center justify-center shadow-xs">
-                    <OmIcon className="w-4 h-4" />
-                  </div>
-                  <span className="text-[14px] font-extrabold text-[#C62828] bg-[#FFF8DB] border border-[#EAEAEA] px-2.5 py-0.5 rounded-[8px]">
-                    Pillar III • तृतीय स्तम्भ
-                  </span>
-                </div>
-
-                <div>
-                  <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111] leading-tight">
-                    Certified Vedic Brahmins
-                  </h3>
-                  <p className="font-devanagari text-[14px] font-semibold text-[#C62828] mt-0.5">
-                    दीक्षित वैदिक शास्त्री द्वारा शुद्ध गोत्र संकल्प
-                  </p>
-                </div>
-
-                <p className="text-[14px] text-[#555555] leading-snug">
-                  Presided by lifelong scholars trained in Varanasi, Mathura, and Ayodhya Mathas. Devotee Gotra is distinctly invoked with authentic swara intonations.
-                </p>
-
-                <div className="p-2 rounded-lg bg-[#FFF8DB] border border-[#EAEAEA] space-y-1">
-                  <p className="text-[14px] font-bold text-[#C62828] uppercase tracking-wider flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3 text-[#166534]" />
-                    <span>Shastric Lineage Protocols:</span>
-                  </p>
-                  <ul className="text-[14px] text-[#555555] space-y-0.5">
-                    <li className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-[8px] bg-[#C62828] shrink-0" />
-                      <span><strong>Vedic Shiksha:</strong> Sampurnanand Sanskrit Vishwavidyalaya</span>
-                    </li>
-                    <li className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-[8px] bg-[#C62828] shrink-0" />
-                      <span><strong>Shraut Tradition:</strong> Recited with sacred Kusha grass</span>
-                    </li>
-                    <li className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-[8px] bg-[#C62828] shrink-0" />
-                      <span><strong>Temple Registry:</strong> Gotra entered in shrine registry</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <div className="pt-2 mt-2 border-t border-[#EAEAEA] flex items-center justify-between text-[14px] text-[#555555]">
-                <span className="flex items-center gap-1 text-[#111111] font-semibold">
-                  <Check className="w-3 h-3" /> Gotra Chanting Video
-                </span>
-                <span className="font-mono text-[14px]">Rigveda & Yajurveda</span>
-              </div>
-            </div>
-
-            {/* Pillar 4: Tamper-Proof Vacuum Packaging */}
-            <div className="veda-card rounded-xl p-3.5 sm:p-4 flex flex-col justify-between relative overflow-hidden bg-[#FFFFFF] shadow-xs">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-[#FFF8DB] rounded-bl-full pointer-events-none" />
-
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <div className="w-8 h-8 rounded-lg bg-[#FFD21F] to-teal-900 text-[#111111] flex items-center justify-center shadow-xs">
-                    <ShieldCheck className="w-4 h-4" />
-                  </div>
-                  <span className="text-[14px] font-extrabold text-[#111111] bg-[#FFF8DB] border border-[#EAEAEA] px-2.5 py-0.5 rounded-[8px]">
-                    Pillar IV • चतुर्थ स्तम्भ
-                  </span>
-                </div>
-
-                <div>
-                  <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111] leading-tight">
-                    Tamper-Proof Vacuum Packaging
-                  </h3>
-                  <p className="font-devanagari text-[14px] font-semibold text-[#C62828] mt-0.5">
-                    30 दिवसीय ताजगी गारंटी • खाद्य-ग्रेड स्वर्ण पात्र
-                  </p>
-                </div>
-
-                <p className="text-[14px] text-[#555555] leading-snug">
-                  Packed in pharmaceutical gold containers flushed with inert nitrogen. Prevents oxygenation and moisture while retaining temple altar aroma for 30 days.
-                </p>
-
-                <div className="p-2 rounded-lg bg-[#FFF8DB] border border-[#EAEAEA] space-y-1">
-                  <p className="text-[14px] font-bold text-[#C62828] uppercase tracking-wider flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3 text-[#166534]" />
-                    <span>Advanced Food-Barrier Features:</span>
-                  </p>
-                  <ul className="text-[14px] text-[#555555] space-y-0.5">
-                    <li className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-[8px] bg-[#FFD21F] shrink-0" />
-                      <span><strong>Nitrogen Flush:</strong> Zero moisture without preservatives</span>
-                    </li>
-                    <li className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-[8px] bg-[#FFD21F] shrink-0" />
-                      <span><strong>Void Hologram:</strong> Tamper-evident seal prevents opening</span>
-                    </li>
-                    <li className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-[8px] bg-[#FFD21F] shrink-0" />
-                      <span><strong>Crystal Phial:</strong> Leak-proof copper threaded Gangajal</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <div className="pt-2 mt-2 border-t border-[#EAEAEA] flex items-center justify-between text-[14px] text-[#555555]">
-                <span className="flex items-center gap-1 text-[#111111] font-semibold">
-                  <Check className="w-3 h-3" /> 30-Day Sealed Life
-                </span>
-                <span className="font-mono text-[14px]">Oxygen: &lt; 0.5%</span>
-              </div>
-            </div>
-
-          </div>
-
-        </section>
-
-        {/* ==================================================================
-            3. LAB REPORTS & FSSAI CERTIFICATION SHOWCASE (gated)
-            ================================================================== */}
-
-        {/* ==================================================================
-            4. SACRED INCLUSIONS IN EVERY OFFERING
-            ================================================================== */}
-        <section className="py-5 sm:py-7 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-          
-          <div className="text-center space-y-3 max-w-3xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[8px] bg-[#FFF8DB] text-[#C62828] text-[14px] font-bold border border-[#EAEAEA]">
-              <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
-              <span>DIVINE UPCHARA • पावन अनुष्ठान सामग्री</span>
-            </div>
-            <h2 className="font-sans text-2xl sm:text-3xl md:text-4xl font-bold text-[#111111]">
-              Sacred Inclusions in Every Offering Box
-            </h2>
-            <p className="text-sm sm:text-base text-[#555555] leading-relaxed">
-              When you welcome VedaTirth prasad, you receive not just sweets, but a complete temple sanctum blessing package designed to sanctify your family home altar.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            
-            {/* Inclusion 1: Holy Gangajal Crystal Vial */}
-            <div className="bg-[#FFFFFF] rounded-2xl border border-[#D9A441]/40 p-4 flex flex-col justify-between shadow-xs hover:shadow-md transition-all space-y-2.5 group">
-              <div className="space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-[#FFF8DB] border border-[#EAEAEA] text-[#111111] flex items-center justify-center group-hover:scale-105 transition">
-                  <Droplets className="w-6 h-6 text-[#111111]" />
-                </div>
-                <h3 className="font-sans text-lg font-bold text-[#111111]">
-                  Holy Gangajal Crystal Vial
-                </h3>
-                <p className="font-devanagari text-[14px] text-[#C62828] font-semibold">
-                  काशी ब्रह्मवर्त घाट का शुद्ध उत्तरवाहिनी जल
-                </p>
-                <p className="text-[14px] text-[#555555] leading-relaxed">
-                  Collected directly from Brahmavart Ghat, Kashi at Brahmamuhurta in sterilized copper urns. Naturally rich in minerals, sealed in leak-proof crystal phials with copper threaded lids.
-                </p>
-              </div>
-
-              <div className="pt-3 border-t border-[#EAEAEA] text-[14px] text-[#111111] font-semibold flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-[#111111]" />
-                <span>Unfiltered, 100% Pure Sacred Water</span>
-              </div>
-            </div>
-
-            {/* Inclusion 2: Energized Bhasma / Vibhuti */}
-            <div className="bg-[#FFFFFF] rounded-2xl border border-[#D9A441]/40 p-4 flex flex-col justify-between shadow-xs hover:shadow-md transition-all space-y-2.5 group">
-              <div className="space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-[#FFF8DB] border border-[#EAEAEA] text-[#C62828] flex items-center justify-center group-hover:scale-105 transition">
-                  <Flame className="w-6 h-6 text-[#C62828]" />
-                </div>
-                <h3 className="font-sans text-lg font-bold text-[#111111]">
-                  Energized Bhasma / Vibhuti
-                </h3>
-                <p className="font-devanagari text-[14px] text-[#C62828] font-semibold">
-                  दैनिक महायज्ञ व भस्म आरती से अभिमंत्रित
-                </p>
-                <p className="text-[14px] text-[#555555] leading-relaxed">
-                  Consecrated during daily Maha Rudra Homa at Kashi Vishwanath with chanting of Sri Rudram and Maha Mrityunjaya mantras. For sacred tilak on forehead for family protection.
-                </p>
-              </div>
-
-              <div className="pt-3 border-t border-[#EAEAEA] text-[14px] text-[#C62828] font-semibold flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-[#166534]" />
-                <span>Energized Shiva Bhasma Packet</span>
-              </div>
-            </div>
-
-            {/* Inclusion 3: Consecrated Raksha Sutra */}
-            <div className="bg-[#FFFFFF] rounded-2xl border border-[#D9A441]/40 p-4 flex flex-col justify-between shadow-xs hover:shadow-md transition-all space-y-2.5 group">
-              <div className="space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-[#FFF8DB] border border-[#E5E5E5] text-[#C62828] flex items-center justify-center group-hover:scale-105 transition">
-                  <KalashIcon className="w-6 h-6 text-[#C62828]" />
-                </div>
-                <h3 className="font-sans text-lg font-bold text-[#111111]">
-                  Sanctified Raksha Sutra (Kalava)
-                </h3>
-                <p className="font-devanagari text-[14px] text-[#C62828] font-semibold">
-                  आरती में अभिमंत्रित रक्षा सूत्र • कलावा
-                </p>
-                <p className="text-[14px] text-[#555555] leading-relaxed">
-                  Seven-fold pure cotton sacred thread tied to the deity sanctum during Mangala Aarti. Blessed with Gayatri protection mantras to safeguard the health and fortune of your family.
-                </p>
-              </div>
-
-              <div className="pt-3 border-t border-[#E5E5E5] text-[14px] text-[#C62828] font-semibold flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-[#166534]" />
-                <span>Consecrated with Gayatri Mantra</span>
-              </div>
-            </div>
-
-            {/* Inclusion 4: Gotra Sankalp Certificate */}
-            <div className="bg-[#FFFFFF] rounded-2xl border border-[#D9A441]/40 p-4 flex flex-col justify-between shadow-xs hover:shadow-md transition-all space-y-2.5 group">
-              <div className="space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-red-50 border border-red-200 text-[#C62828] flex items-center justify-center group-hover:scale-105 transition">
-                  <FileText className="w-6 h-6 text-[#C62828]" />
-                </div>
-                <h3 className="font-sans text-lg font-bold text-[#111111]">
-                  Gotra Sankalp Certificate
-                </h3>
-                <p className="font-devanagari text-[14px] text-[#C62828] font-semibold">
-                  शास्त्री जी द्वारा हस्ताक्षरित संकल्प पत्र
-                </p>
-                <p className="text-[14px] text-[#555555] leading-relaxed">
-                  A dignified archival certificate bearing your family Gotra, the presiding Shastri's temple seal, and an illustrated Sthapana instruction guide for respectful altar unboxing.
-                </p>
-              </div>
-
-              <div className="pt-3 border-t border-[#EAEAEA] text-[14px] text-[#C62828] font-semibold flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-[#C62828]" />
-                <span>Signed Shastric Blessing Document</span>
-              </div>
-            </div>
-
-          </div>
-
-        </section>
-
-        {/* 5. VIDEO PROOF PROTOCOL & INTERACTIVE WHATSAPP SIMULATOR (gated) */}
-        {SHOW_UNVERIFIED_CLAIMS && (
-        <section className="py-10 bg-[#FFF8DB] text-[#111111] border-y border-[#EAEAEA]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-            
-            <div className="text-center space-y-3 max-w-3xl mx-auto">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[6px] bg-[#FFD21F] text-[#111111] text-[14px] leading-[20px] font-semibold">
-                <Video className="w-3.5 h-3.5 text-[#111111]" />
-                <span>100% Transparency • Video Darshan Proof</span>
-              </div>
               <h2 className="font-sans text-[24px] leading-[32px] sm:text-[28px] sm:leading-[36px] font-bold text-[#111111]">
-                How WhatsApp Video Darshan Proof Reaches You
+                Purity &amp; Ritual FAQs
               </h2>
-              <p className="text-[16px] leading-[26px] text-[#555555]">
-                Elderly parents and devotees across the globe deserve certainty that their offering was performed in their family name.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              
-              {/* Left Column: 3-Step Protocol */}
-              <div className="lg:col-span-7 space-y-4">
-                
-                {/* Step 1 */}
-                <div className="bg-[#FFFFFF] border border-[#EAEAEA] rounded-[12px] p-4 flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-[10px] bg-[#FFD21F] text-[#111111] font-bold flex items-center justify-center flex-shrink-0">
-                    1
-                  </div>
-                  <div className="space-y-1">
-                    <div className="flex items-center flex-wrap gap-2">
-                      <h3 className="font-sans font-semibold text-[18px] text-[#111111]">
-                        Personalized Gotra &amp; Family Name Chanting
-                      </h3>
-                      <span className="text-[14px] leading-[20px] bg-[#FFF8DB] text-[#111111] px-2 py-0.5 rounded-[6px] border border-[#EAEAEA] font-semibold">
-                        06:15 AM
-                      </span>
-                    </div>
-                    <p className="text-[14px] leading-[22px] text-[#555555]">
-                      Before commencing the aarti or puja, the presiding Shastri holds a copper sankalp patra facing the Deity, reading your exact Gotra, devotee name, and prayer on camera.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Step 2 */}
-                <div className="bg-[#FFFFFF] border border-[#EAEAEA] rounded-[12px] p-4 flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-[10px] bg-[#FFD21F] text-[#111111] font-bold flex items-center justify-center flex-shrink-0">
-                    2
-                  </div>
-                  <div className="space-y-1">
-                    <div className="flex items-center flex-wrap gap-2">
-                      <h3 className="font-sans font-semibold text-[18px] text-[#111111]">
-                        Live Sanctum Arpanam &amp; Aarti Touch
-                      </h3>
-                      <span className="text-[14px] leading-[20px] bg-[#FFF8DB] text-[#111111] px-2 py-0.5 rounded-[6px] border border-[#EAEAEA] font-semibold">
-                        1080p HD
-                      </span>
-                    </div>
-                    <p className="text-[14px] leading-[22px] text-[#555555]">
-                      The prasad thali or puja pushpanjali is presented inside the sanctum sanctorum. High-definition video captures the priest placing your bhog before the altar.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Step 3 */}
-                <div className="bg-[#FFFFFF] border border-[#EAEAEA] rounded-[12px] p-4 flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-[10px] bg-[#FFD21F] text-[#111111] font-bold flex items-center justify-center flex-shrink-0">
-                    3
-                  </div>
-                  <div className="space-y-1">
-                    <div className="flex items-center flex-wrap gap-2">
-                      <h3 className="font-sans font-semibold text-[18px] text-[#111111]">
-                        Automated WhatsApp Video Dispatch Within 2 Hours
-                      </h3>
-                      <span className="text-[14px] leading-[20px] bg-[#FFF8DB] text-[#166534] px-2 py-0.5 rounded-[6px] border border-[#166534]/20 font-semibold">
-                        Instant
-                      </span>
-                    </div>
-                    <p className="text-[14px] leading-[22px] text-[#555555]">
-                      You receive an official WhatsApp notification containing the unedited video recording, digital Sankalp certificate, and temple priest blessings directly on your phone.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="p-4 rounded-[12px] bg-[#FFFFFF] border border-[#EAEAEA] flex items-center justify-between text-[14px] text-[#111111]">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#166534] shrink-0" />
-                    <span>Elderly-Friendly: Works automatically on WhatsApp without installing apps.</span>
-                  </div>
-                </div>
-
-              </div>
-
-              {/* Right Column: Interactive WhatsApp Mobile Simulator */}
-              <div className="lg:col-span-5 flex justify-center">
-                <div className="w-full max-w-sm rounded-[24px] bg-[#111B21] border border-[#EAEAEA] shadow-xl overflow-hidden text-white flex flex-col">
-                  
-                  {/* Phone Header */}
-                  <div className="bg-[#202C33] px-4 py-3 flex items-center justify-between border-b border-white/10">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 rounded-[8px] bg-[#FFD21F] flex items-center justify-center text-[#111111]">
-                        <KalashIcon className="w-5 h-5 text-[#111111]" />
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-1.5">
-                          <p className="text-[14px] font-bold text-white">VedaTirth Seva Official</p>
-                          <span className="w-4 h-4 rounded-[4px] bg-[#166534] text-white flex items-center justify-center text-[14px] font-bold">
-                            ✓
-                          </span>
-                        </div>
-                        <p className="text-[14px] text-[#FFD21F]">Verified Mandir Sanctum Dispatch</p>
-                      </div>
-                    </div>
-                    <PhoneCall className="w-4 h-4 text-white/80" />
-                  </div>
-
-                  {/* Chat Area */}
-                  <div className="p-3.5 space-y-3 bg-[#0B141A] text-[14px] font-sans min-h-[360px] flex flex-col justify-end">
-                    
-                    <div className="text-center">
-                      <span className="bg-[#182229] text-[14px] text-white/85 px-3 py-1 rounded-[6px] border border-white/10">
-                        Today • Morning Mangala Aarti
-                      </span>
-                    </div>
-
-                    {/* WhatsApp Inbound Message */}
-                    <div className="bg-[#202C33] p-3.5 rounded-[12px] rounded-tl-sm max-w-[92%] space-y-2.5 border border-white/10">
-                      <p className="text-[14px] text-[#FFD21F] font-semibold flex items-center gap-1.5">
-                        <Sparkles className="w-4 h-4 text-[#FFD21F] shrink-0" />
-                        <span>Pranam! Gotra Sankalp Completed</span>
-                      </p>
-                      <p className="text-[14px] text-white/90 leading-[22px]">
-                        Shri Kashi Vishwanath Mangala Aarti has concluded. Below is your video darshan proof and Sankalp recitation:
-                      </p>
-                      
-                      {/* Video Player Card Mockup */}
-                      <div className="relative rounded-[10px] overflow-hidden bg-[#111111] border border-white/15 group">
-                        <img
-                          src="/hero_kashi_temple.jpg"
-                          alt="Mandir Aarti Video Darshan"
-                          className="w-full h-36 object-cover opacity-80 group-hover:opacity-95 transition"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/35" />
-                        
-                        <div className="absolute top-2 left-2 flex items-center gap-1.5 bg-black/75 px-2 py-0.5 rounded-[6px] text-[14px] text-[#FFD21F] font-mono">
-                          <span className="w-1.5 h-1.5 rounded-[4px] bg-[#FFD21F]" />
-                          <span>02:18 • 1080p HD</span>
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={() => setIsVideoPlaying(!isVideoPlaying)}
-                          aria-label="Play video preview"
-                          className="absolute inset-0 m-auto w-12 h-12 rounded-[10px] bg-[#FFD21F] text-[#111111] flex items-center justify-center hover:bg-[#D9A441] transition cursor-pointer"
-                        >
-                          <Play className="w-5 h-5 ml-0.5 fill-white" />
-                        </button>
-
-                        <div className="absolute bottom-2 left-2.5 right-2.5 text-[14px] text-white truncate flex items-center justify-between gap-2">
-                          <span className="font-semibold text-white truncate">Gotra: Kashyap</span>
-                          <span className="text-white/90 truncate">Pt. Ramesh Shastri</span>
-                        </div>
-                      </div>
-
-                      {/* Attached PDF Slip */}
-                      <div className="p-2.5 bg-[#111B21] rounded-[10px] border border-white/10 flex items-center justify-between">
-                        <div className="flex items-center gap-2.5">
-                          <FileText className="w-4 h-4 text-[#FFD21F]" />
-                          <div>
-                            <p className="text-[14px] font-semibold text-white">Sankalp_Seal_2026.pdf</p>
-                            <p className="text-[14px] text-white/75">142 KB • Digital Mandir Seal</p>
-                          </div>
-                        </div>
-                        <Download className="w-4 h-4 text-white/80" />
-                      </div>
-
-                      <div className="flex items-center justify-end gap-1.5 text-[14px] text-white/75">
-                        <span>08:12 AM</span>
-                        <span className="text-[#FFD21F] font-bold">✓✓</span>
-                      </div>
-                    </div>
-
-                  </div>
-
-                  {/* Simulator Footer Note */}
-                  <div className="bg-[#202C33] px-3 py-2.5 text-center text-[14px] text-white/85 border-t border-white/10">
-                    Live Video sent automatically to your registered WhatsApp
-                  </div>
-
-                </div>
-              </div>
-
-            </div>
-
-          </div>
-        </section>
-        )}
-        <section className="py-5 sm:py-7 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#FFFFFF] rounded-2xl border-2 border-[#D9A441] p-4 sm:p-6 shadow-lg relative overflow-hidden text-center space-y-3.5">
-            
-            {/* Corner Ornaments */}
-            <div className="absolute top-4 left-4 w-12 h-12 border-t-2 border-l-2 border-[#D9A441] pointer-events-none" />
-            <div className="absolute top-4 right-4 w-12 h-12 border-t-2 border-r-2 border-[#D9A441] pointer-events-none" />
-            <div className="absolute bottom-4 left-4 w-12 h-12 border-b-2 border-l-2 border-[#D9A441] pointer-events-none" />
-            <div className="absolute bottom-4 right-4 w-12 h-12 border-b-2 border-r-2 border-[#D9A441] pointer-events-none" />
-
-            <div className="w-16 h-16 rounded-[8px] bg-[#FFD21F] to-[#111111] text-[#111111] flex items-center justify-center mx-auto shadow-md ring-4 ring-[#D9A441]/40">
-              <OmIcon className="w-8 h-8" />
-            </div>
-
-            <div className="space-y-2">
-              <span className="text-[14px] font-bold text-[#C62828] tracking-widest uppercase">
-                THE VEDATIRTH SACRED PLEDGE • महा संकल्प
-              </span>
-              <h2 className="font-sans text-2xl sm:text-3xl md:text-4xl font-bold text-[#C62828]">
-                100% Sanctity or Unconditional Redelivery
-              </h2>
-            </div>
-
-            <p className="font-devanagari text-base sm:text-lg text-[#111111] font-semibold leading-relaxed max-w-2xl mx-auto">
-              "यदि किसी भी कारणवश प्रसाद की पवित्रता, सात्विकता अथवा पैकेट की अखंडता में लेशमात्र भी संशय हो, तो हम बिना किसी प्रश्न के निःशुल्क पुनः नवीन प्रसाद प्रेषित करने अथवा संपूर्ण दक्षिणा वापसी का पावन वचन देते हैं।"
-            </p>
-
-            <p className="text-[14px] sm:text-sm text-[#555555] max-w-2xl mx-auto leading-relaxed italic">
-              "If for any reason you or your family elders feel even 0.001% doubt regarding the sanctity, freshness, or consecrated source of your offering, we pledge an unconditional immediate sacred replacement or 100% full dakshina refund."
-            </p>
-
-            <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-6 text-[14px] text-[#555555]">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#111111]" />
-                <span className="font-bold">Trust-Backed Since Inception</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#111111]" />
-                <span className="font-bold">Verified Over 50,000+ Blessed Homes</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Award className="w-4 h-4 text-[#D9A441]" />
-                <span className="font-bold">Matha Acharya Endorsed</span>
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        {/* ==================================================================
-            7. DEVOTEE FAQ ACCORDION (ANSWERING ELDERLY PARENTS' DOUBTS)
-            ================================================================== */}
-        <section className="py-5 sm:py-7 bg-[#FFF8DB] border-t border-[#D9A441]/30">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-            
-            <div className="text-center space-y-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[8px] bg-[#FFF8DB] text-[#C62828] text-[14px] font-bold border border-[#EAEAEA]">
-                <Info className="w-3.5 h-3.5 text-[#C62828]" />
-                <span>DEVOTEE CLARIFICATIONS • शंका समाधान</span>
-              </div>
-              <h2 className="font-sans text-2xl sm:text-3xl font-bold text-[#111111]">
-                Frequently Asked Questions on Vedic Sanctity
-              </h2>
-              <p className="text-[14px] sm:text-sm text-[#555555]">
-                Transparent answers to clear doubts for pious families and elderly parents.
-              </p>
             </div>
 
             <div className="space-y-3">
-              {[
-                {
-                  q: "क्या यह प्रसाद वास्तव में मुख्य मंदिर के गर्भगृह से ही अर्पण होता है?",
-                  enQ: "Is the prasad genuinely consecrated directly in the sanctum sanctorum?",
-                  a: "हाँ, शत-प्रतिशत। VedaTirth सीधे श्री काशी विश्वनाथ धाम, अयोध्या राम जन्मभूमि और वृन्दावन बांके बिहारी मंदिर न्यास के साथ समन्वय से कार्य करता है। प्रातःकालीन मंगला आरती के समय गर्भगृह में भोग लगाने के पश्चात ही प्रसाद प्राप्त कर उसी दिन डिस्पैच किया जाता है। किसी भी बाहरी सामान्य मिष्ठान विक्रेता का उपयोग नहीं किया जाता।",
-                },
-                {
-                  q: "क्या घी और अन्य सामग्री 100% सात्विक है? क्या लहसुन-प्याज का लेशमात्र भी अंश है?",
-                  enQ: "Is the preparation 100% satvik without any trace of onion, garlic, or animal fats?",
-                  a: "बिलकुल नहीं। हमारे सभी प्रसाद पूर्णतः सात्विक हैं। निर्माण केवल शुद्ध बिलोना देसी गोघृत, शुद्ध केसर, इलायची एवं ड्राई फ्रूट्स से होता है। लहसुन, प्याज, कृत्रिम रंग, जिलेटिन अथवा रासायनिक प्रिजर्वेटिव का उपयोग 100% निषिद्ध है। यह FSSAI एवं NABL लैब परीक्षणों द्वारा प्रमाणित है।",
-                },
-                {
-                  q: "घर तक पहुँचने में कितने दिन लगते हैं और क्या प्रसाद खराब नहीं होगा?",
-                  enQ: "How long does delivery take and does vacuum packaging prevent spoilage?",
-                  a: "मेट्रो शहरों एवं उत्तर भारत में डिलीवरी 2 दिनों के भीतर हो जाती है (दक्षिण एवं पश्चिम भारत में 3 दिन)। हमारा फ़ूड-ग्रेड हाई-बैरियर गोल्ड फॉइल कंटेनर नाइट्रोजन फ्लश के साथ वैक्यूम सील होता है, जिससे 30 दिनों तक बिना किसी प्रिजर्वेटिव के भोग की ताजगी, महक और स्वाद जस का तस सुरक्षित रहता है।",
-                },
-                {
-                  q: "मुझे कैसे पता चलेगा कि मेरे ही गोत्र और नाम से संकल्प हुआ है?",
-                  enQ: "How do I know my family Gotra was actually chanted during the puja?",
-                  a: "पूजा एवं भोग अर्पण से पूर्व, मंदिर के शास्त्री जी कैमरा के समक्ष आपका नाम, गोत्र और निवास स्थान स्पष्ट रूप से बोलकर संकल्प का पाठ करते हैं। यह वीडियो फुटेज बिना किसी संपादन के सीधे आपके व्हाट्सएप पर भेजा जाता है, साथ ही मुद्रित संकल्प पत्रक भी आपके पार्सल में संलग्न रहता है।",
-                },
-                {
-                  q: "क्या गंगाजल असली और प्राकृतिक है?",
-                  enQ: "Is the holy Gangajal genuinely sourced from Kashi?",
-                  a: "हाँ। काशी में माँ गंगा जहाँ उत्तरवाहिनी होती हैं (ब्रह्मवर्त घाट), वहाँ से ब्रह्ममुहूर्त में शुद्ध तांबे के पात्रों में गंगाजल का संचयन किया जाता है। यह जल किसी भी प्रकार के रासायनिक शोधन से मुक्त, प्राकृतिक और पवित्र है, जिसे सीलबंद क्रिस्टल शीशी में भेजा जाता है।",
-                },
-                {
-                  q: "क्या विदेश में रहने वाले बच्चे भारत में अपने माता-पिता के लिए संकल्प और प्रसाद बुक कर सकते हैं?",
-                  enQ: "Can NRI devotees living abroad book for their parents in India?",
-                  a: "हाँ, विदेश में रहने वाले भक्त (USA, UK, Canada, Australia आदि) अंतरराष्ट्रीय कार्ड द्वारा बुकिंग कर सकते हैं। प्रसाद उनके भारत स्थित माता-पिता के पते पर डिलीवर होगा, और वीडियो दर्शन व्हाट्सएप पर दोनों (भक्त और उनके माता-पिता) को प्राप्त होगा।",
-                },
-              ].map((faq, idx) => {
-                const isOpen = openFaqIndex === idx;
+              {SANCTITY_FAQS.map((faq, idx) => {
+                const isOpen = openFaq === idx;
                 return (
                   <div
                     key={idx}
-                    className="bg-white rounded-2xl border border-[#EAEAEA] shadow-xs overflow-hidden transition-all"
+                    className="bg-[#FFFFFF] rounded-[12px] border border-[#E5E5E5] overflow-hidden"
                   >
                     <button
-                      onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                      className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer hover:bg-[#FFF8DB] transition"
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full p-4 flex items-center justify-between gap-3 text-left cursor-pointer hover:bg-[#FFF8DB]/60 transition"
                     >
-                      <div className="space-y-1">
-                        <p className="font-devanagari font-bold text-sm sm:text-base text-[#111111]">
-                          {faq.q}
-                        </p>
-                        <p className="text-[14px] text-[#555555] font-medium">
-                          {faq.enQ}
-                        </p>
-                      </div>
+                      <span className="font-sans text-[16px] font-semibold text-[#111111]">
+                        {faq.q}
+                      </span>
                       <ChevronDown
-                        className={`w-5 h-5 text-[#111111] flex-shrink-0 transition-transform ${
+                        className={`w-5 h-5 text-[#111111] shrink-0 transition-transform ${
                           isOpen ? "rotate-180" : ""
                         }`}
                       />
                     </button>
-
                     {isOpen && (
-                      <div className="px-4 sm:px-5 pb-5 pt-1 text-[14px] sm:text-sm text-[#555555] leading-relaxed border-t border-[#EAEAEA] bg-[#FFF8DB]">
-                        <p>{faq.a}</p>
+                      <div className="px-4 pb-4 pt-1 text-[14px] leading-[22px] text-[#555555] border-t border-[#E5E5E5]">
+                        {faq.a}
                       </div>
                     )}
                   </div>
                 );
               })}
             </div>
-
           </div>
         </section>
 
-        {/* ==================================================================
-            8. DIRECT CALL-TO-ACTIONS (EXPLORE PRASAD & BOOK PUJA) - ULTRA COMPACT
-            ================================================================== */}
-        <section className="py-4 px-3 sm:px-6 bg-[#FFFFFF] border-t border-[#EAEAEA]">
-          <div className="max-w-4xl mx-auto rounded-[14px] bg-[#FFF8DB] border border-[#EAEAEA] px-4 py-3 text-[#111111]">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-2.5 sm:gap-4">
-              
-              {/* Left Column: Compact Vedic text */}
-              <div className="text-center md:text-left min-w-0">
-                <div className="flex items-center justify-center md:justify-start gap-1.5 text-[#C62828] text-[14px] font-semibold tracking-wide">
-                  <DiyaIcon className="w-3.5 h-3.5 text-[#C62828] shrink-0" />
-                  <span className="font-devanagari">आरंभ करें अपनी पावन तीर्थ यात्रा</span>
-                  <span className="text-[#555555]">•</span>
-                  <span className="text-[#555555]">Begin Sacred Connection</span>
-                </div>
-                <h3 className="font-sans text-sm sm:text-base font-bold text-[#111111] leading-tight mt-0.5">
-                  Welcome Sacred Sanctum Blessings to Your Home
-                </h3>
-                <p className="text-[14px] text-[#111111] mt-0.5 flex flex-wrap items-center justify-center md:justify-start gap-x-2 gap-y-0.5">
-                  <span className="flex items-center gap-1">
-                    <PhoneCall className="w-2.5 h-2.5 text-[#D9A441]" />
-                    <span>Helpline: <strong>+91 96213 40116</strong></span>
-                  </span>
-                  <span>•</span>
-                  <span className="flex items-center gap-1">
-                    <CheckCircle2 className="w-2.5 h-2.5 text-emerald-400" />
-                    <span>Pan-India Doorstep Dispatch</span>
-                  </span>
-                </p>
-              </div>
-
-              {/* Right Column: CTA Buttons */}
-              <div className="flex items-center gap-2 shrink-0">
-                <Link
-                  href="/#prasad-store"
-                  className="bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold px-3 py-1.5 rounded-[8px] text-[14px] flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap"
-                >
-                  <Sparkles className="w-3 h-3 text-[#111111]" />
-                  <span>Explore Sacred Prasad</span>
-                  <ArrowRight className="w-3 h-3 text-[#111111]" />
-                </Link>
-
-                <Link
-                  href="/all-pujas"
-                  className="bg-white/10 hover:bg-white/20 text-[#111111] font-bold px-3 py-1.5 rounded-lg border border-[#D9A441]/50  transition-all text-[14px] flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
-                >
-                  <Flame className="w-3 h-3 text-[#111111]" />
-                  <span>Book Live Vedic Puja</span>
-                </Link>
-              </div>
-
+        {/* 4. CTA */}
+        <section className="py-10 sm:py-12 px-4 sm:px-6 lg:px-8 bg-[#FFFFFF]">
+          <div className="max-w-3xl mx-auto text-center space-y-4">
+            <h2 className="font-sans text-[24px] leading-[32px] font-bold text-[#111111]">
+              Ready to Book a Puja or Order Prasad?
+            </h2>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/all-pujas"
+                className="min-h-[44px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[16px] px-6 py-2.5 rounded-[10px] inline-flex items-center gap-2 transition"
+              >
+                <span>Explore Pujas</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/prasad"
+                className="min-h-[44px] bg-[#FFFFFF] hover:bg-[#FFF8DB] border border-[#111111] text-[#111111] font-semibold text-[16px] px-6 py-2.5 rounded-[10px] inline-flex items-center gap-2 transition"
+              >
+                <span>Browse Prasad</span>
+              </Link>
+              <a
+                href="tel:+919621340116"
+                className="min-h-[44px] bg-[#FFFFFF] hover:bg-[#FFF8DB] border border-[#E5E5E5] text-[#111111] font-semibold text-[14px] px-4 py-2.5 rounded-[10px] inline-flex items-center gap-1.5 transition"
+              >
+                <PhoneCall className="w-4 h-4" />
+                <span>Call us: +91 96213 40116</span>
+              </a>
             </div>
           </div>
         </section>
-
       </main>
 
-      {/* 9. Vedic Footer */}
       <VedicFooter />
-
-      {/* ==================================================================
-          INTERACTIVE CERTIFICATE MODAL LIGHTBOX
-          ================================================================== */}
-      {selectedReportForModal && (
-        <div className="fixed inset-0 z-50 bg-black/80  flex items-center justify-center p-4">
-          <div className="bg-[#FFFFFF] rounded-3xl border-2 border-[#D9A441] max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-            
-            <button
-              onClick={() => setSelectedReportForModal(null)}
-              className="absolute top-4 right-4 w-9 h-9 rounded-[8px] bg-[#FFFFFF] hover:bg-[#FFFFFF] text-[#555555] flex items-center justify-center font-bold text-sm transition cursor-pointer"
-            >
-              ✕
-            </button>
-
-            {/* Modal Header */}
-            <div className="flex items-start gap-4 pb-4 border-b border-[#EAEAEA]">
-              <div className="w-10 h-10 rounded-xl bg-[#C62828] text-[#111111] flex items-center justify-center flex-shrink-0 shadow-md">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <div>
-                <span className="text-[14px] font-bold uppercase tracking-wider text-[#C62828]">
-                  Official NABL Laboratory Certificate Summary
-                </span>
-                <h3 className="font-sans text-lg sm:text-xl font-bold text-[#111111]">
-                  {selectedReportForModal.title}
-                </h3>
-                <p className="text-[14px] text-[#555555]">
-                  {selectedReportForModal.nablLab}
-                </p>
-              </div>
-            </div>
-
-            {/* Certificate Details Body */}
-            <div className="space-y-4 text-[14px]">
-              <div className="p-3.5 bg-[#FFF8DB] rounded-xl border border-[#EAEAEA] flex items-center justify-between">
-                <div>
-                  <p className="font-semibold text-[#111111]">Protocol Code: <strong>VT-NABL-2026/09</strong></p>
-                  <p className="text-[14px] text-[#555555]">Governing Standard: {selectedReportForModal.testStandard}</p>
-                </div>
-                <span className="px-2.5 py-1 bg-[#FFF8DB] text-[#111111] text-[14px] font-bold rounded-[8px] border border-[#EAEAEA]">
-                  VERIFIED AUTHENTIC
-                </span>
-              </div>
-
-              <div className="border border-[#EAEAEA] rounded-xl overflow-hidden">
-                <table className="w-full text-left text-[14px]">
-                  <thead className="bg-[#FFFFFF] text-[#555555] font-bold border-b border-[#EAEAEA]">
-                    <tr>
-                      <th className="p-2.5">Parameter</th>
-                      <th className="p-2.5">Benchmark</th>
-                      <th className="p-2.5">Result</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#EAEAEA]">
-                    {selectedReportForModal.metrics.map((m, i) => (
-                      <tr key={i} className="hover:bg-[#FFF8DB]">
-                        <td className="p-2.5 font-medium text-[#111111]">{m.parameter}</td>
-                        <td className="p-2.5 text-[#555555] font-mono text-[14px]">{m.fssaiLimit}</td>
-                        <td className="p-2.5 text-[#111111] font-bold font-mono text-[14px]">{m.vedaTirthResult}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              <div className="p-3 bg-[#FFF8DB] rounded-xl border border-[#EAEAEA] text-[#111111] text-[14px]">
-                <strong>Certification Statement:</strong> {selectedReportForModal.verdict}
-              </div>
-            </div>
-
-            <div className="pt-2 flex items-center justify-end gap-3">
-              <button
-                onClick={() => setSelectedReportForModal(null)}
-                className="px-5 py-2.5 rounded-xl bg-[#FFFFFF] text-[#111111] text-[14px] font-bold hover:bg-[#621414] transition cursor-pointer shadow-md"
-              >
-                Close Certificate View
-              </button>
-            </div>
-
-          </div>
-        </div>
-      )}
-
-      {/* Global Drawers for Seamless Context Flow */}
       <CartDrawer />
     </div>
   );

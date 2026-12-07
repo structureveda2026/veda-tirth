@@ -179,7 +179,7 @@ export default function AddressesPage() {
                 Add New Pavitra Delivery Address (नया पावन पता जोड़ें)
               </h3>
             </div>
-            <span className="text-[14px] text-emerald-800 font-semibold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+            <span className="text-[14px] text-[#111111] font-semibold bg-[#FFF8DB] px-2 py-0.5 rounded-md border border-[#E5E5E5]">
               ⚡ Zero Modal Inline Form
             </span>
           </div>
@@ -203,7 +203,7 @@ export default function AddressesPage() {
                     }`}
                   >
                     {tag === "Home" && <Home className="w-3.5 h-3.5" />}
-                    {tag === "Temple/Altar" && <DiyaIcon className="w-3.5 h-3.5 text-[#D9A441]" />}
+                    {tag === "Temple/Altar" && <DiyaIcon className="w-3.5 h-3.5 text-[#111111]" />}
                     {tag === "Office" && <Building className="w-3.5 h-3.5" />}
                     <span>{tag}</span>
                   </button>
@@ -312,7 +312,7 @@ export default function AddressesPage() {
             {/* Serviceability Banner */}
             {pincode.length === 6 && (
               <div className="p-2.5 rounded-xl bg-[#FFF8DB] border border-[#E5E5E5] text-[14px] text-[#111111] flex items-center gap-2">
-                <Truck className="w-4 h-4 text-emerald-700 shrink-0" />
+                <Truck className="w-4 h-4 text-[#111111] shrink-0" />
                 <span>
                   Delivery available for {city || "your region"}.
                 </span>
@@ -395,14 +395,14 @@ export default function AddressesPage() {
               <div className="flex items-center gap-2">
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[8px] text-[14px] font-bold bg-[#FFF8DB] text-[#C62828] border border-[#EAEAEA] whitespace-nowrap">
                   {addr.label === "Home" && <Home className="w-3 h-3" />}
-                  {addr.label === "Temple/Altar" && <DiyaIcon className="w-3 h-3 text-[#D9A441]" />}
+                  {addr.label === "Temple/Altar" && <DiyaIcon className="w-3 h-3 text-[#111111]" />}
                   {addr.label === "Office" && <Building className="w-3 h-3" />}
                   <span>{addr.label}</span>
                 </span>
 
                 {addr.isDefault && (
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[6px] text-[14px] font-semibold bg-[#FFF8DB] text-[#111111] border border-[#E5E5E5] whitespace-nowrap">
-                    <CheckCircle2 className="w-3 h-3 text-emerald-700" />
+                    <CheckCircle2 className="w-3 h-3 text-[#111111]" />
                     Default / मुख्य पता
                   </span>
                 )}
@@ -440,7 +440,7 @@ export default function AddressesPage() {
               {/* Delivery Instruction Pill */}
               {addr.deliveryInstructions && (
                 <div className="mt-2.5 p-2 rounded-lg bg-[#FFF8DB] border border-[#EAEAEA] text-[14px] text-[#111111] flex items-start gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#111111] shrink-0 mt-0.5" />
                   <span className="leading-snug">{addr.deliveryInstructions}</span>
                 </div>
               )}
@@ -452,7 +452,7 @@ export default function AddressesPage() {
                     onClick={() => handleSetDefault(addr.id)}
                     className="inline-flex items-center gap-1 px-3 py-1 rounded-lg text-[14px] font-semibold text-[#555555] hover:text-[#C62828] hover:bg-[#FFF8DB] border border-[#EAEAEA] hover:border-[#EAEAEA] transition-all whitespace-nowrap"
                   >
-                    <Star className="w-3 h-3 text-[#D9A441]" />
+                    <Star className="w-3 h-3 text-[#111111]" />
                     <span>Set as Default (मुख्य बनाएं)</span>
                   </button>
                 </div>

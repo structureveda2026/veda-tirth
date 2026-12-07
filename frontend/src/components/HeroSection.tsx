@@ -198,11 +198,11 @@ export default function HeroSection() {
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-5 pt-1 text-[14px] leading-[22px] text-white font-medium">
               <span className="inline-flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#D9A441]" />
-                Verified Mandir Pandits
+                Temple Acharyas
               </span>
               <span className="inline-flex items-center gap-2">
                 <DiyaIcon className="w-4 h-4 text-[#D9A441]" />
-                1080p Sankalp Video Proof
+                Sankalp Video Proof
               </span>
             </div>
           </div>

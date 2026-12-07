@@ -20,9 +20,9 @@ const badgeVariants = cva(
         kumkum:
           "bg-[#C62828] text-white",
         tulsi:
-          "bg-[#ECFDF5] text-[#166534] border border-[#166534]/20",
+          "bg-[#FFF8DB] text-[#111111] border border-[#E5E5E5]",
         success:
-          "bg-[#ECFDF5] text-[#166534] border border-[#166534]/20",
+          "bg-[#FFF8DB] text-[#111111] border border-[#E5E5E5]",
         sanctum:
           "bg-[#FFFFFF] text-[#111111] border border-[#E5E5E5]",
         outline:

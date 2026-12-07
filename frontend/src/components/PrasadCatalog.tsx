@@ -194,7 +194,7 @@ export default function PrasadCatalog({
                         onClick={() => handleAddToCart(product)}
                         className={cn(
                           "w-full min-h-[44px] text-[16px] px-3 whitespace-nowrap font-semibold rounded-[10px]",
-                          isAdded && "bg-[#166534] text-white hover:bg-[#14532D]"
+                          isAdded && "bg-[#111111] text-[#FFD21F] hover:bg-[#262626]"
                         )}
                       >
                         {isAdded ? (

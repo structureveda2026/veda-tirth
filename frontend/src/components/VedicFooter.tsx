@@ -222,9 +222,9 @@ export default function VedicFooter() {
                 href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2.5 text-[#166534] hover:underline transition"
+                className="flex items-center gap-2.5 text-[#111111] hover:underline transition"
               >
-                <WhatsAppIcon className="w-4 h-4 text-[#166534] shrink-0" />
+                <WhatsAppIcon className="w-4 h-4 text-[#111111] shrink-0" />
                 <span className="font-medium">WhatsApp Assistance</span>
               </a>
 

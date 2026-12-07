@@ -115,7 +115,7 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
                   <div className="w-14 h-14 rounded-[12px] bg-[#FFD21F] border border-[#EAEAEA] flex items-center justify-center text-[#111111] font-bold text-[18px] sm:text-[20px] font-sans">
                     {isAuthenticated && devotee ? getInitials(devotee.fullName) : "ॐ"}
                   </div>
-                  <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-[#166534] rounded-[6px] border-2 border-white flex items-center justify-center text-white">
+                  <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-[#111111] rounded-[6px] border-2 border-white flex items-center justify-center text-white">
                     <ShieldCheck className="w-3 h-3" />
                   </div>
                 </div>
@@ -126,8 +126,8 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
                       {isAuthenticated && devotee ? devotee.fullName : "My Account"}
                     </h1>
                     {isAuthenticated && devotee?.isVerified && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[6px] text-[14px] leading-[20px] font-semibold bg-[#ECFDF5] text-[#166534] border border-[#166534]/20 whitespace-nowrap">
-                        <ShieldCheck className="w-3.5 h-3.5 text-[#166534]" />
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[6px] text-[14px] leading-[20px] font-semibold bg-[#FFF8DB] text-[#111111] border border-[#E5E5E5] whitespace-nowrap">
+                        <ShieldCheck className="w-3.5 h-3.5 text-[#111111]" />
                         Verified
                       </span>
                     )}

@@ -119,27 +119,27 @@ export default function PujaCategoriesIndexPage() {
               Online Puja Categories
             </h1>
 
-            <p className="font-sacred text-[16px] text-[#555555] italic max-w-2xl mx-auto">
+            <p className="font-devanagari text-[16px] text-[#555555] max-w-2xl mx-auto">
               ॥ यत्र योगेश्वरः कृष्णो यत्र पार्थो धनुर्धरः । तत्र श्रीर्विजयो भूतिर्ध्रुवा नीतिर्मतिर्मम ॥
             </p>
 
             <p className="text-[16px] leading-[26px] text-[#555555] max-w-3xl mx-auto">
-              Select from 7 Puja categories conducted at Kashi, Ayodhya, Vrindavan, and Haridwar. Every puja includes family Gotra Sankalp, 1080p video proof on WhatsApp, and temple Prasad.
+              Select from 7 Puja categories conducted at Kashi, Ayodhya, Vrindavan, and Haridwar. Every puja includes family Gotra Sankalp, WhatsApp video proof, and temple Prasad.
             </p>
 
             {/* Quick stats strip */}
             <div className="pt-2 flex flex-wrap items-center justify-center gap-4 text-[14px] text-[#111111]">
-              <span className="flex items-center gap-1">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                <span>21 Verified Vedic Offerings</span>
+              <span className="flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-[#111111]" />
+                <span>21 Temple Pujas</span>
               </span>
-              <span className="flex items-center gap-1">
-                <Video className="w-4 h-4 text-[#D9A441]" />
-                <span>1080p Live WhatsApp Video Proof</span>
+              <span className="flex items-center gap-1.5">
+                <Video className="w-4 h-4 text-[#111111]" />
+                <span>WhatsApp Video Proof</span>
               </span>
-              <span className="flex items-center gap-1">
-                <Package className="w-4 h-4 text-[#D9A441]" />
-                <span>Doorstep Consecrated Prasad</span>
+              <span className="flex items-center gap-1.5">
+                <Package className="w-4 h-4 text-[#111111]" />
+                <span>Doorstep Prasad</span>
               </span>
             </div>
           </div>
@@ -202,7 +202,7 @@ export default function PujaCategoriesIndexPage() {
                       </h2>
 
                       {/* Sanskrit Quote */}
-                      <p className="font-devanagari text-[14px] text-[#111111]/80 italic border-l border-[#EAEAEA] pl-2 line-clamp-1">
+                      <p className="font-devanagari text-[14px] text-[#555555] border-l border-[#E5E5E5] pl-2 line-clamp-1">
                         {category.quote}
                       </p>
 

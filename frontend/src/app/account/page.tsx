@@ -84,8 +84,8 @@ export default function AccountOverviewPage() {
         {/* Phone-Number OTP Login */}
         <div className="bg-white rounded-2xl border border-[#EAEAEA] p-6 space-y-4 shadow-xs">
           <div>
-            <span className="text-[14px] font-bold uppercase tracking-wider text-[#C62828]">
-              Devotee Login
+            <span className="text-[14px] font-medium text-[#555555]">
+              Devotee login
             </span>
             <h2 className="font-sans text-2xl font-bold text-[#111111] mt-1">
               Sign in with Mobile OTP
@@ -281,7 +281,7 @@ export default function AccountOverviewPage() {
               Kuldevi (कुलदेवी)
             </span>
             <div className="flex items-center gap-1.5 mt-1">
-              <DiyaIcon className="w-3.5 h-3.5 text-[#D9A441] shrink-0" />
+              <DiyaIcon className="w-3.5 h-3.5 text-[#111111] shrink-0" />
               <span className="text-[14px] sm:text-sm font-bold text-[#C62828] truncate">
                 {devotee?.kuldevi || "Maa Durga"}
               </span>
@@ -293,7 +293,7 @@ export default function AccountOverviewPage() {
               Janma Nakshatra (नक्षत्र)
             </span>
             <div className="flex items-center gap-1.5 mt-1">
-              <Sparkles className="w-3.5 h-3.5 text-[#D9A441] shrink-0" />
+              <Sparkles className="w-3.5 h-3.5 text-[#111111] shrink-0" />
               <span className="text-[14px] sm:text-sm font-bold text-[#111111] truncate">
                 {devotee?.nakshatra || "Rohini"}
               </span>
@@ -305,7 +305,7 @@ export default function AccountOverviewPage() {
               Janma Rashi (राशि)
             </span>
             <div className="flex items-center gap-1.5 mt-1">
-              <Sparkles className="w-4 h-4 text-[#D9A441] shrink-0" />
+              <Sparkles className="w-4 h-4 text-[#111111] shrink-0" />
               <span className="text-[14px] sm:text-sm font-bold text-[#111111] truncate">
                 {devotee?.rashi || "Vrishabha (Taurus)"}
               </span>
@@ -339,7 +339,7 @@ export default function AccountOverviewPage() {
               Prasad Blessings
             </span>
             <span className="w-8 h-8 rounded-[8px] bg-[#FFF8DB] border border-[#EAEAEA] text-[#111111] flex items-center justify-center">
-              <Package className="w-4 h-4 text-[#D9A441]" />
+              <Package className="w-4 h-4 text-[#111111]" />
             </span>
           </div>
           <div className="text-[22px] sm:text-[24px] font-bold font-sans text-[#111111]">
@@ -355,12 +355,12 @@ export default function AccountOverviewPage() {
             <span className="text-[14px] font-semibold text-[#555555] uppercase tracking-wider">
               Active Deliveries
             </span>
-            <span className="w-8 h-8 rounded-[8px] bg-[#ECFDF5] border border-[#166534]/20 text-[#166534] flex items-center justify-center">
-              <Truck className="w-4 h-4 text-[#166534]" />
+            <span className="w-8 h-8 rounded-[8px] bg-[#FFF8DB] border border-[#E5E5E5] text-[#111111] flex items-center justify-center">
+              <Truck className="w-4 h-4 text-[#111111]" />
             </span>
           </div>
           <div className="text-[22px] sm:text-[24px] font-bold font-sans text-[#111111]">
-            {activeOrders.length} <span className="text-[14px] font-sans font-medium text-[#166534]">In Transit</span>
+            {activeOrders.length} <span className="text-[14px] font-sans font-medium text-[#111111]">In Transit</span>
           </div>
           <p className="text-[14px] text-[#555555] mt-1">
             Priority Air dispatch
@@ -435,7 +435,7 @@ export default function AccountOverviewPage() {
                 <span className="text-[14px] font-bold text-[#555555] uppercase tracking-wider block">
                   Estimated Sanctum Arrival
                 </span>
-                <span className="text-[14px] sm:text-sm font-bold text-emerald-800 block mt-0.5">
+                <span className="text-[14px] sm:text-sm font-bold text-[#111111] block mt-0.5">
                   {mostRecentActive.estimatedDelivery}
                 </span>
                 <span className="text-[14px] text-[#555555]">
@@ -555,7 +555,7 @@ export default function AccountOverviewPage() {
           >
             <div className="flex items-center gap-3">
               <span className="w-10 h-10 rounded-xl bg-[#FFF8DB] group-hover:bg-[#FFF8DB] text-[#C62828] flex items-center justify-center transition-colors">
-                <DiyaIcon className="w-5 h-5 text-[#D9A441]" />
+                <DiyaIcon className="w-5 h-5 text-[#111111]" />
               </span>
               <div>
                 <h4 className="text-[14px] sm:text-sm font-bold text-[#111111] group-hover:text-[#B33925] transition-colors whitespace-nowrap">

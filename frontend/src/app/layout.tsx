@@ -144,7 +144,16 @@ export default function RootLayout({
             <SmoothScroll>
               {children}
             </SmoothScroll>
-            <Toaster richColors position="top-center" />
+            <Toaster
+              position="top-center"
+              toastOptions={{
+                style: {
+                  background: "#FFFFFF",
+                  color: "#111111",
+                  border: "1px solid #E5E5E5",
+                },
+              }}
+            />
           </CartProvider>
         </AccountProvider>
       </body>

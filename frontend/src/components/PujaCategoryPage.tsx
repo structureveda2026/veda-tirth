@@ -147,7 +147,7 @@ export default function PujaCategoryPage({
                 {/* Category Badge & Live Seva status */}
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] text-[14px] font-semibold bg-[#FFD21F] text-[#111111] tracking-wide">
-                    {getCategoryIcon(category.icon, "w-3.5 h-3.5 text-[#D9A441]")}
+                    {getCategoryIcon(category.icon, "w-3.5 h-3.5 text-[#111111]")}
                     <span>{category.badge}</span>
                   </span>
                   <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[6px] text-[14px] font-medium bg-[#FFFFFF] border border-[#E5E5E5] text-[#111111]">
@@ -181,15 +181,15 @@ export default function PujaCategoryPage({
                 {/* Trust Seals Strip */}
                 <div className="pt-2 flex flex-wrap items-center gap-3 sm:gap-4 text-[14px] sm:text-[14px] text-[#111111]">
                   <div className="flex items-center gap-1">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                    <ShieldCheck className="w-4 h-4 text-[#111111] flex-shrink-0" />
                     <span>Initiated Tirth Archakas</span>
                   </div>
                   <div className="flex items-center gap-1">
-                    <Video className="w-4 h-4 text-[#D9A441] flex-shrink-0" />
+                    <Video className="w-4 h-4 text-[#111111] flex-shrink-0" />
                     <span>1080p Live WhatsApp Proof</span>
                   </div>
                   <div className="flex items-center gap-1">
-                    <Package className="w-4 h-4 text-[#D9A441] flex-shrink-0" />
+                    <Package className="w-4 h-4 text-[#111111] flex-shrink-0" />
                     <span>Consecrated Doorstep Prasad</span>
                   </div>
                 </div>
@@ -298,7 +298,7 @@ export default function PujaCategoryPage({
                       {/* Top Badges */}
                       <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between text-[14px]">
                         <span className="font-semibold text-white bg-black/60  px-2 py-0.5 rounded-[8px] border border-white/20 flex items-center gap-1">
-                          <MapPin className="w-3 h-3 text-[#D9A441]" />
+                          <MapPin className="w-3 h-3 text-[#111111]" />
                           <span>{destinationName}</span>
                         </span>
                         <span className="font-semibold text-[#111111] bg-[#FFFFFF] px-2.5 py-0.5 rounded-[6px] border border-[#E5E5E5] flex items-center gap-1">
@@ -341,13 +341,13 @@ export default function PujaCategoryPage({
                       {/* Key Benefits Bullets */}
                       <div className="bg-[#FFF8DB] rounded-lg p-2.5 border border-[#EAEAEA] space-y-1.5">
                         <p className="text-[14px] font-bold text-[#C62828] uppercase tracking-wider flex items-center gap-1">
-                          <Sparkles className="w-3 h-3 text-[#D9A441]" />
+                          <Sparkles className="w-3 h-3 text-[#111111]" />
                           <span>Spiritual Fruits • मुख्य फल</span>
                         </p>
                         <ul className="space-y-1 text-[14px] text-[#555555]">
                           {offering.benefits.slice(0, 2).map((benefit, idx) => (
                             <li key={idx} className="flex items-start gap-1.5">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 mt-0.5" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#111111] flex-shrink-0 mt-0.5" />
                               <span className="line-clamp-1">{benefit}</span>
                             </li>
                           ))}
@@ -362,7 +362,7 @@ export default function PujaCategoryPage({
 
                       {/* Inclusions Strip */}
                       <div className="flex items-center justify-between text-[14px] text-[#555555] border-t border-[#EAEAEA] pt-2 font-medium">
-                        <span className="flex items-center gap-1 text-emerald-700">
+                        <span className="flex items-center gap-1 text-[#111111]">
                           <Video className="w-3.5 h-3.5" />
                           <span>1080p Video Proof</span>
                         </span>

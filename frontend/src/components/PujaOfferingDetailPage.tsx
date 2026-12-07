@@ -357,7 +357,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                     Video Proof
                   </span>
                   <span className="font-semibold text-[#111111] mt-0.5 block truncate">
-                    1080p WhatsApp
+                    WhatsApp Video
                   </span>
                 </div>
                 <div className="p-3 bg-[#FFF8DB] rounded-[10px] border border-[#EAEAEA]">
@@ -411,7 +411,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                   className="w-full p-4 flex items-center justify-between gap-2 text-left cursor-pointer hover:bg-[#FFF8DB] transition"
                 >
                   <h2 className="font-sans text-base sm:text-lg font-bold text-[#111111] flex items-center gap-2">
-                    <Leaf className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <Leaf className="w-4 h-4 text-[#111111] shrink-0" />
                     <span>
                       Puja Samagri<span className="hidden sm:inline"> • पवित्र पूजन सामग्री</span>
                     </span>
@@ -431,7 +431,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[14px] sm:text-sm">
                       {offering.samagri.map((item, idx) => (
                         <div key={idx} className="flex items-center gap-2 p-1.5 rounded-lg bg-[#FFF8DB]">
-                          <Check className="w-3.5 h-3.5 text-[#166534] shrink-0" />
+                          <Check className="w-3.5 h-3.5 text-[#111111] shrink-0" />
                           <span className="text-[#111111] font-medium">{item}</span>
                         </div>
                       ))}
@@ -445,14 +445,14 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
             {offering.benefits && offering.benefits.length > 0 && (
               <div className="space-y-3 pt-1">
                 <h2 className="font-sans text-lg font-bold text-[#111111] flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-[#D9A441]" />
+                  <Sparkles className="w-4 h-4 text-[#111111]" />
                   <span>Divine Benefits & Spiritual Fruits • पूजा फल एवं कृपा</span>
                 </h2>
 
                 <div className="bg-white rounded-xl border border-[#EAEAEA] shadow-2xs p-4 space-y-2.5 text-[14px] sm:text-sm">
                   {offering.benefits.map((benefit, idx) => (
                     <div key={idx} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#111111] shrink-0 mt-0.5" />
                       <span className="text-[#111111] leading-snug">{benefit}</span>
                     </div>
                   ))}
@@ -465,7 +465,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
               <div className="space-y-3 pt-1">
                 <div className="flex items-center justify-between">
                   <h2 className="font-sans text-lg font-bold text-[#111111] flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-[#D9A441]" />
+                    <Sparkles className="w-4 h-4 text-[#111111]" />
                     <span>Temple Chadhava Offerings • चढ़ावा सेवा</span>
                   </h2>
                   <span className="text-[14px] text-[#555555]">
@@ -575,7 +575,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                   <h2 className="font-sans text-base sm:text-lg font-bold text-[#111111]">
                     Prasad Info<span className="hidden sm:inline"> • मन्दिर महाप्रसाद</span>
                   </h2>
-                  <span className="text-[14px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                  <span className="text-[14px] text-[#111111] font-semibold bg-[#FFF8DB] px-2 py-0.5 rounded border border-[#E5E5E5]">
                     {offering.includesPrasad ? "Included" : "Digital Sankalp"}
                   </span>
                 </div>
@@ -600,7 +600,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                       <div className="space-y-2 text-[14px] sm:text-sm">
                         {offering.prasadItems?.map((item, idx) => (
                           <div key={idx} className="flex items-start gap-2.5">
-                            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-4 h-4 text-[#111111] shrink-0 mt-0.5" />
                             <span className="text-[#111111] font-medium">{item}</span>
                           </div>
                         ))}
@@ -609,7 +609,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                       <div className="pt-2 border-t border-[#EAEAEA] flex items-center justify-between text-[14px] text-[#555555]">
                         {offering.verifiedFlags?.fssaiVerified ? (
                           <span className="flex items-center gap-1">
-                            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                            <ShieldCheck className="w-3.5 h-3.5 text-[#111111]" />
                             <span>FSSAI Certified Satvik Kitchen</span>
                           </span>
                         ) : (
@@ -782,7 +782,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                                   <ul className="mt-2 space-y-1 border-t border-[#EAEAEA] pt-2">
                                     {pkg.features.map((feat, fIdx) => (
                                       <li key={fIdx} className="flex items-center gap-1.5 text-[14px] text-[#555555]">
-                                        <Check className="w-3 h-3 text-emerald-600 shrink-0" />
+                                        <Check className="w-3 h-3 text-[#111111] shrink-0" />
                                         <span>{feat}</span>
                                       </li>
                                     ))}
@@ -821,19 +821,19 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                 {/* 4. Inclusions Checklist */}
                 <div className="space-y-2 text-[14px] text-[#555555]">
                   <p className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#111111] shrink-0" />
                     <span>Personalized Gotra & Family Sankalp recitation</span>
                   </p>
                   <p className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>1080p Sankalp video proof shared on WhatsApp</span>
+                    <CheckCircle2 className="w-4 h-4 text-[#111111] shrink-0" />
+                    <span>Sankalp video proof shared on WhatsApp</span>
                   </p>
                   <p className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#111111] shrink-0" />
                     <span>Consecrated Prasad box delivered to doorstep</span>
                   </p>
                   <p className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#111111] shrink-0" />
                     <span>Includes complete Puja Samagri & Purohit Dakshina</span>
                   </p>
                 </div>
@@ -864,12 +864,12 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                   </p>
                   <div className="flex items-center justify-center gap-3 text-[14px] text-[#555555] pt-1">
                     <span className="flex items-center gap-1">
-                      <ShieldCheck className="w-3 h-3 text-emerald-600" />
+                      <ShieldCheck className="w-3 h-3 text-[#111111]" />
                       <span>Vedic Purohits</span>
                     </span>
                     <span>•</span>
                     <span className="flex items-center gap-1">
-                      <Shield className="w-3 h-3 text-[#D9A441]" />
+                      <Shield className="w-3 h-3 text-[#111111]" />
                       <span>Satvik Vidhi</span>
                     </span>
                     {offering.verifiedFlags?.secureUpi && (

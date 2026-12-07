@@ -275,8 +275,8 @@ export default function Navbar() {
                   <div className="absolute top-full left-0 w-[400px] bg-[#FFFFFF] rounded-[14px] shadow-[0_12px_32px_rgba(17,17,17,0.12)] border border-[#EAEAEA] p-4 space-y-2.5 z-50 normal-case tracking-normal">
                     <div className="text-[14px] font-semibold text-[#555555] px-2 pb-2 border-b border-[#EAEAEA] flex items-center justify-between">
                       <span>Vedic Puja & Sankalp</span>
-                      <span className="text-[#166534] font-semibold flex items-center gap-1">
-                        <CheckCircle2 className="w-4 h-4 text-[#166534]" /> WhatsApp Video
+                      <span className="text-[#111111] font-semibold flex items-center gap-1">
+                        <CheckCircle2 className="w-4 h-4 text-[#111111]" /> WhatsApp Video
                       </span>
                     </div>
 
@@ -444,7 +444,7 @@ export default function Navbar() {
                     </div>
                     <div>
                       <h2 className="font-sans text-[18px] font-bold text-[#111111] leading-tight">
-                        Veda<span className="text-[#D9A441]">Tirth</span> Seva
+                        VedaTirth Seva
                       </h2>
                       <p className="text-[14px] text-[#555555]">
                         Sacred Temple Prasad & Vedic Puja
@@ -708,7 +708,7 @@ export default function Navbar() {
                     className="w-full py-3 px-4 min-h-[46px] rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] text-[16px] font-semibold transition flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Flame className="w-4 h-4 text-[#111111]" />
-                    <span>Explore All 21 Sacred Pujas</span>
+                    <span>Book Puja</span>
                   </Link>
 
                   <div className="pt-2 flex items-center justify-end text-[14px] text-[#555555] border-t border-[#E5E5E5]">

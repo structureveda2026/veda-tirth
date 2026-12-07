@@ -1070,7 +1070,7 @@ export default function TrackOrderClient() {
                     {/* Player header */}
                     <div className="p-3 bg-[#FFF8DB] flex items-center justify-between border-b border-[#EAEAEA]">
                       <div className="flex items-center gap-2">
-                        <div className="w-7 h-7 rounded-[8px] bg-[#ECFDF5] border border-[#166534]/20 flex items-center justify-center text-[#166534]">
+                        <div className="w-7 h-7 rounded-[8px] bg-[#ECFDF5] border border-[#166534]/20 flex items-center justify-center text-[#111111]">
                           <Video className="w-3.5 h-3.5" />
                         </div>
                         <div>
@@ -1463,13 +1463,13 @@ export default function TrackOrderClient() {
                 href={`https://wa.me/919621340116?text=Namaste+VedaTirth+Seva%2C+I+need+help+tracking+my+order${currentOrder ? `+%23${currentOrder.orderId}` : ""}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-[#166534] hover:bg-[#14532D] text-white p-4 sm:p-5 rounded-2xl shadow-lg transition flex items-center gap-4 cursor-pointer group"
+                className="bg-[#111111] hover:bg-[#262626] text-white p-4 sm:p-5 rounded-2xl shadow-sm transition flex items-center gap-4 cursor-pointer group"
               >
                 <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
                   <MessageSquare className="w-6 h-6 fill-white" />
                 </div>
                 <div className="min-w-0">
-                  <span className="text-[14px] uppercase tracking-wider text-emerald-100 font-bold block">
+                  <span className="text-[14px] text-white/80 font-medium block">
                     Fastest Response
                   </span>
                   <strong className="text-base sm:text-lg block leading-tight font-sans">

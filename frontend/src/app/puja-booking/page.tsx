@@ -602,7 +602,7 @@ function PujaBookingContent() {
                       active
                         ? "bg-[#FFD21F] text-[#111111] border-[#D9A441]"
                         : done
-                        ? "bg-[#ECFDF5] text-[#166534] border-[#166534]/30 cursor-pointer"
+                        ? "bg-[#FFF8DB] text-[#111111] border-[#E5E5E5] cursor-pointer"
                         : "bg-[#FFFFFF] text-[#555555] border-[#EAEAEA]"
                     }`}
                   >
@@ -620,7 +620,7 @@ function PujaBookingContent() {
       <main ref={formRef} className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-28 md:pb-10">
         {bookingConfirmed ? (
           <div className="bg-white rounded-2xl border-2 border-[#D9A441] p-6 sm:p-8 text-center space-y-5 shadow-md max-w-2xl mx-auto">
-            <div className="w-14 h-14 mx-auto rounded-[8px] bg-emerald-100 text-emerald-700 flex items-center justify-center">
+            <div className="w-14 h-14 mx-auto rounded-[8px] bg-[#FFF8DB] text-[#111111] flex items-center justify-center">
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <div>
@@ -1462,7 +1462,7 @@ function PujaBookingContent() {
                   <button
                     type="button"
                     onClick={handleConfirmBooking}
-                    className="min-h-[46px] px-7 py-2.5 rounded-[10px] bg-[#166534] hover:bg-[#14532D] text-white font-semibold text-[16px] inline-flex items-center gap-2 transition cursor-pointer"
+                    className="min-h-[46px] px-7 py-2.5 rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[16px] inline-flex items-center gap-2 transition cursor-pointer"
                   >
                     <Flame className="w-4 h-4 text-white" />
                     <span>Confirm Booking Request (₹{totalDakshina.toLocaleString("en-IN")})</span>
@@ -1504,7 +1504,7 @@ function PujaBookingContent() {
               </div>
 
               <p className="text-[14px] text-[#555555] flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#166534] shrink-0" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#111111] shrink-0" />
                 <span>Includes Puja Samagri &amp; Purohit Dakshina</span>
               </p>
             </aside>

@@ -93,7 +93,7 @@ function getInclusionIcon(iconName: string) {
     case "Sparkles":
       return <Sparkles className="w-4 h-4 text-[#D9A441]" />;
     case "Leaf":
-      return <Leaf className="w-4 h-4 text-emerald-600" />;
+      return <Leaf className="w-4 h-4 text-[#111111]" />;
     case "Scroll":
       return <Scroll className="w-4 h-4 text-[#555555]" />;
     case "Disc":
@@ -510,7 +510,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
               {/* Sourcing & Vedic Purity Guarantee */}
               <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#EAEAEA] shadow-xs space-y-3">
                 <div className="flex items-center gap-2 text-[#C62828]">
-                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                  <ShieldCheck className="w-4 h-4 text-[#111111]" />
                   <h3 className="font-sans text-sm sm:text-base font-bold">
                     Vedic Purity & Sourcing Guarantee • शुद्धि संकल्प
                   </h3>
@@ -522,19 +522,19 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[#EAEAEA] text-[14px] text-[#555555]">
                   <div className="flex items-center gap-1.5 p-2 rounded-lg bg-[#FFF8DB] border border-[#EAEAEA]">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#111111] shrink-0" />
                     <span className="font-medium">100% Pure Cow Ghee</span>
                   </div>
                   <div className="flex items-center gap-1.5 p-2 rounded-lg bg-[#FFF8DB] border border-[#EAEAEA]">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#111111] shrink-0" />
                     <span className="font-medium">Dawn Aarti Consecrated</span>
                   </div>
                   <div className="flex items-center gap-1.5 p-2 rounded-lg bg-[#FFF8DB] border border-[#EAEAEA]">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#111111] shrink-0" />
                     <span className="font-medium">Hermetic Vacuum Seal</span>
                   </div>
                   <div className="flex items-center gap-1.5 p-2 rounded-lg bg-[#FFF8DB] border border-[#EAEAEA]">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#111111] shrink-0" />
                     <span className="font-medium">Zero Preservatives</span>
                   </div>
                 </div>
@@ -626,7 +626,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                   {/* Quantity Counter */}
                   <div className="space-y-1.5">
                     <label className="text-[14px] font-bold text-[#555555] flex items-center justify-between">
-                      <span>Sacred Thali Quantity:</span>
+                      <span>Quantity:</span>
                       <span className="text-[#555555] font-normal">
                         Total: ₹{product.price * quantity}
                       </span>
@@ -815,7 +815,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                   <span>Sacred Temple Store</span>
                 </span>
                 <h2 className="font-sans text-xl sm:text-2xl font-bold text-[#111111]">
-                  Other Consecrated <span className="text-[#D9A441] font-black">Mahaprasad</span> Offerings
+                  Other Prasad Offerings
                 </h2>
               </div>
               <Link
