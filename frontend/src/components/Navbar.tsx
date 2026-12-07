@@ -86,34 +86,34 @@ export default function Navbar() {
     pathname === prefix || (prefix !== "/" && pathname?.startsWith(prefix));
 
   return (
-    <header ref={navRef} className="sticky top-0 z-50 w-full bg-[#FFFFFF] border-b border-[#E5E5E5]">
-      {/* 1. Thin Static Light Utility Bar */}
-      <div className="bg-[#FAF5EB] text-[#111111] text-[13px] py-1.5 px-3 sm:px-6 border-b border-[#E5E5E5]">
+    <header ref={navRef} className="sticky top-0 z-50 w-full bg-[#FFFFFF] border-b border-[#EAEAEA]">
+      {/* 1. Soft Yellow Announcement Strip */}
+      <div className="bg-[#FFF8DB] text-[#111111] text-[14px] py-1.5 px-3 sm:px-6 border-b border-[#EAEAEA]">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 min-w-0 truncate font-medium text-[#555555]">
-            <Sparkles className="w-3.5 h-3.5 text-[#D9A441] shrink-0" />
+          <div className="flex items-center gap-2 min-w-0 truncate font-medium text-[#111111]">
+            <Sparkles className="w-4 h-4 text-[#111111] shrink-0" />
             <span className="truncate">
-              Sacred Holy Gangajal & Raksha Sutra included with every Prasad • 100% Mandir Sourced
+              Holy Gangajal &amp; Raksha Sutra included with every Prasad • 100% Mandir Sourced
             </span>
           </div>
 
-          <div className="flex items-center gap-3 text-[13px] text-[#111111] flex-shrink-0">
-            <span className="hidden lg:flex items-center gap-1.5 font-medium text-[#555555]">
+          <div className="flex items-center gap-3 text-[14px] text-[#111111] flex-shrink-0">
+            <span className="hidden lg:flex items-center gap-1.5 font-medium text-[#111111]">
               <ShieldCheck className="w-4 h-4 text-[#111111]" /> FSSAI Certified
             </span>
-            <span className="hidden lg:inline text-[#E5E5E5]">|</span>
+            <span className="hidden lg:inline text-[#111111]/30">|</span>
             <Link
               href="/track-order"
-              className="flex hover:text-[#E65100] transition items-center gap-1.5 font-medium cursor-pointer"
+              className="flex hover:text-[#E65100] transition items-center gap-1.5 font-semibold cursor-pointer"
             >
-              <Clock className="w-3.5 h-3.5 text-[#111111]" /> Track Order
+              <Clock className="w-4 h-4 text-[#111111]" /> Track Order
             </Link>
-            <span className="hidden md:inline text-[#E5E5E5]">|</span>
+            <span className="hidden md:inline text-[#111111]/30">|</span>
             <a
               href="tel:18008332847"
               className="hidden md:flex hover:text-[#E65100] transition items-center gap-1.5 font-semibold text-[#111111]"
             >
-              <PhoneCall className="w-3.5 h-3.5 text-[#111111]" /> 1800-VEDA-TIRTH
+              <PhoneCall className="w-4 h-4 text-[#111111]" /> 1800-VEDA-TIRTH
             </a>
           </div>
         </div>
@@ -122,7 +122,7 @@ export default function Navbar() {
       {/* 2. Main Navigation Bar */}
       <nav className="bg-[#FFFFFF] relative">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
+          <div className="flex items-center justify-between h-14 sm:h-16">
             {/* Logo */}
             <div className="flex items-center">
               <Link href="/" className="flex items-center group cursor-pointer">
@@ -135,7 +135,7 @@ export default function Navbar() {
             </div>
 
             {/* Desktop Navigation Links */}
-            <div className="hidden lg:flex items-center space-x-1 xl:space-x-2 text-[13px] xl:text-[14px] font-semibold uppercase tracking-wide text-[#111111]">
+            <div className="hidden lg:flex items-center space-x-1 xl:space-x-2 text-[14px] font-semibold uppercase tracking-wide text-[#111111]">
               {/* Menu 1: Tirth Prasad */}
               <div
                 className="relative"
@@ -147,7 +147,7 @@ export default function Navbar() {
                   className={`inline-flex items-center gap-1 px-3 py-2 rounded-[8px] transition-colors cursor-pointer whitespace-nowrap uppercase ${
                     desktopDropdown === "prasad" || isActive("/prasad")
                       ? "bg-[#FFD21F] text-[#111111]"
-                      : "text-[#111111] hover:bg-[#FAF5EB]"
+                      : "text-[#111111] hover:bg-[#FFF8DB]"
                   }`}
                 >
                   <span>Tirth Prasad</span>
@@ -159,8 +159,8 @@ export default function Navbar() {
                 </button>
 
                 {desktopDropdown === "prasad" && (
-                  <div className="absolute top-full left-0 w-[420px] bg-[#FFFFFF] rounded-[14px] shadow-[0_12px_32px_rgba(17,17,17,0.12)] border border-[#E5E5E5] p-4 space-y-2.5 z-50 normal-case tracking-normal">
-                    <div className="text-[13px] font-semibold text-[#555555] px-2 pb-2 border-b border-[#E5E5E5] flex items-center justify-between">
+                  <div className="absolute top-full left-0 w-[420px] bg-[#FFFFFF] rounded-[14px] shadow-[0_12px_32px_rgba(17,17,17,0.12)] border border-[#EAEAEA] p-4 space-y-2.5 z-50 normal-case tracking-normal">
+                    <div className="text-[14px] font-semibold text-[#555555] px-2 pb-2 border-b border-[#EAEAEA] flex items-center justify-between">
                       <span>Select Sacred Tirth Dham</span>
                       <span className="text-[#C62828] font-semibold">Mandir Consecrated</span>
                     </div>
@@ -168,23 +168,23 @@ export default function Navbar() {
                     <Link
                       href="/tirthas/kashi"
                       onClick={() => setDesktopDropdown(null)}
-                      className="group flex items-start gap-3 p-2.5 rounded-[10px] hover:bg-[#FAF5EB] transition border border-transparent hover:border-[#D9A441]"
+                      className="group flex items-start gap-3 p-2.5 rounded-[10px] hover:bg-[#FFF8DB] transition border border-transparent hover:border-[#D9A441]"
                     >
                       <img
                         src="/hero_kashi_temple.jpg"
                         alt="Shri Kashi Vishwanath Dham"
-                        className="w-11 h-11 rounded-[8px] object-cover border border-[#E5E5E5] flex-shrink-0"
+                        className="w-11 h-11 rounded-[8px] object-cover border border-[#EAEAEA] flex-shrink-0"
                       />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-2">
                           <p className="font-sans font-semibold text-[14px] text-[#111111]">
                             Shri Kashi Vishwanath Dham
                           </p>
-                          <span className="text-[13px] bg-[#FFD21F] text-[#111111] font-semibold px-2 py-0.5 rounded-[6px]">
+                          <span className="text-[14px] bg-[#FFD21F] text-[#111111] font-semibold px-2 py-0.5 rounded-[6px]">
                             Kashi
                           </span>
                         </div>
-                        <p className="text-[13px] text-[#555555] truncate">
+                        <p className="text-[14px] text-[#555555] truncate">
                           Pure Banarasi Lal Peda, Bhasma & Holy Gangajal
                         </p>
                       </div>
@@ -193,23 +193,23 @@ export default function Navbar() {
                     <Link
                       href="/tirthas/ayodhya"
                       onClick={() => setDesktopDropdown(null)}
-                      className="group flex items-start gap-3 p-2.5 rounded-[10px] hover:bg-[#FAF5EB] transition border border-transparent hover:border-[#D9A441]"
+                      className="group flex items-start gap-3 p-2.5 rounded-[10px] hover:bg-[#FFF8DB] transition border border-transparent hover:border-[#D9A441]"
                     >
                       <img
                         src="/hero_ayodhya_ram_mandir_altar.jpg"
                         alt="Shri Ayodhya Dham"
-                        className="w-11 h-11 rounded-[8px] object-cover border border-[#E5E5E5] flex-shrink-0"
+                        className="w-11 h-11 rounded-[8px] object-cover border border-[#EAEAEA] flex-shrink-0"
                       />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-2">
                           <p className="font-sans font-semibold text-[14px] text-[#111111]">
                             Shri Ayodhya Dham (Ram Lalla)
                           </p>
-                          <span className="text-[13px] bg-[#FFD21F] text-[#111111] font-semibold px-2 py-0.5 rounded-[6px]">
+                          <span className="text-[14px] bg-[#FFD21F] text-[#111111] font-semibold px-2 py-0.5 rounded-[6px]">
                             Ayodhya
                           </span>
                         </div>
-                        <p className="text-[13px] text-[#555555] truncate">
+                        <p className="text-[14px] text-[#555555] truncate">
                           Ram Mandir Besan Laddoo, Charan Paduka & Sarayu Jal
                         </p>
                       </div>
@@ -218,23 +218,23 @@ export default function Navbar() {
                     <Link
                       href="/tirthas/vrindavan"
                       onClick={() => setDesktopDropdown(null)}
-                      className="group flex items-start gap-3 p-2.5 rounded-[10px] hover:bg-[#FAF5EB] transition border border-transparent hover:border-[#D9A441]"
+                      className="group flex items-start gap-3 p-2.5 rounded-[10px] hover:bg-[#FFF8DB] transition border border-transparent hover:border-[#D9A441]"
                     >
                       <img
                         src="/hero_vrindavan_banke_bihari_altar.jpg"
                         alt="Shri Vrindavan Dham"
-                        className="w-11 h-11 rounded-[8px] object-cover border border-[#E5E5E5] flex-shrink-0"
+                        className="w-11 h-11 rounded-[8px] object-cover border border-[#EAEAEA] flex-shrink-0"
                       />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-2">
                           <p className="font-sans font-semibold text-[14px] text-[#111111]">
                             Shri Vrindavan Dham (Banke Bihari)
                           </p>
-                          <span className="text-[13px] bg-[#FFD21F] text-[#111111] font-semibold px-2 py-0.5 rounded-[6px]">
+                          <span className="text-[14px] bg-[#FFD21F] text-[#111111] font-semibold px-2 py-0.5 rounded-[6px]">
                             Vrindavan
                           </span>
                         </div>
-                        <p className="text-[13px] text-[#555555] truncate">
+                        <p className="text-[14px] text-[#555555] truncate">
                           Mathura Peda, Brajraj Sandalwood & Chhappan Bhog
                         </p>
                       </div>
@@ -243,29 +243,29 @@ export default function Navbar() {
                     <Link
                       href="/tirthas/haridwar"
                       onClick={() => setDesktopDropdown(null)}
-                      className="group flex items-start gap-3 p-2.5 rounded-[10px] hover:bg-[#FAF5EB] transition border border-transparent hover:border-[#D9A441]"
+                      className="group flex items-start gap-3 p-2.5 rounded-[10px] hover:bg-[#FFF8DB] transition border border-transparent hover:border-[#D9A441]"
                     >
                       <img
                         src="/hero_haridwar_ganga_aarti_altar.jpg"
                         alt="Shri Haridwar & Rishikesh Dham"
-                        className="w-11 h-11 rounded-[8px] object-cover border border-[#E5E5E5] flex-shrink-0"
+                        className="w-11 h-11 rounded-[8px] object-cover border border-[#EAEAEA] flex-shrink-0"
                       />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-2">
                           <p className="font-sans font-semibold text-[14px] text-[#111111]">
                             Shri Haridwar & Rishikesh Dham
                           </p>
-                          <span className="text-[13px] bg-[#FFD21F] text-[#111111] font-semibold px-2 py-0.5 rounded-[6px]">
+                          <span className="text-[14px] bg-[#FFD21F] text-[#111111] font-semibold px-2 py-0.5 rounded-[6px]">
                             Haridwar
                           </span>
                         </div>
-                        <p className="text-[13px] text-[#555555] truncate">
+                        <p className="text-[14px] text-[#555555] truncate">
                           Har Ki Pauri Brahma Kund Gangajal & Chandi Devi Prasad
                         </p>
                       </div>
                     </Link>
 
-                    <div className="pt-2 border-t border-[#E5E5E5]">
+                    <div className="pt-2 border-t border-[#EAEAEA]">
                       <Link
                         href="/prasad"
                         onClick={() => setDesktopDropdown(null)}
@@ -291,7 +291,7 @@ export default function Navbar() {
                   className={`inline-flex items-center gap-1 px-3 py-2 rounded-[8px] transition-colors cursor-pointer whitespace-nowrap uppercase ${
                     desktopDropdown === "puja" || isActive("/all-pujas") || isActive("/pujas")
                       ? "bg-[#FFD21F] text-[#111111]"
-                      : "text-[#111111] hover:bg-[#FAF5EB]"
+                      : "text-[#111111] hover:bg-[#FFF8DB]"
                   }`}
                 >
                   <span>Online Puja Seva</span>
@@ -303,8 +303,8 @@ export default function Navbar() {
                 </button>
 
                 {desktopDropdown === "puja" && (
-                  <div className="absolute top-full left-0 w-[400px] bg-[#FFFFFF] rounded-[14px] shadow-[0_12px_32px_rgba(17,17,17,0.12)] border border-[#E5E5E5] p-4 space-y-2.5 z-50 normal-case tracking-normal">
-                    <div className="text-[13px] font-semibold text-[#555555] px-2 pb-2 border-b border-[#E5E5E5] flex items-center justify-between">
+                  <div className="absolute top-full left-0 w-[400px] bg-[#FFFFFF] rounded-[14px] shadow-[0_12px_32px_rgba(17,17,17,0.12)] border border-[#EAEAEA] p-4 space-y-2.5 z-50 normal-case tracking-normal">
+                    <div className="text-[14px] font-semibold text-[#555555] px-2 pb-2 border-b border-[#EAEAEA] flex items-center justify-between">
                       <span>Vedic Puja & Sankalp</span>
                       <span className="text-[#166534] font-semibold flex items-center gap-1">
                         <CheckCircle2 className="w-4 h-4 text-[#166534]" /> WhatsApp Video
@@ -314,18 +314,18 @@ export default function Navbar() {
                     <Link
                       href="/pujas/rudrabhishek-kashi"
                       onClick={() => setDesktopDropdown(null)}
-                      className="group flex items-start gap-3 p-2.5 rounded-[10px] hover:bg-[#FAF5EB] cursor-pointer transition border border-transparent hover:border-[#D9A441]"
+                      className="group flex items-start gap-3 p-2.5 rounded-[10px] hover:bg-[#FFF8DB] cursor-pointer transition border border-transparent hover:border-[#D9A441]"
                     >
                       <img
                         src="/hero_kashi_temple.jpg"
                         alt="Maha Rudrabhishek Kashi"
-                        className="w-11 h-11 rounded-[8px] object-cover border border-[#E5E5E5] flex-shrink-0"
+                        className="w-11 h-11 rounded-[8px] object-cover border border-[#EAEAEA] flex-shrink-0"
                       />
                       <div className="flex-1 min-w-0">
                         <p className="font-sans font-semibold text-[14px] text-[#111111]">
                           Maha Rudrabhishek (Kashi)
                         </p>
-                        <p className="text-[13px] text-[#555555]">
+                        <p className="text-[14px] text-[#555555]">
                           11 Anuvakas Sri Rudram chanted with your family Gotra
                         </p>
                       </div>
@@ -334,18 +334,18 @@ export default function Navbar() {
                     <Link
                       href="/pujas/ram-lalla-archana"
                       onClick={() => setDesktopDropdown(null)}
-                      className="group flex items-start gap-3 p-2.5 rounded-[10px] hover:bg-[#FAF5EB] cursor-pointer transition border border-transparent hover:border-[#D9A441]"
+                      className="group flex items-start gap-3 p-2.5 rounded-[10px] hover:bg-[#FFF8DB] cursor-pointer transition border border-transparent hover:border-[#D9A441]"
                     >
                       <img
                         src="/hero_ayodhya_ram_mandir_altar.jpg"
                         alt="Ram Lalla Sahasranama Ayodhya"
-                        className="w-11 h-11 rounded-[8px] object-cover border border-[#E5E5E5] flex-shrink-0"
+                        className="w-11 h-11 rounded-[8px] object-cover border border-[#EAEAEA] flex-shrink-0"
                       />
                       <div className="flex-1 min-w-0">
                         <p className="font-sans font-semibold text-[14px] text-[#111111]">
                           Ram Lalla Sahasranama (Ayodhya)
                         </p>
-                        <p className="text-[13px] text-[#555555]">
+                        <p className="text-[14px] text-[#555555]">
                           1008 Holy Names chanted with Tulsi & Lotus flowers
                         </p>
                       </div>
@@ -354,24 +354,24 @@ export default function Navbar() {
                     <Link
                       href="/pujas/banke-bihari-chhappan-bhog-seva"
                       onClick={() => setDesktopDropdown(null)}
-                      className="group flex items-start gap-3 p-2.5 rounded-[10px] hover:bg-[#FAF5EB] cursor-pointer transition border border-transparent hover:border-[#D9A441]"
+                      className="group flex items-start gap-3 p-2.5 rounded-[10px] hover:bg-[#FFF8DB] cursor-pointer transition border border-transparent hover:border-[#D9A441]"
                     >
                       <img
                         src="/hero_vrindavan_banke_bihari_altar.jpg"
                         alt="Banke Bihari Shringar Vrindavan"
-                        className="w-11 h-11 rounded-[8px] object-cover border border-[#E5E5E5] flex-shrink-0"
+                        className="w-11 h-11 rounded-[8px] object-cover border border-[#EAEAEA] flex-shrink-0"
                       />
                       <div className="flex-1 min-w-0">
                         <p className="font-sans font-semibold text-[14px] text-[#111111]">
                           Banke Bihari Shringar (Vrindavan)
                         </p>
-                        <p className="text-[13px] text-[#555555]">
+                        <p className="text-[14px] text-[#555555]">
                           Rajbhog Darshan offering with video proof
                         </p>
                       </div>
                     </Link>
 
-                    <div className="pt-2 border-t border-[#E5E5E5]">
+                    <div className="pt-2 border-t border-[#EAEAEA]">
                       <Link
                         href="/all-pujas"
                         onClick={() => setDesktopDropdown(null)}
@@ -392,7 +392,7 @@ export default function Navbar() {
                 className={`px-3 py-2 rounded-[8px] transition cursor-pointer whitespace-nowrap ${
                   isActive("/tirthas")
                     ? "bg-[#FFD21F] text-[#111111]"
-                    : "text-[#111111] hover:bg-[#FAF5EB]"
+                    : "text-[#111111] hover:bg-[#FFF8DB]"
                 }`}
               >
                 Holy Tirthas
@@ -404,7 +404,7 @@ export default function Navbar() {
                 className={`px-3 py-2 rounded-[8px] transition cursor-pointer whitespace-nowrap ${
                   isActive("/sanctity")
                     ? "bg-[#FFD21F] text-[#111111]"
-                    : "text-[#111111] hover:bg-[#FAF5EB]"
+                    : "text-[#111111] hover:bg-[#FFF8DB]"
                 }`}
               >
                 Sanctity Guarantee
@@ -416,7 +416,7 @@ export default function Navbar() {
                 className={`px-3 py-2 rounded-[8px] transition cursor-pointer whitespace-nowrap ${
                   isActive("/support")
                     ? "bg-[#FFD21F] text-[#111111]"
-                    : "text-[#111111] hover:bg-[#FAF5EB]"
+                    : "text-[#111111] hover:bg-[#FFF8DB]"
                 }`}
               >
                 Support
@@ -438,7 +438,7 @@ export default function Navbar() {
                 <ShoppingBag className="w-4 h-4 text-white" />
                 <span className="hidden xs:inline">Prasad Cart</span>
                 {totalItems > 0 && (
-                  <span className="bg-[#FFD21F] text-[#111111] font-bold text-[13px] min-w-[22px] h-[22px] px-1 rounded-[6px] flex items-center justify-center">
+                  <span className="bg-[#FFD21F] text-[#111111] font-bold text-[14px] min-w-[22px] h-[22px] px-1 rounded-[6px] flex items-center justify-center">
                     {totalItems}
                   </span>
                 )}
@@ -447,7 +447,7 @@ export default function Navbar() {
               {/* Mobile Menu Toggle Button */}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden inline-flex items-center justify-center p-2 rounded-[10px] text-[#111111] bg-[#FFFFFF] hover:bg-[#FAF5EB] border border-[#E5E5E5] transition focus:outline-none focus:ring-2 focus:ring-[#FFD21F] cursor-pointer min-h-[42px] min-w-[42px] sm:min-h-[44px] sm:min-w-[44px]"
+                className="lg:hidden inline-flex items-center justify-center p-2 rounded-[10px] text-[#111111] bg-[#FFFFFF] hover:bg-[#FFF8DB] border border-[#EAEAEA] transition focus:outline-none focus:ring-2 focus:ring-[#FFD21F] cursor-pointer min-h-[42px] min-w-[42px] sm:min-h-[44px] sm:min-w-[44px]"
                 aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               >
                 {mobileMenuOpen ? <X className="w-5 h-5 text-[#111111]" /> : <Menu className="w-5 h-5 text-[#111111]" />}
@@ -467,9 +467,9 @@ export default function Navbar() {
                 onClick={closeMobileMenu}
               />
 
-              <div className="relative ml-auto w-full max-w-full sm:max-w-md bg-[#FFFFFF] h-full shadow-2xl flex flex-col z-10 border-l border-[#E5E5E5] overflow-y-auto">
+              <div className="relative ml-auto w-full max-w-full sm:max-w-md bg-[#FFFFFF] h-full shadow-2xl flex flex-col z-10 border-l border-[#EAEAEA] overflow-y-auto">
                 {/* Drawer Header */}
-                <div className="flex items-center justify-between p-4 bg-[#FFFFFF] border-b border-[#E5E5E5]">
+                <div className="flex items-center justify-between p-4 bg-[#FFFFFF] border-b border-[#EAEAEA]">
                   <div className="flex items-center gap-2.5">
                     <div className="w-9 h-9 rounded-[8px] bg-[#FFD21F] flex items-center justify-center text-[#111111]">
                       <KalashIcon className="w-5 h-5 text-[#111111]" />
@@ -478,14 +478,14 @@ export default function Navbar() {
                       <h2 className="font-sans text-[18px] font-bold text-[#111111] leading-tight">
                         Veda<span className="text-[#D9A441]">Tirth</span> Seva
                       </h2>
-                      <p className="text-[13px] text-[#555555]">
+                      <p className="text-[14px] text-[#555555]">
                         Sacred Temple Prasad & Vedic Puja
                       </p>
                     </div>
                   </div>
                   <button
                     onClick={closeMobileMenu}
-                    className="w-10 h-10 rounded-[8px] bg-[#F5F5F5] hover:bg-[#E5E5E5] flex items-center justify-center text-[#111111] transition cursor-pointer"
+                    className="w-10 h-10 rounded-[8px] bg-[#F5F5F5] hover:bg-[#EAEAEA] flex items-center justify-center text-[#111111] transition cursor-pointer"
                     aria-label="Close navigation menu"
                   >
                     <X className="w-5 h-5" />
@@ -493,7 +493,7 @@ export default function Navbar() {
                 </div>
 
                 {/* Navigation Items */}
-                <div className="flex-1 p-4 space-y-2 divide-y divide-[#E5E5E5]">
+                <div className="flex-1 p-4 space-y-2 divide-y divide-[#EAEAEA]">
                   {/* Accordion 1: Tirth Dhams & Prasad */}
                   <div className="pt-1">
                     <button
@@ -516,64 +516,64 @@ export default function Navbar() {
                         <Link
                           href="/tirthas/kashi"
                           onClick={closeMobileMenu}
-                          className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-[8px] text-[14px] font-semibold text-[#111111] hover:bg-[#FAF5EB]"
+                          className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-[8px] text-[14px] font-semibold text-[#111111] hover:bg-[#FFF8DB]"
                         >
                           <img
                             src="/hero_kashi_temple.jpg"
                             alt="Shri Kashi Vishwanath Dham"
-                            className="w-9 h-9 rounded-[8px] object-cover border border-[#E5E5E5] shrink-0"
+                            className="w-9 h-9 rounded-[8px] object-cover border border-[#EAEAEA] shrink-0"
                           />
                           <div>
                             <p className="font-sans">Shri Kashi Vishwanath Dham</p>
-                            <p className="text-[13px] text-[#555555] font-normal">Banarasi Lal Peda & Ganga Jal</p>
+                            <p className="text-[14px] text-[#555555] font-normal">Banarasi Lal Peda & Ganga Jal</p>
                           </div>
                         </Link>
 
                         <Link
                           href="/tirthas/ayodhya"
                           onClick={closeMobileMenu}
-                          className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-[8px] text-[14px] font-semibold text-[#111111] hover:bg-[#FAF5EB]"
+                          className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-[8px] text-[14px] font-semibold text-[#111111] hover:bg-[#FFF8DB]"
                         >
                           <img
                             src="/hero_ayodhya_ram_mandir_altar.jpg"
                             alt="Shri Ayodhya Dham"
-                            className="w-9 h-9 rounded-[8px] object-cover border border-[#E5E5E5] shrink-0"
+                            className="w-9 h-9 rounded-[8px] object-cover border border-[#EAEAEA] shrink-0"
                           />
                           <div>
                             <p className="font-sans">Shri Ayodhya Dham (Ram Lalla)</p>
-                            <p className="text-[13px] text-[#555555] font-normal">Besan Laddoo & Charan Paduka</p>
+                            <p className="text-[14px] text-[#555555] font-normal">Besan Laddoo & Charan Paduka</p>
                           </div>
                         </Link>
 
                         <Link
                           href="/tirthas/vrindavan"
                           onClick={closeMobileMenu}
-                          className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-[8px] text-[14px] font-semibold text-[#111111] hover:bg-[#FAF5EB]"
+                          className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-[8px] text-[14px] font-semibold text-[#111111] hover:bg-[#FFF8DB]"
                         >
                           <img
                             src="/hero_vrindavan_banke_bihari_altar.jpg"
                             alt="Shri Vrindavan Dham"
-                            className="w-9 h-9 rounded-[8px] object-cover border border-[#E5E5E5] shrink-0"
+                            className="w-9 h-9 rounded-[8px] object-cover border border-[#EAEAEA] shrink-0"
                           />
                           <div>
                             <p className="font-sans">Shri Vrindavan Dham (Banke Bihari)</p>
-                            <p className="text-[13px] text-[#555555] font-normal">Mathura Peda & Brajraj Chandan</p>
+                            <p className="text-[14px] text-[#555555] font-normal">Mathura Peda & Brajraj Chandan</p>
                           </div>
                         </Link>
 
                         <Link
                           href="/tirthas/haridwar"
                           onClick={closeMobileMenu}
-                          className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-[8px] text-[14px] font-semibold text-[#111111] hover:bg-[#FAF5EB]"
+                          className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-[8px] text-[14px] font-semibold text-[#111111] hover:bg-[#FFF8DB]"
                         >
                           <img
                             src="/hero_haridwar_ganga_aarti_altar.jpg"
                             alt="Shri Haridwar Dham"
-                            className="w-9 h-9 rounded-[8px] object-cover border border-[#E5E5E5] shrink-0"
+                            className="w-9 h-9 rounded-[8px] object-cover border border-[#EAEAEA] shrink-0"
                           />
                           <div>
                             <p className="font-sans">Shri Haridwar & Rishikesh Dham</p>
-                            <p className="text-[13px] text-[#555555] font-normal">Brahma Kund Gangajal & Chandi Devi Prasad</p>
+                            <p className="text-[14px] text-[#555555] font-normal">Brahma Kund Gangajal & Chandi Devi Prasad</p>
                           </div>
                         </Link>
 
@@ -611,48 +611,48 @@ export default function Navbar() {
                         <Link
                           href="/pujas/rudrabhishek-kashi"
                           onClick={closeMobileMenu}
-                          className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-[8px] text-[14px] font-semibold text-[#111111] hover:bg-[#FAF5EB] cursor-pointer"
+                          className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-[8px] text-[14px] font-semibold text-[#111111] hover:bg-[#FFF8DB] cursor-pointer"
                         >
                           <img
                             src="/hero_kashi_temple.jpg"
                             alt="Maha Rudrabhishek Kashi"
-                            className="w-9 h-9 rounded-[8px] object-cover border border-[#E5E5E5] shrink-0"
+                            className="w-9 h-9 rounded-[8px] object-cover border border-[#EAEAEA] shrink-0"
                           />
                           <div>
                             <p className="font-sans">Maha Rudrabhishek (Kashi)</p>
-                            <p className="text-[13px] text-[#555555] font-medium">₹2,100 • Video Sankalp</p>
+                            <p className="text-[14px] text-[#555555] font-medium">₹2,100 • Video Sankalp</p>
                           </div>
                         </Link>
 
                         <Link
                           href="/pujas/ram-lalla-archana"
                           onClick={closeMobileMenu}
-                          className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-[8px] text-[14px] font-semibold text-[#111111] hover:bg-[#FAF5EB] cursor-pointer"
+                          className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-[8px] text-[14px] font-semibold text-[#111111] hover:bg-[#FFF8DB] cursor-pointer"
                         >
                           <img
                             src="/hero_ayodhya_ram_mandir_altar.jpg"
                             alt="Ram Lalla Sahasranama Ayodhya"
-                            className="w-9 h-9 rounded-[8px] object-cover border border-[#E5E5E5] shrink-0"
+                            className="w-9 h-9 rounded-[8px] object-cover border border-[#EAEAEA] shrink-0"
                           />
                           <div>
                             <p className="font-sans">Ram Lalla Sahasranama (Ayodhya)</p>
-                            <p className="text-[13px] text-[#555555] font-medium">₹1,501 • Video Darshan</p>
+                            <p className="text-[14px] text-[#555555] font-medium">₹1,501 • Video Darshan</p>
                           </div>
                         </Link>
 
                         <Link
                           href="/pujas/banke-bihari-chhappan-bhog-seva"
                           onClick={closeMobileMenu}
-                          className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-[8px] text-[14px] font-semibold text-[#111111] hover:bg-[#FAF5EB] cursor-pointer"
+                          className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-[8px] text-[14px] font-semibold text-[#111111] hover:bg-[#FFF8DB] cursor-pointer"
                         >
                           <img
                             src="/hero_vrindavan_banke_bihari_altar.jpg"
                             alt="Banke Bihari Shringar Vrindavan"
-                            className="w-9 h-9 rounded-[8px] object-cover border border-[#E5E5E5] shrink-0"
+                            className="w-9 h-9 rounded-[8px] object-cover border border-[#EAEAEA] shrink-0"
                           />
                           <div>
                             <p className="font-sans">Banke Bihari Shringar (Vrindavan)</p>
-                            <p className="text-[13px] text-[#555555] font-medium">₹3,100 • Daily Rajbhog Darshan</p>
+                            <p className="text-[14px] text-[#555555] font-medium">₹3,100 • Daily Rajbhog Darshan</p>
                           </div>
                         </Link>
 
@@ -715,7 +715,7 @@ export default function Navbar() {
                 </div>
 
                 {/* Drawer Footer Actions */}
-                <div className="p-4 bg-[#FAF5EB] border-t border-[#E5E5E5] space-y-2.5">
+                <div className="p-4 bg-[#FFF8DB] border-t border-[#EAEAEA] space-y-2.5">
                   <Link
                     href="/account"
                     onClick={closeMobileMenu}
@@ -728,7 +728,7 @@ export default function Navbar() {
                   <Link
                     href="/track-order"
                     onClick={closeMobileMenu}
-                    className="w-full py-2.5 px-4 min-h-[46px] rounded-[10px] bg-[#FFFFFF] border border-[#E5E5E5] hover:border-[#D9A441] text-[15px] font-semibold text-[#111111] transition flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-2.5 px-4 min-h-[46px] rounded-[10px] bg-[#FFFFFF] border border-[#EAEAEA] hover:border-[#D9A441] text-[15px] font-semibold text-[#111111] transition flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Clock className="w-4 h-4 text-[#111111]" />
                     <span>Track Order Status</span>
@@ -743,7 +743,7 @@ export default function Navbar() {
                     <span>Explore All 21 Sacred Pujas</span>
                   </Link>
 
-                  <div className="pt-2 flex items-center justify-between text-[13px] text-[#555555] border-t border-[#E5E5E5]">
+                  <div className="pt-2 flex items-center justify-between text-[14px] text-[#555555] border-t border-[#EAEAEA]">
                     <span className="flex items-center gap-1 font-semibold text-[#111111]">
                       <ShieldCheck className="w-4 h-4 text-[#166534]" /> FSSAI Certified
                     </span>

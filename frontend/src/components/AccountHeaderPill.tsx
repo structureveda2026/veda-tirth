@@ -33,20 +33,20 @@ export default function AccountHeaderPill({ className = "inline-flex", compact =
       <Link
         href="/account"
         title="Devotee Sacred Account & Orders"
-        className={`group items-center gap-2 px-3 py-1.5 min-h-[42px] sm:min-h-[44px] rounded-[10px] border border-[#E5E5E5] bg-[#FFFFFF] hover:border-[#D9A441] hover:bg-[#FAF5EB] transition-colors whitespace-nowrap text-[#111111] ${className}`}
+        className={`group items-center gap-2 px-3 py-1.5 min-h-[42px] sm:min-h-[44px] rounded-[10px] border border-[#EAEAEA] bg-[#FFFFFF] hover:border-[#D9A441] hover:bg-[#FFF8DB] transition-colors whitespace-nowrap text-[#111111] ${className}`}
       >
-        <span className="w-7 h-7 rounded-[8px] bg-[#FFD21F] text-[#111111] flex items-center justify-center text-[13px] font-bold">
+        <span className="w-7 h-7 rounded-[8px] bg-[#FFD21F] text-[#111111] flex items-center justify-center text-[14px] font-bold">
           {getInitials(devotee.fullName)}
         </span>
         <div className="flex flex-col text-left leading-tight">
           <div className="flex items-center gap-1">
-            <span className="text-[13px] font-semibold text-[#111111] whitespace-nowrap">
+            <span className="text-[14px] font-semibold text-[#111111] whitespace-nowrap">
               {compact ? devotee.fullName.split(" ")[0] : devotee.fullName}
             </span>
             <ShieldCheck className="w-4 h-4 text-[#166534] shrink-0" aria-label="Verified Devotee" />
           </div>
           {!compact && (
-            <span className="text-[13px] text-[#555555] font-medium whitespace-nowrap font-devanagari">
+            <span className="text-[12px] leading-[18px] text-[#555555] font-medium whitespace-nowrap font-devanagari">
               {devotee.primaryGotra ? `${devotee.primaryGotra} गोत्र` : "Devotee"}
             </span>
           )}
@@ -59,7 +59,7 @@ export default function AccountHeaderPill({ className = "inline-flex", compact =
     <Link
       href="/account/login"
       title="Devotee Login & Register"
-      className={`group items-center gap-2 px-3 py-1.5 min-h-[42px] sm:min-h-[44px] rounded-[10px] border border-[#E5E5E5] bg-[#FFFFFF] hover:border-[#D9A441] hover:bg-[#FAF5EB] text-[#111111] transition-colors whitespace-nowrap text-[13px] font-semibold ${className}`}
+      className={`group items-center gap-2 px-3 py-1.5 min-h-[42px] sm:min-h-[44px] rounded-[10px] border border-[#EAEAEA] bg-[#FFFFFF] hover:border-[#D9A441] hover:bg-[#FFF8DB] text-[#111111] transition-colors whitespace-nowrap text-[14px] font-semibold ${className}`}
     >
       <span className="w-6 h-6 rounded-[6px] bg-[#FFD21F] flex items-center justify-center text-[#111111]">
         <User className="w-3.5 h-3.5" />

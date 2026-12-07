@@ -28,7 +28,7 @@ export default function TirthDestinationCards({
   activeFilter,
 }: TirthDestinationCardsProps) {
   return (
-    <section className="py-7 sm:py-8 bg-[#FAF5EB] via-[#FFFFFF] to-[#FAF5EB] relative border-b border-[#D9A441]/30">
+    <section className="py-7 sm:py-8 bg-[#FFF8DB] via-[#FFFFFF] to-[#FFF8DB] relative border-b border-[#D9A441]/30">
       {/* Subtle Background Watermark */}
       <div className="absolute inset-0 opacity-[0.035] pointer-events-none bg-[radial-gradient(#D9A441_1px,transparent_1px)] [background-size:24px_24px]" />
 
@@ -39,7 +39,7 @@ export default function TirthDestinationCards({
           <h2 className="font-sans text-xl sm:text-2xl lg:text-3xl font-bold text-[#111111]">
             Shop Prasad by <span className="text-[#D9A441] font-black">Sacred Tirth</span>
           </h2>
-          <p className="text-stone-600 text-[13px] sm:text-sm max-w-lg mx-auto leading-relaxed">
+          <p className="text-[#555555] text-[14px] sm:text-sm max-w-lg mx-auto leading-relaxed">
             Select your revered destination to receive consecrated temple prasad blessed at the deity’s lotus feet.
           </p>
         </div>
@@ -74,7 +74,7 @@ export default function TirthDestinationCards({
                     <p className="text-white font-sans text-lg sm:text-xl font-bold tracking-tight drop-shadow-sm leading-tight">
                       {dest.name}
                     </p>
-                    <p className="font-devanagari text-amber-200 text-[13px] font-semibold drop-shadow-xs">
+                    <p className="font-devanagari text-[#111111] text-[14px] font-semibold drop-shadow-xs">
                       {dest.hindiName}
                     </p>
                   </div>
@@ -83,24 +83,24 @@ export default function TirthDestinationCards({
                 {/* Card Body - Clean & Concise */}
                 <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                   <div className="space-y-1.5">
-                    <div className="flex items-center gap-1.5 text-[13px] font-semibold text-[#C62828]">
+                    <div className="flex items-center gap-1.5 text-[14px] font-semibold text-[#C62828]">
                       <MapPin className="w-3.5 h-3.5 text-[#E65100] shrink-0" />
                       <span className="truncate">{dest.mainDeity}</span>
                     </div>
 
-                    <p className="text-[13px] text-stone-600 leading-relaxed line-clamp-2">
+                    <p className="text-[14px] text-[#555555] leading-relaxed line-clamp-2">
                       {dest.description}
                     </p>
                   </div>
 
                   {/* Dual Action: Strictly Single-Row Buttons (No 2-Row Breaking) */}
-                  <div className="pt-2 border-t border-amber-100 flex items-center gap-1.5 flex-nowrap">
+                  <div className="pt-2 border-t border-[#EAEAEA] flex items-center gap-1.5 flex-nowrap">
                     <Link
                       href={`/tirthas#dham-${dest.id}`}
-                      className="flex-1 min-h-[38px] px-2.5 py-1.5 rounded-lg text-[13px] font-bold bg-[#C62828] hover:bg-[#8F2222] text-amber-100 flex items-center justify-center gap-1 transition shadow-xs whitespace-nowrap text-center cursor-pointer"
+                      className="flex-1 min-h-[38px] px-2.5 py-1.5 rounded-lg text-[14px] font-bold bg-[#C62828] hover:bg-[#8F2222] text-[#111111] flex items-center justify-center gap-1 transition shadow-xs whitespace-nowrap text-center cursor-pointer"
                     >
                       <span className="whitespace-nowrap">Explore Dham</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#111111] shrink-0" />
                     </Link>
                     <a
                       href="#prasad-store"
@@ -111,7 +111,7 @@ export default function TirthDestinationCards({
                         const elem = document.getElementById("prasad-store");
                         if (elem) elem.scrollIntoView({ behavior: "smooth" });
                       }}
-                      className="min-h-[38px] px-3 py-1.5 rounded-lg text-[13px] font-bold border border-[#D9A441]/70 text-[#C62828] hover:bg-amber-50 flex items-center justify-center transition whitespace-nowrap cursor-pointer shrink-0"
+                      className="min-h-[38px] px-3 py-1.5 rounded-lg text-[14px] font-bold border border-[#D9A441]/70 text-[#C62828] hover:bg-[#FFF8DB] flex items-center justify-center transition whitespace-nowrap cursor-pointer shrink-0"
                     >
                       Prasad
                     </a>

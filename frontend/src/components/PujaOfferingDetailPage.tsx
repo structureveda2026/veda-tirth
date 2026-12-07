@@ -106,16 +106,16 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
       <main className="min-h-screen bg-[#FFFFFF] text-[#111111]">
         <Navbar />
         <section className="max-w-2xl mx-auto px-4 py-12 text-center space-y-4">
-          <h1 className="font-sans text-2xl font-bold text-stone-900">
+          <h1 className="font-sans text-2xl font-bold text-[#111111]">
             Puja Offering Not Found
           </h1>
-          <p className="text-[13px] sm:text-sm text-stone-600">
+          <p className="text-[14px] sm:text-sm text-[#555555]">
             The requested sacred Vedic puja could not be found or has been rescheduled.
           </p>
           <div className="pt-2">
             <Link
               href="/all-pujas"
-              className="inline-flex items-center gap-1.5 bg-[#E65100] hover:bg-[#BF360C] text-white text-white font-bold text-[13px] px-4 py-2.5 rounded-xl shadow whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 bg-[#E65100] hover:bg-[#BF360C] text-white text-white font-bold text-[14px] px-4 py-2.5 rounded-xl shadow whitespace-nowrap"
             >
               <span>Explore All Puja Sevas</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -228,12 +228,12 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
   const bookingHref = `/puja-booking?puja=${offering.id}&mode=${selectedMode}&package=${selectedPackage.id}${chadhavaQuery}`;
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-stone-900 flex flex-col font-sans">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#111111] flex flex-col font-sans">
       <Navbar />
 
       {/* 1. Sacred Breadcrumb Navigation Bar */}
-      <div className="bg-[#FAF5EB] border-b border-amber-200/60 py-2 sm:py-2.5 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto flex items-center justify-between gap-2 text-[13px] text-stone-600">
+      <div className="bg-[#FFF8DB] border-b border-[#EAEAEA] py-2 sm:py-2.5 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto flex items-center justify-between gap-2 text-[14px] text-[#555555]">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-0.5">
             <Link
               href="/"
@@ -241,7 +241,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
             >
               <span>Home</span>
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
+            <ChevronRight className="w-3.5 h-3.5 text-[#555555] shrink-0" />
             <Link
               href="/all-pujas"
               className="hover:text-[#E65100] transition shrink-0"
@@ -250,7 +250,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
             </Link>
             {category && (
               <>
-                <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
+                <ChevronRight className="w-3.5 h-3.5 text-[#555555] shrink-0" />
                 <Link
                   href={`/pujas/category/${category.slug}`}
                   className="hover:text-[#E65100] transition shrink-0 max-w-[140px] sm:max-w-none truncate"
@@ -259,8 +259,8 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                 </Link>
               </>
             )}
-            <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
-            <span className="font-semibold text-stone-900 truncate max-w-[180px] sm:max-w-xs">
+            <ChevronRight className="w-3.5 h-3.5 text-[#555555] shrink-0" />
+            <span className="font-semibold text-[#111111] truncate max-w-[180px] sm:max-w-xs">
               {offering.title}
             </span>
           </nav>
@@ -269,7 +269,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
             type="button"
             onClick={handleShare}
             aria-label="Share this sacred puja seva"
-            className="hidden sm:inline-flex items-center gap-1.5 text-stone-600 hover:text-[#E65100] transition text-[13px] shrink-0 cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1.5 text-[#555555] hover:text-[#E65100] transition text-[14px] shrink-0 cursor-pointer"
           >
             <Share2 className="w-3.5 h-3.5" />
             <span className="whitespace-nowrap">Share Seva</span>
@@ -287,26 +287,26 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
             {/* A. Hero Sanctum Header Block */}
             <div className="space-y-3">
               {/* Badges Strip */}
-              <div className="flex flex-wrap items-center gap-2 text-[13px]">
-                <span className="inline-flex items-center gap-1 font-bold text-[#E65100] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200">
+              <div className="flex flex-wrap items-center gap-2 text-[14px]">
+                <span className="inline-flex items-center gap-1 font-bold text-[#E65100] bg-[#FFF8DB] px-2.5 py-1 rounded-md border border-[#EAEAEA]">
                   <MandirIcon className="w-3.5 h-3.5 text-[#E65100]" />
                   <span className="truncate">{offering.temple}</span>
                 </span>
                 <Link
                   href={`/tirthas/${offering.destination}`}
-                  className="inline-flex items-center gap-1 font-semibold text-[#C62828] bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200/80 hover:border-[#D9A441] transition"
+                  className="inline-flex items-center gap-1 font-semibold text-[#C62828] bg-[#FFF8DB] px-2.5 py-1 rounded-md border border-[#EAEAEA] hover:border-[#D9A441] transition"
                 >
                   {destination.icon}
                   <span>{destination.name}</span>
                 </Link>
-                <span className="inline-flex items-center gap-1 font-medium text-stone-700 bg-stone-100 px-2.5 py-1 rounded-md border border-stone-200">
-                  <Clock className="w-3 h-3 text-stone-500" />
+                <span className="inline-flex items-center gap-1 font-medium text-[#555555] bg-[#FFFFFF] px-2.5 py-1 rounded-md border border-[#EAEAEA]">
+                  <Clock className="w-3 h-3 text-[#555555]" />
                   <span>{offering.duration}</span>
                 </span>
                 {category && (
                   <Link
                     href={`/pujas/category/${category.slug}`}
-                    className="inline-flex items-center gap-1 text-[13px] font-semibold text-amber-800 bg-amber-100/70 hover:bg-amber-100 px-2 py-0.5 rounded border border-amber-300 transition"
+                    className="inline-flex items-center gap-1 text-[14px] font-semibold text-[#111111] bg-[#FFF8DB] hover:bg-[#FFF8DB] px-2 py-0.5 rounded border border-[#EAEAEA] transition"
                   >
                     <span>{category.hindiTitle}</span>
                   </Link>
@@ -315,7 +315,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
 
               {/* Main Puja Title */}
               <div>
-                <h1 className="font-sans text-2xl sm:text-3xl lg:text-3.5xl font-bold text-stone-950 leading-tight">
+                <h1 className="font-sans text-2xl sm:text-3xl lg:text-3.5xl font-bold text-[#111111] leading-tight">
                   {offering.title}
                 </h1>
                 <p className="font-devanagari text-base sm:text-lg font-bold text-[#C62828] mt-1">
@@ -323,111 +323,76 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                 </p>
               </div>
 
-              {/* B. Sacred Devanagari Sanskrit Mantra Invocation Box */}
-              <div className="p-3.5 sm:p-4 rounded-xl bg-[#FAF5EB] via-orange-50/60 to-amber-50 border border-[#D9A441]/60 shadow-2xs space-y-1.5">
-                <div className="flex items-center justify-between text-[13px] text-amber-800 font-bold uppercase tracking-wider">
-                  <span className="flex items-center gap-1.5">
-                    <OmIcon className="w-4 h-4 text-[#E65100]" />
-                    <span>Sacred Devanagari Invocation • देव स्तुति</span>
-                  </span>
-                  <span className="text-[13px] text-[#C62828] font-semibold">
-                    {offering.deityHindiName || offering.deity}
-                  </span>
-                </div>
-                <p className="font-devanagari text-base sm:text-lg text-amber-950 font-bold tracking-wide leading-relaxed">
-                  {offering.deityMantra}
-                </p>
-                <p className="text-[13px] sm:text-[13px] text-stone-600">
-                  Recited with authentic Vedic Svara by initiated purohits during Gotra Sankalp.
-                </p>
-              </div>
-
-              {/* C. Sacred Temple Heritage & Significance Description */}
+              {/* C. Temple Heritage & Significance Description */}
               <div className="space-y-2 pt-1">
-                <h2 className="font-sans text-base font-bold text-stone-900 flex items-center gap-2">
+                <h2 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111] flex items-center gap-2">
                   <Flame className="w-4 h-4 text-[#E65100]" />
-                  <span>Sacred Temple Heritage & Ritual Significance</span>
+                  <span>Temple Heritage &amp; Ritual Significance</span>
                 </h2>
-                <p className="text-[13px] sm:text-sm text-stone-700 leading-relaxed">
+                <p className="text-[16px] leading-[26px] text-[#555555]">
                   {offering.description}
                 </p>
               </div>
 
               {/* Quick Facts Strip (4-cell Compact Grid) */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 text-[13px] text-stone-800">
-                <div className="p-2.5 bg-[#FAF5EB] rounded-lg border border-amber-200/50">
-                  <span className="text-[13px] text-stone-500 uppercase font-semibold block">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 text-[14px] text-[#111111]">
+                <div className="p-3 bg-[#FFF8DB] rounded-[10px] border border-[#EAEAEA]">
+                  <span className="text-[12px] leading-[18px] text-[#555555] uppercase font-semibold block">
                     Duration
                   </span>
-                  <span className="font-bold text-stone-900 mt-0.5 block truncate">
+                  <span className="font-semibold text-[#111111] mt-0.5 block truncate">
                     {offering.duration}
                   </span>
                 </div>
-                <div className="p-2.5 bg-[#FAF5EB] rounded-lg border border-amber-200/50">
-                  <span className="text-[13px] text-stone-500 uppercase font-semibold block">
+                <div className="p-3 bg-[#FFF8DB] rounded-[10px] border border-[#EAEAEA]">
+                  <span className="text-[12px] leading-[18px] text-[#555555] uppercase font-semibold block">
                     Sankalp
                   </span>
-                  <span className="font-bold text-stone-900 mt-0.5 block truncate">
+                  <span className="font-semibold text-[#111111] mt-0.5 block truncate">
                     Family Gotra
                   </span>
                 </div>
-                <div className="p-2.5 bg-[#FAF5EB] rounded-lg border border-amber-200/50">
-                  <span className="text-[13px] text-stone-500 uppercase font-semibold block">
+                <div className="p-3 bg-[#FFF8DB] rounded-[10px] border border-[#EAEAEA]">
+                  <span className="text-[12px] leading-[18px] text-[#555555] uppercase font-semibold block">
                     Video Proof
                   </span>
-                  <span className="font-bold text-emerald-800 mt-0.5 block truncate">
+                  <span className="font-semibold text-[#111111] mt-0.5 block truncate">
                     1080p WhatsApp
                   </span>
                 </div>
-                <div className="p-2.5 bg-[#FAF5EB] rounded-lg border border-amber-200/50">
-                  <span className="text-[13px] text-stone-500 uppercase font-semibold block">
+                <div className="p-3 bg-[#FFF8DB] rounded-[10px] border border-[#EAEAEA]">
+                  <span className="text-[12px] leading-[18px] text-[#555555] uppercase font-semibold block">
                     Prasad Box
                   </span>
-                  <span className="font-bold text-stone-900 mt-0.5 block truncate">
+                  <span className="font-semibold text-[#111111] mt-0.5 block truncate">
                     Shipped Home
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* D. Shastri Credentials & Vedic Archaka Authority */}
-            <div className="flex items-start gap-3 p-3.5 sm:p-4 rounded-xl bg-[#FAF5EB] border border-[#D9A441]/60 text-[13px] sm:text-sm text-stone-800 shadow-2xs">
-              <Award className="w-5 h-5 text-[#E65100] shrink-0 mt-0.5" />
-              <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <p className="font-bold text-stone-950">Vedic Archaka Authority</p>
-                  <span className="text-[13px] bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.2 rounded border border-emerald-300">
-                    Verified
-                  </span>
-                </div>
-                <p className="text-stone-700 text-[13px] leading-relaxed">
-                  {offering.shastriAuthority}. Conducted strictly according to Shastric Agamas with pure Desi Cow Ghee, unbroken Akshat grains, and sacred samagri. Every mantra is chanted in authentic Vedic intonation (Svara).
-                </p>
-              </div>
-            </div>
-
             {/* E. 4-Step Vidhi / Ritual Progression Timeline */}
             <div className="space-y-3 pt-1">
               <div className="flex items-center justify-between">
-                <h2 className="font-sans text-lg font-bold text-stone-900 flex items-center gap-2">
+                <h2 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111] flex items-center gap-2">
                   <Flame className="w-4 h-4 text-[#E65100]" />
-                  <span>Puja Vidhi & Ritual Sequence • पूजा विधि</span>
+                  <span>Puja Vidhi &amp; Ritual Sequence</span>
                 </h2>
-                <span className="text-[13px] text-amber-800 font-semibold">4 Sacred Steps</span>
+                <span className="text-[14px] text-[#555555] font-semibold">4 Steps</span>
               </div>
 
               <div className="space-y-2.5">
                 {offering.rituals?.map((ritual, idx) => (
                   <div
                     key={idx}
-                    className="p-3.5 bg-white rounded-xl border border-stone-200/90 shadow-2xs flex items-start gap-3 text-[13px] sm:text-sm"
+                    className="p-4 bg-[#FFFFFF] rounded-[12px] border border-[#EAEAEA] flex items-start gap-3 text-[14px] leading-[22px]"
                   >
-                    <div className="w-7 h-7 rounded-[8px] bg-amber-100 border border-amber-300 text-[#C62828] font-bold text-[13px] flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-7 h-7 rounded-[8px] bg-[#FFD21F] text-[#111111] font-bold text-[14px] flex items-center justify-center shrink-0 mt-0.5">
                       {idx + 1}
                     </div>
                     <div className="space-y-0.5">
-                      <p className="font-bold text-stone-900">{ritual.title}</p>
-                      <p className="text-stone-600 leading-relaxed text-[13px] sm:text-sm">
+                      <p className="font-semibold text-[#111111]">{ritual.title}</p>
+                      <p className="text-[#555555]">
                         {ritual.desc}
                       </p>
                     </div>
@@ -438,36 +403,36 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
 
             {/* F. Consecrated Puja Samagri List (Collapsible Accordion) */}
             {offering.samagri && offering.samagri.length > 0 && (
-              <div className="bg-white rounded-xl border border-stone-200/90 shadow-2xs overflow-hidden">
+              <div className="bg-white rounded-xl border border-[#EAEAEA] shadow-2xs overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setSamagriOpen(!samagriOpen)}
                   aria-expanded={samagriOpen}
-                  className="w-full p-4 flex items-center justify-between gap-2 text-left cursor-pointer hover:bg-amber-50/40 transition"
+                  className="w-full p-4 flex items-center justify-between gap-2 text-left cursor-pointer hover:bg-[#FFF8DB] transition"
                 >
-                  <h2 className="font-sans text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+                  <h2 className="font-sans text-base sm:text-lg font-bold text-[#111111] flex items-center gap-2">
                     <Leaf className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>
                       Puja Samagri<span className="hidden sm:inline"> • पवित्र पूजन सामग्री</span>
                     </span>
                   </h2>
                   <ChevronDown
-                    className={`w-4 h-4 text-stone-500 transition-transform ${
+                    className={`w-4 h-4 text-[#555555] transition-transform ${
                       samagriOpen ? "rotate-180 text-[#E65100]" : ""
                     }`}
                   />
                 </button>
 
                 {samagriOpen && (
-                  <div className="px-4 pb-4 pt-1 border-t border-stone-100">
-                    <p className="text-[13px] text-stone-500 mb-3">
+                  <div className="px-4 pb-4 pt-1 border-t border-[#EAEAEA]">
+                    <p className="text-[14px] text-[#555555] mb-3">
                       Ingredients procured and purified for the ritual:
                     </p>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[13px] sm:text-sm">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[14px] sm:text-sm">
                       {offering.samagri.map((item, idx) => (
-                        <div key={idx} className="flex items-center gap-2 p-1.5 rounded-lg bg-amber-50/50">
+                        <div key={idx} className="flex items-center gap-2 p-1.5 rounded-lg bg-[#FFF8DB]">
                           <Check className="w-3.5 h-3.5 text-[#E65100] shrink-0" />
-                          <span className="text-stone-800 font-medium">{item}</span>
+                          <span className="text-[#111111] font-medium">{item}</span>
                         </div>
                       ))}
                     </div>
@@ -479,16 +444,16 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
             {/* G. Divine Spiritual & Material Benefits */}
             {offering.benefits && offering.benefits.length > 0 && (
               <div className="space-y-3 pt-1">
-                <h2 className="font-sans text-lg font-bold text-stone-900 flex items-center gap-2">
+                <h2 className="font-sans text-lg font-bold text-[#111111] flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-[#D9A441]" />
                   <span>Divine Benefits & Spiritual Fruits • पूजा फल एवं कृपा</span>
                 </h2>
 
-                <div className="bg-white rounded-xl border border-stone-200/90 shadow-2xs p-4 space-y-2.5 text-[13px] sm:text-sm">
+                <div className="bg-white rounded-xl border border-[#EAEAEA] shadow-2xs p-4 space-y-2.5 text-[14px] sm:text-sm">
                   {offering.benefits.map((benefit, idx) => (
                     <div key={idx} className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <span className="text-stone-800 leading-snug">{benefit}</span>
+                      <span className="text-[#111111] leading-snug">{benefit}</span>
                     </div>
                   ))}
                 </div>
@@ -499,11 +464,11 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
             {templeChadhava.length > 0 && (
               <div className="space-y-3 pt-1">
                 <div className="flex items-center justify-between">
-                  <h2 className="font-sans text-lg font-bold text-stone-900 flex items-center gap-2">
+                  <h2 className="font-sans text-lg font-bold text-[#111111] flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-[#E65100]" />
                     <span>Temple Chadhava Offerings • चढ़ावा सेवा</span>
                   </h2>
-                  <span className="text-[13px] text-stone-500">
+                  <span className="text-[14px] text-[#555555]">
                     Optional add-ons for {destination.name}
                   </span>
                 </div>
@@ -518,32 +483,32 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                         onClick={() => toggleChadhava(item.id)}
                         className={`text-left p-3 rounded-xl border transition flex items-start gap-3 ${
                           isChecked
-                            ? "bg-amber-50/80 border-[#E65100] ring-1 ring-[#E65100]/30"
-                            : "bg-white border-stone-200 hover:border-amber-300"
+                            ? "bg-[#FFF8DB] border-[#E65100] ring-1 ring-[#E65100]/30"
+                            : "bg-white border-[#EAEAEA] hover:border-[#EAEAEA]"
                         }`}
                       >
                         <img
                           src={item.image}
                           alt={item.name}
-                          className="w-14 h-14 rounded-lg object-cover shrink-0 border border-stone-200"
+                          className="w-14 h-14 rounded-lg object-cover shrink-0 border border-[#EAEAEA]"
                         />
                         <div className="flex-1 min-w-0">
                           <div className="flex items-start justify-between gap-2">
-                            <p className="text-[13px] font-bold text-stone-900 leading-snug">
+                            <p className="text-[14px] font-bold text-[#111111] leading-snug">
                               {item.name}
                             </p>
-                            <span className="text-[13px] font-bold text-[#E65100] shrink-0">
+                            <span className="text-[14px] font-bold text-[#E65100] shrink-0">
                               +₹{item.price}
                             </span>
                           </div>
-                          <p className="text-[13px] text-stone-500 mt-0.5 line-clamp-2">
+                          <p className="text-[14px] text-[#555555] mt-0.5 line-clamp-2">
                             {item.description}
                           </p>
                           <span
-                            className={`inline-block mt-1.5 text-[13px] font-semibold px-2 py-0.5 rounded ${
+                            className={`inline-block mt-1.5 text-[14px] font-semibold px-2 py-0.5 rounded ${
                               isChecked
                                 ? "bg-[#E65100] text-white"
-                                : "bg-stone-100 text-stone-700"
+                                : "bg-[#FFFFFF] text-[#555555]"
                             }`}
                           >
                             {isChecked ? "Selected for Booking" : "Add Chadhava"}
@@ -558,90 +523,90 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
 
             {/* I. Available Schedule & Next Available Date */}
             <div className="space-y-3 pt-1">
-              <h2 className="font-sans text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+              <h2 className="font-sans text-base sm:text-lg font-bold text-[#111111] flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-[#E65100]" />
                 <span>
                   Schedule &amp; Muhurat<span className="hidden sm:inline"> • पूजा समय</span>
                 </span>
               </h2>
-              <div className="p-3.5 bg-[#FAF5EB] rounded-xl border border-[#D9A441]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[13px]">
+              <div className="p-3.5 bg-[#FFF8DB] rounded-xl border border-[#D9A441]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[14px]">
                 <div>
-                  <span className="font-bold text-[#C62828] uppercase tracking-wider text-[13px] block">
+                  <span className="font-bold text-[#C62828] uppercase tracking-wider text-[14px] block">
                     {ritualType === "festival" ? "Fixed Festival Tithi" : "Next Available Date"}
                   </span>
-                  <span className="font-bold text-stone-900 text-sm">
+                  <span className="font-bold text-[#111111] text-sm">
                     {ritualType === "festival"
                       ? offering.fixedFestivalDate || "Fixed Panchang Date (Confirm with Pandit)"
                       : offering.nextAvailableDate || "Select preferred date in booking"}
                   </span>
                 </div>
-                <span className="text-[13px] text-stone-600">
+                <span className="text-[14px] text-[#555555]">
                   {ritualType === "festival"
                     ? "Festival puja runs on fixed tithi only"
                     : "Morning, Madhyahna & Sandhya slots"}
                 </span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[13px]">
-                <div className="p-3 bg-white rounded-xl border border-stone-200">
-                  <p className="font-bold text-stone-900">Morning Mangala</p>
-                  <p className="text-stone-500 mt-0.5">06:00 AM – 08:30 AM IST</p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[14px]">
+                <div className="p-3 bg-white rounded-xl border border-[#EAEAEA]">
+                  <p className="font-bold text-[#111111]">Morning Mangala</p>
+                  <p className="text-[#555555] mt-0.5">06:00 AM – 08:30 AM IST</p>
                 </div>
-                <div className="p-3 bg-white rounded-xl border border-stone-200">
-                  <p className="font-bold text-stone-900">Madhyahna Bhog</p>
-                  <p className="text-stone-500 mt-0.5">11:30 AM – 01:00 PM IST</p>
+                <div className="p-3 bg-white rounded-xl border border-[#EAEAEA]">
+                  <p className="font-bold text-[#111111]">Madhyahna Bhog</p>
+                  <p className="text-[#555555] mt-0.5">11:30 AM – 01:00 PM IST</p>
                 </div>
-                <div className="p-3 bg-white rounded-xl border border-stone-200">
-                  <p className="font-bold text-stone-900">Sandhya Aarti</p>
-                  <p className="text-stone-500 mt-0.5">06:30 PM – 08:30 PM IST</p>
+                <div className="p-3 bg-white rounded-xl border border-[#EAEAEA]">
+                  <p className="font-bold text-[#111111]">Sandhya Aarti</p>
+                  <p className="text-[#555555] mt-0.5">06:30 PM – 08:30 PM IST</p>
                 </div>
               </div>
             </div>
 
             {/* J. Prasad Information (Collapsible Accordion) */}
-            <div className="bg-white rounded-xl border border-stone-200/90 shadow-2xs overflow-hidden">
+            <div className="bg-white rounded-xl border border-[#EAEAEA] shadow-2xs overflow-hidden">
               <button
                 type="button"
                 onClick={() => setPrasadOpen(!prasadOpen)}
                 aria-expanded={prasadOpen}
-                className="w-full p-4 flex items-center justify-between gap-2 text-left cursor-pointer hover:bg-amber-50/40 transition"
+                className="w-full p-4 flex items-center justify-between gap-2 text-left cursor-pointer hover:bg-[#FFF8DB] transition"
               >
                 <div className="flex items-center gap-2 flex-wrap">
                   <Package className="w-4 h-4 text-[#E65100] shrink-0" />
-                  <h2 className="font-sans text-base sm:text-lg font-bold text-stone-900">
+                  <h2 className="font-sans text-base sm:text-lg font-bold text-[#111111]">
                     Prasad Info<span className="hidden sm:inline"> • मन्दिर महाप्रसाद</span>
                   </h2>
-                  <span className="text-[13px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                  <span className="text-[14px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                     {offering.includesPrasad ? "Included" : "Digital Sankalp"}
                   </span>
                 </div>
                 <ChevronDown
-                  className={`w-4 h-4 text-stone-500 transition-transform ${
+                  className={`w-4 h-4 text-[#555555] transition-transform ${
                     prasadOpen ? "rotate-180 text-[#E65100]" : ""
                   }`}
                 />
               </button>
 
               {prasadOpen && (
-                <div className="px-4 pb-4 pt-2 border-t border-stone-100 space-y-3">
+                <div className="px-4 pb-4 pt-2 border-t border-[#EAEAEA] space-y-3">
                   {offering.includesPrasad ? (
                     <>
                       {offering.prasadSummary && (
-                        <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200/70 text-[13px] text-stone-800 font-medium">
+                        <div className="p-2.5 rounded-lg bg-[#FFF8DB] border border-[#EAEAEA] text-[14px] text-[#111111] font-medium">
                           <span className="font-bold text-[#C62828]">Summary: </span>
                           <span>{offering.prasadSummary}</span>
                         </div>
                       )}
 
-                      <div className="space-y-2 text-[13px] sm:text-sm">
+                      <div className="space-y-2 text-[14px] sm:text-sm">
                         {offering.prasadItems?.map((item, idx) => (
                           <div key={idx} className="flex items-start gap-2.5">
                             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                            <span className="text-stone-800 font-medium">{item}</span>
+                            <span className="text-[#111111] font-medium">{item}</span>
                           </div>
                         ))}
                       </div>
 
-                      <div className="pt-2 border-t border-stone-100 flex items-center justify-between text-[13px] text-stone-500">
+                      <div className="pt-2 border-t border-[#EAEAEA] flex items-center justify-between text-[14px] text-[#555555]">
                         {offering.verifiedFlags?.fssaiVerified ? (
                           <span className="flex items-center gap-1">
                             <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
@@ -654,7 +619,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                       </div>
                     </>
                   ) : (
-                    <p className="text-[13px] sm:text-sm text-stone-600">
+                    <p className="text-[14px] sm:text-sm text-[#555555]">
                       This ritual is performed as a temple Sankalp and video seva. Physical Prasad box delivery is not included, so no shipping address is required during booking.
                     </p>
                   )}
@@ -665,7 +630,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
             {/* I. Devotee FAQ Accordion */}
             {expandedFaqs.length > 0 && (
               <div className="space-y-3 pt-1">
-                <h2 className="font-sans text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+                <h2 className="font-sans text-base sm:text-lg font-bold text-[#111111] flex items-center gap-2">
                   <HelpCircle className="w-4 h-4 text-[#E65100]" />
                   <span>
                     Devotee FAQs<span className="hidden sm:inline"> • शंका समाधान</span>
@@ -678,23 +643,23 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                     return (
                       <div
                         key={idx}
-                        className="bg-white rounded-lg border border-stone-200/90 overflow-hidden text-[13px] sm:text-sm"
+                        className="bg-white rounded-lg border border-[#EAEAEA] overflow-hidden text-[14px] sm:text-sm"
                       >
                         <button
                           type="button"
                           onClick={() => setOpenFaq(isOpen ? null : idx)}
                           aria-expanded={isOpen}
-                          className="w-full text-left p-3.5 font-semibold text-stone-800 flex justify-between items-center gap-2 cursor-pointer hover:bg-amber-50/50 transition"
+                          className="w-full text-left p-3.5 font-semibold text-[#111111] flex justify-between items-center gap-2 cursor-pointer hover:bg-[#FFF8DB] transition"
                         >
                           <span className="font-sans">{faq.q}</span>
                           <ChevronDown
-                            className={`w-4 h-4 text-stone-400 transition-transform ${
+                            className={`w-4 h-4 text-[#555555] transition-transform ${
                               isOpen ? "rotate-180 text-[#E65100]" : ""
                             }`}
                           />
                         </button>
                         {isOpen && (
-                          <div className="px-3.5 pb-3.5 text-stone-600 leading-relaxed border-t border-stone-100 pt-2 text-[13px] sm:text-sm bg-stone-50/40">
+                          <div className="px-3.5 pb-3.5 text-[#555555] leading-relaxed border-t border-[#EAEAEA] pt-2 text-[14px] sm:text-sm bg-[#FFFFFF]/40">
                             {faq.a}
                           </div>
                         )}
@@ -720,7 +685,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
                 <div className="absolute top-3 left-3">
-                  <span className="text-[13px] font-bold uppercase tracking-wider text-amber-200 bg-black/60  px-2.5 py-1 rounded border border-amber-400/40 inline-flex items-center gap-1">
+                  <span className="text-[14px] font-bold uppercase tracking-wider text-[#111111] bg-black/60  px-2.5 py-1 rounded border border-[#EAEAEA] inline-flex items-center gap-1">
                     <MandirIcon className="w-3 h-3 text-[#D9A441]" />
                     <span>Authentic Temple Seva</span>
                   </span>
@@ -729,10 +694,10 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                   <p className="font-sans font-bold text-sm sm:text-base text-white">
                     {offering.temple}
                   </p>
-                  <p className="text-[13px] text-amber-200/90 flex items-center gap-1 mt-0.5">
+                  <p className="text-[14px] text-[#111111] flex items-center gap-1 mt-0.5">
                     <MapPin className="w-3 h-3 text-[#E65100]" />
                     <span>{destination.name}</span>
-                    <span className="text-amber-400/50">•</span>
+                    <span className="text-[#D9A441]/50">•</span>
                     <span>{destination.river}</span>
                   </p>
                 </div>
@@ -742,17 +707,17 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
               <div className="p-4 sm:p-5 space-y-4">
                 {/* 1. Mode Selector: Online Sankalp vs In-Person */}
                 <div className="space-y-1.5">
-                  <label className="text-[13px] text-stone-500 font-bold uppercase tracking-wider block">
+                  <label className="text-[14px] text-[#555555] font-bold uppercase tracking-wider block">
                     Choose Seva Mode
                   </label>
-                  <div className="grid grid-cols-2 gap-2 bg-stone-100 p-1 rounded-xl text-[13px] font-semibold">
+                  <div className="grid grid-cols-2 gap-2 bg-[#FFFFFF] p-1 rounded-xl text-[14px] font-semibold">
                     <button
                       type="button"
                       onClick={() => setSelectedMode("online")}
                       className={`py-2 px-2.5 rounded-lg text-center transition flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${
                         selectedMode === "online"
                           ? "bg-white text-[#E65100] shadow-xs font-bold"
-                          : "text-stone-600 hover:text-stone-900"
+                          : "text-[#555555] hover:text-[#111111]"
                       }`}
                     >
                       <Video className="w-3.5 h-3.5" />
@@ -764,7 +729,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                       className={`py-2 px-2.5 rounded-lg text-center transition flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${
                         selectedMode === "in-person"
                           ? "bg-white text-[#E65100] shadow-xs font-bold"
-                          : "text-stone-600 hover:text-stone-900"
+                          : "text-[#555555] hover:text-[#111111]"
                       }`}
                     >
                       <MapPin className="w-3.5 h-3.5" />
@@ -776,7 +741,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                 {/* 2. Package Tier Selector */}
                 {offering.packages && offering.packages.length > 0 && (
                   <div className="space-y-2">
-                    <label className="text-[13px] text-stone-500 font-bold uppercase tracking-wider block">
+                    <label className="text-[14px] text-[#555555] font-bold uppercase tracking-wider block">
                       Select Package Tier
                     </label>
                     <div className="space-y-2">
@@ -789,29 +754,29 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                             onClick={() => setSelectedPackageId(pkg.id)}
                             className={`w-full text-left p-3 rounded-xl border transition cursor-pointer relative ${
                               isSelected
-                                ? "bg-amber-50/80 border-[#E65100] ring-1 ring-[#E65100]/30 shadow-xs"
-                                : "bg-white border-stone-200 hover:border-amber-300"
+                                ? "bg-[#FFF8DB] border-[#E65100] ring-1 ring-[#E65100]/30 shadow-xs"
+                                : "bg-white border-[#EAEAEA] hover:border-[#EAEAEA]"
                             }`}
                           >
                             <div className="text-left flex items-start justify-between gap-2">
                               <div>
                                 <div className="flex items-center gap-1.5">
-                                  <span className="font-bold text-[13px] sm:text-sm text-stone-900">
+                                  <span className="font-bold text-[14px] sm:text-sm text-[#111111]">
                                     {pkg.name}
                                   </span>
                                   {pkg.recommended && (
-                                    <span className="text-[13px] font-bold text-white bg-[#E65100] px-1.5 py-0.2 rounded-[8px] uppercase tracking-wider">
+                                    <span className="text-[14px] font-bold text-white bg-[#E65100] px-1.5 py-0.2 rounded-[8px] uppercase tracking-wider">
                                       Popular
                                     </span>
                                   )}
                                 </div>
-                                <p className="text-[13px] text-stone-600 mt-0.5">
+                                <p className="text-[14px] text-[#555555] mt-0.5">
                                   {pkg.description}
                                 </p>
                                 {isSelected && pkg.features && pkg.features.length > 0 && (
-                                  <ul className="mt-2 space-y-1 border-t border-amber-200/60 pt-2">
+                                  <ul className="mt-2 space-y-1 border-t border-[#EAEAEA] pt-2">
                                     {pkg.features.map((feat, fIdx) => (
-                                      <li key={fIdx} className="flex items-center gap-1.5 text-[13px] text-stone-700">
+                                      <li key={fIdx} className="flex items-center gap-1.5 text-[14px] text-[#555555]">
                                         <Check className="w-3 h-3 text-emerald-600 shrink-0" />
                                         <span>{feat}</span>
                                       </li>
@@ -833,22 +798,22 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                 )}
 
                 {/* 3. Pricing Display */}
-                <div className="flex items-baseline justify-between border-t border-b border-stone-100 py-3">
+                <div className="flex items-baseline justify-between border-t border-b border-[#EAEAEA] py-3">
                   <div>
-                    <span className="text-[13px] text-stone-500 font-semibold uppercase tracking-wider block">
+                    <span className="text-[14px] text-[#555555] font-semibold uppercase tracking-wider block">
                       Dakshina
                     </span>
                     <span className="text-2xl sm:text-3xl font-black text-[#E65100]">
                       ₹{currentPrice.toLocaleString("en-IN")}
                     </span>
                   </div>
-                  <span className="text-[13px] text-emerald-800 font-bold bg-emerald-50 px-2.5 py-1 rounded-[8px] border border-emerald-200">
+                  <span className="text-[14px] text-emerald-800 font-bold bg-emerald-50 px-2.5 py-1 rounded-[8px] border border-emerald-200">
                     All Inclusive
                   </span>
                 </div>
 
                 {/* 4. Inclusions Checklist */}
-                <div className="space-y-2 text-[13px] text-stone-600">
+                <div className="space-y-2 text-[14px] text-[#555555]">
                   <p className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                     <span>Personalized Gotra & Family Sankalp recitation</span>
@@ -872,26 +837,26 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                   href={bookingHref}
                   className="w-full bg-[#E65100] hover:bg-[#BF360C] text-white text-white font-extrabold text-sm sm:text-base py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md hover:scale-[1.01] transition cursor-pointer text-center whitespace-nowrap"
                 >
-                  <Flame className="w-4 h-4 text-amber-200" />
+                  <Flame className="w-4 h-4 text-[#111111]" />
                   <span>
                     {selectedMode === "online" ? "Book Sankalp Seva" : "Book In-Person Darshan"}
                   </span>
-                  <ArrowRight className="w-4 h-4 text-amber-200" />
+                  <ArrowRight className="w-4 h-4 text-[#111111]" />
                 </Link>
 
                 {/* 6. Priest Helpline & Trust Badges */}
                 <div className="pt-2 space-y-2 text-center">
-                  <p className="text-[13px] text-stone-600 flex items-center justify-center gap-1.5">
+                  <p className="text-[14px] text-[#555555] flex items-center justify-center gap-1.5">
                     <PhoneCall className="w-3.5 h-3.5 text-[#E65100]" />
                     <span>Need priest assistance? Call </span>
                     <a
                       href="tel:18008332847"
-                      className="font-bold text-stone-900 hover:text-[#E65100] transition"
+                      className="font-bold text-[#111111] hover:text-[#E65100] transition"
                     >
                       1800-VEDA-TIRTH
                     </a>
                   </p>
-                  <div className="flex items-center justify-center gap-3 text-[13px] text-stone-500 pt-1">
+                  <div className="flex items-center justify-center gap-3 text-[14px] text-[#555555] pt-1">
                     <span className="flex items-center gap-1">
                       <ShieldCheck className="w-3 h-3 text-emerald-600" />
                       <span>Vedic Purohits</span>
@@ -916,19 +881,19 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
 
         {/* 3. Related Offerings in Same Sacred Dham / Category */}
         {relatedOfferings.length > 0 && (
-          <section className="mt-10 sm:mt-12 pt-8 border-t border-amber-200/60">
+          <section className="mt-10 sm:mt-12 pt-8 border-t border-[#EAEAEA]">
             <div className="flex items-center justify-between mb-4 sm:mb-6">
               <div>
-                <p className="text-[13px] font-bold text-[#E65100] uppercase tracking-wider">
+                <p className="text-[14px] font-bold text-[#E65100] uppercase tracking-wider">
                   Devotees Also Participated In
                 </p>
-                <h2 className="font-sans text-xl sm:text-2xl font-bold text-stone-900 mt-0.5">
+                <h2 className="font-sans text-xl sm:text-2xl font-bold text-[#111111] mt-0.5">
                   Related Sacred Puja Sevas
                 </h2>
               </div>
               <Link
                 href="/all-pujas"
-                className="text-[13px] font-bold text-[#E65100] hover:text-[#C62828] transition flex items-center gap-1 whitespace-nowrap"
+                className="text-[14px] font-bold text-[#E65100] hover:text-[#C62828] transition flex items-center gap-1 whitespace-nowrap"
               >
                 <span>View All 21 Sevas</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -939,11 +904,11 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
               {relatedOfferings.map((rel) => (
                 <div
                   key={rel.id}
-                  className="bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-[#D9A441] transition shadow-2xs hover:shadow-md flex flex-col justify-between group"
+                  className="bg-white rounded-2xl overflow-hidden border border-[#EAEAEA] hover:border-[#D9A441] transition shadow-2xs hover:shadow-md flex flex-col justify-between group"
                 >
                   <Link
                     href={`/pujas/${rel.id}`}
-                    className="block relative h-36 overflow-hidden bg-stone-100"
+                    className="block relative h-36 overflow-hidden bg-[#FFFFFF]"
                   >
                     <img
                       src={rel.image}
@@ -952,11 +917,11 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
                     <div className="absolute top-2 left-2">
-                      <span className="text-[13px] font-bold bg-[#D9A441] text-[#111111] px-2 py-0.5 rounded-[8px] shadow-2xs">
+                      <span className="text-[14px] font-bold bg-[#D9A441] text-[#111111] px-2 py-0.5 rounded-[8px] shadow-2xs">
                         {rel.tag || "Authentic Seva"}
                       </span>
                     </div>
-                    <div className="absolute bottom-2 left-2 right-2 text-white text-[13px] font-semibold truncate">
+                    <div className="absolute bottom-2 left-2 right-2 text-white text-[14px] font-semibold truncate">
                       {rel.temple}
                     </div>
                   </Link>
@@ -964,18 +929,18 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                   <div className="p-3.5 flex-1 flex flex-col justify-between space-y-2.5">
                     <div className="space-y-1">
                       <Link href={`/pujas/${rel.id}`}>
-                        <h3 className="font-sans text-sm font-bold text-stone-900 group-hover:text-[#E65100] transition line-clamp-1">
+                        <h3 className="font-sans text-sm font-bold text-[#111111] group-hover:text-[#E65100] transition line-clamp-1">
                           {rel.title}
                         </h3>
                       </Link>
-                      <p className="text-[13px] text-stone-600 line-clamp-2">
+                      <p className="text-[14px] text-[#555555] line-clamp-2">
                         {rel.description}
                       </p>
                     </div>
 
-                    <div className="pt-2 border-t border-amber-100 flex items-center justify-between gap-2">
+                    <div className="pt-2 border-t border-[#EAEAEA] flex items-center justify-between gap-2">
                       <div>
-                        <span className="text-[13px] text-stone-500 block uppercase font-medium">Dakshina</span>
+                        <span className="text-[14px] text-[#555555] block uppercase font-medium">Dakshina</span>
                         <span className="text-base font-black text-[#E65100]">
                           ₹{getPujaStartingDakshina(rel).toLocaleString("en-IN")}
                         </span>
@@ -983,7 +948,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
 
                       <Link
                         href={`/pujas/${rel.id}`}
-                        className="bg-[#E65100] hover:bg-[#BF360C] text-white text-white text-[13px] font-bold px-3 py-1.5 rounded-lg shadow-2xs hover:shadow transition whitespace-nowrap"
+                        className="bg-[#E65100] hover:bg-[#BF360C] text-white text-white text-[14px] font-bold px-3 py-1.5 rounded-lg shadow-2xs hover:shadow transition whitespace-nowrap"
                       >
                         View Seva
                       </Link>
@@ -997,22 +962,22 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
       </main>
 
       {/* 4. Mobile Quick-Booking Floating Bar (Bottom-0, no overlapping bottom nav) */}
-      <div className="block md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#1E0808]/95  border-t border-amber-500/40 p-3 px-4 shadow-2xl">
+      <div className="block md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#1E0808]/95  border-t border-[#EAEAEA] p-3 px-4 shadow-2xl">
         <div className="flex items-center justify-between gap-3 max-w-md mx-auto">
           <div>
-            <span className="text-[13px] text-amber-200/80 uppercase font-semibold block">
+            <span className="text-[14px] text-[#111111] uppercase font-semibold block">
               Dakshina
             </span>
-            <span className="text-lg font-black text-amber-300">
+            <span className="text-lg font-black text-[#111111]">
               ₹{currentPrice.toLocaleString("en-IN")}
             </span>
           </div>
 
           <Link
             href={bookingHref}
-            className="bg-[#E65100] hover:bg-[#BF360C] text-white text-white text-[13px] font-extrabold py-2.5 px-4 rounded-xl shadow flex items-center gap-1.5 whitespace-nowrap min-h-[44px]"
+            className="bg-[#E65100] hover:bg-[#BF360C] text-white text-white text-[14px] font-extrabold py-2.5 px-4 rounded-xl shadow flex items-center gap-1.5 whitespace-nowrap min-h-[44px]"
           >
-            <Flame className="w-3.5 h-3.5 text-amber-200" />
+            <Flame className="w-3.5 h-3.5 text-[#111111]" />
             <span>Book Sankalp Seva</span>
           </Link>
         </div>

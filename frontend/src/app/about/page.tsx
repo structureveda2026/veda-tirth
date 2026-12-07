@@ -18,13 +18,13 @@ export default function AboutPage() {
 
       <section className="bg-[#FFFFFF] text-[#111111] py-12 border-b border-[#D9A441]/50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-3">
-          <p className="text-[13px] font-bold uppercase tracking-wider text-amber-200">
+          <p className="text-[14px] font-bold uppercase tracking-wider text-[#111111]">
             Our Sacred Mission
           </p>
           <h1 className="font-sans text-3xl sm:text-4xl font-bold">
             Bringing India&apos;s Revered Mandirs to Your Home Altar
           </h1>
-          <p className="text-sm sm:text-base text-amber-100/90 max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-[#111111] max-w-2xl mx-auto">
             Veda Tirth enables devotees everywhere to participate in authentic Vedic Pujas, offer Chadhava, and receive consecrated temple Prasad with complete transparency.
           </p>
         </div>
@@ -53,9 +53,9 @@ export default function AboutPage() {
             return (
               <div
                 key={item.title}
-                className="bg-white rounded-2xl border border-[#E5E5E5] p-5 space-y-3 shadow-2xs"
+                className="bg-white rounded-2xl border border-[#EAEAEA] p-5 space-y-3 shadow-2xs"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#FAF5EB] text-[#C62828] flex items-center justify-center border border-[#D9A441]/50">
+                <div className="w-10 h-10 rounded-xl bg-[#FFF8DB] text-[#C62828] flex items-center justify-center border border-[#D9A441]/50">
                   <Icon className="w-5 h-5" />
                 </div>
                 <h2 className="font-sans text-lg font-bold text-[#111111]">{item.title}</h2>
@@ -65,14 +65,14 @@ export default function AboutPage() {
           })}
         </div>
 
-        <div className="bg-[#FAF5EB] rounded-2xl border border-[#D9A441]/60 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-[#FFF8DB] rounded-2xl border border-[#D9A441]/60 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-start gap-3">
             <ShieldCheck className="w-6 h-6 text-[#166534] shrink-0 mt-0.5" />
             <div>
               <h3 className="font-sans text-lg font-bold text-[#111111]">
                 Ready to Book Your Family Sankalp?
               </h3>
-              <p className="text-[13px] sm:text-sm text-[#555555]">
+              <p className="text-[14px] sm:text-sm text-[#555555]">
                 Choose from Kashi Vishwanath, Ayodhya Ram Mandir, Banke Bihari, or Har Ki Pauri.
               </p>
             </div>

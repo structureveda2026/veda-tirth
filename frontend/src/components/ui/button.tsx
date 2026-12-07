@@ -11,12 +11,16 @@ const buttonVariants = cva(
           "bg-[#E65100] text-white hover:bg-[#BF360C]",
         primary:
           "bg-[#E65100] text-white hover:bg-[#BF360C]",
+        secondary:
+          "bg-[#FFFFFF] border border-[#111111] text-[#111111] hover:bg-[#FFF8DB]",
+        outline:
+          "bg-[#FFFFFF] border border-[#111111] text-[#111111] hover:bg-[#FFF8DB]",
         brand:
-          "bg-[#FFD21F] text-[#111111] hover:bg-[#D9A441]",
+          "bg-[#FFD21F] text-[#111111] hover:bg-[#E8BE18]",
         yellow:
-          "bg-[#FFD21F] text-[#111111] hover:bg-[#D9A441]",
+          "bg-[#FFD21F] text-[#111111] hover:bg-[#E8BE18]",
         dark:
-          "bg-[#111111] text-[#FFD21F] hover:bg-[#262626]",
+          "bg-[#FFFFFF] border border-[#111111] text-[#111111] hover:bg-[#FFF8DB]",
         spiritual:
           "bg-[#C62828] text-white hover:bg-[#A51F1F]",
         premium:
@@ -25,18 +29,14 @@ const buttonVariants = cva(
           "bg-[#E65100] text-white hover:bg-[#BF360C]",
         maroon:
           "bg-[#C62828] text-white hover:bg-[#A51F1F]",
-        secondary:
-          "bg-[#FFD21F] text-[#111111] hover:bg-[#D9A441]",
-        outline:
-          "border border-[#E5E5E5] bg-[#FFFFFF] text-[#111111] hover:border-[#D9A441] hover:bg-[#FAF5EB]",
         ghost:
-          "text-[#111111] hover:bg-[#F5F5F5]",
+          "text-[#111111] hover:bg-[#FFF8DB]",
         link:
           "text-[#E65100] underline-offset-4 hover:underline p-0 h-auto font-semibold",
       },
       size: {
         default: "min-h-11 px-5 py-2.5 text-[16px]",
-        sm: "min-h-10 rounded-[8px] px-4 py-2 text-[14px]",
+        sm: "min-h-10 rounded-[10px] px-4 py-2 text-[14px]",
         lg: "min-h-12 rounded-[10px] px-6 py-3 text-[16px]",
         icon: "h-11 w-11 rounded-[10px] p-0",
       },

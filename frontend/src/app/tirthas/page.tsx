@@ -108,43 +108,52 @@ export default function TirthasPage() {
     <div className="min-h-screen flex flex-col bg-[#FFFFFF]">
       <Navbar />
 
-      {/* Header */}
-      <section className="bg-[#FFFFFF] text-[#111111] py-10 border-b border-[#E5E5E5]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center space-y-2">
-          <p className="text-[13px] font-semibold uppercase tracking-wider text-[#C62828]">
+      {/* Header with Banner Image */}
+      <section className="relative overflow-hidden bg-[#111111] text-white py-10 sm:py-12 border-b border-[#EAEAEA]">
+        <img
+          src="/hero_haridwar_ganga_aarti_altar.jpg"
+          alt="Sacred Tirth Darshan"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-[#111111]/65 pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 text-center space-y-2 relative z-10">
+          <p className="text-[14px] font-semibold uppercase tracking-wider text-[#FFD21F]">
             Temple Travel &amp; Darshan Directory
           </p>
-          <h1 className="font-sans text-[32px] sm:text-[42px] font-bold text-[#111111] tracking-[-0.01em]">
-            Sacred Tirth Guide &amp; Aarti Timings
+          <h1 className="font-sans text-[30px] leading-[38px] sm:text-[40px] sm:leading-[48px] font-bold text-white tracking-[-0.01em]">
+            Tirth Guide &amp; Aarti Timings
           </h1>
-          <p className="text-[15px] sm:text-[17px] text-[#555555] max-w-2xl mx-auto">
+          <p className="text-[16px] leading-[26px] text-white/90 max-w-2xl mx-auto">
             Essential darshan timings, daily Aarti schedules, and how-to-reach details for Kashi, Ayodhya, Vrindavan, and Haridwar.
           </p>
         </div>
       </section>
 
       {/* Tirth Guide Cards */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 py-8 sm:py-10 space-y-6">
         {TIRTH_GUIDES.map((tirth) => (
           <div
             key={tirth.id}
-            className="bg-white rounded-2xl border border-[#E5E5E5] overflow-hidden shadow-2xs grid grid-cols-1 lg:grid-cols-12"
+            className="bg-[#FFFFFF] rounded-[12px] border border-[#EAEAEA] hover:border-[#D9A441] overflow-hidden shadow-[0_2px_8px_rgba(17,17,17,0.04)] grid grid-cols-1 lg:grid-cols-12 transition-colors"
           >
             {/* Left Image */}
-            <div className="lg:col-span-4 relative min-h-[220px] bg-stone-900">
+            <div className="lg:col-span-4 relative min-h-[220px] bg-[#111111]">
               <img
                 src={tirth.image}
                 alt={tirth.name}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+              <div className="absolute inset-0 bg-[#111111]/60" />
               <div className="absolute bottom-4 left-4 right-4 text-white">
-                <p className="text-[13px] font-bold text-amber-300 flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5" />
+                <p className="text-[14px] font-semibold text-[#FFD21F] flex items-center gap-1.5">
+                  <MapPin className="w-4 h-4 shrink-0" />
                   <span>{tirth.location}</span>
                 </p>
-                <h2 className="font-sans text-xl font-bold mt-0.5">{tirth.name}</h2>
-                <p className="text-[13px] text-stone-200">{tirth.temple}</p>
+                <h2 className="font-sans text-[20px] leading-[28px] font-semibold text-white mt-0.5">
+                  {tirth.name}
+                </h2>
+                <p className="text-[14px] text-white/90">{tirth.temple}</p>
               </div>
             </div>
 
@@ -158,14 +167,14 @@ export default function TirthasPage() {
                       <Clock className="w-4 h-4 text-[#E65100]" />
                       <span>Daily Aarti Schedule</span>
                     </h3>
-                    <span className="text-[13px] font-semibold bg-[#FAF5EB] text-[#555555] px-2.5 py-0.5 rounded-[8px] border border-[#E5E5E5]">
+                    <span className="text-[14px] font-semibold bg-[#FFF8DB] text-[#555555] px-2.5 py-0.5 rounded-[8px] border border-[#EAEAEA]">
                       {tirth.darshanTimings}
                     </span>
                   </div>
 
-                  <div className="rounded-xl border border-[#E5E5E5] overflow-hidden text-[13px]">
+                  <div className="rounded-xl border border-[#EAEAEA] overflow-hidden text-[14px]">
                     <table className="w-full text-left">
-                      <tbody className="divide-y divide-[#FAF5EB]">
+                      <tbody className="divide-y divide-[#FFF8DB]">
                         {tirth.aartiSchedule.map((row) => (
                           <tr key={row.name} className="bg-white">
                             <td className="px-3 py-2 font-semibold text-[#111111]">
@@ -184,7 +193,7 @@ export default function TirthasPage() {
                 {/* How to Reach */}
                 <div className="space-y-2.5">
                   <h3 className="text-sm font-bold text-[#C62828]">How to Reach</h3>
-                  <div className="space-y-2.5 text-[13px] text-[#555555] bg-[#FAF5EB] p-3.5 rounded-xl border border-[#E5E5E5]">
+                  <div className="space-y-2.5 text-[14px] text-[#555555] bg-[#FFF8DB] p-3.5 rounded-xl border border-[#EAEAEA]">
                     <div className="flex items-start gap-2">
                       <Plane className="w-4 h-4 text-[#E65100] shrink-0 mt-0.5" />
                       <div>
@@ -192,7 +201,7 @@ export default function TirthasPage() {
                         <p>{tirth.howToReach.air}</p>
                       </div>
                     </div>
-                    <div className="flex items-start gap-2 pt-2 border-t border-[#E5E5E5]">
+                    <div className="flex items-start gap-2 pt-2 border-t border-[#EAEAEA]">
                       <Train className="w-4 h-4 text-[#C62828] shrink-0 mt-0.5" />
                       <div>
                         <p className="font-bold text-[#111111]">By Rail</p>
@@ -204,24 +213,24 @@ export default function TirthasPage() {
               </div>
 
               {/* Action Buttons (44px touch targets) */}
-              <div className="flex flex-wrap gap-2.5 pt-2 border-t border-[#FAF5EB]">
+              <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-[#EAEAEA]">
                 <Link
                   href={tirth.pujaHref}
-                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[#E65100] hover:bg-[#BF360C] text-white font-bold text-[13px] sm:text-sm inline-flex items-center gap-1.5"
+                  className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[#E65100] hover:bg-[#BF360C] text-white font-semibold text-[16px] inline-flex items-center gap-2 transition-colors"
                 >
-                  <Flame className="w-4 h-4 text-amber-200" />
+                  <Flame className="w-4 h-4 text-white" />
                   <span>Book Puja Sankalp</span>
                 </Link>
                 <Link
                   href={tirth.chadhavaHref}
-                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[#FFF9EE] border border-[#D9A441] text-[#C62828] font-bold text-[13px] sm:text-sm inline-flex items-center gap-1.5"
+                  className="min-h-[44px] px-4 py-2.5 rounded-[10px] bg-[#FFFFFF] hover:bg-[#FFF8DB] border border-[#111111] text-[#111111] font-semibold text-[16px] inline-flex items-center gap-1.5 transition-colors"
                 >
                   <span>Offer Chadhava</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href={`/tirthas/${tirth.id}`}
-                  className="min-h-[44px] px-4 py-2 rounded-xl border border-[#E5E5E5] text-[#555555] hover:text-[#C62828] font-bold text-[13px] sm:text-sm inline-flex items-center gap-1.5"
+                  className="min-h-[44px] px-2 py-2 text-[#111111] hover:text-[#E65100] font-semibold text-[14px] underline underline-offset-4 inline-flex items-center"
                 >
                   <span>Temple Details</span>
                 </Link>

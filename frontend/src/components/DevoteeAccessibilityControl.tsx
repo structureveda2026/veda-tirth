@@ -29,10 +29,10 @@ export default function DevoteeAccessibilityControl() {
       <button
         type="button"
         onClick={toggleSound}
-        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-[8px] text-[13px] sm:text-[13px] font-bold border transition cursor-pointer active:scale-95 ${
+        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-[8px] text-[14px] sm:text-[14px] font-bold border transition cursor-pointer active:scale-95 ${
           soundEnabled
-            ? "bg-amber-500/20 text-amber-200 border-[#D9A441]/60 hover:bg-amber-500/30 shadow-xs"
-            : "bg-black/40 text-stone-400 border-stone-600 hover:text-stone-300"
+            ? "bg-[#FFD21F] text-[#111111] border-[#D9A441]/60 hover:bg-[#FFD21F] shadow-xs"
+            : "bg-black/40 text-[#555555] border-[#EAEAEA] hover:text-[#EAEAEA]"
         }`}
         title={soundEnabled ? "Temple Sound Active: Click to Mute" : "Temple Sound Muted: Click to Enable"}
         aria-label="Toggle Temple Bell Sound"
@@ -44,7 +44,7 @@ export default function DevoteeAccessibilityControl() {
           </>
         ) : (
           <>
-            <VolumeX className="w-3.5 h-3.5 text-stone-400 flex-shrink-0" />
+            <VolumeX className="w-3.5 h-3.5 text-[#555555] flex-shrink-0" />
             <span>मन्दिर ध्वनि मूक</span>
           </>
         )}

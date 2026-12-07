@@ -139,22 +139,22 @@ function DevoteeLoginContent() {
     <div className="max-w-xl mx-auto py-2 sm:py-6">
       {/* If already authenticated, show friendly notice */}
       {isAuthenticated && devotee && (
-        <div className="mb-6 p-4 rounded-xl bg-amber-50 border border-[#D9A441]/50 shadow-sm">
+        <div className="mb-6 p-4 rounded-xl bg-[#FFF8DB] border border-[#D9A441]/50 shadow-sm">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
               <div>
-                <p className="text-[13px] text-amber-950 font-bold">
+                <p className="text-[14px] text-[#111111] font-bold">
                   Currently Signed In as {devotee.fullName} (+91 {devotee.phone})
                 </p>
-                <p className="text-[13px] text-amber-800">
+                <p className="text-[14px] text-[#111111]">
                   Gotra: {devotee.primaryGotra} • Certified Yajman
                 </p>
               </div>
             </div>
             <button
               onClick={() => router.push(redirectTarget)}
-              className="px-3.5 py-1.5 rounded-lg bg-[#C62828] text-amber-100 hover:bg-[#5C1515] text-[13px] font-semibold whitespace-nowrap shadow-sm"
+              className="px-3.5 py-1.5 rounded-lg bg-[#C62828] text-[#111111] hover:bg-[#5C1515] text-[14px] font-semibold whitespace-nowrap shadow-sm"
             >
               Go to Dashboard
             </button>
@@ -163,17 +163,17 @@ function DevoteeLoginContent() {
       )}
 
       {/* Main Login Card */}
-      <div className="rounded-2xl bg-white border border-[#D9A441]/40 shadow-[0_8px_30px_rgba(122,27,27,0.08)] overflow-hidden">
+      <div className="rounded-[12px] bg-[#FFFFFF] border border-[#EAEAEA] shadow-[0_2px_8px_rgba(17,17,17,0.04)] overflow-hidden">
         {/* Card Header */}
-        <div className="bg-[#FFFFFF] text-[#111111] p-5 sm:p-6 text-center relative">
-          <div className="w-12 h-12 mx-auto mb-2 rounded-2xl bg-gradient-to-tr from-[#D9A441] to-amber-200 text-[#C62828] flex items-center justify-center font-bold text-xl shadow-md">
+        <div className="bg-[#FFF8DB] text-[#111111] p-5 sm:p-6 text-center border-b border-[#EAEAEA]">
+          <div className="w-12 h-12 mx-auto mb-2 rounded-[10px] bg-[#FFD21F] text-[#111111] flex items-center justify-center font-bold text-[20px]">
             ॐ
           </div>
-          <h2 className="text-lg sm:text-xl font-bold font-sans text-amber-100 tracking-tight">
-            Devotee Sacred Access • यजमान प्रवेश
+          <h2 className="text-[24px] leading-[32px] font-bold font-sans text-[#111111] tracking-[-0.01em]">
+            Login
           </h2>
-          <p className="text-[13px] text-amber-200/80 mt-1 max-w-sm mx-auto">
-            Log in to manage family Gotras, review consecrated Puja video proofs, track temple Prasad parcels, and download Gold-Foil certificates.
+          <p className="text-[14px] leading-[22px] text-[#555555] mt-1 max-w-sm mx-auto">
+            Log in to manage family Gotras, review Puja videos, and track Prasad parcels.
           </p>
         </div>
 
@@ -184,13 +184,12 @@ function DevoteeLoginContent() {
               <div>
                 <label
                   htmlFor="devotee-phone"
-                  className="block text-[13px] font-bold text-stone-700 uppercase tracking-wider mb-1.5"
+                  className="block text-[14px] font-semibold text-[#111111] mb-1.5"
                 >
-                  WhatsApp / Mobile Number (मोबाइल नंबर)
+                  WhatsApp / Mobile Number
                 </label>
-                <div className="relative flex rounded-xl border border-stone-300 focus-within:border-[#B33925] focus-within:ring-2 focus-within:ring-[#B33925]/20 bg-[#FFFFFF] transition-all">
-                  <div className="flex items-center gap-1.5 px-3 py-2.5 bg-stone-100 border-r border-stone-300 text-[13px] font-bold text-stone-700 rounded-l-xl shrink-0">
-                    <span className="text-base">🇮🇳</span>
+                <div className="relative flex rounded-[10px] border border-[#EAEAEA] focus-within:border-[#111111] focus-within:ring-2 focus-within:ring-[#FFD21F]/50 bg-[#FFFFFF] transition-all">
+                  <div className="flex items-center gap-1.5 px-3 py-2.5 bg-[#FFF8DB] border-r border-[#EAEAEA] text-[14px] font-semibold text-[#111111] rounded-l-[10px] shrink-0">
                     <span>+91</span>
                   </div>
                   <input
@@ -199,21 +198,21 @@ function DevoteeLoginContent() {
                     maxLength={10}
                     value={phone}
                     onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
-                    placeholder="Enter 10-digit mobile number (e.g. 9876543210)"
-                    className="w-full px-3 py-2.5 text-sm font-medium bg-transparent outline-none text-[#111111]"
+                    placeholder="Enter 10-digit mobile number"
+                    className="w-full px-3 py-2.5 text-[16px] font-medium bg-transparent outline-none text-[#111111]"
                     autoFocus
                   />
                 </div>
-                <p className="text-[13px] text-stone-500 mt-1.5">
-                  We will send a 6-digit Auspicious Verification OTP via WhatsApp / SMS.
+                <p className="text-[14px] text-[#555555] mt-1.5">
+                  We will send a 6-digit OTP via WhatsApp / SMS.
                 </p>
               </div>
 
-              {/* Devotional Trust Promise */}
-              <div className="p-3 rounded-xl bg-amber-50/70 border border-amber-200/70 flex items-start gap-2 text-[13px] text-amber-900">
-                <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
-                <p className="leading-relaxed text-[13px]">
-                  <strong>Sacred Privacy Promise:</strong> We only send consecrated sanctum video proofs & temple dispatch updates via WhatsApp / SMS. Zero spam.
+              {/* Trust Promise */}
+              <div className="p-3 rounded-[10px] bg-[#FFF8DB] border border-[#EAEAEA] flex items-start gap-2 text-[14px] text-[#555555]">
+                <ShieldCheck className="w-4 h-4 text-[#166534] shrink-0 mt-0.5" />
+                <p className="leading-[22px]">
+                  <strong className="text-[#111111]">Privacy Promise:</strong> We only send Puja video proofs and dispatch updates via WhatsApp / SMS.
                 </p>
               </div>
 
@@ -221,36 +220,36 @@ function DevoteeLoginContent() {
               <button
                 type="submit"
                 disabled={phone.replace(/\D/g, "").length !== 10}
-                className="w-full py-2.5 px-4 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#C62828] via-[#942718] to-[#B33925] hover:opacity-95 disabled:opacity-50 disabled:cursor-not-allowed shadow-md transition-all flex items-center justify-center gap-2 whitespace-nowrap"
+                className="w-full min-h-[46px] py-2.5 px-4 rounded-[10px] text-[16px] font-semibold text-white bg-[#E65100] hover:bg-[#BF360C] disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
               >
-                <span>Send Auspicious OTP (ओटीपी भेजें)</span>
+                <span>Send OTP</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
               {/* Quick Demo Helper */}
-              <div className="pt-3 border-t border-stone-200">
+              <div className="pt-3 border-t border-[#EAEAEA]">
                 <button
                   type="button"
                   onClick={handleInstantDemoLogin}
                   disabled={isSubmitting}
-                  className="w-full py-2 px-3 rounded-xl text-[13px] font-bold text-[#C62828] bg-amber-100/70 hover:bg-amber-200/80 border border-[#D9A441]/60 transition-all flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm"
+                  className="w-full py-2 px-3 rounded-xl text-[14px] font-bold text-[#C62828] bg-[#FFF8DB] hover:bg-[#FFD21F] border border-[#D9A441]/60 transition-all flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-amber-700" />
+                  <Sparkles className="w-3.5 h-3.5 text-[#555555]" />
                   <span>1-Click Demo Login (Rameshwar Sharma • कश्यप गोत्र)</span>
                 </button>
               </div>
             </form>
           ) : (
             <form onSubmit={handleVerifyOtp} className="space-y-4">
-              <div className="flex items-center justify-between pb-2 border-b border-stone-200">
-                <div className="flex items-center gap-1 text-[13px] text-stone-600">
+              <div className="flex items-center justify-between pb-2 border-b border-[#EAEAEA]">
+                <div className="flex items-center gap-1 text-[14px] text-[#555555]">
                   <span>Code sent to:</span>
-                  <strong className="text-stone-900">+91 {phone}</strong>
+                  <strong className="text-[#111111]">+91 {phone}</strong>
                 </div>
                 <button
                   type="button"
                   onClick={() => setStep("phone")}
-                  className="inline-flex items-center gap-1 text-[13px] text-[#B33925] hover:underline font-semibold whitespace-nowrap"
+                  className="inline-flex items-center gap-1 text-[14px] text-[#B33925] hover:underline font-semibold whitespace-nowrap"
                 >
                   <Edit2 className="w-3 h-3" />
                   <span>Change Number</span>
@@ -259,7 +258,7 @@ function DevoteeLoginContent() {
 
               {/* 6 OTP digit inputs */}
               <div>
-                <label className="block text-[13px] font-bold text-stone-700 uppercase tracking-wider mb-2">
+                <label className="block text-[14px] font-bold text-[#555555] uppercase tracking-wider mb-2">
                   Enter 6-Digit Auspicious OTP (ओटीपी प्रविष्ट करें)
                 </label>
                 <div className="flex justify-between gap-1.5 sm:gap-2">
@@ -275,18 +274,18 @@ function DevoteeLoginContent() {
                       value={digit}
                       onChange={(e) => handleOtpChange(idx, e.target.value)}
                       onKeyDown={(e) => handleOtpKeyDown(idx, e)}
-                      className="w-10 sm:w-12 h-12 text-center text-lg font-bold rounded-xl border border-stone-300 focus:border-[#B33925] focus:ring-2 focus:ring-[#B33925]/20 bg-[#FFFFFF] outline-none text-[#111111] transition-all shadow-inner"
+                      className="w-10 sm:w-12 h-12 text-center text-lg font-bold rounded-xl border border-[#EAEAEA] focus:border-[#B33925] focus:ring-2 focus:ring-[#B33925]/20 bg-[#FFFFFF] outline-none text-[#111111] transition-all shadow-inner"
                     />
                   ))}
                 </div>
               </div>
 
               {/* Demo Helper & Resend Timer */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-[13px]">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-[14px]">
                 <button
                   type="button"
                   onClick={handleQuickFillDemo}
-                  className="text-amber-800 hover:text-amber-950 font-semibold underline decoration-dotted whitespace-nowrap"
+                  className="text-[#111111] hover:text-[#111111] font-semibold underline decoration-dotted whitespace-nowrap"
                 >
                   Click to Auto-fill Demo OTP (123456)
                 </button>
@@ -301,7 +300,7 @@ function DevoteeLoginContent() {
                     <span>Resend OTP (पुनः भेजें)</span>
                   </button>
                 ) : (
-                  <span className="text-stone-500 whitespace-nowrap">
+                  <span className="text-[#555555] whitespace-nowrap">
                     Resend OTP in <strong>{countdown}s</strong>
                   </span>
                 )}
@@ -322,9 +321,9 @@ function DevoteeLoginContent() {
                   type="button"
                   onClick={handleInstantDemoLogin}
                   disabled={isSubmitting}
-                  className="w-full py-2 px-3 rounded-xl text-[13px] font-bold text-[#C62828] bg-amber-50 hover:bg-amber-100 border border-[#D9A441]/50 transition-all flex items-center justify-center gap-1.5 whitespace-nowrap"
+                  className="w-full py-2 px-3 rounded-xl text-[14px] font-bold text-[#C62828] bg-[#FFF8DB] hover:bg-[#FFF8DB] border border-[#D9A441]/50 transition-all flex items-center justify-center gap-1.5 whitespace-nowrap"
                 >
-                  <Sparkles className="w-3 h-3 text-amber-700" />
+                  <Sparkles className="w-3 h-3 text-[#555555]" />
                   <span>Skip with 1-Click Demo Profile</span>
                 </button>
               </div>
@@ -333,7 +332,7 @@ function DevoteeLoginContent() {
         </div>
 
         {/* Card Footer Trust Row */}
-        <div className="bg-[#FAF5EC] px-5 py-3 border-t border-stone-200/80 flex items-center justify-center gap-4 text-[13px] text-stone-600">
+        <div className="bg-[#FAF5EC] px-5 py-3 border-t border-[#EAEAEA] flex items-center justify-center gap-4 text-[14px] text-[#555555]">
           <span className="inline-flex items-center gap-1">
             <Lock className="w-3 h-3 text-emerald-700" />
             256-Bit SSL Encrypted
@@ -353,7 +352,7 @@ export default function DevoteeLoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-xl mx-auto py-12 text-center text-[13px] text-stone-500">
+        <div className="max-w-xl mx-auto py-12 text-center text-[14px] text-[#555555]">
           Loading Sacred Access...
         </div>
       }

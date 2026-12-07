@@ -144,14 +144,14 @@ export default function AddressesPage() {
       <div className="rounded-2xl bg-white border border-[#D9A441]/40 shadow-sm p-4 sm:p-5">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#C62828] to-[#B33925] text-amber-200 flex items-center justify-center shrink-0 shadow">
-              <MapPin className="w-5 h-5 text-amber-300" />
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#C62828] to-[#B33925] text-[#111111] flex items-center justify-center shrink-0 shadow">
+              <MapPin className="w-5 h-5 text-[#111111]" />
             </div>
             <div>
               <h2 className="text-base sm:text-lg font-bold font-sans text-[#111111]">
                 Saved Delivery Addresses • पवित्र पते ({addresses.length})
               </h2>
-              <p className="text-[13px] text-stone-600 mt-0.5">
+              <p className="text-[14px] text-[#555555] mt-0.5">
                 Manage destination homes and mandir altars for consecrated Prasad shipments and temple prasadam delivery across India.
               </p>
             </div>
@@ -159,9 +159,9 @@ export default function AddressesPage() {
 
           <button
             onClick={() => setIsFormOpen(!isFormOpen)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#C62828] to-[#942718] text-amber-100 text-[13px] font-bold shadow-sm hover:opacity-95 transition-all whitespace-nowrap self-stretch sm:self-auto justify-center"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#C62828] to-[#942718] text-[#111111] text-[14px] font-bold shadow-sm hover:opacity-95 transition-all whitespace-nowrap self-stretch sm:self-auto justify-center"
           >
-            <Plus className="w-4 h-4 text-amber-300" />
+            <Plus className="w-4 h-4 text-[#111111]" />
             <span className="whitespace-nowrap">
               {isFormOpen ? "Close Form" : "Add New Pavitra Address (नया पता)"}
             </span>
@@ -172,14 +172,14 @@ export default function AddressesPage() {
       {/* 2. Zero-Modal Inline Collapsible Add Address Form */}
       {isFormOpen && (
         <div className="rounded-2xl bg-white border-2 border-[#D9A441] shadow-lg p-5 sm:p-6 transition-all">
-          <div className="flex items-center justify-between pb-3 mb-4 border-b border-stone-200">
+          <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#EAEAEA]">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-amber-600" />
+              <Sparkles className="w-4 h-4 text-[#555555]" />
               <h3 className="text-sm font-bold font-sans text-[#111111]">
                 Add New Pavitra Delivery Address (नया पावन पता जोड़ें)
               </h3>
             </div>
-            <span className="text-[13px] text-emerald-800 font-semibold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+            <span className="text-[14px] text-emerald-800 font-semibold bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
               ⚡ Zero Modal Inline Form
             </span>
           </div>
@@ -187,7 +187,7 @@ export default function AddressesPage() {
           <form onSubmit={handleAddAddress} className="space-y-4">
             {/* Address Type Selector */}
             <div>
-              <label className="block text-[13px] font-bold text-stone-700 uppercase tracking-wider mb-1.5">
+              <label className="block text-[14px] font-bold text-[#555555] uppercase tracking-wider mb-1.5">
                 Address Tag (पते का प्रकार)
               </label>
               <div className="flex gap-2">
@@ -196,10 +196,10 @@ export default function AddressesPage() {
                     key={tag}
                     type="button"
                     onClick={() => setLabel(tag)}
-                    className={`px-3 py-1.5 rounded-xl text-[13px] font-semibold border transition-all whitespace-nowrap flex items-center gap-1.5 ${
+                    className={`px-3 py-1.5 rounded-xl text-[14px] font-semibold border transition-all whitespace-nowrap flex items-center gap-1.5 ${
                       label === tag
-                        ? "bg-[#C62828] text-amber-100 border-[#C62828] shadow-sm"
-                        : "bg-white text-stone-700 border-stone-300 hover:bg-stone-50"
+                        ? "bg-[#C62828] text-[#111111] border-[#C62828] shadow-sm"
+                        : "bg-white text-[#555555] border-[#EAEAEA] hover:bg-[#FFFFFF]"
                     }`}
                   >
                     {tag === "Home" && <Home className="w-3.5 h-3.5" />}
@@ -214,7 +214,7 @@ export default function AddressesPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Full Name */}
               <div>
-                <label className="block text-[13px] font-bold text-stone-700 mb-1">
+                <label className="block text-[14px] font-bold text-[#555555] mb-1">
                   Recipient Full Name (प्राप्तकर्ता का नाम) *
                 </label>
                 <input
@@ -222,14 +222,14 @@ export default function AddressesPage() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="e.g. Rameshwar Dayal Sharma"
-                  className="w-full px-3 py-2 text-[13px] font-medium rounded-xl border border-stone-300 bg-[#FFFFFF] outline-none focus:border-[#B33925]"
+                  className="w-full px-3 py-2 text-[14px] font-medium rounded-xl border border-[#EAEAEA] bg-[#FFFFFF] outline-none focus:border-[#B33925]"
                   required
                 />
               </div>
 
               {/* Phone */}
               <div>
-                <label className="block text-[13px] font-bold text-stone-700 mb-1">
+                <label className="block text-[14px] font-bold text-[#555555] mb-1">
                   WhatsApp / Mobile Number (मोबाइल नंबर) *
                 </label>
                 <input
@@ -238,7 +238,7 @@ export default function AddressesPage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
                   placeholder="e.g. 9876543210"
-                  className="w-full px-3 py-2 text-[13px] font-medium rounded-xl border border-stone-300 bg-[#FFFFFF] outline-none focus:border-[#B33925]"
+                  className="w-full px-3 py-2 text-[14px] font-medium rounded-xl border border-[#EAEAEA] bg-[#FFFFFF] outline-none focus:border-[#B33925]"
                   required
                 />
               </div>
@@ -246,7 +246,7 @@ export default function AddressesPage() {
 
             {/* Street Address */}
             <div>
-              <label className="block text-[13px] font-bold text-stone-700 mb-1">
+              <label className="block text-[14px] font-bold text-[#555555] mb-1">
                 Flat, House No., Building, Street (पूरा पता) *
               </label>
               <input
@@ -254,7 +254,7 @@ export default function AddressesPage() {
                 value={streetAddress}
                 onChange={(e) => setStreetAddress(e.target.value)}
                 placeholder="e.g. Flat 402, Shanti Kunj Apartments, Hill Road"
-                className="w-full px-3 py-2 text-[13px] font-medium rounded-xl border border-stone-300 bg-[#FFFFFF] outline-none focus:border-[#B33925]"
+                className="w-full px-3 py-2 text-[14px] font-medium rounded-xl border border-[#EAEAEA] bg-[#FFFFFF] outline-none focus:border-[#B33925]"
                 required
               />
             </div>
@@ -262,7 +262,7 @@ export default function AddressesPage() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {/* Landmark */}
               <div>
-                <label className="block text-[13px] font-bold text-stone-700 mb-1">
+                <label className="block text-[14px] font-bold text-[#555555] mb-1">
                   Landmark (निकटतम पहचान)
                 </label>
                 <input
@@ -270,13 +270,13 @@ export default function AddressesPage() {
                   value={landmark}
                   onChange={(e) => setLandmark(e.target.value)}
                   placeholder="e.g. Near Shiv Mandir"
-                  className="w-full px-3 py-2 text-[13px] font-medium rounded-xl border border-stone-300 bg-[#FFFFFF] outline-none focus:border-[#B33925]"
+                  className="w-full px-3 py-2 text-[14px] font-medium rounded-xl border border-[#EAEAEA] bg-[#FFFFFF] outline-none focus:border-[#B33925]"
                 />
               </div>
 
               {/* Pincode with live engine */}
               <div>
-                <label className="block text-[13px] font-bold text-stone-700 mb-1">
+                <label className="block text-[14px] font-bold text-[#555555] mb-1">
                   6-Digit Pincode (पिनकोड) *
                 </label>
                 <input
@@ -285,14 +285,14 @@ export default function AddressesPage() {
                   value={pincode}
                   onChange={(e) => handlePincodeChange(e.target.value)}
                   placeholder="e.g. 221001 or 400050"
-                  className="w-full px-3 py-2 text-[13px] font-mono font-bold rounded-xl border border-stone-300 bg-[#FFFFFF] outline-none focus:border-[#B33925]"
+                  className="w-full px-3 py-2 text-[14px] font-mono font-bold rounded-xl border border-[#EAEAEA] bg-[#FFFFFF] outline-none focus:border-[#B33925]"
                   required
                 />
               </div>
 
               {/* City / State */}
               <div>
-                <label className="block text-[13px] font-bold text-stone-700 mb-1">
+                <label className="block text-[14px] font-bold text-[#555555] mb-1">
                   City & State (शहर / राज्य)
                 </label>
                 <input
@@ -304,14 +304,14 @@ export default function AddressesPage() {
                     if (parts[1]) setState(parts[1].trim());
                   }}
                   placeholder="Autofilled by Pincode"
-                  className="w-full px-3 py-2 text-[13px] font-medium rounded-xl border border-stone-300 bg-[#FFFFFF] outline-none focus:border-[#B33925]"
+                  className="w-full px-3 py-2 text-[14px] font-medium rounded-xl border border-[#EAEAEA] bg-[#FFFFFF] outline-none focus:border-[#B33925]"
                 />
               </div>
             </div>
 
             {/* Serviceability Banner */}
             {pincode.length === 6 && (
-              <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[13px] text-emerald-900 flex items-center gap-2">
+              <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[14px] text-emerald-900 flex items-center gap-2">
                 <Truck className="w-4 h-4 text-emerald-700 shrink-0" />
                 <span>
                   <strong>⚡ Blue Dart & DTDC Air Priority Serviceable:</strong> Express delivery to {city || "your region"} within {PINCODE_MAP[pincode]?.days || 3} business days.
@@ -320,8 +320,8 @@ export default function AddressesPage() {
             )}
 
             {/* Sacred Delivery Checkboxes */}
-            <div className="space-y-2 pt-2 border-t border-stone-200">
-              <label className="flex items-start gap-2.5 cursor-pointer text-[13px] text-stone-700">
+            <div className="space-y-2 pt-2 border-t border-[#EAEAEA]">
+              <label className="flex items-start gap-2.5 cursor-pointer text-[14px] text-[#555555]">
                 <input
                   type="checkbox"
                   checked={sanctityPackaging}
@@ -333,7 +333,7 @@ export default function AddressesPage() {
                 </span>
               </label>
 
-              <label className="flex items-start gap-2.5 cursor-pointer text-[13px] text-stone-700">
+              <label className="flex items-start gap-2.5 cursor-pointer text-[14px] text-[#555555]">
                 <input
                   type="checkbox"
                   checked={callBeforeArrival}
@@ -345,7 +345,7 @@ export default function AddressesPage() {
                 </span>
               </label>
 
-              <label className="flex items-start gap-2.5 cursor-pointer text-[13px] text-stone-700">
+              <label className="flex items-start gap-2.5 cursor-pointer text-[14px] text-[#555555]">
                 <input
                   type="checkbox"
                   checked={isDefault}
@@ -363,13 +363,13 @@ export default function AddressesPage() {
               <button
                 type="button"
                 onClick={() => setIsFormOpen(false)}
-                className="px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-stone-700 text-[13px] font-semibold whitespace-nowrap hover:bg-stone-50"
+                className="px-3.5 py-2 rounded-xl border border-[#EAEAEA] bg-white text-[#555555] text-[14px] font-semibold whitespace-nowrap hover:bg-[#FFFFFF]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#C62828] to-[#942718] text-amber-100 text-[13px] font-bold shadow-md hover:opacity-95 whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#C62828] to-[#942718] text-[#111111] text-[14px] font-bold shadow-md hover:opacity-95 whitespace-nowrap"
               >
                 <Check className="w-3.5 h-3.5" />
                 <span className="whitespace-nowrap">Save Pavitra Address (पता सुरक्षित करें)</span>
@@ -387,13 +387,13 @@ export default function AddressesPage() {
             className={`rounded-2xl p-4 sm:p-5 border transition-all ${
               addr.isDefault
                 ? "bg-[#FFFFFF] via-[#FAF6ED] to-[#FFF9EE] border-[#D9A441] shadow-md ring-1 ring-[#D9A441]/50"
-                : "bg-white border-stone-200/90 hover:border-amber-300 shadow-sm"
+                : "bg-white border-[#EAEAEA] hover:border-[#EAEAEA] shadow-sm"
             }`}
           >
             {/* Top Bar with Badge */}
-            <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-stone-200/70">
+            <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#EAEAEA]">
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[8px] text-[13px] font-bold bg-amber-100 text-[#C62828] border border-amber-300 whitespace-nowrap">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[8px] text-[14px] font-bold bg-[#FFF8DB] text-[#C62828] border border-[#EAEAEA] whitespace-nowrap">
                   {addr.label === "Home" && <Home className="w-3 h-3" />}
                   {addr.label === "Temple/Altar" && <DiyaIcon className="w-3 h-3 text-[#D9A441]" />}
                   {addr.label === "Office" && <Building className="w-3 h-3" />}
@@ -401,7 +401,7 @@ export default function AddressesPage() {
                 </span>
 
                 {addr.isDefault && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[8px] text-[13px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[8px] text-[14px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 whitespace-nowrap">
                     <CheckCircle2 className="w-3 h-3 text-emerald-700" />
                     Default / मुख्य पता
                   </span>
@@ -411,7 +411,7 @@ export default function AddressesPage() {
               {/* Delete button */}
               <button
                 onClick={() => handleDeleteAddress(addr.id, addr.fullName)}
-                className="p-1.5 text-stone-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                className="p-1.5 text-[#555555] hover:text-[#555555] hover:bg-[#FFF8DB] rounded-lg transition-colors"
                 title="Delete this address"
               >
                 <Trash2 className="w-4 h-4" />
@@ -423,23 +423,23 @@ export default function AddressesPage() {
               <h4 className="text-sm font-bold text-[#111111]">
                 {addr.fullName}
               </h4>
-              <p className="text-[13px] text-stone-600 flex items-center gap-1.5 mt-0.5">
-                <Phone className="w-3 h-3 text-stone-400" />
+              <p className="text-[14px] text-[#555555] flex items-center gap-1.5 mt-0.5">
+                <Phone className="w-3 h-3 text-[#555555]" />
                 <span>+91 {addr.phone}</span>
               </p>
 
               {/* Address Lines */}
-              <p className="text-[13px] text-stone-700 mt-2 leading-relaxed font-normal">
+              <p className="text-[14px] text-[#555555] mt-2 leading-relaxed font-normal">
                 {addr.streetAddress}
                 {addr.landmark && `, Landmark: ${addr.landmark}`}
               </p>
-              <p className="text-[13px] font-semibold text-stone-800 mt-1">
+              <p className="text-[14px] font-semibold text-[#111111] mt-1">
                 {addr.city}, {addr.state} — <span className="font-mono">{addr.pincode}</span>
               </p>
 
               {/* Delivery Instruction Pill */}
               {addr.deliveryInstructions && (
-                <div className="mt-2.5 p-2 rounded-lg bg-amber-50/60 border border-amber-200/60 text-[13px] text-amber-900 flex items-start gap-1.5">
+                <div className="mt-2.5 p-2 rounded-lg bg-[#FFF8DB] border border-[#EAEAEA] text-[14px] text-[#111111] flex items-start gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
                   <span className="leading-snug">{addr.deliveryInstructions}</span>
                 </div>
@@ -447,12 +447,12 @@ export default function AddressesPage() {
 
               {/* Set Default Button */}
               {!addr.isDefault && (
-                <div className="pt-3 mt-3 border-t border-stone-100 flex justify-end">
+                <div className="pt-3 mt-3 border-t border-[#EAEAEA] flex justify-end">
                   <button
                     onClick={() => handleSetDefault(addr.id)}
-                    className="inline-flex items-center gap-1 px-3 py-1 rounded-lg text-[13px] font-semibold text-stone-600 hover:text-[#C62828] hover:bg-amber-50 border border-stone-200 hover:border-amber-300 transition-all whitespace-nowrap"
+                    className="inline-flex items-center gap-1 px-3 py-1 rounded-lg text-[14px] font-semibold text-[#555555] hover:text-[#C62828] hover:bg-[#FFF8DB] border border-[#EAEAEA] hover:border-[#EAEAEA] transition-all whitespace-nowrap"
                   >
-                    <Star className="w-3 h-3 text-amber-500" />
+                    <Star className="w-3 h-3 text-[#D9A441]" />
                     <span>Set as Default (मुख्य बनाएं)</span>
                   </button>
                 </div>
@@ -462,7 +462,7 @@ export default function AddressesPage() {
         ))}
 
         {addresses.length === 0 && (
-          <div className="md:col-span-2 py-10 rounded-2xl bg-white border border-stone-200 text-center text-[13px] text-stone-500">
+          <div className="md:col-span-2 py-10 rounded-2xl bg-white border border-[#EAEAEA] text-center text-[14px] text-[#555555]">
             No saved addresses found. Click &quot;Add New Pavitra Address&quot; above to create one.
           </div>
         )}

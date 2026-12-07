@@ -12,9 +12,9 @@ const Separator = React.forwardRef<HTMLDivElement, SeparatorProps>(
     if (withOm && orientation === "horizontal") {
       return (
         <div className={cn("flex items-center gap-3 my-4", className)}>
-          <div className="flex-1 h-[1px] bg-[#E5E5E5]" />
+          <div className="flex-1 h-[1px] bg-[#EAEAEA]" />
           <span className="text-[#D9A441] font-semibold text-[14px] select-none font-devanagari">ॐ</span>
-          <div className="flex-1 h-[1px] bg-[#E5E5E5]" />
+          <div className="flex-1 h-[1px] bg-[#EAEAEA]" />
         </div>
       );
     }
@@ -25,7 +25,7 @@ const Separator = React.forwardRef<HTMLDivElement, SeparatorProps>(
         role={decorative ? "none" : "separator"}
         aria-orientation={orientation}
         className={cn(
-          "shrink-0 bg-[#E5E5E5]",
+          "shrink-0 bg-[#EAEAEA]",
           orientation === "horizontal" ? "h-[1px] w-full my-3" : "h-full w-[1px] mx-3",
           className
         )}

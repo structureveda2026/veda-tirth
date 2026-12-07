@@ -53,7 +53,7 @@ export default function VedicTrustAndFaqSection() {
   };
 
   return (
-    <section className="py-8 sm:py-10 bg-[#FFFFFF] via-[#FAF5EB] to-[#FFFFFF] border-t border-[#D9A441]/40 relative">
+    <section className="py-8 sm:py-10 bg-[#FFFFFF] via-[#FFF8DB] to-[#FFFFFF] border-t border-[#D9A441]/40 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
@@ -61,7 +61,7 @@ export default function VedicTrustAndFaqSection() {
           <h2 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111111]">
             Frequently Asked <span className="text-[#D9A441] font-black">Devotee Questions</span>
           </h2>
-          <p className="text-stone-600 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+          <p className="text-[#555555] text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
             Everything you need to know about our sacred sourcing, Vedic Pandit authentication, vacuum packaging, and express doorstep delivery.
           </p>
         </div>
@@ -73,24 +73,24 @@ export default function VedicTrustAndFaqSection() {
             return (
               <div
                 key={idx}
-                className="bg-white rounded-xl border border-amber-200/80 hover:border-[#D9A441] shadow-2xs transition-all overflow-hidden"
+                className="bg-white rounded-xl border border-[#EAEAEA] hover:border-[#D9A441] shadow-2xs transition-all overflow-hidden"
               >
                 <button
                   type="button"
                   onClick={() => toggleFAQ(idx)}
-                  className="w-full p-3 sm:p-3.5 text-left flex items-start justify-between gap-3 cursor-pointer hover:bg-amber-50/40"
+                  className="w-full p-3 sm:p-3.5 text-left flex items-start justify-between gap-3 cursor-pointer hover:bg-[#FFF8DB]"
                 >
                   <div className="space-y-0.5 pr-2">
-                    <p className="font-devanagari text-[13px] font-bold text-[#C62828]">
+                    <p className="font-devanagari text-[14px] font-bold text-[#C62828]">
                       {faq.hindiQ}
                     </p>
-                    <h3 className="font-sans text-[13px] sm:text-sm font-bold text-stone-900 leading-snug">
+                    <h3 className="font-sans text-[14px] sm:text-sm font-bold text-[#111111] leading-snug">
                       {faq.q}
                     </h3>
                   </div>
                   <div
-                    className={`w-6 h-6 rounded-[8px] bg-amber-50 text-[#C62828] flex items-center justify-center shrink-0 transition-transform duration-200 border border-[#D9A441]/40 mt-0.5 ${
-                      isOpen ? "rotate-180 bg-amber-100" : ""
+                    className={`w-6 h-6 rounded-[8px] bg-[#FFF8DB] text-[#C62828] flex items-center justify-center shrink-0 transition-transform duration-200 border border-[#D9A441]/40 mt-0.5 ${
+                      isOpen ? "rotate-180 bg-[#FFF8DB]" : ""
                     }`}
                   >
                     <ChevronDown className="w-3.5 h-3.5 text-[#C62828]" />
@@ -98,7 +98,7 @@ export default function VedicTrustAndFaqSection() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-3 sm:px-3.5 pb-3.5 pt-1 text-[13px] text-stone-600 leading-relaxed border-t border-amber-100/70 bg-[#FAF5EB] to-transparent">
+                  <div className="px-3 sm:px-3.5 pb-3.5 pt-1 text-[14px] text-[#555555] leading-relaxed border-t border-[#EAEAEA] bg-[#FFF8DB] to-transparent">
                     {faq.a}
                   </div>
                 )}
@@ -108,19 +108,19 @@ export default function VedicTrustAndFaqSection() {
         </div>
 
         {/* Live Help Callout */}
-        <div className="mt-6 sm:mt-8 max-w-2xl mx-auto bg-[#FAF5EB] p-4 sm:p-5 rounded-[14px] text-[#111111] text-center border border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+        <div className="mt-6 sm:mt-8 max-w-2xl mx-auto bg-[#FFF8DB] p-4 sm:p-5 rounded-[14px] text-[#111111] text-center border border-[#EAEAEA] flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
           <div className="text-center sm:text-left">
             <p className="font-sans text-[15px] sm:text-[16px] font-semibold text-[#111111]">
               Have questions about your family Sankalp?
             </p>
-            <p className="text-[13px] text-[#555555]">
+            <p className="text-[14px] text-[#555555]">
               Speak directly with our Vedic temple coordinators.
             </p>
           </div>
           <div className="flex items-center gap-2">
             <a
               href="tel:18008332847"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-[#C62828] text-[13px] font-bold shadow transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FFF8DB] hover:bg-[#FFD21F] text-[#C62828] text-[14px] font-bold shadow transition cursor-pointer"
             >
               <PhoneCall className="w-3.5 h-3.5" />
               <span>1800-VEDA-TIRTH</span>

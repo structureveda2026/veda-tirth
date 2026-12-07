@@ -1,27 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  /* ===== Veda Structure Unified Design System Tokens ===== */
+  /* ===== Veda Tirth Design System Tokens ===== */
   --color-primary-yellow: #FFD21F;
   --color-action-saffron: #E65100;
   --color-action-saffron-hover: #BF360C;
   --color-premium-gold: #D9A441;
   --color-spiritual-red: #C62828;
   --color-white: #FFFFFF;
+  --color-soft-yellow: #FFF8DB;
   --color-black: #111111;
   --color-text-secondary: #555555;
-  --color-border: #E5E5E5;
+  --color-border: #EAEAEA;
 
-  /* Semantic aliases mapped to unified tokens */
+  /* Semantic aliases */
   --color-saffron: #E65100;
   --color-saffron-600: #E65100;
   --color-saffron-700: #BF360C;
   --color-gold: #D9A441;
-  --color-gold-500: #D9A441;
   --color-ivory: #FFFFFF;
-  --color-surface-alt: #FAF5EB;
+  --color-surface-alt: #FFF8DB;
   --color-card: #FFFFFF;
-  --color-card-border: #E5E5E5;
+  --color-card-border: #EAEAEA;
   --color-card-border-hover: #D9A441;
   --color-cta: #E65100;
   --color-cta-hover: #BF360C;
@@ -29,17 +29,16 @@
   --color-text-accent: #C62828;
   --color-text-body: #555555;
   --color-text-caption: #555555;
-  --color-selected-bg: #FFF9EE;
-  --color-selected-border: #E65100;
+  --color-selected-bg: #FFF8DB;
+  --color-selected-border: #111111;
   --color-success-text: #166534;
   --color-success-bg: #ECFDF5;
 
-  /* Typography Tokens */
-  --font-primary: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-sans: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-devanagari: var(--font-devanagari), 'Noto Sans Devanagari', sans-serif;
-  --font-sacred: var(--font-lora), 'Lora', Georgia, serif;
-  --font-serif: var(--font-lora), 'Lora', Georgia, serif;
+  /* Typography Tokens (Inter + Noto Sans Devanagari only) */
+  --font-primary: var(--font-inter), var(--font-devanagari), system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-devanagari), system-ui, sans-serif;
+  --font-serif: var(--font-inter), var(--font-devanagari), system-ui, sans-serif;
+  --font-sacred: var(--font-inter), var(--font-devanagari), system-ui, sans-serif;
 }
 
 :root {
@@ -49,12 +48,10 @@
   --color-premium-gold: #D9A441;
   --color-spiritual-red: #C62828;
   --color-white: #FFFFFF;
+  --color-soft-yellow: #FFF8DB;
   --color-black: #111111;
   --color-text-secondary: #555555;
-  --color-border: #E5E5E5;
-  --font-primary: var(--font-inter), 'Inter', sans-serif;
-  --font-devanagari: var(--font-devanagari), 'Noto Sans Devanagari', sans-serif;
-  --font-sacred: var(--font-lora), 'Lora', serif;
+  --color-border: #EAEAEA;
 
   --background: #FFFFFF;
   --foreground: #111111;
@@ -65,27 +62,28 @@
   body {
     background-color: var(--color-white);
     color: var(--color-black);
-    font-family: var(--font-primary);
+    font-family: var(--font-inter), var(--font-devanagari), system-ui, sans-serif;
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 26px;
     overflow-x: clip;
     max-width: 100vw;
     -webkit-overflow-scrolling: touch;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-primary);
+    font-family: var(--font-inter), var(--font-devanagari), system-ui, sans-serif;
     letter-spacing: -0.01em;
     color: var(--color-black);
   }
 }
 
 .font-sacred {
-  font-family: var(--font-sacred);
+  font-family: var(--font-inter), var(--font-devanagari), system-ui, sans-serif;
 }
 
 .font-devanagari {
-  font-family: var(--font-devanagari);
+  font-family: var(--font-devanagari), var(--font-inter), system-ui, sans-serif;
+  line-height: 1.7;
 }
 
 /* Ensure all buttons have cursor pointer across the application */
@@ -118,28 +116,28 @@ input[type="reset"]:disabled {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #F5F5F5;
+  background: #FFFFFF;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D9A441;
+  background: #EAEAEA;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #BF360C;
+  background: #D9A441;
 }
 
 /* Unified Card Surface */
 .veda-card {
   background: var(--color-white);
   border: 1px solid var(--color-border);
-  border-radius: 14px;
+  border-radius: 12px;
   box-shadow: 0 2px 8px rgba(17, 17, 17, 0.04);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .veda-card:hover {
   border-color: var(--color-premium-gold);
-  box-shadow: 0 6px 20px rgba(17, 17, 17, 0.08);
+  box-shadow: 0 6px 18px rgba(17, 17, 17, 0.08);
 }
 
 /* Delicate Ornamental Divider */

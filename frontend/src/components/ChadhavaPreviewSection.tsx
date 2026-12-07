@@ -11,69 +11,69 @@ export default function ChadhavaPreviewSection() {
   return (
     <section
       id="chadhava-offerings"
-      className="py-10 sm:py-12 bg-[#FFFFFF] border-b border-[#E5E5E5]"
+      className="py-10 sm:py-12 bg-[#FFF8DB] border-b border-[#EAEAEA]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
           <div>
-            <p className="text-[13px] font-semibold uppercase tracking-wider text-[#C62828] mb-1">
-              Sacred Micro-Offerings (₹101 – ₹501)
+            <p className="text-[14px] font-semibold text-[#C62828] mb-1">
+              Micro-Offerings (₹101 – ₹501)
             </p>
-            <h2 className="font-sans text-[26px] sm:text-[36px] font-bold tracking-[-0.01em] text-[#111111] leading-tight">
-              Offer Sacred <span className="text-[#D9A441]">Chadhava</span> at Mandirs
+            <h2 className="font-sans text-[24px] leading-[32px] sm:text-[28px] sm:leading-[36px] font-bold tracking-[-0.01em] text-[#111111]">
+              Mandir mein Chadhava chadhayein
             </h2>
           </div>
           <Link
             href="/chadhava"
-            className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#111111] hover:text-[#E65100] transition min-h-[44px]"
+            className="inline-flex items-center gap-1.5 text-[16px] font-semibold text-[#111111] hover:text-[#E65100] transition min-h-[44px]"
           >
             <span>Explore All Chadhava</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
-        {/* 4 Featured Chadhava Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Mobile horizontal snap-scroll, Desktop 4-col grid */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 no-scrollbar md:grid md:grid-cols-2 lg:grid-cols-4 md:overflow-visible md:pb-0">
           {featuredChadhavas.map((item) => (
             <div
               key={item.id}
-              className="bg-[#FFFFFF] rounded-[14px] border border-[#E5E5E5] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(17,17,17,0.04)] hover:shadow-[0_6px_20px_rgba(17,17,17,0.08)] transition-all overflow-hidden flex flex-col justify-between"
+              className="w-[82vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none bg-[#FFFFFF] rounded-[12px] border border-[#EAEAEA] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(17,17,17,0.04)] hover:shadow-[0_6px_18px_rgba(17,17,17,0.08)] transition-all overflow-hidden flex flex-col justify-between"
             >
               <div>
-                <div className="relative h-44 bg-[#FAF5EB] overflow-hidden">
+                <div className="relative h-44 bg-[#FFFFFF] overflow-hidden">
                   <img
                     src={item.image}
                     alt={item.name}
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute top-3 left-3">
-                    <span className="inline-block bg-[#FFFFFF] text-[#111111] border border-[#E5E5E5] text-[13px] font-semibold px-2.5 py-0.5 rounded-[6px]">
-                      {item.deityName || "Sacred Deity"}
+                    <span className="inline-block bg-[#FFD21F] text-[#111111] text-[12px] leading-[18px] font-semibold px-2.5 py-0.5 rounded-[6px]">
+                      {item.deityName || "Deity"}
                     </span>
                   </div>
                 </div>
 
                 <div className="p-4 space-y-2">
-                  <h3 className="font-sans text-[18px] sm:text-[20px] font-semibold leading-snug text-[#111111]">
+                  <h3 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111]">
                     {item.name}
                   </h3>
-                  <div className="flex items-start gap-1.5 text-[13px] text-[#C62828] font-semibold">
-                    <MapPin className="w-4 h-4 text-[#C62828] shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-1.5 text-[14px] leading-[22px] text-[#C62828] font-semibold">
+                    <MapPin className="w-4 h-4 text-[#C62828] shrink-0 mt-1" />
                     <span>
                       {item.templeName}
                       {item.templeLocation ? ` • ${item.templeLocation}` : ""}
                     </span>
                   </div>
-                  <p className="text-[14px] text-[#555555] line-clamp-2 leading-relaxed">
+                  <p className="text-[14px] leading-[22px] text-[#555555] line-clamp-2">
                     {item.description}
                   </p>
                 </div>
               </div>
 
-              <div className="px-4 pb-4 pt-3 border-t border-[#E5E5E5] flex items-center justify-between gap-2">
+              <div className="px-4 pb-4 pt-3 border-t border-[#EAEAEA] flex items-center justify-between gap-2">
                 <div>
-                  <span className="text-[13px] text-[#555555] block font-medium">
+                  <span className="text-[14px] text-[#555555] block">
                     Dakshina
                   </span>
                   <span className="text-[20px] font-bold text-[#111111]">₹{item.price}</span>

@@ -95,7 +95,7 @@ export default function TrackOrderPage() {
             <p className="font-sans text-lg font-bold text-[#4A0E0E]">
               ॥ श्री गणेशाय नमः ॥
             </p>
-            <p className="font-devanagari text-sm text-stone-600">
+            <p className="font-devanagari text-sm text-[#555555]">
               पवित्र तीर्थ महाप्रसाद एवं पूजा संकल्प ट्रैकिंग लोड हो रहा है...
             </p>
           </div>

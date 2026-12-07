@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import MobileStickyBar from "@/components/MobileStickyBar";
 import CartDrawer from "@/components/CartDrawer";
 import { AccountProvider, useAccount } from "@/context/AccountContext";
 import {
@@ -77,45 +76,44 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
       <Navbar />
       <CartDrawer />
 
-      <main className="flex-1 w-full pb-20 md:pb-12 bg-[#FFFFFF]">
-        {/* Sacred Top Ribbon */}
-        <div className="w-full bg-[#FAF5EB] text-[#111111] text-[13px] py-2 px-3 border-b border-[#E5E5E5]">
-          <div className="max-w-6xl mx-auto flex items-center justify-between gap-2">
-            <span className="flex items-center gap-1.5 font-sacred tracking-wide truncate text-[#111111]">
-              <span className="text-[#C62828]">॥</span> ॐ श्री विष्णवे नमः • पावन भक्तजन सेवा
-              <span className="text-[#C62828]">॥</span>
+      <main className="flex-1 w-full pb-20 md:pb-12 bg-[#FFFFFF] overflow-x-hidden">
+        {/* Top Ribbon */}
+        <div className="w-full bg-[#FFF8DB] text-[#111111] text-[14px] py-2 px-3 border-b border-[#EAEAEA]">
+          <div className="max-w-6xl mx-auto flex items-center justify-between gap-2 min-w-0">
+            <span className="flex items-center gap-1.5 font-devanagari truncate text-[#111111]">
+              ॥ ॐ श्री विष्णवे नमः • भक्तजन सेवा ॥
             </span>
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-[13px] text-[#555555] font-medium">
-              <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
-              100% Mandir Verified &amp; Sanctified
+            <span className="hidden sm:inline-flex items-center gap-1.5 text-[14px] text-[#555555] font-medium shrink-0">
+              <Sparkles className="w-4 h-4 text-[#D9A441]" />
+              100% Mandir Verified
             </span>
           </div>
         </div>
 
         {/* Content Container */}
-        <div className="max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-6">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-6 min-w-0">
           {/* Breadcrumbs */}
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[13px] text-[#555555] mb-4">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[14px] text-[#555555] mb-4 min-w-0 overflow-hidden">
             <Link href="/" className="hover:text-[#E65100] transition-colors whitespace-nowrap">
               Home
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-[#555555] shrink-0" />
+            <ChevronRight className="w-4 h-4 text-[#555555] shrink-0" />
             <Link href="/account" className="hover:text-[#E65100] transition-colors whitespace-nowrap">
-              Devotee Account
+              Mera Account
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-[#555555] shrink-0" />
-            <span className="text-[#111111] font-semibold truncate whitespace-nowrap">
+            <ChevronRight className="w-4 h-4 text-[#555555] shrink-0" />
+            <span className="text-[#111111] font-semibold truncate">
               {getCurrentViewLabel()}
             </span>
           </nav>
 
           {/* Devotee Banner Card */}
-          <div className="rounded-[14px] bg-[#FFFFFF] border border-[#E5E5E5] shadow-[0_2px_8px_rgba(17,17,17,0.04)] p-4 sm:p-5 mb-5 sm:mb-6">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="rounded-[12px] bg-[#FFFFFF] border border-[#EAEAEA] shadow-[0_2px_8px_rgba(17,17,17,0.04)] p-4 sm:p-5 mb-5 sm:mb-6">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 min-w-0">
               {/* Left Identity Info */}
-              <div className="flex items-center gap-3.5">
-                <div className="relative">
-                  <div className="w-14 h-14 rounded-[12px] bg-[#FFD21F] border border-[#D9A441] flex items-center justify-center text-[#111111] font-bold text-[18px] sm:text-[20px] font-sans">
+              <div className="flex items-center gap-3.5 min-w-0 flex-1 w-full">
+                <div className="relative shrink-0">
+                  <div className="w-14 h-14 rounded-[12px] bg-[#FFD21F] border border-[#EAEAEA] flex items-center justify-center text-[#111111] font-bold text-[18px] sm:text-[20px] font-sans">
                     {isAuthenticated && devotee ? getInitials(devotee.fullName) : "ॐ"}
                   </div>
                   <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-[#166534] rounded-[6px] border-2 border-white flex items-center justify-center text-white">
@@ -123,42 +121,34 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
                   </div>
                 </div>
 
-                <div>
+                <div className="min-w-0 flex-1">
                   <div className="flex items-center flex-wrap gap-2">
-                    <h1 className="text-[20px] sm:text-[22px] font-bold font-sans text-[#111111] tracking-[-0.01em]">
-                      {isAuthenticated && devotee
-                        ? `Hari Om, ${devotee.fullName}`
-                        : "Devotee Guest • पावन अतिथि"}
+                    <h1 className="text-[24px] leading-[32px] sm:text-[28px] sm:leading-[36px] font-bold font-sans text-[#111111] tracking-[-0.01em] truncate">
+                      {isAuthenticated && devotee ? `Mera Account` : "Mera Account"}
                     </h1>
                     {isAuthenticated && devotee?.isVerified && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[6px] text-[13px] font-semibold bg-[#ECFDF5] text-[#166534] border border-[#166534]/20 whitespace-nowrap">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[6px] text-[12px] leading-[18px] font-semibold bg-[#ECFDF5] text-[#166534] border border-[#166534]/20 whitespace-nowrap">
                         <ShieldCheck className="w-3.5 h-3.5 text-[#166534]" />
-                        प्रमाणित यजमान
+                        Verified
                       </span>
                     )}
                   </div>
 
-                  <div className="flex items-center flex-wrap gap-x-3 gap-y-1 mt-1 text-[13px] text-[#555555]">
+                  <div className="flex items-center flex-wrap gap-x-3 gap-y-1 mt-1 text-[14px] text-[#555555] min-w-0">
                     {isAuthenticated && devotee ? (
                       <>
-                        <span className="inline-flex items-center gap-1 text-[#C62828] font-semibold whitespace-nowrap">
+                        <span className="font-semibold text-[#111111]">{devotee.fullName}</span>
+                        <span className="text-[#EAEAEA]">•</span>
+                        <span className="inline-flex items-center gap-1 text-[#C62828] font-semibold">
                           <Flame className="w-3.5 h-3.5 text-[#C62828]" />
                           {devotee.primaryGotra ? `${devotee.primaryGotra} गोत्र` : "Kashyap Gotra"}
                         </span>
-                        <span className="text-[#E5E5E5]">•</span>
-                        <span className="whitespace-nowrap text-[#111111] font-medium">+91 {devotee.phone}</span>
-                        {devotee.kuldevi && (
-                          <>
-                            <span className="text-[#E5E5E5] hidden md:inline">•</span>
-                            <span className="hidden md:inline text-[#555555] whitespace-nowrap font-devanagari">
-                              कुलदेवी: {devotee.kuldevi}
-                            </span>
-                          </>
-                        )}
+                        <span className="text-[#EAEAEA]">•</span>
+                        <span className="text-[#111111] font-medium">+91 {devotee.phone}</span>
                       </>
                     ) : (
-                      <span className="text-[#555555] whitespace-nowrap">
-                        Sign in to access your sacred gotra records, past puja videos &amp; orders
+                      <span className="text-[#555555]">
+                        Sign in to access your gotra records, puja videos &amp; orders
                       </span>
                     )}
                   </div>
@@ -166,15 +156,15 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
               </div>
 
               {/* Right Action Button */}
-              <div className="flex items-center gap-2 self-stretch sm:self-center justify-end">
+              <div className="flex items-center gap-2 self-stretch sm:self-center justify-end shrink-0">
                 {isAuthenticated ? (
                   <button
                     onClick={logout}
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] rounded-[10px] text-[14px] font-semibold text-[#111111] bg-[#FFFFFF] hover:bg-[#FAF5EB] border border-[#E5E5E5] hover:border-[#D9A441] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] rounded-[10px] text-[14px] font-semibold text-[#111111] bg-[#FFFFFF] hover:bg-[#FFF8DB] border border-[#111111] transition-colors whitespace-nowrap"
                     title="Sign out of Devotee Account"
                   >
-                    <LogOut className="w-4 h-4 text-[#555555]" />
-                    <span className="whitespace-nowrap">Logout • प्रस्थान</span>
+                    <LogOut className="w-4 h-4 text-[#111111]" />
+                    <span>Logout</span>
                   </button>
                 ) : (
                   <Link
@@ -182,15 +172,15 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
                     className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 min-h-[44px] rounded-[10px] text-[16px] font-semibold text-white bg-[#E65100] hover:bg-[#BF360C] transition-colors whitespace-nowrap"
                   >
                     <LogIn className="w-4 h-4" />
-                    <span className="whitespace-nowrap">Login with OTP</span>
+                    <span>Login</span>
                   </Link>
                 )}
               </div>
             </div>
           </div>
 
-          {/* Tab Navigation */}
-          <div className="border-b border-[#E5E5E5] mb-5 sm:mb-6 overflow-x-auto no-scrollbar pb-2">
+          {/* Tab Navigation (overflow-x-auto wrapper prevents 390px overflow) */}
+          <div className="w-full max-w-full border-b border-[#EAEAEA] mb-5 sm:mb-6 overflow-x-auto no-scrollbar pb-2">
             <nav className="flex space-x-2 sm:space-x-3 min-w-max">
               {navTabs.map((tab) => {
                 const isActive = tab.exact
@@ -205,7 +195,7 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
                     className={`inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[10px] text-[14px] font-semibold transition-colors whitespace-nowrap border ${
                       isActive
                         ? "bg-[#FFD21F] text-[#111111] border-[#D9A441]"
-                        : "bg-[#FFFFFF] hover:bg-[#FAF5EB] text-[#111111] border-[#E5E5E5] hover:border-[#D9A441]"
+                        : "bg-[#FFFFFF] hover:bg-[#FFF8DB] text-[#111111] border-[#EAEAEA]"
                     }`}
                   >
                     <IconComponent
@@ -214,13 +204,6 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
                       }`}
                     />
                     <span className="whitespace-nowrap">{tab.label}</span>
-                    <span
-                      className={`text-[13px] hidden sm:inline font-devanagari ${
-                        isActive ? "text-[#111111]/80 font-medium" : "text-[#555555]"
-                      }`}
-                    >
-                      ({tab.hindiLabel})
-                    </span>
                   </Link>
                 );
               })}
@@ -233,7 +216,6 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
       </main>
 
       <VedicFooter />
-      <MobileStickyBar />
     </div>
   );
 }

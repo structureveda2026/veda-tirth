@@ -32,32 +32,32 @@ export default function MobileStickyBar() {
         <Link
           href="/all-pujas"
           className={`flex flex-col items-center justify-center flex-1 py-1 transition-all ${
-            isPujaActive ? "text-amber-300 scale-105" : "text-stone-300 hover:text-amber-200"
+            isPujaActive ? "text-[#111111] scale-105" : "text-[#EAEAEA] hover:text-[#111111]"
           }`}
         >
           <div className="relative">
-            <Flame className={`w-5 h-5 ${isPujaActive ? "text-[#FF9933] drop-shadow" : "text-stone-400"}`} />
+            <Flame className={`w-5 h-5 ${isPujaActive ? "text-[#FF9933] drop-shadow" : "text-[#555555]"}`} />
             {isPujaActive && (
-              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-[8px] bg-amber-400" />
+              <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-[8px] bg-[#FFD21F]" />
             )}
           </div>
-          <span className="text-[13px] font-bold mt-0.5 tracking-tight font-sans">पूजा • Puja</span>
+          <span className="text-[14px] font-bold mt-0.5 tracking-tight font-sans">पूजा • Puja</span>
         </Link>
 
         {/* 2. Sacred Prasad */}
         <Link
           href="/prasad"
           className={`flex flex-col items-center justify-center flex-1 py-1 transition-all ${
-            isPrasadActive ? "text-amber-300 scale-105" : "text-stone-300 hover:text-amber-200"
+            isPrasadActive ? "text-[#111111] scale-105" : "text-[#EAEAEA] hover:text-[#111111]"
           }`}
         >
           <div className="relative">
-            <DiyaIcon className={`w-5 h-5 ${isPrasadActive ? "text-[#D9A441] drop-shadow" : "text-stone-400"}`} />
+            <DiyaIcon className={`w-5 h-5 ${isPrasadActive ? "text-[#D9A441] drop-shadow" : "text-[#555555]"}`} />
             {isPrasadActive && (
               <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-[8px] bg-[#D9A441]" />
             )}
           </div>
-          <span className="text-[13px] font-bold mt-0.5 tracking-tight font-sans">प्रसाद • Prasad</span>
+          <span className="text-[14px] font-bold mt-0.5 tracking-tight font-sans">प्रसाद • Prasad</span>
         </Link>
 
         {/* 3. Center Sacred Chadhava Action */}
@@ -66,13 +66,13 @@ export default function MobileStickyBar() {
           className="flex flex-col items-center justify-center -mt-5 flex-1"
         >
           <span
-            className={`w-12 h-12 rounded-[8px] bg-gradient-to-br from-[#E65100] via-[#FF6F00] to-[#D9A441] border-2 border-amber-200 shadow-xl flex items-center justify-center text-white transition-transform ${
+            className={`w-12 h-12 rounded-[8px] bg-gradient-to-br from-[#E65100] via-[#FF6F00] to-[#D9A441] border-2 border-[#EAEAEA] shadow-xl flex items-center justify-center text-white transition-transform ${
               isChadhavaActive ? "ring-4 ring-amber-400/50 scale-105" : "hover:scale-105"
             }`}
           >
             <DiyaIcon className="w-6 h-6 text-white" />
           </span>
-          <span className="text-[13px] font-extrabold text-amber-200 mt-1 uppercase tracking-wider">
+          <span className="text-[14px] font-extrabold text-[#111111] mt-1 uppercase tracking-wider">
             चढ़ावा • Chadhava
           </span>
         </Link>
@@ -81,33 +81,33 @@ export default function MobileStickyBar() {
         <button
           type="button"
           onClick={() => setIsCartOpen(true)}
-          className="flex flex-col items-center justify-center flex-1 py-1 text-stone-300 hover:text-amber-200 transition-all cursor-pointer"
+          className="flex flex-col items-center justify-center flex-1 py-1 text-[#EAEAEA] hover:text-[#111111] transition-all cursor-pointer"
         >
           <div className="relative">
-            <ShoppingBag className="w-5 h-5 text-amber-400" />
+            <ShoppingBag className="w-5 h-5 text-[#D9A441]" />
             {totalItems > 0 && (
-              <span className="absolute -top-1.5 -right-2 w-4 h-4 rounded-[8px] bg-[#E65100] border border-amber-200 text-white text-[13px] font-black flex items-center justify-center shadow-md animate-pulse">
+              <span className="absolute -top-1.5 -right-2 w-4 h-4 rounded-[8px] bg-[#E65100] border border-[#EAEAEA] text-white text-[14px] font-black flex items-center justify-center shadow-md animate-pulse">
                 {totalItems}
               </span>
             )}
           </div>
-          <span className="text-[13px] font-bold mt-0.5 tracking-tight font-sans">थाली • Thali</span>
+          <span className="text-[14px] font-bold mt-0.5 tracking-tight font-sans">थाली • Thali</span>
         </button>
 
         {/* 5. Track Order / Tirth */}
         <Link
           href="/track-order"
           className={`flex flex-col items-center justify-center flex-1 py-1 transition-all ${
-            isTrackActive ? "text-amber-300 scale-105" : "text-stone-300 hover:text-amber-200"
+            isTrackActive ? "text-[#111111] scale-105" : "text-[#EAEAEA] hover:text-[#111111]"
           }`}
         >
           <div className="relative">
-            <Clock className={`w-5 h-5 ${isTrackActive ? "text-[#D9A441] drop-shadow" : "text-stone-400"}`} />
+            <Clock className={`w-5 h-5 ${isTrackActive ? "text-[#D9A441] drop-shadow" : "text-[#555555]"}`} />
             {isTrackActive && (
               <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-[8px] bg-[#D9A441]" />
             )}
           </div>
-          <span className="text-[13px] font-bold mt-0.5 tracking-tight font-sans">ट्रैकिंग • Track</span>
+          <span className="text-[14px] font-bold mt-0.5 tracking-tight font-sans">ट्रैकिंग • Track</span>
         </Link>
       </div>
     </aside>

@@ -6,28 +6,32 @@ import { Flame, Sparkles, Package, ScrollText, ArrowRight } from "lucide-react";
 
 const CATEGORY_PILLS = [
   {
-    label: "Live Vedic Pujas",
+    label: "Puja",
+    desktopLabel: "Live Vedic Pujas",
     icon: Flame,
     iconColor: "text-[#C62828]",
     href: "/all-pujas",
     subtext: "Gotra Sankalp",
   },
   {
-    label: "Sacred Chadhava",
+    label: "Chadhava",
+    desktopLabel: "Chadhava",
     icon: Sparkles,
-    iconColor: "text-[#111111]",
+    iconColor: "text-[#D9A441]",
     href: "/chadhava",
     subtext: "From ₹101",
   },
   {
-    label: "Temple Prasad",
+    label: "Prasad",
+    desktopLabel: "Temple Prasad",
     icon: Package,
     iconColor: "text-[#111111]",
     href: "/prasad",
     subtext: "Pan-India Delivery",
   },
   {
-    label: "Tirth Guide",
+    label: "Tirth",
+    desktopLabel: "Tirth Guide",
     icon: ScrollText,
     iconColor: "text-[#111111]",
     href: "/tirthas",
@@ -37,7 +41,7 @@ const CATEGORY_PILLS = [
 
 export default function QuickCategoryPills() {
   return (
-    <section className="bg-[#FFFFFF] border-b border-[#E5E5E5] py-4">
+    <section className="bg-[#FFFFFF] border-b border-[#EAEAEA] py-4">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           {CATEGORY_PILLS.map((pill) => {
@@ -46,17 +50,20 @@ export default function QuickCategoryPills() {
               <Link
                 key={pill.href}
                 href={pill.href}
-                className="min-h-[52px] flex items-center justify-between gap-2 px-4 py-3 rounded-[12px] bg-[#FFFFFF] hover:bg-[#FAF5EB] border border-[#E5E5E5] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(17,17,17,0.03)] transition-all group"
+                className="min-h-[52px] flex items-center justify-between gap-2 px-3.5 sm:px-4 py-3 rounded-[12px] bg-[#FFFFFF] hover:bg-[#FFF8DB] border border-[#EAEAEA] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(17,17,17,0.03)] transition-all group"
               >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-[8px] bg-[#FAF5EB] border border-[#E5E5E5] flex items-center justify-center shrink-0">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-9 h-9 rounded-[8px] bg-[#FFF8DB] border border-[#EAEAEA] flex items-center justify-center shrink-0">
                     <Icon className={`w-4 h-4 ${pill.iconColor}`} />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[14px] sm:text-[15px] font-semibold text-[#111111] truncate">
+                    <p className="text-[14px] sm:text-[15px] font-semibold text-[#111111] sm:hidden">
                       {pill.label}
                     </p>
-                    <p className="text-[13px] text-[#555555] truncate hidden sm:block">
+                    <p className="text-[15px] font-semibold text-[#111111] hidden sm:block truncate">
+                      {pill.desktopLabel}
+                    </p>
+                    <p className="text-[14px] text-[#555555] truncate hidden sm:block">
                       {pill.subtext}
                     </p>
                   </div>

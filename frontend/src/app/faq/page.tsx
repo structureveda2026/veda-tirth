@@ -38,13 +38,13 @@ export default function FaqPage() {
 
       <section className="bg-[#FFFFFF] text-[#111111] py-10 border-b border-[#D9A441]/50">
         <div className="max-w-3xl mx-auto px-4 text-center space-y-2">
-          <p className="text-[13px] font-bold uppercase tracking-wider text-amber-200">
+          <p className="text-[14px] font-bold uppercase tracking-wider text-[#111111]">
             Devotee Help Center
           </p>
           <h1 className="font-sans text-3xl sm:text-4xl font-bold">
             Frequently Asked Questions
           </h1>
-          <p className="text-sm text-amber-100/90">
+          <p className="text-sm text-[#111111]">
             Answers about Gotra rules, Prasad shelf-life, WhatsApp video delivery, and Chadhava.
           </p>
         </div>
@@ -56,12 +56,12 @@ export default function FaqPage() {
           return (
             <div
               key={item.q}
-              className="bg-white rounded-2xl border border-[#E5E5E5] overflow-hidden shadow-2xs"
+              className="bg-white rounded-2xl border border-[#EAEAEA] overflow-hidden shadow-2xs"
             >
               <button
                 type="button"
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
-                className="w-full min-h-[52px] px-5 py-4 flex items-center justify-between gap-3 text-left font-sans font-bold text-base text-[#111111] hover:bg-[#FAF5EB]/50 transition cursor-pointer"
+                className="w-full min-h-[52px] px-5 py-4 flex items-center justify-between gap-3 text-left font-sans font-bold text-base text-[#111111] hover:bg-[#FFF8DB]/50 transition cursor-pointer"
               >
                 <span>{item.q}</span>
                 <ChevronDown
@@ -71,7 +71,7 @@ export default function FaqPage() {
                 />
               </button>
               {isOpen && (
-                <div className="px-5 pb-4 pt-1 text-sm text-[#555555] leading-relaxed border-t border-[#FAF5EB]">
+                <div className="px-5 pb-4 pt-1 text-sm text-[#555555] leading-relaxed border-t border-[#FFF8DB]">
                   {item.a}
                 </div>
               )}

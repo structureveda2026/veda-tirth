@@ -94,21 +94,21 @@ function getInclusionIcon(iconName: string) {
     case "Leaf":
       return <Leaf className="w-4 h-4 text-emerald-600" />;
     case "Scroll":
-      return <Scroll className="w-4 h-4 text-amber-700" />;
+      return <Scroll className="w-4 h-4 text-[#555555]" />;
     case "Disc":
-      return <Disc className="w-4 h-4 text-amber-500" />;
+      return <Disc className="w-4 h-4 text-[#D9A441]" />;
     case "CircleDot":
       return <CircleDot className="w-4 h-4 text-[#C62828]" />;
     case "Ribbon":
-      return <Ribbon className="w-4 h-4 text-rose-600" />;
+      return <Ribbon className="w-4 h-4 text-[#555555]" />;
     case "Feather":
       return <Feather className="w-4 h-4 text-[#111111]" />;
     case "Flame":
-      return <Flame className="w-4 h-4 text-orange-600" />;
+      return <Flame className="w-4 h-4 text-[#555555]" />;
     case "BookOpen":
-      return <BookOpen className="w-4 h-4 text-amber-800" />;
+      return <BookOpen className="w-4 h-4 text-[#111111]" />;
     case "Wheat":
-      return <Wheat className="w-4 h-4 text-amber-600" />;
+      return <Wheat className="w-4 h-4 text-[#555555]" />;
     default:
       return <Sparkles className="w-4 h-4 text-[#D9A441]" />;
   }
@@ -272,20 +272,20 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
 
       <main className="flex-1 w-full pb-16 md:pb-8">
         {/* Breadcrumb Navigation - Compact & Clean */}
-        <div className="border-b border-amber-200/60 bg-[#FAF4E6]/60">
+        <div className="border-b border-[#EAEAEA] bg-[#FAF4E6]/60">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
             <nav
               aria-label="Breadcrumb"
-              className="flex items-center flex-wrap gap-1.5 text-[13px] text-stone-600"
+              className="flex items-center flex-wrap gap-1.5 text-[14px] text-[#555555]"
             >
               <Link
                 href="/"
                 className="hover:text-[#C62828] transition flex items-center gap-1 font-medium"
               >
-                <Home className="w-3.5 h-3.5 text-stone-500" />
+                <Home className="w-3.5 h-3.5 text-[#555555]" />
                 <span className="whitespace-nowrap">Home</span>
               </Link>
-              <ChevronRight className="w-3 h-3 text-stone-400 shrink-0" />
+              <ChevronRight className="w-3 h-3 text-[#555555] shrink-0" />
 
               <Link
                 href="/prasad"
@@ -293,7 +293,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
               >
                 Sacred Prasad Store
               </Link>
-              <ChevronRight className="w-3 h-3 text-stone-400 shrink-0" />
+              <ChevronRight className="w-3 h-3 text-[#555555] shrink-0" />
 
               <Link
                 href={`/tirthas/${product.destination}`}
@@ -301,7 +301,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
               >
                 {destinationName}
               </Link>
-              <ChevronRight className="w-3 h-3 text-stone-400 shrink-0" />
+              <ChevronRight className="w-3 h-3 text-[#555555] shrink-0" />
 
               <span className="text-[#C62828] font-bold truncate max-w-[220px] sm:max-w-none">
                 {product.name}
@@ -312,11 +312,11 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
 
         {/* Top Auspicious Holy Shloka Strip */}
         {destinationInfo?.mantra && (
-          <div className="bg-[#FAF5EB] text-[#111111] py-1.5 px-4 text-center border-b border-[#D9A441]/50 shadow-inner">
-            <p className="font-devanagari text-[13px] sm:text-sm font-bold tracking-wide flex items-center justify-center gap-2">
-              <span className="text-amber-300">ॐ</span>
+          <div className="bg-[#FFF8DB] text-[#111111] py-1.5 px-4 text-center border-b border-[#D9A441]/50 shadow-inner">
+            <p className="font-devanagari text-[14px] sm:text-sm font-bold tracking-wide flex items-center justify-center gap-2">
+              <span className="text-[#111111]">ॐ</span>
               <span>{destinationInfo.mantra}</span>
-              <span className="text-amber-300">ॐ</span>
+              <span className="text-[#111111]">ॐ</span>
             </p>
           </div>
         )}
@@ -345,35 +345,35 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                   <div className="absolute top-3 left-3 right-3 flex items-start justify-between gap-2 pointer-events-none">
                     <div className="flex flex-col gap-1.5">
                       {product.badge && (
-                        <span className="inline-flex items-center gap-1 text-[13px] font-extrabold bg-[#D9A441] text-[#111111] px-2.5 py-0.5 rounded-[8px] shadow border border-amber-200">
+                        <span className="inline-flex items-center gap-1 text-[14px] font-extrabold bg-[#D9A441] text-[#111111] px-2.5 py-0.5 rounded-[8px] shadow border border-[#EAEAEA]">
                           <Sparkles className="w-3 h-3 text-[#111111]" />
                           <span>{product.badge}</span>
                         </span>
                       )}
-                      <span className="inline-flex items-center gap-1 text-[13px] font-bold bg-emerald-950/90 text-emerald-200 px-2.5 py-0.5 rounded-[8px]  border border-emerald-500/40 shadow">
+                      <span className="inline-flex items-center gap-1 text-[14px] font-bold bg-emerald-950/90 text-emerald-200 px-2.5 py-0.5 rounded-[8px]  border border-emerald-500/40 shadow">
                         <ShieldCheck className="w-3 h-3 text-emerald-300" />
                         <span>100% Mandir Sourced</span>
                       </span>
                     </div>
 
                     {/* Rating Pill */}
-                    <div className="bg-black/70  text-amber-300 text-[13px] font-bold px-2.5 py-1 rounded-[8px] flex items-center gap-1 border border-amber-300/40 shadow">
-                      <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300" />
+                    <div className="bg-black/70  text-[#111111] text-[14px] font-bold px-2.5 py-1 rounded-[8px] flex items-center gap-1 border border-[#EAEAEA] shadow">
+                      <Star className="w-3.5 h-3.5 fill-amber-300 text-[#111111]" />
                       <span>{product.rating}</span>
-                      <span className="text-stone-300 font-normal text-[13px]">
+                      <span className="text-[#EAEAEA] font-normal text-[14px]">
                         ({product.reviewCount} Devotees)
                       </span>
                     </div>
                   </div>
 
                   {/* Bottom Image Spec Badges */}
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-[13px]">
+                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-[14px]">
                     <span className="bg-black/65  px-2.5 py-1 rounded-md font-semibold border border-white/20 flex items-center gap-1.5">
                       <Scale className="w-3.5 h-3.5 text-[#D9A441]" />
                       <span>Net Weight: {product.packageWeight}</span>
                     </span>
                     <span className="bg-black/65  px-2.5 py-1 rounded-md font-semibold border border-white/20 flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-amber-300" />
+                      <Clock className="w-3.5 h-3.5 text-[#111111]" />
                       <span>{product.shelfLifeDays} Days Sealed Freshness</span>
                     </span>
                   </div>
@@ -391,7 +391,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                           "relative w-20 h-20 rounded-xl overflow-hidden border-2 transition-all shrink-0 cursor-pointer whitespace-nowrap",
                           selectedImageIndex === idx
                             ? "border-[#E65100] ring-2 ring-[#E65100]/30 shadow-sm"
-                            : "border-stone-300 hover:border-[#D9A441] opacity-75 hover:opacity-100"
+                            : "border-[#EAEAEA] hover:border-[#D9A441] opacity-75 hover:opacity-100"
                         )}
                       >
                         <img
@@ -408,11 +408,11 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
               {/* Title & Temple Sanctum Header */}
               <div className="space-y-2.5">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[8px] bg-amber-100 text-[#C62828] text-[13px] font-bold border border-[#D9A441]">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[8px] bg-[#FFF8DB] text-[#C62828] text-[14px] font-bold border border-[#D9A441]">
                     {getDestinationIcon(product.destination)}
                     <span className="capitalize">{destinationName}</span>
                   </span>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[8px] bg-emerald-100 text-emerald-800 text-[13px] font-bold border border-emerald-300">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[8px] bg-emerald-100 text-emerald-800 text-[14px] font-bold border border-emerald-300">
                     <ShieldCheck className="w-3 h-3 text-emerald-600" />
                     <span>FSSAI Certified Satvik</span>
                   </span>
@@ -427,16 +427,16 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                   </p>
                 </div>
 
-                <div className="flex items-center gap-1.5 text-[13px] text-stone-600">
+                <div className="flex items-center gap-1.5 text-[14px] text-[#555555]">
                   <MandirIcon className="w-4 h-4 text-[#C62828] shrink-0" />
-                  <span className="font-semibold text-stone-800">{product.templeName}</span>
-                  <span className="text-stone-400">•</span>
+                  <span className="font-semibold text-[#111111]">{product.templeName}</span>
+                  <span className="text-[#555555]">•</span>
                   <span className="font-devanagari text-[#C62828] font-medium">
                     {product.hindiTempleName}
                   </span>
                 </div>
 
-                <p className="text-[13px] sm:text-sm text-stone-700 leading-relaxed pt-1">
+                <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed pt-1">
                   {product.shortDesc}
                 </p>
               </div>
@@ -447,19 +447,19 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                   <Flame className="w-4 h-4 text-[#E65100]" />
                   <span>Sanctum Heritage & Devotional Essence • मन्दिर महिमा</span>
                 </h2>
-                <p className="text-[13px] sm:text-sm text-stone-700 leading-relaxed">
+                <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
                   {product.longDesc}
                 </p>
               </div>
 
               {/* "What's in the Holy Box" Icon Grid */}
               <div className="space-y-3">
-                <div className="flex items-center justify-between border-b border-amber-200/80 pb-2">
+                <div className="flex items-center justify-between border-b border-[#EAEAEA] pb-2">
                   <h2 className="font-sans text-base sm:text-lg font-bold text-[#111111] flex items-center gap-2">
                     <Package className="w-4 h-4 text-[#D9A441]" />
                     <span>What&apos;s in the Holy Box • पवित्र प्रसाद सामग्री</span>
                   </h2>
-                  <span className="text-[13px] font-bold bg-amber-100 text-[#C62828] px-2.5 py-0.5 rounded-[8px] border border-amber-300">
+                  <span className="text-[14px] font-bold bg-[#FFF8DB] text-[#C62828] px-2.5 py-0.5 rounded-[8px] border border-[#EAEAEA]">
                     {product.inclusions.length} Consecrated Relics
                   </span>
                 </div>
@@ -468,16 +468,16 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                   {product.inclusions.map((item, idx) => (
                     <div
                       key={idx}
-                      className="p-3.5 rounded-xl bg-white border border-stone-200 hover:border-[#D9A441] transition shadow-xs flex items-start gap-3"
+                      className="p-3.5 rounded-xl bg-white border border-[#EAEAEA] hover:border-[#D9A441] transition shadow-xs flex items-start gap-3"
                     >
-                      <div className="w-9 h-9 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center shrink-0">
+                      <div className="w-9 h-9 rounded-lg bg-[#FFF8DB] border border-[#EAEAEA] flex items-center justify-center shrink-0">
                         {getInclusionIcon(item.icon)}
                       </div>
                       <div className="space-y-0.5">
-                        <h3 className="font-sans text-[13px] sm:text-sm font-bold text-stone-900 leading-snug">
+                        <h3 className="font-sans text-[14px] sm:text-sm font-bold text-[#111111] leading-snug">
                           {item.title}
                         </h3>
-                        <p className="text-[13px] sm:text-[13px] text-stone-600 leading-relaxed">
+                        <p className="text-[14px] sm:text-[14px] text-[#555555] leading-relaxed">
                           {item.desc}
                         </p>
                       </div>
@@ -488,21 +488,21 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
 
               {/* Spiritual Significance Card */}
               {product.spiritualSignificance && (
-                <div className="p-4 sm:p-5 rounded-2xl bg-[#FAF5EB] via-orange-50/50 to-amber-50 border-2 border-[#D9A441]/60 shadow-xs space-y-2">
+                <div className="p-4 sm:p-5 rounded-2xl bg-[#FFF8DB] via-orange-50/50 to-amber-50 border-2 border-[#D9A441]/60 shadow-xs space-y-2">
                   <div className="flex items-center gap-2 text-[#C62828]">
                     <DiyaIcon className="w-4 h-4 text-[#E65100]" />
                     <h3 className="font-sans text-sm sm:text-base font-bold">
                       Spiritual Significance • आध्यात्मिक फल एवं महत्व
                     </h3>
                   </div>
-                  <p className="text-[13px] sm:text-sm text-stone-800 leading-relaxed font-medium">
+                  <p className="text-[14px] sm:text-sm text-[#111111] leading-relaxed font-medium">
                     {product.spiritualSignificance}
                   </p>
                 </div>
               )}
 
               {/* Sourcing & Vedic Purity Guarantee */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-stone-200/90 shadow-xs space-y-3">
+              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#EAEAEA] shadow-xs space-y-3">
                 <div className="flex items-center gap-2 text-[#C62828]">
                   <ShieldCheck className="w-4 h-4 text-emerald-600" />
                   <h3 className="font-sans text-sm sm:text-base font-bold">
@@ -510,24 +510,24 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                   </h3>
                 </div>
 
-                <p className="text-[13px] sm:text-sm text-stone-700 leading-relaxed">
+                <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
                   {product.sourcingDetails}
                 </p>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-amber-100 text-[13px] text-stone-700">
-                  <div className="flex items-center gap-1.5 p-2 rounded-lg bg-amber-50/60 border border-amber-200/60">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[#EAEAEA] text-[14px] text-[#555555]">
+                  <div className="flex items-center gap-1.5 p-2 rounded-lg bg-[#FFF8DB] border border-[#EAEAEA]">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                     <span className="font-medium">100% Pure Cow Ghee</span>
                   </div>
-                  <div className="flex items-center gap-1.5 p-2 rounded-lg bg-amber-50/60 border border-amber-200/60">
+                  <div className="flex items-center gap-1.5 p-2 rounded-lg bg-[#FFF8DB] border border-[#EAEAEA]">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                     <span className="font-medium">Dawn Aarti Consecrated</span>
                   </div>
-                  <div className="flex items-center gap-1.5 p-2 rounded-lg bg-amber-50/60 border border-amber-200/60">
+                  <div className="flex items-center gap-1.5 p-2 rounded-lg bg-[#FFF8DB] border border-[#EAEAEA]">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                     <span className="font-medium">Hermetic Vacuum Seal</span>
                   </div>
-                  <div className="flex items-center gap-1.5 p-2 rounded-lg bg-amber-50/60 border border-amber-200/60">
+                  <div className="flex items-center gap-1.5 p-2 rounded-lg bg-[#FFF8DB] border border-[#EAEAEA]">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                     <span className="font-medium">Zero Preservatives</span>
                   </div>
@@ -536,7 +536,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
 
               {/* Devotee FAQ Accordion */}
               <div className="space-y-3 pt-2">
-                <div className="flex items-center gap-2 border-b border-amber-200/80 pb-2">
+                <div className="flex items-center gap-2 border-b border-[#EAEAEA] pb-2">
                   <HelpCircle className="w-4 h-4 text-[#C62828]" />
                   <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111]">
                     Frequently Asked Questions • Devotee Clarifications
@@ -549,23 +549,23 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                     return (
                       <div
                         key={idx}
-                        className="bg-white rounded-xl border border-stone-200 overflow-hidden text-[13px] sm:text-sm shadow-xs transition"
+                        className="bg-white rounded-xl border border-[#EAEAEA] overflow-hidden text-[14px] sm:text-sm shadow-xs transition"
                       >
                         <button
                           type="button"
                           onClick={() => setOpenFaq(isOpen ? null : idx)}
-                          className="w-full text-left p-3.5 font-semibold text-stone-800 flex justify-between items-center gap-2 cursor-pointer hover:bg-amber-50/60"
+                          className="w-full text-left p-3.5 font-semibold text-[#111111] flex justify-between items-center gap-2 cursor-pointer hover:bg-[#FFF8DB]"
                         >
                           <span className="font-sans">{faq.q}</span>
                           <ChevronDown
                             className={cn(
-                              "w-4 h-4 text-stone-400 transition-transform shrink-0",
+                              "w-4 h-4 text-[#555555] transition-transform shrink-0",
                               isOpen && "rotate-180 text-[#E65100]"
                             )}
                           />
                         </button>
                         {isOpen && (
-                          <div className="px-3.5 pb-3.5 text-stone-600 leading-relaxed border-t border-stone-100 pt-2.5 text-[13px]">
+                          <div className="px-3.5 pb-3.5 text-[#555555] leading-relaxed border-t border-[#EAEAEA] pt-2.5 text-[14px]">
                             {faq.a}
                           </div>
                         )}
@@ -587,12 +587,12 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                 <div className="bg-white rounded-2xl border-2 border-[#D9A441] shadow-lg p-4 sm:p-5 space-y-4">
                   
                   {/* Consecration Status Header */}
-                  <div className="flex items-center justify-between pb-3 border-b border-amber-100">
-                    <span className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#C62828]">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#EAEAEA]">
+                    <span className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#C62828]">
                       <span className="w-2 h-2 rounded-[8px] bg-emerald-500 animate-pulse" />
                       <span>Consecrated &amp; Sealed Today</span>
                     </span>
-                    <span className="text-[13px] font-bold text-stone-500 bg-stone-100 px-2 py-0.5 rounded">
+                    <span className="text-[14px] font-bold text-[#555555] bg-[#FFFFFF] px-2 py-0.5 rounded">
                       SKU: {product.id}
                     </span>
                   </div>
@@ -604,61 +604,61 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                         <span className="text-2xl sm:text-3xl font-black text-[#E65100]">
                           ₹{product.price}
                         </span>
-                        <span className="text-sm text-stone-400 line-through font-semibold">
+                        <span className="text-sm text-[#555555] line-through font-semibold">
                           ₹{product.originalPrice}
                         </span>
                       </div>
-                      <span className="text-[13px] font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-[8px] border border-emerald-300 whitespace-nowrap">
+                      <span className="text-[14px] font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-[8px] border border-emerald-300 whitespace-nowrap">
                         Save ₹{savingsAmount} ({discountPercent}% OFF)
                       </span>
                     </div>
-                    <p className="text-[13px] text-stone-500">
+                    <p className="text-[14px] text-[#555555]">
                       Inclusive of all ritual preparation, consecrated Gangajal &amp; packaging.
                     </p>
                   </div>
 
                   {/* Quantity Counter */}
                   <div className="space-y-1.5">
-                    <label className="text-[13px] font-bold text-stone-700 flex items-center justify-between">
+                    <label className="text-[14px] font-bold text-[#555555] flex items-center justify-between">
                       <span>Sacred Thali Quantity:</span>
-                      <span className="text-stone-500 font-normal">
+                      <span className="text-[#555555] font-normal">
                         Total: ₹{product.price * quantity}
                       </span>
                     </label>
                     <div className="flex items-center gap-3">
-                      <div className="flex items-center border border-stone-300 rounded-xl overflow-hidden bg-stone-50">
+                      <div className="flex items-center border border-[#EAEAEA] rounded-xl overflow-hidden bg-[#FFFFFF]">
                         <button
                           type="button"
                           onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                           disabled={quantity <= 1}
-                          className="w-9 h-9 flex items-center justify-center text-stone-700 hover:bg-amber-100 active:bg-amber-200 disabled:opacity-40 transition cursor-pointer"
+                          className="w-9 h-9 flex items-center justify-center text-[#555555] hover:bg-[#FFF8DB] active:bg-[#FFD21F] disabled:opacity-40 transition cursor-pointer"
                           aria-label="Decrease quantity"
                         >
                           <Minus className="w-3.5 h-3.5" />
                         </button>
-                        <span className="w-10 text-center font-bold text-sm text-stone-900 select-none">
+                        <span className="w-10 text-center font-bold text-sm text-[#111111] select-none">
                           {quantity}
                         </span>
                         <button
                           type="button"
                           onClick={() => setQuantity((q) => Math.min(10, q + 1))}
                           disabled={quantity >= 10}
-                          className="w-9 h-9 flex items-center justify-center text-stone-700 hover:bg-amber-100 active:bg-amber-200 disabled:opacity-40 transition cursor-pointer"
+                          className="w-9 h-9 flex items-center justify-center text-[#555555] hover:bg-[#FFF8DB] active:bg-[#FFD21F] disabled:opacity-40 transition cursor-pointer"
                           aria-label="Increase quantity"
                         >
                           <Plus className="w-3.5 h-3.5" />
                         </button>
                       </div>
 
-                      <div className="flex-1 text-right text-[13px] text-stone-600">
+                      <div className="flex-1 text-right text-[14px] text-[#555555]">
                         <span className="text-emerald-700 font-bold">In Stock</span> • Shipped Fresh
                       </div>
                     </div>
                   </div>
 
                   {/* Pincode Delivery Estimation Engine */}
-                  <div className="p-3 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2">
-                    <div className="flex items-center justify-between text-[13px] font-bold text-[#C62828]">
+                  <div className="p-3 rounded-xl bg-[#FFF8DB] border border-[#EAEAEA] space-y-2">
+                    <div className="flex items-center justify-between text-[14px] font-bold text-[#C62828]">
                       <span className="flex items-center gap-1">
                         <Truck className="w-3.5 h-3.5 text-[#E65100]" />
                         <span>Check Delivery to Your Pincode:</span>
@@ -672,25 +672,25 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                         value={pincodeInput}
                         onChange={(e) => setPincodeInput(e.target.value.replace(/\D/g, ""))}
                         placeholder="Enter 6-digit Pincode"
-                        className="flex-1 bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 text-[13px] text-stone-900 focus:outline-none focus:ring-1 focus:ring-[#E65100]"
+                        className="flex-1 bg-white border border-[#EAEAEA] rounded-lg px-2.5 py-1.5 text-[14px] text-[#111111] focus:outline-none focus:ring-1 focus:ring-[#E65100]"
                       />
                       <Button
                         type="submit"
                         variant="secondary"
                         size="sm"
-                        className="text-[13px] px-3 whitespace-nowrap min-h-[32px] h-8"
+                        className="text-[14px] px-3 whitespace-nowrap min-h-[32px] h-8"
                       >
                         Check
                       </Button>
                     </form>
 
                     {/* Delivery Status Output */}
-                    <div className="text-[13px] text-stone-600 space-y-0.5 pt-1 border-t border-amber-200/50">
+                    <div className="text-[14px] text-[#555555] space-y-0.5 pt-1 border-t border-[#EAEAEA]">
                       <div className="flex items-center gap-1.5">
                         <MapPin className="w-3 h-3 text-[#C62828] shrink-0" />
                         <span>
                           Delivering to:{" "}
-                          <strong className="text-stone-900">
+                          <strong className="text-[#111111]">
                             {pincodeCity || "All India"} ({pincodeInput || pincode})
                           </strong>
                         </span>
@@ -709,7 +709,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                       size="lg"
                       onClick={handleAddToCart}
                       className={cn(
-                        "w-full font-bold text-[13px] sm:text-sm whitespace-nowrap min-h-[46px] h-11 shadow-md",
+                        "w-full font-bold text-[14px] sm:text-sm whitespace-nowrap min-h-[46px] h-11 shadow-md",
                         isAdded && "bg-emerald-700 text-white hover:bg-emerald-800"
                       )}
                     >
@@ -731,7 +731,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                       variant="maroon"
                       size="lg"
                       onClick={handleExpressOrder}
-                      className="w-full font-bold text-[13px] sm:text-sm whitespace-nowrap min-h-[44px] h-11"
+                      className="w-full font-bold text-[14px] sm:text-sm whitespace-nowrap min-h-[44px] h-11"
                     >
                       <span className="whitespace-nowrap">Order Now (Express Checkout) • सीधा ऑर्डर</span>
                       <ArrowRight className="w-4 h-4 ml-1 shrink-0" />
@@ -739,7 +739,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                   </div>
 
                   {/* Trust Guarantees List */}
-                  <div className="space-y-2 pt-2 border-t border-amber-100 text-[13px] text-stone-600">
+                  <div className="space-y-2 pt-2 border-t border-[#EAEAEA] text-[14px] text-[#555555]">
                     <div className="flex items-center gap-2">
                       <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
                       <span>100% Sanctified Mahaprasad from {product.templeName}</span>
@@ -749,7 +749,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                       <span>FREE Delivery across India on orders over ₹999</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Package className="w-4 h-4 text-amber-600 shrink-0" />
+                      <Package className="w-4 h-4 text-[#555555] shrink-0" />
                       <span>Vacuum-Sealed Tamper-Evident Box with Gangajal</span>
                     </div>
                     <div className="flex items-center gap-2">
@@ -759,27 +759,27 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                   </div>
 
                   {/* Devotee Assistance Callout */}
-                  <div className="p-3 rounded-xl bg-amber-50/80 border border-amber-300/80 text-center space-y-1">
-                    <p className="text-[13px] font-bold text-[#C62828] uppercase tracking-wider">
+                  <div className="p-3 rounded-xl bg-[#FFF8DB] border border-[#EAEAEA] text-center space-y-1">
+                    <p className="text-[14px] font-bold text-[#C62828] uppercase tracking-wider">
                       Need Elder or WhatsApp Assistance?
                     </p>
-                    <p className="text-[13px] text-stone-700">
+                    <p className="text-[14px] text-[#555555]">
                       Our sevadars are available 8 AM – 9 PM daily to guide your sankalp.
                     </p>
                     <div className="flex items-center justify-center gap-3 pt-1">
                       <a
                         href="tel:18008332847"
-                        className="inline-flex items-center gap-1 text-[13px] font-bold text-[#C62828] hover:text-[#E65100] transition whitespace-nowrap"
+                        className="inline-flex items-center gap-1 text-[14px] font-bold text-[#C62828] hover:text-[#E65100] transition whitespace-nowrap"
                       >
                         <PhoneCall className="w-3.5 h-3.5" />
                         <span>1800-VEDA-TIRTH</span>
                       </a>
-                      <span className="text-stone-300">•</span>
+                      <span className="text-[#EAEAEA]">•</span>
                       <a
                         href="https://wa.me/9118008332847?text=Pranam,%20I%20would%20like%20assistance%20ordering%20the%20Prasad%20Box"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[13px] font-bold text-emerald-700 hover:text-emerald-800 transition whitespace-nowrap"
+                        className="inline-flex items-center gap-1 text-[14px] font-bold text-emerald-700 hover:text-emerald-800 transition whitespace-nowrap"
                       >
                         <MessageSquare className="w-3.5 h-3.5" />
                         <span>WhatsApp Seva</span>
@@ -796,11 +796,11 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
         </div>
 
         {/* Related Consecrated Offerings Section */}
-        <section className="bg-[#FAF5EB] border-t-2 border-[#D9A441]/50 py-7 sm:py-8 mt-6">
+        <section className="bg-[#FFF8DB] border-t-2 border-[#D9A441]/50 py-7 sm:py-8 mt-6">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-amber-200/80 pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#EAEAEA] pb-3">
               <div>
-                <span className="inline-flex items-center gap-1 text-[13px] font-bold text-[#C62828] uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1 text-[14px] font-bold text-[#C62828] uppercase tracking-wider">
                   <OmIcon className="w-3 h-3 text-[#C62828]" />
                   <span>Sacred Temple Store</span>
                 </span>
@@ -810,7 +810,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
               </div>
               <Link
                 href="/prasad"
-                className="text-[13px] font-bold text-[#C62828] hover:text-[#E65100] flex items-center gap-1 transition whitespace-nowrap"
+                className="text-[14px] font-bold text-[#C62828] hover:text-[#E65100] flex items-center gap-1 transition whitespace-nowrap"
               >
                 <span>View All Prasad Products</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -825,11 +825,11 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                 return (
                   <div
                     key={rel.id}
-                    className="bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-[#D9A441] transition shadow-xs hover:shadow-md flex flex-col justify-between group"
+                    className="bg-white rounded-2xl overflow-hidden border border-[#EAEAEA] hover:border-[#D9A441] transition shadow-xs hover:shadow-md flex flex-col justify-between group"
                   >
                     <Link
                       href={`/prasad/${rel.slug}`}
-                      className="block relative h-40 overflow-hidden bg-stone-100"
+                      className="block relative h-40 overflow-hidden bg-[#FFFFFF]"
                     >
                       <img
                         src={rel.images[0]}
@@ -838,11 +838,11 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
                       <div className="absolute top-2 left-2">
-                        <span className="text-[13px] font-bold bg-[#D9A441] text-[#111111] px-2 py-0.5 rounded-[8px] shadow-xs">
+                        <span className="text-[14px] font-bold bg-[#D9A441] text-[#111111] px-2 py-0.5 rounded-[8px] shadow-xs">
                           {rel.badge || "Sanctified"}
                         </span>
                       </div>
-                      <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-white text-[13px]">
+                      <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-white text-[14px]">
                         <span>{rel.packageWeight}</span>
                         <span>{rel.shelfLifeDays}d Freshness</span>
                       </div>
@@ -850,32 +850,32 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
 
                     <div className="p-3.5 flex-1 flex flex-col justify-between space-y-2.5">
                       <div className="space-y-1">
-                        <p className="text-[13px] font-bold text-[#C62828] uppercase tracking-wider truncate">
+                        <p className="text-[14px] font-bold text-[#C62828] uppercase tracking-wider truncate">
                           {rel.templeName}
                         </p>
                         <Link href={`/prasad/${rel.slug}`}>
-                          <h3 className="font-sans text-sm font-bold text-stone-900 group-hover:text-[#E65100] transition line-clamp-1">
+                          <h3 className="font-sans text-sm font-bold text-[#111111] group-hover:text-[#E65100] transition line-clamp-1">
                             {rel.name}
                           </h3>
                         </Link>
-                        <p className="text-[13px] text-stone-600 line-clamp-2">
+                        <p className="text-[14px] text-[#555555] line-clamp-2">
                           {rel.shortDesc}
                         </p>
                       </div>
 
-                      <div className="pt-2 border-t border-amber-100 flex items-center justify-between gap-2">
+                      <div className="pt-2 border-t border-[#EAEAEA] flex items-center justify-between gap-2">
                         <div className="flex items-baseline gap-1.5">
                           <span className="text-base font-black text-[#E65100]">
                             ₹{rel.price}
                           </span>
-                          <span className="text-[13px] text-stone-400 line-through">
+                          <span className="text-[14px] text-[#555555] line-through">
                             ₹{rel.originalPrice}
                           </span>
                         </div>
 
                         <Link
                           href={`/prasad/${rel.slug}`}
-                          className="bg-[#E65100] hover:bg-[#BF360C] text-white text-white text-[13px] font-bold px-3 py-1.5 rounded-lg shadow-xs hover:shadow transition whitespace-nowrap"
+                          className="bg-[#E65100] hover:bg-[#BF360C] text-white text-white text-[14px] font-bold px-3 py-1.5 rounded-lg shadow-xs hover:shadow transition whitespace-nowrap"
                         >
                           View Details
                         </Link>

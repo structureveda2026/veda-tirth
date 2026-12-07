@@ -89,7 +89,7 @@ const TEMPLE_OFFICES: TempleOffice[] = [
       "Daily Bhasma Aarti consecration, authentic Dashashwamedh Ghat Gangajal crystal collection, Banarasi Pure Desi Ghee Lal Peda inspection & packaging.",
     landmarks: "Opposite Shri Annapurna Temple, 2-minute walk from Dashashwamedh Ghat entrance.",
     icon: <TrishulIcon className="w-5 h-5 text-amber-300" />,
-    accentColor: "from-[#C62828] via-[#111111] to-[#3D0C0C]",
+    accentColor: "from-[#C62828] via-[#111111] to-[#111111]",
   },
   {
     id: "ayodhya",
@@ -438,108 +438,45 @@ export default function DevoteeSupportPage() {
       <Navbar />
 
       {/* ================================================================== */}
-      {/* 1. ROYAL PAGE HEADER (MAJESTIC VEDIC BANNER) */}
+      {/* 1. COMPACT PAGE HEADER BANNER */}
       {/* ================================================================== */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#111111] via-[#2E0707] to-[#1C0404] text-white py-5 sm:py-8 md:py-12 border-b-2 border-[#D9A441] shadow-2xl">
-        {/* Authentic Devotee Seva Temple Background Banner - Vivid & Prominent */}
+      <section className="relative overflow-hidden bg-[#111111] text-white py-6 sm:py-8 border-b border-[#EAEAEA]">
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div 
-            className="w-full h-full bg-cover bg-center opacity-80 scale-105"
-            style={{ backgroundImage: `url('/hero_vrindavan_dham.jpg')` }}
+          <img
+            src="/hero_vrindavan_dham.jpg"
+            alt="VedaTirth Devotee Support"
+            className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/35 to-black/75" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-black/60" />
+          <div className="absolute inset-0 bg-[#111111]/68" />
         </div>
 
-        {/* Sacred Geometry Watermark Overlay */}
-        <div className="absolute inset-0 opacity-[0.04] pointer-events-none bg-[radial-gradient(#D9A441_1.5px,transparent_1.5px)] [background-size:26px_26px]" />
-
-        {/* Auspicious Golden Halos */}
-        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[750px] h-[360px] bg-[#D9A441]/15 rounded-[8px] blur-[140px] pointer-events-none" />
-        <div className="absolute top-1/2 -left-28 w-[400px] h-[400px] bg-[#E65100]/15 rounded-[8px] blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-0 -right-28 w-[400px] h-[400px] bg-[#D9A441]/12 rounded-[8px] blur-[120px] pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-2.5 sm:space-y-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-3">
           {/* Breadcrumb Navigation */}
-          <nav className="hidden sm:flex items-center justify-center gap-2 text-[13px] font-medium text-amber-200/80">
-            <Link href="/" className="hover:text-amber-300 transition flex items-center gap-1">
-              <MandirIcon className="w-3.5 h-3.5" />
-              <span>VedaTirth Home</span>
+          <nav className="hidden sm:flex items-center justify-center gap-2 text-[14px] font-medium text-white/85">
+            <Link href="/" className="hover:text-[#FFD21F] transition flex items-center gap-1">
+              <MandirIcon className="w-4 h-4" />
+              <span>Home</span>
             </Link>
             <span>/</span>
-            <span className="text-[#D9A441] font-semibold">Devotee Support & Helpdesk</span>
+            <span className="text-white font-semibold">Support &amp; Helpdesk</span>
           </nav>
 
-          {/* Top Auspicious Inscription Pill */}
-          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-[8px] bg-black/60 border border-[#D9A441]/80 shadow-lg ">
-            <DiyaIcon className="w-3.5 sm:w-4 h-3.5 sm:h-4 text-[#D9A441]" />
-            <span className="text-[13px] sm:text-sm font-devanagari font-bold text-amber-200 tracking-wider">
+          {/* Top Crest */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[6px] bg-[#FFD21F] text-[#111111]">
+            <DiyaIcon className="w-4 h-4 text-[#111111]" />
+            <span className="text-[14px] font-devanagari font-semibold text-[#111111]">
               ॥ अतिथिदेवो भव • सेवा परमो धर्मः ॥
             </span>
           </div>
 
-          {/* Royal Headline */}
-          <div className="space-y-1 sm:space-y-2 max-w-4xl mx-auto">
-            <h1 className="font-sans text-lg xs:text-xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight">
-              <span className="sm:hidden">
-                <span className="text-[#D9A441]">Devotee Satsang</span> & Temple Helpdesk
-              </span>
-              <span className="hidden sm:inline">
-                ॥ देवो भव ॥ <br />
-                <span className="text-[#D9A441]">Dedicated Devotee Satsang</span> & Temple Helpdesk
-              </span>
+          {/* Headline */}
+          <div className="space-y-2 max-w-3xl mx-auto">
+            <h1 className="font-sans text-[30px] leading-[38px] sm:text-[40px] sm:leading-[48px] font-bold tracking-[-0.01em] text-white">
+              Devotee Support &amp; Helpdesk
             </h1>
-            <p className="text-[13px] sm:text-sm md:text-base text-amber-100/90 font-sans max-w-2xl mx-auto leading-relaxed">
-              <span className="sm:hidden font-devanagari">॥ सेवा परमो धर्मः • 24x7 तीर्थ सेवा एवं सहायता ॥</span>
-              <span className="hidden sm:inline">
-                We stand in humble seva of every devotee across Bharat and overseas. Speak with
-                consecrated temple coordinators for personalized gotra assistance, daily Aarti tracking,
-                or direct helpdesk resolution.
-              </span>
+            <p className="text-[16px] leading-[26px] text-white/90 font-sans max-w-2xl mx-auto">
+              Speak with temple coordinators for Gotra assistance, Aarti tracking, or parcel help.
             </p>
-          </div>
-
-          {/* Live Sanctum Status Ribbon */}
-          <div className="inline-flex items-center justify-center gap-2 sm:gap-6 bg-black/40 border border-[#D9A441]/50 px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl  text-[13px] text-amber-200 shadow-inner">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-[8px] bg-emerald-400 animate-pulse" />
-              <span className="font-bold text-emerald-300">Sanctum Desks Active</span>
-            </div>
-            <span className="hidden sm:inline text-amber-200/40">•</span>
-            <div className="hidden sm:flex items-center gap-1.5">
-              <TempleBellIcon className="w-3.5 h-3.5 text-[#D9A441]" />
-              <span>Aarti Consecrations On Schedule</span>
-            </div>
-            <span className="hidden sm:inline text-amber-200/40">•</span>
-            <div className="hidden sm:flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-amber-300" />
-              <span>Avg Phone Response: &lt; 5 Mins</span>
-            </div>
-          </div>
-
-          {/* Quick Jump Buttons for Elders */}
-          <div className="pt-1 sm:pt-2 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-[13px] sm:text-sm">
-            <a
-              href="#instant-channels"
-              className="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 border border-[#D9A441]/40 transition flex items-center gap-1.5 cursor-pointer"
-            >
-              <Phone className="w-3.5 h-3.5 text-[#D9A441]" />
-              <span>Instant Call & WhatsApp</span>
-            </a>
-            <a
-              href="#temple-offices"
-              className="hidden sm:flex px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 border border-[#D9A441]/40 transition items-center gap-1.5 cursor-pointer"
-            >
-              <Building2 className="w-3.5 h-3.5 text-[#D9A441]" />
-              <span>Temple Offices</span>
-            </a>
-            <a
-              href="#devotee-faq"
-              className="hidden sm:flex px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 border border-[#D9A441]/40 transition items-center gap-1.5 cursor-pointer"
-            >
-              <HelpCircle className="w-3.5 h-3.5 text-[#D9A441]" />
-              <span>Devotee FAQs</span>
-            </a>
           </div>
         </div>
       </section>
@@ -547,7 +484,7 @@ export default function DevoteeSupportPage() {
       {/* ================================================================== */}
       {/* 2. THREE DIRECT INSTANT CONTACT CHANNELS */}
       {/* ================================================================== */}
-      <section id="instant-channels" className="py-6 sm:py-10 -mt-4 sm:-mt-6 relative z-20">
+      <section id="instant-channels" className="py-8 relative z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
             
@@ -560,30 +497,30 @@ export default function DevoteeSupportPage() {
                   <div className="w-13 h-13 rounded-2xl bg-[#25D366]/15 border-2 border-[#25D366] text-[#25D366] flex items-center justify-center shadow-md">
                     <MessageCircle className="w-7 h-7 fill-[#25D366]" />
                   </div>
-                  <span className="text-[13px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[8px] bg-emerald-50 text-emerald-800 border border-emerald-300 flex items-center gap-1">
+                  <span className="text-[14px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[8px] bg-emerald-50 text-emerald-800 border border-emerald-300 flex items-center gap-1">
                     <span className="w-2 h-2 rounded-[8px] bg-emerald-500 animate-ping" />
                     Instant Chat
                   </span>
                 </div>
 
                 <div>
-                  <p className="text-[13px] font-bold text-stone-500 uppercase tracking-wider">
+                  <p className="text-[14px] font-bold text-[#555555] uppercase tracking-wider">
                     Official WhatsApp Helpdesk
                   </p>
                   <h3 className="font-sans text-2xl font-bold text-[#111111]">
                     +91 98765 43210
                   </h3>
-                  <p className="font-devanagari text-[13px] text-[#C62828] font-bold mt-0.5">
+                  <p className="font-devanagari text-[14px] text-[#C62828] font-bold mt-0.5">
                     व्हाट्सएप सहायता • त्वरित प्रत्युत्तर
                   </p>
                 </div>
 
-                <p className="text-stone-600 text-[13px] sm:text-sm leading-relaxed">
+                <p className="text-[#555555] text-[14px] sm:text-sm leading-relaxed">
                   Best for non-technical elders! Send voice notes, gotra details, address corrections,
                   or ask our sevaks for live dispatch photos.
                 </p>
 
-                <div className="bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-200 text-[13px] text-emerald-900 flex items-center gap-2">
+                <div className="bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-200 text-[14px] text-emerald-900 flex items-center gap-2">
                   <UserCheck className="w-4 h-4 text-emerald-700 flex-shrink-0" />
                   <span>Devotee Sevak on duty • Voice notes warmly received</span>
                 </div>
@@ -609,38 +546,38 @@ export default function DevoteeSupportPage() {
 
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <div className="w-13 h-13 rounded-2xl bg-amber-100 border-2 border-[#D9A441] text-[#C62828] flex items-center justify-center shadow-md">
+                  <div className="w-13 h-13 rounded-2xl bg-[#FFF8DB] border-2 border-[#D9A441] text-[#C62828] flex items-center justify-center shadow-md">
                     <Phone className="w-7 h-7 text-[#C62828]" />
                   </div>
-                  <span className="text-[13px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[8px] bg-amber-50 text-[#C62828] border border-[#D9A441] flex items-center gap-1">
+                  <span className="text-[14px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[8px] bg-[#FFF8DB] text-[#C62828] border border-[#D9A441] flex items-center gap-1">
                     <Award className="w-3 h-3 text-[#E65100]" />
                     Toll-Free All India
                   </span>
                 </div>
 
                 <div>
-                  <p className="text-[13px] font-bold text-stone-500 uppercase tracking-wider">
+                  <p className="text-[14px] font-bold text-[#555555] uppercase tracking-wider">
                     National Devotee Helpline
                   </p>
                   <h3 className="font-sans text-2xl font-bold text-[#111111]">
                     1800-VEDA-TIRTH
                   </h3>
-                  <p className="text-[13px] text-stone-500 font-mono font-semibold">
+                  <p className="text-[14px] text-[#555555] font-mono font-semibold">
                     (1800-833-2847)
                   </p>
                 </div>
 
-                <div className="space-y-1.5 text-stone-600 text-[13px] sm:text-sm leading-relaxed">
-                  <p className="flex items-center gap-1.5 font-medium text-stone-700">
+                <div className="space-y-1.5 text-[#555555] text-[14px] sm:text-sm leading-relaxed">
+                  <p className="flex items-center gap-1.5 font-medium text-[#555555]">
                     <Clock className="w-4 h-4 text-[#D9A441] flex-shrink-0" />
                     <span>Mon – Sun: 06:00 AM – 10:00 PM IST</span>
                   </p>
-                  <p className="text-[13px] text-stone-500">
+                  <p className="text-[14px] text-[#555555]">
                     Active 365 Days a year, including all Ekadashi, Purnima & Festival Days.
                   </p>
                 </div>
 
-                <div className="bg-amber-50/80 p-2.5 rounded-xl border border-amber-200 text-[13px] text-[#C62828] flex items-center gap-2">
+                <div className="bg-[#FFF8DB] p-2.5 rounded-xl border border-[#EAEAEA] text-[14px] text-[#C62828] flex items-center gap-2">
                   <Languages className="w-4 h-4 text-[#E65100] flex-shrink-0" />
                   <span>Hindi, English, Sanskrit, Gujarati, Marathi, Bengali & Telugu</span>
                 </div>
@@ -666,29 +603,29 @@ export default function DevoteeSupportPage() {
                   <div className="w-13 h-13 rounded-2xl bg-rose-50 border-2 border-[#C62828] text-[#C62828] flex items-center justify-center shadow-md">
                     <Mail className="w-7 h-7 text-[#C62828]" />
                   </div>
-                  <span className="text-[13px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[8px] bg-stone-100 text-stone-700 border border-stone-300">
+                  <span className="text-[14px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[8px] bg-[#FFF8DB] text-[#555555] border border-[#EAEAEA]">
                     Temple Trust Mail
                   </span>
                 </div>
 
                 <div>
-                  <p className="text-[13px] font-bold text-stone-500 uppercase tracking-wider">
+                  <p className="text-[14px] font-bold text-[#555555] uppercase tracking-wider">
                     Written Seva Inquiries
                   </p>
                   <h3 className="font-sans text-lg sm:text-xl lg:text-2xl font-bold text-[#111111] break-all">
                     support@vedastructure.com
                   </h3>
-                  <p className="font-devanagari text-[13px] text-[#C62828] font-bold mt-0.5">
+                  <p className="font-devanagari text-[14px] text-[#C62828] font-bold mt-0.5">
                     ईमेल सेवा • आधिकारिक पत्राचार
                   </p>
                 </div>
 
-                <p className="text-stone-600 text-[13px] sm:text-sm leading-relaxed">
+                <p className="text-[#555555] text-[14px] sm:text-sm leading-relaxed">
                   Ideal for detailed Gotra family genealogies, international bulk shipments,
                   mandir trust inquiries, and formal grievance documentation.
                 </p>
 
-                <div className="bg-stone-50 p-2.5 rounded-xl border border-stone-200 text-[13px] text-stone-700 flex items-center gap-2">
+                <div className="bg-[#FFF8DB] p-2.5 rounded-xl border border-[#EAEAEA] text-[14px] text-[#555555] flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-emerald-700 flex-shrink-0" />
                   <span>Guaranteed response within 2 to 4 business hours</span>
                 </div>
@@ -697,7 +634,7 @@ export default function DevoteeSupportPage() {
               <div className="pt-6">
                 <a
                   href="mailto:support@vedastructure.com?subject=Devotee%20Seva%20Inquiry%20-%20VedaStructure"
-                  className="w-full bg-[#4A0E0E] hover:bg-[#380A0A] text-amber-200 font-bold py-3 px-4 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 text-sm border border-[#D9A441]/50 cursor-pointer"
+                  className="w-full bg-[#111111] hover:bg-[#380A0A] text-amber-200 font-bold py-3 px-4 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 text-sm border border-[#D9A441]/50 cursor-pointer"
                 >
                   <Mail className="w-4 h-4" />
                   <span>Send Official Email</span>
@@ -708,16 +645,16 @@ export default function DevoteeSupportPage() {
           </div>
 
           {/* Dedicated Elderly Devotee Reassurance Banner */}
-          <div className="mt-8 bg-[#FAF5EB] via-[#FAF5EB] to-orange-50 border-2 border-[#D9A441]/60 rounded-2xl p-4 sm:p-6 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="mt-8 bg-[#FFF8DB] via-[#FFF8DB] to-orange-50 border-2 border-[#D9A441]/60 rounded-2xl p-4 sm:p-6 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-start sm:items-center gap-3 sm:gap-4">
-              <div className="w-11 h-11 rounded-[8px] bg-amber-500/20 border border-[#D9A441] text-[#C62828] flex items-center justify-center flex-shrink-0 shadow-inner">
+              <div className="w-11 h-11 rounded-[8px] bg-[#FFD21F] border border-[#D9A441] text-[#C62828] flex items-center justify-center flex-shrink-0 shadow-inner">
                 <Heart className="w-5 h-5 text-[#E65100]" />
               </div>
               <div className="space-y-0.5">
                 <h4 className="font-sans font-bold text-base sm:text-lg text-[#111111]">
                   Are you an elder devotee or booking on behalf of elderly parents?
                 </h4>
-                <p className="text-[13px] sm:text-sm text-stone-600 leading-relaxed">
+                <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
                   Call our toll-free number or tap the WhatsApp button. Our sevaks will personally note down
                   gotra names, recite the sankalp over the phone, and track the delivery to your doorstep.
                 </p>
@@ -725,7 +662,7 @@ export default function DevoteeSupportPage() {
             </div>
             <a
               href="tel:18008332847"
-              className="px-4 py-2 rounded-xl bg-[#C62828] text-amber-200 font-bold text-[13px] sm:text-sm whitespace-nowrap shadow hover:bg-[#5C1414] transition border border-[#D9A441]/60 flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#C62828] text-amber-200 font-bold text-[14px] sm:text-sm whitespace-nowrap shadow hover:bg-[#5C1414] transition border border-[#D9A441]/60 flex items-center gap-1.5 cursor-pointer"
             >
               <Phone className="w-3.5 h-3.5" />
               <span>Elder Care Priority Line</span>
@@ -742,14 +679,14 @@ export default function DevoteeSupportPage() {
           
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto space-y-2">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[8px] bg-amber-100 border border-[#D9A441] text-[#C62828] text-[13px] font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[8px] bg-[#FFF8DB] border border-[#D9A441] text-[#C62828] text-[14px] font-bold uppercase tracking-wider">
               <MandirIcon className="w-3.5 h-3.5 text-[#E65100]" />
               Physical Presence • प्रत्यक्ष मंदिर सेवा केंद्र
             </div>
             <h2 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111111]">
               Sanctum <span className="text-[#D9A441] font-black">Temple Seva Offices</span>
             </h2>
-            <p className="text-stone-600 text-sm sm:text-base leading-relaxed">
+            <p className="text-[#555555] text-sm sm:text-base leading-relaxed">
               We operate registered on-ground Seva offices adjacent to the holy sanctum sanctorums.
               Devotees visiting the pilgrim shrines are warmly welcome to meet our Archakas in person.
             </p>
@@ -763,10 +700,10 @@ export default function DevoteeSupportPage() {
                 <button
                   key={office.id}
                   onClick={() => setSelectedOfficeId(office.id)}
-                  className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl font-bold text-[13px] sm:text-sm transition-all flex items-center gap-2 cursor-pointer shadow-sm ${
+                  className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl font-bold text-[14px] sm:text-sm transition-all flex items-center gap-2 cursor-pointer shadow-sm ${
                     isSelected
-                      ? "bg-gradient-to-r from-[#C62828] to-[#4A0E0E] text-amber-200 border-2 border-[#D9A441] shadow-lg scale-105"
-                      : "bg-white text-stone-700 hover:bg-amber-50 border border-stone-300"
+                      ? "bg-[#FFFFFF] to-[#111111] text-amber-200 border-2 border-[#D9A441] shadow-lg scale-105"
+                      : "bg-white text-[#555555] hover:bg-[#FFF8DB] border border-[#EAEAEA]"
                   }`}
                 >
                   {office.icon}
@@ -791,7 +728,7 @@ export default function DevoteeSupportPage() {
                 <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#D9A441_1px,transparent_1px)] [background-size:16px_16px]" />
                 
                 <div className="space-y-4 relative z-10">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-white/10 border border-[#D9A441]/60 text-amber-300 text-[13px] font-semibold">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-white/10 border border-[#D9A441]/60 text-amber-300 text-[14px] font-semibold">
                     {selectedOffice.icon}
                     <span>Mandir Sansthan Kendra</span>
                   </div>
@@ -806,28 +743,28 @@ export default function DevoteeSupportPage() {
                   </div>
 
                   {/* Sacred Mantra Vignette */}
-                  <div className="p-3 bg-[#FAF5EB] border border-[#D9A441]/50 rounded-xl ">
-                    <p className="font-devanagari text-[13px] sm:text-sm font-bold text-amber-200 text-center tracking-wide">
+                  <div className="p-3 bg-[#FFF8DB] border border-[#D9A441]/50 rounded-xl ">
+                    <p className="font-devanagari text-[14px] sm:text-sm font-bold text-amber-200 text-center tracking-wide">
                       {selectedOffice.mantra}
                     </p>
                   </div>
 
                   {/* In-charge Person Badge */}
                   <div className="pt-2 border-t border-white/10 space-y-1">
-                    <span className="text-[13px] text-amber-300/80 uppercase tracking-wider font-semibold">
+                    <span className="text-[14px] text-amber-300/80 uppercase tracking-wider font-semibold">
                       Temple Seva In-Charge
                     </span>
                     <p className="font-bold text-white text-sm sm:text-base">
                       {selectedOffice.inCharge}
                     </p>
-                    <p className="text-[13px] text-amber-100/70">
+                    <p className="text-[14px] text-amber-100/70">
                       {selectedOffice.inChargeTitle}
                     </p>
                   </div>
                 </div>
 
                 <div className="pt-6 relative z-10">
-                  <div className="flex items-center gap-2 text-[13px] text-amber-200/90 bg-white/10 p-2.5 rounded-xl border border-white/15">
+                  <div className="flex items-center gap-2 text-[14px] text-amber-200/90 bg-white/10 p-2.5 rounded-xl border border-white/15">
                     <ShieldCheck className="w-4 h-4 text-emerald-400 flex-shrink-0" />
                     <span>Registered with District Pilgrim Administration & Temple Trust</span>
                   </div>
@@ -839,36 +776,36 @@ export default function DevoteeSupportPage() {
                 
                 {/* Physical Location */}
                 <div className="space-y-1.5">
-                  <div className="flex items-center gap-2 text-[13px] font-bold text-[#C62828] uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-[14px] font-bold text-[#C62828] uppercase tracking-wider">
                     <MapPin className="w-4 h-4 text-[#E65100]" />
                     <span>Exact Physical Location & Postal Address</span>
                   </div>
-                  <p className="text-stone-800 font-semibold text-base sm:text-lg">
+                  <p className="text-[#111111] font-semibold text-base sm:text-lg">
                     {selectedOffice.address}
                   </p>
-                  <p className="text-[13px] text-stone-500 font-medium">
-                    PIN Code: <span className="font-bold text-stone-800">{selectedOffice.pincode}</span> • Landmark: {selectedOffice.landmarks}
+                  <p className="text-[14px] text-[#555555] font-medium">
+                    PIN Code: <span className="font-bold text-[#111111]">{selectedOffice.pincode}</span> • Landmark: {selectedOffice.landmarks}
                   </p>
                 </div>
 
                 {/* Operating & Aarti Timings */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1">
-                    <div className="flex items-center gap-1.5 text-[13px] font-bold text-[#C62828]">
+                  <div className="p-3.5 rounded-2xl bg-[#FFF8DB] border border-[#EAEAEA] space-y-1">
+                    <div className="flex items-center gap-1.5 text-[14px] font-bold text-[#C62828]">
                       <Clock className="w-3.5 h-3.5 text-[#E65100]" />
                       <span>Office Open Hours</span>
                     </div>
-                    <p className="text-[13px] sm:text-sm font-semibold text-stone-800">
+                    <p className="text-[14px] sm:text-sm font-semibold text-[#111111]">
                       {selectedOffice.officeHours}
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-orange-50/70 border border-orange-200 space-y-1">
-                    <div className="flex items-center gap-1.5 text-[13px] font-bold text-[#E65100]">
+                  <div className="p-3.5 rounded-2xl bg-[#FFF8DB] border border-[#EAEAEA] space-y-1">
+                    <div className="flex items-center gap-1.5 text-[14px] font-bold text-[#E65100]">
                       <Flame className="w-3.5 h-3.5 text-[#E65100]" />
                       <span>Sanctum Aarti Timings</span>
                     </div>
-                    <p className="text-[13px] font-medium text-stone-700 leading-snug">
+                    <p className="text-[14px] font-medium text-[#555555] leading-snug">
                       {selectedOffice.aartiTimings}
                     </p>
                   </div>
@@ -876,10 +813,10 @@ export default function DevoteeSupportPage() {
 
                 {/* Sanctum Seva Capabilities */}
                 <div className="space-y-1.5">
-                  <span className="text-[13px] font-bold text-stone-500 uppercase tracking-wider block">
+                  <span className="text-[14px] font-bold text-[#555555] uppercase tracking-wider block">
                     Special Sanctum Operations Conducted Here:
                   </span>
-                  <p className="text-[13px] sm:text-sm text-stone-700 leading-relaxed bg-[#FFFFFF] p-3 rounded-xl border border-stone-200">
+                  <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed bg-[#FFFFFF] p-3 rounded-xl border border-[#EAEAEA]">
                     {selectedOffice.sanctumSpecialty}
                   </p>
                 </div>
@@ -888,7 +825,7 @@ export default function DevoteeSupportPage() {
                 <div className="pt-2 flex flex-wrap items-center gap-3">
                   <a
                     href={`tel:${selectedOffice.phone.replace(/\s+/g, "")}`}
-                    className="flex-1 bg-[#E65100] hover:bg-[#BF360C] text-white text-white text-[13px] sm:text-sm font-bold py-2.5 px-4 rounded-xl shadow transition flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="flex-1 bg-[#E65100] hover:bg-[#BF360C] text-white text-white text-[14px] sm:text-sm font-bold py-2.5 px-4 rounded-xl shadow transition flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Phone className="w-3.5 h-3.5" />
                     <span>Call {selectedOffice.phone}</span>
@@ -898,7 +835,7 @@ export default function DevoteeSupportPage() {
                     href={`https://wa.me/${selectedOffice.phone.replace(/[^0-9]/g, "")}?text=Pranam%2C%20I%20am%20inquiring%20about%20the%20${encodeURIComponent(selectedOffice.tirthName)}.`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 bg-[#25D366] hover:bg-[#1EBE5D] text-white text-[13px] sm:text-sm font-bold py-2.5 px-4 rounded-xl shadow transition flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="flex-1 bg-[#25D366] hover:bg-[#1EBE5D] text-white text-[14px] sm:text-sm font-bold py-2.5 px-4 rounded-xl shadow transition flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <MessageCircle className="w-3.5 h-3.5" />
                     <span>WhatsApp Sanctum Desk</span>
@@ -919,7 +856,7 @@ export default function DevoteeSupportPage() {
                 className={`p-4 rounded-2xl bg-white border cursor-pointer transition-all ${
                   selectedOfficeId === off.id
                     ? "border-[#D9A441] ring-2 ring-[#D9A441]/30 shadow-md"
-                    : "border-stone-200 hover:border-stone-300"
+                    : "border-[#EAEAEA] hover:border-[#EAEAEA]"
                 }`}
               >
                 <div className="flex items-center gap-2 mb-1">
@@ -932,8 +869,8 @@ export default function DevoteeSupportPage() {
                       : "Vrindavan"}
                   </h4>
                 </div>
-                <p className="text-[13px] text-stone-600 line-clamp-1">{off.address}</p>
-                <p className="text-[13px] text-[#C62828] font-bold mt-1">📞 {off.phone}</p>
+                <p className="text-[14px] text-[#555555] line-clamp-1">{off.address}</p>
+                <p className="text-[14px] text-[#C62828] font-bold mt-1">{off.phone}</p>
               </div>
             ))}
           </div>
@@ -944,19 +881,19 @@ export default function DevoteeSupportPage() {
       {/* ================================================================== */}
       {/* 4. INTERACTIVE CATEGORIZED DEVOTEE FAQ ACCORDION */}
       {/* ================================================================== */}
-      <section id="devotee-faq" className="py-6 sm:py-10 bg-[#FFFFFF] via-[#FAF5EB] to-[#FFFFFF]">
+      <section id="devotee-faq" className="py-6 sm:py-10 bg-[#FFFFFF] via-[#FFF8DB] to-[#FFFFFF]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           
           {/* Section Header */}
           <div className="text-center space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[8px] bg-amber-100 border border-[#D9A441] text-[#C62828] text-[13px] font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[8px] bg-[#FFF8DB] border border-[#D9A441] text-[#C62828] text-[14px] font-bold uppercase tracking-wider">
               <HelpCircle className="w-3.5 h-3.5 text-[#E65100]" />
               Devotee Questions & Doubts Resolved • शंका समाधान
             </div>
             <h2 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111111]">
               Frequently Asked <span className="text-[#D9A441] font-black">Devotee Questions</span>
             </h2>
-            <p className="text-stone-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+            <p className="text-[#555555] text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
               Transparent answers regarding sacred shelf-life, A2 Desi Cow Ghee authenticity,
               live video darshan, gotra recitation proof, and doorstep delivery guarantees.
             </p>
@@ -970,12 +907,12 @@ export default function DevoteeSupportPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by keyword (e.g. gotra, cow ghee, video, tracking, shelf-life)..."
-              className="w-full pl-11 pr-4 py-3 sm:py-3.5 rounded-2xl bg-white border-2 border-[#D9A441]/50 focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[13px] sm:text-sm text-stone-800 placeholder-stone-400 font-medium shadow-md transition outline-none"
+              className="w-full pl-11 pr-4 py-3 sm:py-3.5 rounded-2xl bg-white border-2 border-[#D9A441]/50 focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[14px] sm:text-sm text-[#111111] placeholder-stone-400 font-medium shadow-md transition outline-none"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery("")}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[13px] text-stone-400 hover:text-stone-700 bg-stone-100 px-2 py-0.5 rounded cursor-pointer"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[14px] text-[#555555] hover:text-[#555555] bg-[#FFF8DB] px-2 py-0.5 rounded cursor-pointer"
               >
                 Clear
               </button>
@@ -994,10 +931,10 @@ export default function DevoteeSupportPage() {
               <button
                 key={cat.id}
                 onClick={() => setActiveFaqCategory(cat.id)}
-                className={`px-3.5 py-1.5 rounded-xl text-[13px] sm:text-sm font-semibold transition-all cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-xl text-[14px] sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeFaqCategory === cat.id
                     ? "bg-[#C62828] text-amber-200 border border-[#D9A441] shadow-sm font-bold"
-                    : "bg-white text-stone-700 border border-stone-200 hover:bg-amber-50"
+                    : "bg-white text-[#555555] border border-[#EAEAEA] hover:bg-[#FFF8DB]"
                 }`}
               >
                 {cat.label}
@@ -1008,10 +945,10 @@ export default function DevoteeSupportPage() {
           {/* Accordion Questions List */}
           <div className="space-y-3 pt-2">
             {filteredFaqs.length === 0 ? (
-              <div className="text-center py-10 bg-white rounded-2xl border border-stone-200 p-6 space-y-2">
-                <AlertCircle className="w-8 h-8 text-amber-500 mx-auto" />
-                <p className="font-bold text-stone-700 text-sm">No matching questions found.</p>
-                <p className="text-[13px] text-stone-500">
+              <div className="text-center py-10 bg-white rounded-2xl border border-[#EAEAEA] p-6 space-y-2">
+                <AlertCircle className="w-8 h-8 text-[#D9A441] mx-auto" />
+                <p className="font-bold text-[#555555] text-sm">No matching questions found.</p>
+                <p className="text-[14px] text-[#555555]">
                   Try searching for another keyword or ask our Sevak directly on WhatsApp.
                 </p>
                 <button
@@ -1019,7 +956,7 @@ export default function DevoteeSupportPage() {
                     setSearchQuery("");
                     setActiveFaqCategory("all");
                   }}
-                  className="mt-2 text-[13px] text-[#C62828] font-bold underline cursor-pointer"
+                  className="mt-2 text-[14px] text-[#C62828] font-bold underline cursor-pointer"
                 >
                   View All Questions
                 </button>
@@ -1033,7 +970,7 @@ export default function DevoteeSupportPage() {
                     className={`rounded-2xl transition-all border ${
                       isOpen
                         ? "bg-white border-[#D9A441] shadow-lg ring-1 ring-[#D9A441]/30"
-                        : "bg-white/80 hover:bg-white border-stone-200 hover:border-[#D9A441]/50 shadow-xs"
+                        : "bg-white/80 hover:bg-white border-[#EAEAEA] hover:border-[#D9A441]/50 shadow-xs"
                     }`}
                   >
                     <button
@@ -1042,14 +979,14 @@ export default function DevoteeSupportPage() {
                     >
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <span className="text-[13px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-amber-50 text-[#C62828] border border-amber-200">
+                          <span className="text-[14px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-[#FFF8DB] text-[#C62828] border border-[#EAEAEA]">
                             {faq.tag}
                           </span>
-                          <span className="text-[13px] font-devanagari text-amber-700 font-bold">
+                          <span className="text-[14px] font-devanagari text-[#555555] font-bold">
                             {faq.hindiQuestion}
                           </span>
                         </div>
-                        <h3 className="font-sans font-bold text-stone-900 text-sm sm:text-base leading-snug">
+                        <h3 className="font-sans font-bold text-[#111111] text-sm sm:text-base leading-snug">
                           {faq.question}
                         </h3>
                       </div>
@@ -1057,7 +994,7 @@ export default function DevoteeSupportPage() {
                         className={`w-7 h-7 rounded-[8px] flex items-center justify-center flex-shrink-0 transition-transform ${
                           isOpen
                             ? "bg-[#C62828] text-amber-200 rotate-180"
-                            : "bg-stone-100 text-stone-600"
+                            : "bg-[#FFF8DB] text-[#555555]"
                         }`}
                       >
                         <ChevronDown className="w-4 h-4" />
@@ -1065,13 +1002,13 @@ export default function DevoteeSupportPage() {
                     </button>
 
                     {isOpen && (
-                      <div className="px-4 pb-5 sm:px-5 sm:pb-6 pt-0 border-t border-amber-100/60 mt-1 space-y-3">
-                        <p className="text-stone-700 text-[13px] sm:text-sm leading-relaxed pt-3">
+                      <div className="px-4 pb-5 sm:px-5 sm:pb-6 pt-0 border-t border-[#EAEAEA] mt-1 space-y-3">
+                        <p className="text-[#555555] text-[14px] sm:text-sm leading-relaxed pt-3">
                           {faq.answer}
                         </p>
                         
                         {/* Shastric Trust Highlight Pill */}
-                        <div className="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-[13px] sm:text-[13px] font-semibold text-[#C62828] flex items-center gap-2">
+                        <div className="p-2.5 rounded-xl bg-[#FFF8DB] border border-[#EAEAEA] text-[14px] sm:text-[14px] font-semibold text-[#C62828] flex items-center gap-2">
                           <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
                           <span>{faq.highlight}</span>
                         </div>
@@ -1085,7 +1022,7 @@ export default function DevoteeSupportPage() {
 
           {/* Quick FAQ Footer Callout */}
           <div className="text-center pt-4">
-            <p className="text-[13px] text-stone-500">
+            <p className="text-[14px] text-[#555555]">
               Have a question not listed here? Connect with our Acharya directly on{" "}
               <a
                 href="https://wa.me/919876543210"
@@ -1112,14 +1049,14 @@ export default function DevoteeSupportPage() {
           
           {/* Section Header */}
           <div className="text-center space-y-2">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[8px] bg-orange-100 border border-[#D9A441] text-[#C62828] text-[13px] font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[8px] bg-[#FFF8DB] border border-[#D9A441] text-[#C62828] text-[14px] font-bold uppercase tracking-wider">
               <FileText className="w-3.5 h-3.5 text-[#E65100]" />
               Official Seva Desk • निवेदन पत्र
             </div>
             <h2 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111111]">
               Submit Devotee <span className="text-[#D9A441] font-black">Inquiry & Seva Request</span>
             </h2>
-            <p className="text-stone-600 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+            <p className="text-[#555555] text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
               Every inquiry receives an official Seva Reference ID tracked directly by our
               temple archakas. We reply via WhatsApp, phone, or email within 2-4 hours.
             </p>
@@ -1146,15 +1083,15 @@ export default function DevoteeSupportPage() {
                   <h3 className="font-sans text-2xl sm:text-3xl font-bold text-[#111111]">
                     Devotee Seva Request Registered
                   </h3>
-                  <p className="text-stone-600 text-[13px] sm:text-sm max-w-md mx-auto leading-relaxed">
+                  <p className="text-[#555555] text-[14px] sm:text-sm max-w-md mx-auto leading-relaxed">
                     Pranam, <strong>{formData.devoteeName}</strong>! Your inquiry has been received at our
                     sanctum helpdesk. An Acharya has been assigned to assist you.
                   </p>
                 </div>
 
                 {/* Generated Reference ID Box */}
-                <div className="max-w-md mx-auto bg-amber-50 border-2 border-[#D9A441] rounded-2xl p-4 sm:p-6 space-y-2 shadow-inner">
-                  <span className="text-[13px] font-bold text-stone-500 uppercase tracking-widest block">
+                <div className="max-w-md mx-auto bg-[#FFF8DB] border-2 border-[#D9A441] rounded-2xl p-4 sm:p-6 space-y-2 shadow-inner">
+                  <span className="text-[14px] font-bold text-[#555555] uppercase tracking-widest block">
                     Your Official Seva Tracking ID
                   </span>
                   <div className="flex items-center justify-center gap-3">
@@ -1164,7 +1101,7 @@ export default function DevoteeSupportPage() {
                     <button
                       type="button"
                       onClick={copyReferenceToClipboard}
-                      className="px-3 py-1.5 rounded-lg bg-white border border-[#D9A441] text-[13px] font-bold text-[#C62828] hover:bg-amber-100 transition flex items-center gap-1 cursor-pointer shadow-xs"
+                      className="px-3 py-1.5 rounded-lg bg-white border border-[#D9A441] text-[14px] font-bold text-[#C62828] hover:bg-[#FFF8DB] transition flex items-center gap-1 cursor-pointer shadow-xs"
                     >
                       {copiedRef ? (
                         <>
@@ -1179,7 +1116,7 @@ export default function DevoteeSupportPage() {
                       )}
                     </button>
                   </div>
-                  <p className="text-[13px] text-stone-500">
+                  <p className="text-[14px] text-[#555555]">
                     A confirmation message has been queued for your WhatsApp number:{" "}
                     <strong>{formData.mobileNumber}</strong>
                   </p>
@@ -1200,7 +1137,7 @@ export default function DevoteeSupportPage() {
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white border border-stone-300 hover:bg-stone-50 text-stone-700 text-sm font-semibold transition cursor-pointer"
+                    className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white border border-[#EAEAEA] hover:bg-[#FFF8DB] text-[#555555] text-sm font-semibold transition cursor-pointer"
                   >
                     Submit Another Inquiry
                   </button>
@@ -1213,9 +1150,9 @@ export default function DevoteeSupportPage() {
                 {/* Devotee Name & Phone */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                   <div className="space-y-1.5">
-                    <label className="text-[13px] sm:text-sm font-bold text-[#111111] flex items-center justify-between">
+                    <label className="text-[14px] sm:text-sm font-bold text-[#111111] flex items-center justify-between">
                       <span>Devotee Full Name / भक्त का नाम *</span>
-                      <span className="text-[13px] text-stone-400 font-normal">श्री / श्रीमती</span>
+                      <span className="text-[14px] text-[#555555] font-normal">श्री / श्रीमती</span>
                     </label>
                     <input
                       type="text"
@@ -1223,14 +1160,14 @@ export default function DevoteeSupportPage() {
                       value={formData.devoteeName}
                       onChange={(e) => setFormData({ ...formData, devoteeName: e.target.value })}
                       placeholder="e.g. Rameshwar Sharma"
-                      className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[#FFFFFF] border border-stone-300 focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[13px] sm:text-sm font-medium text-stone-800 outline-none transition"
+                      className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[#FFFFFF] border border-[#EAEAEA] focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[14px] sm:text-sm font-medium text-[#111111] outline-none transition"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[13px] sm:text-sm font-bold text-[#111111] flex items-center justify-between">
+                    <label className="text-[14px] sm:text-sm font-bold text-[#111111] flex items-center justify-between">
                       <span>WhatsApp Mobile Number *</span>
-                      <span className="text-[13px] text-emerald-600 font-semibold">For instant resolution</span>
+                      <span className="text-[14px] text-emerald-600 font-semibold">For instant resolution</span>
                     </label>
                     <input
                       type="tel"
@@ -1238,7 +1175,7 @@ export default function DevoteeSupportPage() {
                       value={formData.mobileNumber}
                       onChange={(e) => setFormData({ ...formData, mobileNumber: e.target.value })}
                       placeholder="+91 98765 43210"
-                      className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[#FFFFFF] border border-stone-300 focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[13px] sm:text-sm font-medium text-stone-800 outline-none transition"
+                      className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[#FFFFFF] border border-[#EAEAEA] focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[14px] sm:text-sm font-medium text-[#111111] outline-none transition"
                     />
                   </div>
                 </div>
@@ -1246,30 +1183,30 @@ export default function DevoteeSupportPage() {
                 {/* Email Address & Gotra */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                   <div className="space-y-1.5">
-                    <label className="text-[13px] sm:text-sm font-bold text-[#111111] flex items-center justify-between">
+                    <label className="text-[14px] sm:text-sm font-bold text-[#111111] flex items-center justify-between">
                       <span>Email Address</span>
-                      <span className="text-[13px] text-stone-400 font-normal">Optional</span>
+                      <span className="text-[14px] text-[#555555] font-normal">Optional</span>
                     </label>
                     <input
                       type="email"
                       value={formData.emailAddress}
                       onChange={(e) => setFormData({ ...formData, emailAddress: e.target.value })}
                       placeholder="e.g. devotee@example.com"
-                      className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[#FFFFFF] border border-stone-300 focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[13px] sm:text-sm font-medium text-stone-800 outline-none transition"
+                      className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[#FFFFFF] border border-[#EAEAEA] focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[14px] sm:text-sm font-medium text-[#111111] outline-none transition"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[13px] sm:text-sm font-bold text-[#111111] flex items-center justify-between">
+                    <label className="text-[14px] sm:text-sm font-bold text-[#111111] flex items-center justify-between">
                       <span>Devotee Gotra / कुल गोत्र</span>
-                      <span className="text-[13px] text-amber-700 font-medium">For Puja Inquiries</span>
+                      <span className="text-[14px] text-[#555555] font-medium">For Puja Inquiries</span>
                     </label>
                     <input
                       type="text"
                       value={formData.gotra}
                       onChange={(e) => setFormData({ ...formData, gotra: e.target.value })}
                       placeholder="e.g. Kashyap, Shandilya, Bharadwaj (or Unknown)"
-                      className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[#FFFFFF] border border-stone-300 focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[13px] sm:text-sm font-medium text-stone-800 outline-none transition"
+                      className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[#FFFFFF] border border-[#EAEAEA] focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[14px] sm:text-sm font-medium text-[#111111] outline-none transition"
                     />
                   </div>
                 </div>
@@ -1277,13 +1214,13 @@ export default function DevoteeSupportPage() {
                 {/* Temple Sanctum Selection & Inquiry Category */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                   <div className="space-y-1.5">
-                    <label className="text-[13px] sm:text-sm font-bold text-[#111111]">
+                    <label className="text-[14px] sm:text-sm font-bold text-[#111111]">
                       Temple Sanctum of Interest / सम्बद्ध तीर्थ
                     </label>
                     <select
                       value={formData.templeSanctum}
                       onChange={(e) => setFormData({ ...formData, templeSanctum: e.target.value })}
-                      className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[#FFFFFF] border border-stone-300 focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[13px] sm:text-sm font-medium text-stone-800 outline-none transition cursor-pointer"
+                      className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[#FFFFFF] border border-[#EAEAEA] focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[14px] sm:text-sm font-medium text-[#111111] outline-none transition cursor-pointer"
                     >
                       <option value="kashi">Shri Kashi Vishwanath Dham (Varanasi)</option>
                       <option value="ayodhya">Shri Ram Janmabhoomi (Ayodhya Dham)</option>
@@ -1293,13 +1230,13 @@ export default function DevoteeSupportPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[13px] sm:text-sm font-bold text-[#111111]">
+                    <label className="text-[14px] sm:text-sm font-bold text-[#111111]">
                       Nature of Seva Inquiry / विषय श्रेणी
                     </label>
                     <select
                       value={formData.inquiryType}
                       onChange={(e) => setFormData({ ...formData, inquiryType: e.target.value })}
-                      className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[#FFFFFF] border border-stone-300 focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[13px] sm:text-sm font-medium text-stone-800 outline-none transition cursor-pointer"
+                      className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[#FFFFFF] border border-[#EAEAEA] focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[14px] sm:text-sm font-medium text-[#111111] outline-none transition cursor-pointer"
                     >
                       <option value="prasad-delivery">Prasad Freshness, Sanctity & Pincode Delivery</option>
                       <option value="puja-booking">Online Puja, Live Video Darshan & Gotra Sankalp</option>
@@ -1313,22 +1250,22 @@ export default function DevoteeSupportPage() {
 
                 {/* Optional Order Reference Number */}
                 <div className="space-y-1.5">
-                  <label className="text-[13px] sm:text-sm font-bold text-[#111111] flex items-center justify-between">
+                  <label className="text-[14px] sm:text-sm font-bold text-[#111111] flex items-center justify-between">
                     <span>Order Reference Number (if existing booking)</span>
-                    <span className="text-[13px] text-stone-400 font-normal">Optional</span>
+                    <span className="text-[14px] text-[#555555] font-normal">Optional</span>
                   </label>
                   <input
                     type="text"
                     value={formData.orderReference}
                     onChange={(e) => setFormData({ ...formData, orderReference: e.target.value })}
                     placeholder="e.g. VT-ORD-78234 or leave blank"
-                    className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[#FFFFFF] border border-stone-300 focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[13px] sm:text-sm font-medium text-stone-800 outline-none transition"
+                    className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[#FFFFFF] border border-[#EAEAEA] focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[14px] sm:text-sm font-medium text-[#111111] outline-none transition"
                   />
                 </div>
 
                 {/* Sacred Message / Query Details */}
                 <div className="space-y-1.5">
-                  <label className="text-[13px] sm:text-sm font-bold text-[#111111]">
+                  <label className="text-[14px] sm:text-sm font-bold text-[#111111]">
                     Devotee Prayer Request or Inquiry Details / अपना संदेश लिखें *
                   </label>
                   <textarea
@@ -1337,7 +1274,7 @@ export default function DevoteeSupportPage() {
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     placeholder="Kindly describe your inquiry, gotra details, or delivery query in English or Hindi..."
-                    className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-stone-300 focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[13px] sm:text-sm font-medium text-stone-800 outline-none transition resize-y"
+                    className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#EAEAEA] focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[14px] sm:text-sm font-medium text-[#111111] outline-none transition resize-y"
                   />
                 </div>
 
@@ -1362,8 +1299,8 @@ export default function DevoteeSupportPage() {
                     )}
                   </button>
 
-                  <p className="text-center text-[13px] text-stone-500">
-                    🔒 Devotee Privacy Guaranteed: Your telephone number and family Gotra are never shared with commercial entities.
+                  <p className="text-center text-[14px] text-[#555555]">
+                    Devotee Privacy Guaranteed: Your telephone number and family Gotra are never shared with commercial entities.
                   </p>
                 </div>
 
@@ -1378,58 +1315,56 @@ export default function DevoteeSupportPage() {
       {/* ================================================================== */}
       {/* 6. SANCTITY ASSURANCE PILLARS & TRUST BADGES */}
       {/* ================================================================== */}
-      <section className="py-6 sm:py-10 bg-[#1F0707] text-amber-100 border-t-2 border-[#D9A441]">
+      <section className="py-10 bg-[#FFF8DB] text-[#111111] border-t border-[#EAEAEA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-            
-            <div className="space-y-2 p-3">
-              <div className="w-12 h-12 rounded-[8px] bg-amber-500/20 border border-[#D9A441] text-amber-300 flex items-center justify-center mx-auto shadow-inner">
-                <MandirIcon className="w-6 h-6" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-center">
+            <div className="bg-[#FFFFFF] border border-[#EAEAEA] rounded-[12px] p-5 space-y-2.5">
+              <div className="w-11 h-11 rounded-[10px] bg-[#FFD21F] text-[#111111] flex items-center justify-center mx-auto">
+                <MandirIcon className="w-5 h-5" />
               </div>
-              <h4 className="font-sans font-bold text-sm sm:text-base text-white">
+              <h4 className="font-sans font-semibold text-[16px] text-[#111111]">
                 100% Sanctum Consecrated
               </h4>
-              <p className="text-[13px] text-amber-200/70 leading-relaxed">
-                Offerings blessed directly at Mangala & Bhog Aarti of the primary sanctum.
+              <p className="text-[14px] leading-[22px] text-[#555555]">
+                Offerings blessed directly at Mangala &amp; Bhog Aarti of the primary sanctum.
               </p>
             </div>
 
-            <div className="space-y-2 p-3">
-              <div className="w-12 h-12 rounded-[8px] bg-amber-500/20 border border-[#D9A441] text-amber-300 flex items-center justify-center mx-auto shadow-inner">
-                <DiyaIcon className="w-6 h-6" />
+            <div className="bg-[#FFFFFF] border border-[#EAEAEA] rounded-[12px] p-5 space-y-2.5">
+              <div className="w-11 h-11 rounded-[10px] bg-[#FFD21F] text-[#111111] flex items-center justify-center mx-auto">
+                <DiyaIcon className="w-5 h-5" />
               </div>
-              <h4 className="font-sans font-bold text-sm sm:text-base text-white">
+              <h4 className="font-sans font-semibold text-[16px] text-[#111111]">
                 Pure A2 Gaushala Ghee
               </h4>
-              <p className="text-[13px] text-amber-200/70 leading-relaxed">
+              <p className="text-[14px] leading-[22px] text-[#555555]">
                 Prepared strictly with pure Desi Cow Ghee and traditional satvik ingredients.
               </p>
             </div>
 
-            <div className="space-y-2 p-3">
-              <div className="w-12 h-12 rounded-[8px] bg-amber-500/20 border border-[#D9A441] text-amber-300 flex items-center justify-center mx-auto shadow-inner">
-                <Video className="w-6 h-6" />
+            <div className="bg-[#FFFFFF] border border-[#EAEAEA] rounded-[12px] p-5 space-y-2.5">
+              <div className="w-11 h-11 rounded-[10px] bg-[#FFD21F] text-[#111111] flex items-center justify-center mx-auto">
+                <Video className="w-5 h-5" />
               </div>
-              <h4 className="font-sans font-bold text-sm sm:text-base text-white">
+              <h4 className="font-sans font-semibold text-[16px] text-[#111111]">
                 Audible Gotra Video Proof
               </h4>
-              <p className="text-[13px] text-amber-200/70 leading-relaxed">
+              <p className="text-[14px] leading-[22px] text-[#555555]">
                 Personalized high-definition recording capturing your family name recitation.
               </p>
             </div>
 
-            <div className="space-y-2 p-3">
-              <div className="w-12 h-12 rounded-[8px] bg-amber-500/20 border border-[#D9A441] text-amber-300 flex items-center justify-center mx-auto shadow-inner">
-                <ShieldCheck className="w-6 h-6" />
+            <div className="bg-[#FFFFFF] border border-[#EAEAEA] rounded-[12px] p-5 space-y-2.5">
+              <div className="w-11 h-11 rounded-[10px] bg-[#FFD21F] text-[#111111] flex items-center justify-center mx-auto">
+                <ShieldCheck className="w-5 h-5" />
               </div>
-              <h4 className="font-sans font-bold text-sm sm:text-base text-white">
+              <h4 className="font-sans font-semibold text-[16px] text-[#111111]">
                 Zero-Hassle Damage Vow
               </h4>
-              <p className="text-[13px] text-amber-200/70 leading-relaxed">
+              <p className="text-[14px] leading-[22px] text-[#555555]">
                 Instant reconsecrated replacement if the outer holy seal is ever compromised.
               </p>
             </div>
-
           </div>
         </div>
       </section>

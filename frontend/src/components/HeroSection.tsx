@@ -127,7 +127,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero-section"
-      className="relative overflow-hidden bg-[#111111] text-white border-b border-[#E5E5E5]"
+      className="relative overflow-hidden bg-[#111111] text-white border-b border-[#EAEAEA]"
     >
       {/* Background Embla Carousel */}
       <div className="absolute inset-0 overflow-hidden z-0" ref={emblaRef}>
@@ -175,37 +175,37 @@ export default function HeroSection() {
       </button>
 
       {/* Main Hero Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-11 lg:py-12 relative z-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 min-h-[420px] lg:min-h-[500px] flex items-center relative z-20">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           {/* Left: Platform Identity & Headline */}
           <div className="lg:col-span-7 space-y-3.5 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[6px] bg-[#C62828] text-white text-[13px] font-semibold">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[6px] bg-[#C62828] text-white text-[12px] leading-[18px] font-semibold">
               <span className="w-2 h-2 rounded-[4px] bg-[#FFD21F]" />
               <span>Upcoming Auspicious Pujas &amp; Festivals</span>
             </div>
 
-            <h1 className="font-sans text-[32px] sm:text-[40px] lg:text-[48px] font-bold tracking-[-0.01em] text-white leading-[1.15]">
-              Perform Sacred{" "}
-              <span className="text-[#FFD21F]">Vedic Pujas</span> &amp;{" "}
+            <h1 className="font-sans text-[30px] leading-[38px] sm:text-[40px] sm:leading-[48px] font-bold tracking-[-0.01em] text-white">
+              Perform{" "}
+              <span className="text-[#D9A441]">Vedic Pujas</span> &amp;{" "}
               Chadhava at India&apos;s Revered Mandirs
             </h1>
 
-            <p className="font-devanagari text-[15px] sm:text-[17px] text-[#FFD21F] font-medium">
+            <p className="font-devanagari text-[16px] text-[#FFD21F] font-medium">
               {currentSlide.hindiSubtitle}
             </p>
 
-            <p className="text-[#F5F5F5] text-[15px] sm:text-[17px] max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              Book personalized Gotra Sankalp pujas performed by temple Acharyas. Receive your consecrated WhatsApp video darshan and sanctified temple prasad at home.
+            <p className="text-[#FFFFFF] text-[16px] leading-[26px] max-w-xl mx-auto lg:mx-0">
+              Book personalized Gotra Sankalp pujas performed by temple Acharyas. Receive your WhatsApp video darshan and temple prasad at home.
             </p>
 
             {/* Trust Micro-Bar */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-5 pt-1 text-[14px] text-white font-medium">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-5 pt-1 text-[14px] leading-[22px] text-white font-medium">
               <span className="inline-flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#FFD21F]" />
+                <ShieldCheck className="w-4 h-4 text-[#D9A441]" />
                 Verified Mandir Pandits
               </span>
               <span className="inline-flex items-center gap-2">
-                <DiyaIcon className="w-4 h-4 text-[#FFD21F]" />
+                <DiyaIcon className="w-4 h-4 text-[#D9A441]" />
                 1080p Sankalp Video Proof
               </span>
             </div>
@@ -215,15 +215,15 @@ export default function HeroSection() {
           <div className="lg:col-span-5">
             <div
               key={currentSlide.id}
-              className="bg-[#FFFFFF] text-[#111111] rounded-[16px] border border-[#D9A441] shadow-2xl overflow-hidden"
+              className="bg-[#FFFFFF] text-[#111111] rounded-[12px] border border-[#EAEAEA] shadow-[0_6px_20px_rgba(17,17,17,0.12)] overflow-hidden"
             >
               {/* Card Top Banner */}
-              <div className="bg-[#FAF5EB] px-4 py-2.5 flex items-center justify-between text-[#111111] border-b border-[#E5E5E5]">
-                <div className="flex items-center gap-2 text-[13px] font-semibold">
+              <div className="bg-[#FFF8DB] px-4 py-2.5 flex items-center justify-between text-[#111111] border-b border-[#EAEAEA]">
+                <div className="flex items-center gap-2 text-[14px] font-semibold">
                   <Calendar className="w-4 h-4 text-[#C62828]" />
                   <span>{currentSlide.tithi}</span>
                 </div>
-                <span className="text-[13px] font-semibold bg-[#FFD21F] text-[#111111] px-2.5 py-0.5 rounded-[6px]">
+                <span className="text-[12px] leading-[18px] font-semibold bg-[#FFD21F] text-[#111111] px-2.5 py-0.5 rounded-[6px] whitespace-nowrap shrink-0">
                   Sankalp Open
                 </span>
               </div>
@@ -231,36 +231,35 @@ export default function HeroSection() {
               {/* Card Body */}
               <div className="p-4 sm:p-5 space-y-3.5">
                 <div>
-                  <div className="flex flex-wrap items-center gap-1.5 text-[13px] font-semibold text-[#C62828] mb-1">
+                  <div className="flex items-center gap-1.5 text-[14px] font-semibold text-[#C62828] mb-1 min-w-0">
                     <MapPin className="w-4 h-4 text-[#C62828] shrink-0" />
-                    <span>{currentSlide.templeName}</span>
-                    <span className="text-[#555555]">•</span>
-                    <span className="text-[#555555] font-normal">{currentSlide.location}</span>
+                    <span className="truncate">{currentSlide.templeName}</span>
+                    <span className="text-[#555555] shrink-0">•</span>
+                    <span className="text-[#555555] font-normal truncate">{currentSlide.location}</span>
                   </div>
-                  <h2 className="font-sans text-[20px] sm:text-[22px] font-semibold text-[#111111] leading-snug tracking-[-0.01em]">
+                  <h2 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111]">
                     {currentSlide.pujaTitle}
                   </h2>
                 </div>
 
                 {/* Live Devotee Counter */}
-                <div className="flex items-center justify-between bg-[#FAF5EB] border border-[#E5E5E5] rounded-[10px] px-3.5 py-2.5">
+                <div className="flex items-center justify-between bg-[#FFF8DB] border border-[#EAEAEA] rounded-[10px] px-3.5 py-2.5">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-[8px] bg-[#FFFFFF] border border-[#E5E5E5] text-[#111111] flex items-center justify-center">
+                    <div className="w-9 h-9 rounded-[8px] bg-[#FFFFFF] border border-[#EAEAEA] text-[#111111] flex items-center justify-center">
                       <Users className="w-4 h-4" />
                     </div>
                     <div>
-                      <p className="text-[13px] font-semibold text-[#111111]">
+                      <p className="text-[14px] font-semibold text-[#111111]">
                         {currentSlide.devoteeCount}
                       </p>
-                      <p className="text-[13px] text-[#555555]">
+                      <p className="text-[14px] text-[#555555]">
                         Includes Gotra Sankalp &amp; Prasad
                       </p>
                     </div>
                   </div>
-                  <span className="w-2.5 h-2.5 rounded-[4px] bg-[#166534]" />
                 </div>
 
-                {/* Primary & Secondary CTAs */}
+                {/* Primary & Secondary CTAs (1 filled + 1 outline) */}
                 <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
                   <Link
                     id="hero-cta-puja"
@@ -275,7 +274,7 @@ export default function HeroSection() {
                   <Link
                     id="hero-cta-chadhava"
                     href="/chadhava"
-                    className="min-h-[46px] inline-flex items-center justify-center gap-1.5 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[16px] px-4 py-3 rounded-[10px] transition-colors"
+                    className="min-h-[46px] inline-flex items-center justify-center gap-1.5 bg-[#FFFFFF] hover:bg-[#FFF8DB] border border-[#111111] text-[#111111] font-semibold text-[16px] px-4 py-3 rounded-[10px] transition-colors"
                   >
                     <span>Chadhava ₹101+</span>
                   </Link>

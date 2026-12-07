@@ -499,9 +499,9 @@ export default function TrackOrderClient() {
   const { activeOrder } = useCart();
   const { orders: contextOrders } = useAccount();
 
-  // Search Input State
-  const [searchInput, setSearchInput] = useState<string>("TS-KP-839211");
-  const [currentOrder, setCurrentOrder] = useState<DevoteeOrder>(MOCK_ORDERS["TS-KP-839211"]);
+  // Search Input State (empty by default — no preloaded demo order)
+  const [searchInput, setSearchInput] = useState<string>("");
+  const [currentOrder, setCurrentOrder] = useState<DevoteeOrder | null>(null);
   const [searchError, setSearchError] = useState<string | null>(null);
   const [isSearching, setIsSearching] = useState(false);
   const [copiedText, setCopiedText] = useState(false);
@@ -514,6 +514,7 @@ export default function TrackOrderClient() {
   const [isDownloadingCert, setIsDownloadingCert] = useState(false);
 
   const handleDownloadCertificate = async () => {
+    if (!currentOrder) return;
     try {
       setIsDownloadingCert(true);
       await downloadSankalpCertificate({
@@ -726,21 +727,21 @@ export default function TrackOrderClient() {
             <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2 sm:gap-3 border-b border-[#D9A441]/30 pb-2 sm:pb-3">
               <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 rounded-[8px] bg-black/40 border border-[#D9A441]/50 shadow-sm ">
                 <DiyaIcon className="w-3.5 h-3.5 text-[#D9A441] flex-shrink-0" />
-                <span className="font-devanagari text-[13px] sm:text-sm font-bold text-amber-200 tracking-wider">
+                <span className="font-devanagari text-[14px] sm:text-sm font-bold text-[#111111] tracking-wider">
                   ॥ श्री गणेशाय नमः ॥ ॐ गं गणपतये नमः
                 </span>
               </div>
 
               {/* Devotee Sanctum Dispatch Assurance Badge */}
-              <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-white/10 text-amber-200 border border-[#D9A441]/40 text-[13px] sm:text-sm font-semibold">
-                <ShieldCheck className="w-3.5 h-3.5 text-amber-300" />
+              <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-white/10 text-[#111111] border border-[#D9A441]/40 text-[14px] sm:text-sm font-semibold">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#111111]" />
                 <span>100% Consecrated Temple Dispatch</span>
               </div>
             </div>
 
             {/* Page Title & Sacred Header */}
             <div className="text-center max-w-3xl mx-auto space-y-1 sm:space-y-2 pt-0.5 sm:pt-1">
-              <div className="flex items-center justify-center gap-2 text-amber-300/80 text-[13px] sm:text-[13px] uppercase tracking-widest font-semibold">
+              <div className="flex items-center justify-center gap-2 text-[#111111] text-[14px] sm:text-[14px] uppercase tracking-widest font-semibold">
                 <span className="hidden sm:inline">VedaTirth Live Temple Dispatch Engine</span>
                 <span className="hidden sm:inline">•</span>
                 <span className="text-emerald-400 font-bold flex items-center gap-1">
@@ -756,11 +757,11 @@ export default function TrackOrderClient() {
                 </span>
               </h1>
 
-              <p className="font-devanagari text-[13px] sm:text-sm md:text-base text-amber-200 font-medium">
+              <p className="font-devanagari text-[14px] sm:text-sm md:text-base text-[#111111] font-medium">
                 सत्यं शिवं सुन्दरम् • पवित्र तीर्थ महाप्रसाद एवं पूजा संकल्प स्थिति
               </p>
 
-              <p className="hidden sm:block text-[13px] sm:text-sm text-stone-300 max-w-2xl mx-auto leading-relaxed">
+              <p className="hidden sm:block text-[14px] sm:text-sm text-[#EAEAEA] max-w-2xl mx-auto leading-relaxed">
                 Track your consecrated Mahaprasad box from the Garbhagriha to your home altar. For online Puja bookings, view your personalized Vedic Sankalp video proof right here.
               </p>
             </div>
@@ -769,16 +770,16 @@ export default function TrackOrderClient() {
             {/* TRACKING FORM: High Contrast, Elder-Accessible Form            */}
             {/* ============================================================== */}
             <div className="max-w-2xl mx-auto mt-4 sm:mt-6">
-              <div className="bg-[#FFFFFF] rounded-2xl p-4 sm:p-5 border-2 border-[#D9A441] shadow-2xl space-y-3.5 text-stone-900">
+              <div className="bg-[#FFFFFF] rounded-2xl p-4 sm:p-5 border-2 border-[#D9A441] shadow-2xl space-y-3.5 text-[#111111]">
                 <div className="flex items-center justify-between">
                   <label
                     htmlFor="order-search-input"
-                    className="text-[13px] sm:text-sm font-bold text-[#4A0E0E] uppercase tracking-wider flex items-center gap-2"
+                    className="text-[14px] sm:text-sm font-bold text-[#4A0E0E] uppercase tracking-wider flex items-center gap-2"
                   >
                     <Search className="w-4 h-4 text-[#E65100]" />
                     <span>Enter Order ID or 10-Digit Mobile Number</span>
                   </label>
-                  <span className="text-[13px] font-semibold text-stone-500 hidden sm:inline">
+                  <span className="text-[14px] font-semibold text-[#555555] hidden sm:inline">
                     ऑर्डर आईडी या मोबाइल नंबर दर्ज करें
                   </span>
                 </div>
@@ -791,13 +792,13 @@ export default function TrackOrderClient() {
                       value={searchInput}
                       onChange={(e) => setSearchInput(e.target.value)}
                       placeholder="e.g. TS-KP-839211 or 9876543210"
-                      className="w-full font-mono font-bold px-4 py-3 rounded-xl border-2 border-amber-300 focus:outline-none focus:ring-2 focus:ring-[#E65100] focus:border-[#E65100] bg-white text-stone-900 placeholder:text-stone-400 placeholder:font-sans uppercase transition text-sm sm:text-base"
+                      className="w-full font-mono font-bold px-4 py-3 rounded-xl border-2 border-[#EAEAEA] focus:outline-none focus:ring-2 focus:ring-[#E65100] focus:border-[#E65100] bg-white text-[#111111] placeholder:text-[#555555] placeholder:font-sans uppercase transition text-sm sm:text-base"
                     />
                     {searchInput && (
                       <button
                         type="button"
                         onClick={() => setSearchInput("")}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 text-[13px] font-bold px-1.5 py-0.5 rounded-md hover:bg-stone-100"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#555555] hover:text-[#555555] text-[14px] font-bold px-1.5 py-0.5 rounded-md hover:bg-[#FFFFFF]"
                       >
                         Clear
                       </button>
@@ -824,15 +825,15 @@ export default function TrackOrderClient() {
                 </form>
 
                 {searchError && (
-                  <p className="text-[13px] text-rose-700 font-semibold flex items-center gap-1.5 bg-rose-50 p-2 rounded-lg border border-rose-200">
+                  <p className="text-[14px] text-[#555555] font-semibold flex items-center gap-1.5 bg-[#FFF8DB] p-2 rounded-lg border border-[#EAEAEA]">
                     <AlertCircle className="w-4 h-4 flex-shrink-0" />
                     <span>{searchError}</span>
                   </p>
                 )}
 
                 {/* Quick Demo Buttons for Instant Devotee & Reviewer Testing */}
-                <div className="pt-2 border-t border-amber-100">
-                  <div className="flex flex-wrap items-center gap-2 text-[13px]">
+                <div className="pt-2 border-t border-[#EAEAEA]">
+                  <div className="flex flex-wrap items-center gap-2 text-[14px]">
                     <span className="font-bold text-[#4A0E0E] flex items-center gap-1">
                       <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
                       Quick Demo Orders:
@@ -844,10 +845,10 @@ export default function TrackOrderClient() {
                         setSearchInput("TS-KP-839211");
                         lookupOrder("TS-KP-839211");
                       }}
-                      className={`px-3 py-1.5 rounded-lg border font-medium transition cursor-pointer text-left flex items-center gap-1.5 ${
-                        currentOrder.orderId === "TS-KP-839211"
-                          ? "bg-[#4A0E0E] text-amber-200 border-[#D9A441] font-bold shadow-xs"
-                          : "bg-amber-50/70 hover:bg-amber-100/80 text-stone-800 border-amber-200"
+                      className={`px-3 py-1.5 rounded-[8px] border font-medium transition cursor-pointer text-left flex items-center gap-1.5 ${
+                        currentOrder?.orderId === "TS-KP-839211"
+                          ? "bg-[#FFD21F] text-[#111111] border-[#D9A441] font-semibold"
+                          : "bg-[#FFFFFF] hover:bg-[#FFF8DB] text-[#111111] border-[#EAEAEA]"
                       }`}
                     >
                       <TrishulIcon className="w-3 h-3 text-[#D9A441]" />
@@ -860,10 +861,10 @@ export default function TrackOrderClient() {
                         setSearchInput("AY-PJ-540192");
                         lookupOrder("AY-PJ-540192");
                       }}
-                      className={`px-3 py-1.5 rounded-lg border font-medium transition cursor-pointer text-left flex items-center gap-1.5 ${
-                        currentOrder.orderId === "AY-PJ-540192"
-                          ? "bg-[#4A0E0E] text-amber-200 border-[#D9A441] font-bold shadow-xs"
-                          : "bg-amber-50/70 hover:bg-amber-100/80 text-stone-800 border-amber-200"
+                      className={`px-3 py-1.5 rounded-[8px] border font-medium transition cursor-pointer text-left flex items-center gap-1.5 ${
+                        currentOrder?.orderId === "AY-PJ-540192"
+                          ? "bg-[#FFD21F] text-[#111111] border-[#D9A441] font-semibold"
+                          : "bg-[#FFFFFF] hover:bg-[#FFF8DB] text-[#111111] border-[#EAEAEA]"
                       }`}
                     >
                       <BowArrowIcon className="w-3 h-3 text-[#D9A441]" />
@@ -876,10 +877,10 @@ export default function TrackOrderClient() {
                         setSearchInput("VR-BB-320491");
                         lookupOrder("VR-BB-320491");
                       }}
-                      className={`px-3 py-1.5 rounded-lg border font-medium transition cursor-pointer text-left flex items-center gap-1.5 hidden md:inline-flex ${
-                        currentOrder.orderId === "VR-BB-320491"
-                          ? "bg-[#4A0E0E] text-amber-200 border-[#D9A441] font-bold shadow-xs"
-                          : "bg-amber-50/70 hover:bg-amber-100/80 text-stone-800 border-amber-200"
+                      className={`px-3 py-1.5 rounded-[8px] border font-medium transition cursor-pointer text-left flex items-center gap-1.5 hidden md:inline-flex ${
+                        currentOrder?.orderId === "VR-BB-320491"
+                          ? "bg-[#FFD21F] text-[#111111] border-[#D9A441] font-semibold"
+                          : "bg-[#FFFFFF] hover:bg-[#FFF8DB] text-[#111111] border-[#EAEAEA]"
                       }`}
                     >
                       <PeacockFeatherIcon className="w-3 h-3 text-[#D9A441]" />
@@ -896,31 +897,42 @@ export default function TrackOrderClient() {
         {/* MAIN BODY: Active Order Details & Sanctum Journey               */}
         {/* ============================================================== */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20 space-y-8">
-          
-          {/* Active Order Overview Card (Royal Velvet Maroon & Gold Trim) */}
-          <div className="bg-[#FFFFFF] rounded-3xl border-2 border-[#D9A441] shadow-xl overflow-hidden">
+          {!currentOrder ? (
+            <div className="bg-[#FFFFFF] rounded-[12px] border border-[#EAEAEA] shadow-[0_2px_8px_rgba(17,17,17,0.04)] p-8 text-center space-y-2 max-w-2xl mx-auto">
+              <Package className="w-8 h-8 text-[#D9A441] mx-auto" />
+              <h2 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111]">
+                Track Your Booking or Prasad Parcel
+              </h2>
+              <p className="text-[14px] leading-[22px] text-[#555555]">
+                Enter your Order ID or registered 10-digit mobile number above to view live dispatch updates and sanctum video status.
+              </p>
+            </div>
+          ) : (
+            <>
+          {/* Active Order Overview Card */}
+          <div className="bg-[#FFFFFF] rounded-[12px] border border-[#EAEAEA] shadow-[0_2px_8px_rgba(17,17,17,0.04)] overflow-hidden">
             {/* Top Bar of the Order Card */}
-            <div className="bg-[#FAF5EB] text-[#111111] p-4 sm:p-6 text-white border-b-2 border-[#D9A441]">
+            <div className="bg-[#FFF8DB] text-[#111111] p-4 sm:p-6 border-b border-[#EAEAEA]">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-[13px] uppercase tracking-widest font-bold text-amber-300">
-                      VedaTirth Sacred Consignment
+                    <span className="text-[12px] leading-[18px] uppercase tracking-wider font-semibold text-[#C62828]">
+                      VedaTirth Consignment
                     </span>
-                    <span className="text-stone-400">•</span>
-                    <span className="text-[13px] text-amber-100 font-mono">
+                    <span className="text-[#555555]">•</span>
+                    <span className="text-[14px] text-[#555555] font-mono">
                       Booked on {currentOrder.orderDate}
                     </span>
                   </div>
 
                   <div className="flex items-baseline gap-3 flex-wrap">
-                    <h2 className="font-sans text-2xl sm:text-3xl font-bold text-white">
+                    <h2 className="font-sans text-[24px] leading-[32px] sm:text-[28px] sm:leading-[36px] font-bold text-[#111111]">
                       Order #{currentOrder.orderId}
                     </h2>
                     <button
                       type="button"
                       onClick={() => handleCopyAWB(currentOrder.orderId)}
-                      className="inline-flex items-center gap-1 text-[13px] bg-white/10 hover:bg-white/20 text-amber-200 px-2.5 py-1 rounded-md border border-amber-300/30 transition cursor-pointer"
+                      className="inline-flex items-center gap-1 text-[14px] bg-white/10 hover:bg-white/20 text-[#111111] px-2.5 py-1 rounded-md border border-[#EAEAEA] transition cursor-pointer"
                     >
                       {copiedText ? (
                         <>
@@ -936,7 +948,7 @@ export default function TrackOrderClient() {
                     </button>
                   </div>
 
-                  <p className="font-devanagari text-sm sm:text-base text-amber-200">
+                  <p className="font-devanagari text-sm sm:text-base text-[#111111]">
                     {currentOrder.templeHindi}
                   </p>
                 </div>
@@ -945,11 +957,11 @@ export default function TrackOrderClient() {
                 <div className="flex flex-col md:items-end gap-1.5 flex-shrink-0">
                   <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-950/80 text-emerald-300 border-2 border-emerald-500/80 shadow-md">
                     <span className="w-2.5 h-2.5 rounded-[8px] bg-emerald-400 animate-pulse" />
-                    <span className="font-bold text-[13px] sm:text-sm uppercase tracking-wide">
+                    <span className="font-bold text-[14px] sm:text-sm uppercase tracking-wide">
                       {currentOrder.currentStatus}
                     </span>
                   </div>
-                  <span className="text-[13px] text-amber-200/90 font-medium">
+                  <span className="text-[14px] text-[#111111] font-medium">
                     {currentOrder.currentStatusHindi}
                   </span>
                 </div>
@@ -961,22 +973,22 @@ export default function TrackOrderClient() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 
                 {/* 1. Devotee Sankalp Details */}
-                <div className="bg-white p-4 rounded-2xl border border-amber-200/80 shadow-xs space-y-2">
-                  <span className="text-[13px] font-bold text-stone-500 uppercase tracking-wider block">
+                <div className="bg-white p-4 rounded-2xl border border-[#EAEAEA] shadow-xs space-y-2">
+                  <span className="text-[14px] font-bold text-[#555555] uppercase tracking-wider block">
                     1. Devotee & Gotra Sankalp (संकल्प विवरण)
                   </span>
                   <div>
                     <strong className="text-sm sm:text-base text-[#4A0E0E] block">
                       {currentOrder.devoteeName}
                     </strong>
-                    <div className="text-[13px] text-stone-600 mt-0.5 space-y-0.5">
+                    <div className="text-[14px] text-[#555555] mt-0.5 space-y-0.5">
                       <p>
-                        <span className="font-semibold text-stone-800">Gotra:</span> {currentOrder.gotra}
+                        <span className="font-semibold text-[#111111]">Gotra:</span> {currentOrder.gotra}
                       </p>
                       <p>
-                        <span className="font-semibold text-stone-800">Occasion:</span> {currentOrder.occasion}
+                        <span className="font-semibold text-[#111111]">Occasion:</span> {currentOrder.occasion}
                       </p>
-                      <p className="font-mono text-[13px] text-stone-500">
+                      <p className="font-mono text-[14px] text-[#555555]">
                         Phone: {currentOrder.devoteePhone.slice(0, 3)}••••{currentOrder.devoteePhone.slice(-3)}
                       </p>
                     </div>
@@ -984,19 +996,19 @@ export default function TrackOrderClient() {
                 </div>
 
                 {/* 2. Express Delivery Information */}
-                <div className="bg-white p-4 rounded-2xl border border-amber-200/80 shadow-xs space-y-2">
-                  <span className="text-[13px] font-bold text-stone-500 uppercase tracking-wider block">
+                <div className="bg-white p-4 rounded-2xl border border-[#EAEAEA] shadow-xs space-y-2">
+                  <span className="text-[14px] font-bold text-[#555555] uppercase tracking-wider block">
                     2. Destination & Courier (गंतव्य एवं कूरियर)
                   </span>
                   <div>
-                    <div className="flex items-center justify-between text-[13px] text-stone-600">
-                      <span className="font-semibold text-stone-800 flex items-center gap-1">
+                    <div className="flex items-center justify-between text-[14px] text-[#555555]">
+                      <span className="font-semibold text-[#111111] flex items-center gap-1">
                         <Truck className="w-3.5 h-3.5 text-[#E65100]" /> Logistics:
                       </span>
                       <span className="font-bold text-[#4A0E0E]">{currentOrder.courierName}</span>
                     </div>
 
-                    <div className="flex items-center justify-between text-[13px] text-stone-600 mt-1">
+                    <div className="flex items-center justify-between text-[14px] text-[#555555] mt-1">
                       <span>Air Waybill (AWB):</span>
                       <a
                         href={currentOrder.courierTrackingUrl}
@@ -1009,9 +1021,9 @@ export default function TrackOrderClient() {
                       </a>
                     </div>
 
-                    <div className="mt-2 pt-2 border-t border-stone-100 text-[13px]">
-                      <span className="text-stone-500 block">Delivery Address:</span>
-                      <p className="font-medium text-stone-800 line-clamp-2">
+                    <div className="mt-2 pt-2 border-t border-[#EAEAEA] text-[14px]">
+                      <span className="text-[#555555] block">Delivery Address:</span>
+                      <p className="font-medium text-[#111111] line-clamp-2">
                         {currentOrder.address}, {currentOrder.destinationCity} ({currentOrder.destinationPincode})
                       </p>
                     </div>
@@ -1019,24 +1031,24 @@ export default function TrackOrderClient() {
                 </div>
 
                 {/* 3. Expected Altar Arrival & Tamper Seal */}
-                <div className="bg-[#FAF5EB] to-orange-50/50 p-4 rounded-2xl border-2 border-[#D9A441]/50 shadow-xs space-y-2">
-                  <span className="text-[13px] font-bold text-[#C62828] uppercase tracking-wider block">
+                <div className="bg-[#FFF8DB] to-orange-50/50 p-4 rounded-2xl border-2 border-[#D9A441]/50 shadow-xs space-y-2">
+                  <span className="text-[14px] font-bold text-[#C62828] uppercase tracking-wider block">
                     3. Divine Altar Arrival (आगमन समय)
                   </span>
                   <div className="space-y-1.5">
                     <div>
-                      <span className="text-[13px] text-stone-600 block">Expected at Home Altar:</span>
+                      <span className="text-[14px] text-[#555555] block">Expected at Home Altar:</span>
                       <p className="font-sans text-lg sm:text-xl font-bold text-emerald-800 leading-tight">
                         {currentOrder.estimatedDelivery}
                       </p>
                     </div>
 
-                    <div className="pt-2 border-t border-amber-200/80 flex items-center justify-between text-[13px]">
-                      <span className="text-stone-600 flex items-center gap-1">
+                    <div className="pt-2 border-t border-[#EAEAEA] flex items-center justify-between text-[14px]">
+                      <span className="text-[#555555] flex items-center gap-1">
                         <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
                         Tamper-Seal Code:
                       </span>
-                      <span className="font-mono font-bold text-[#4A0E0E] bg-white px-2 py-0.5 rounded border border-amber-300">
+                      <span className="font-mono font-bold text-[#4A0E0E] bg-white px-2 py-0.5 rounded border border-[#EAEAEA]">
                         {currentOrder.tamperSealId}
                       </span>
                     </div>
@@ -1046,13 +1058,13 @@ export default function TrackOrderClient() {
               </div>
 
               {/* Items in this Sacred Consignment */}
-              <div className="bg-white p-4 rounded-2xl border border-stone-200 space-y-3">
-                <div className="flex items-center justify-between border-b border-stone-100 pb-2">
+              <div className="bg-white p-4 rounded-2xl border border-[#EAEAEA] space-y-3">
+                <div className="flex items-center justify-between border-b border-[#EAEAEA] pb-2">
                   <h3 className="font-sans text-sm sm:text-base font-bold text-[#4A0E0E] flex items-center gap-2">
                     <Package className="w-4 h-4 text-[#E65100]" />
                     <span>Consecrated Offerings Inside This Parcel (पैकेज सामग्री)</span>
                   </h3>
-                  <span className="text-[13px] text-stone-500 font-medium">
+                  <span className="text-[14px] text-[#555555] font-medium">
                     {currentOrder.items.length} Sacred Items Enclosed
                   </span>
                 </div>
@@ -1061,7 +1073,7 @@ export default function TrackOrderClient() {
                   {currentOrder.items.map((item, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center gap-3 p-3 rounded-xl bg-[#FFFFFF] border border-amber-200/70"
+                      className="flex items-center gap-3 p-3 rounded-xl bg-[#FFFFFF] border border-[#EAEAEA]"
                     >
                       <img
                         src={item.image}
@@ -1069,14 +1081,14 @@ export default function TrackOrderClient() {
                         className="w-14 h-14 sm:w-16 sm:h-16 rounded-lg object-cover border border-[#D9A441]/50 flex-shrink-0 shadow-xs"
                       />
                       <div className="min-w-0 flex-1 space-y-0.5">
-                        <h4 className="font-sans text-[13px] sm:text-sm font-bold text-stone-900 leading-tight truncate">
+                        <h4 className="font-sans text-[14px] sm:text-sm font-bold text-[#111111] leading-tight truncate">
                           {item.name}
                         </h4>
-                        <p className="font-devanagari text-[13px] text-[#C62828] font-semibold truncate">
+                        <p className="font-devanagari text-[14px] text-[#C62828] font-semibold truncate">
                           {item.hindiName}
                         </p>
-                        <div className="flex items-center gap-2 text-[13px] text-stone-500 pt-0.5">
-                          <span className="bg-amber-100/70 px-1.5 py-0.2 rounded font-medium text-amber-900">
+                        <div className="flex items-center gap-2 text-[14px] text-[#555555] pt-0.5">
+                          <span className="bg-[#FFF8DB] px-1.5 py-0.2 rounded font-medium text-[#111111]">
                             Qty: {item.quantity}
                           </span>
                           <span>•</span>
@@ -1105,7 +1117,7 @@ export default function TrackOrderClient() {
 
               <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6">
                 <div className="space-y-3 max-w-2xl text-center lg:text-left">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[8px] bg-emerald-950/80 border border-emerald-400 text-emerald-300 text-[13px] font-bold shadow-xs">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[8px] bg-emerald-950/80 border border-emerald-400 text-emerald-300 text-[14px] font-bold shadow-xs">
                     <Video className="w-3.5 h-3.5 text-emerald-300" />
                     <span>SANCTUM SANKALP VIDEO PROOF READY</span>
                   </div>
@@ -1114,15 +1126,15 @@ export default function TrackOrderClient() {
                     Watch Your Garbhagriha Puja Sankalp Video
                   </h3>
 
-                  <p className="font-devanagari text-[13px] sm:text-sm text-amber-200 font-medium">
+                  <p className="font-devanagari text-[14px] sm:text-sm text-[#111111] font-medium">
                     {currentOrder.pujaVideo.sankalpQuote}
                   </p>
 
-                  <p className="text-[13px] sm:text-sm text-stone-300 leading-relaxed">
+                  <p className="text-[14px] sm:text-sm text-[#EAEAEA] leading-relaxed">
                     Recited during Mangala Shringar Aarti by <strong>{currentOrder.pujaVideo.acharyaName}</strong>. Your family gotra and names were consecrated at Prabhu Ram Lalla&apos;s lotus feet.
                   </p>
 
-                  <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-[13px] text-emerald-200 pt-1">
+                  <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-[14px] text-emerald-200 pt-1">
                     <span className="flex items-center gap-1">
                       <Clock className="w-3.5 h-3.5" /> Duration: {currentOrder.pujaVideo.duration}
                     </span>
@@ -1131,7 +1143,7 @@ export default function TrackOrderClient() {
                       <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" /> Quality: {currentOrder.pujaVideo.resolution}
                     </span>
                     <span>•</span>
-                    <span className="font-mono text-[13px] text-amber-300">
+                    <span className="font-mono text-[14px] text-[#111111]">
                       Cert ID: {currentOrder.pujaVideo.certificateId}
                     </span>
                   </div>
@@ -1164,15 +1176,15 @@ export default function TrackOrderClient() {
               {/* Inline Embedded WhatsApp Video Proof (Zero-Modal Architecture) */}
               {isVideoModalOpen && (
                 <div className="mt-4 pt-4 border-t border-[#D9A441]/40 w-full animate-in fade-in duration-200">
-                  <div className="bg-[#FFFFFF] border border-[#E5E5E5] rounded-[14px] overflow-hidden shadow-[0_6px_20px_rgba(17,17,17,0.08)] text-[#111111]">
+                  <div className="bg-[#FFFFFF] border border-[#EAEAEA] rounded-[14px] overflow-hidden shadow-[0_6px_20px_rgba(17,17,17,0.08)] text-[#111111]">
                     {/* Player header */}
-                    <div className="p-3 bg-[#FAF5EB] flex items-center justify-between border-b border-[#E5E5E5]">
+                    <div className="p-3 bg-[#FFF8DB] flex items-center justify-between border-b border-[#EAEAEA]">
                       <div className="flex items-center gap-2">
                         <div className="w-7 h-7 rounded-[8px] bg-[#ECFDF5] border border-[#166534]/20 flex items-center justify-center text-[#166534]">
                           <Video className="w-3.5 h-3.5" />
                         </div>
                         <div>
-                          <h4 className="font-sans text-[13px] sm:text-sm font-bold text-[#111111]">
+                          <h4 className="font-sans text-[14px] sm:text-sm font-bold text-[#111111]">
                             Sanctum Sankalp Video Proof ({currentOrder.templeName})
                           </h4>
                         </div>
@@ -1180,7 +1192,7 @@ export default function TrackOrderClient() {
                       <button
                         type="button"
                         onClick={() => setIsVideoModalOpen(false)}
-                        className="text-[13px] text-amber-200 hover:text-white bg-white/10 px-2.5 py-1 rounded-lg cursor-pointer transition"
+                        className="text-[14px] text-[#111111] hover:text-white bg-white/10 px-2.5 py-1 rounded-lg cursor-pointer transition"
                       >
                         Close Player
                       </button>
@@ -1200,13 +1212,13 @@ export default function TrackOrderClient() {
 
                       {/* Continuous Consecration Watermark Overlay */}
                       <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none z-20">
-                        <div className="bg-black/80  px-3.5 py-1.5 rounded-[8px] border border-[#D9A441]/80 text-[13px] font-bold text-amber-200 flex items-center gap-2 shadow-lg">
+                        <div className="bg-black/80  px-3.5 py-1.5 rounded-[8px] border border-[#D9A441]/80 text-[14px] font-bold text-[#111111] flex items-center gap-2 shadow-lg">
                           <span className="w-2.5 h-2.5 rounded-[8px] bg-emerald-400 animate-ping" />
                           <span className="tracking-wider uppercase font-sans">
                             ॥ LIVE SANCTUM TELECAST • VERIFIED SANKALP ID: {currentOrder.orderId} ॥
                           </span>
                         </div>
-                        <div className="hidden sm:flex items-center gap-2 bg-black/80  px-3 py-1 rounded-lg border border-amber-400/40 text-[13px] text-amber-300 font-mono">
+                        <div className="hidden sm:flex items-center gap-2 bg-black/80  px-3 py-1 rounded-lg border border-[#EAEAEA] text-[14px] text-[#111111] font-mono">
                           <span>{currentOrder.templeName.split(" ")[1] || "Kashi"} Sanctum</span>
                           <span>•</span>
                           <span>1080p 60FPS</span>
@@ -1216,16 +1228,16 @@ export default function TrackOrderClient() {
                       {/* Sanctum Recitation Center Banner */}
                       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none max-w-md px-4">
                         <div className="bg-black/80  p-3.5 rounded-2xl border border-[#D9A441]/60 shadow-2xl space-y-1">
-                          <p className="font-devanagari text-[13px] font-bold text-amber-300">
+                          <p className="font-devanagari text-[14px] font-bold text-[#111111]">
                             ॥ गर्भगृह नित्य महाभोग संकल्प ॥
                           </p>
-                          <p className="text-[13px] font-bold text-white">
+                          <p className="text-[14px] font-bold text-white">
                             Yajman Devotee & Parivar:
                           </p>
                           <strong className="text-sm text-[#D9A441] block font-sans">
                             {currentOrder.devoteeName}
                           </strong>
-                          <span className="text-[13px] text-amber-200/90 font-medium block">
+                          <span className="text-[14px] text-[#111111] font-medium block">
                             Gotra: {currentOrder.gotra} • {currentOrder.occasion}
                           </span>
                         </div>
@@ -1233,7 +1245,7 @@ export default function TrackOrderClient() {
 
                       {/* Subtle Corner Watermark Stamp */}
                       <div className="absolute bottom-16 right-4 pointer-events-none z-20 opacity-85">
-                        <div className="bg-[#4A0E0E]/90 border border-[#D9A441] px-2.5 py-1 rounded-md text-[13px] font-bold text-amber-200 tracking-widest uppercase flex items-center gap-1 shadow-md">
+                        <div className="bg-[#4A0E0E]/90 border border-[#D9A441] px-2.5 py-1 rounded-md text-[14px] font-bold text-[#111111] tracking-widest uppercase flex items-center gap-1 shadow-md">
                           <span>VEDATIRTH OFFICIAL SEAL</span>
                           <span>•</span>
                           <span className="font-mono">{currentOrder.tamperSealId || "VT-SEAL-AUTH"}</span>
@@ -1253,16 +1265,16 @@ export default function TrackOrderClient() {
                           </div>
                         )}
 
-                        <div className="bg-black/80  p-2 rounded-xl border border-white/10 flex items-center justify-between gap-3 text-[13px]">
+                        <div className="bg-black/80  p-2 rounded-xl border border-white/10 flex items-center justify-between gap-3 text-[14px]">
                           <div className="flex items-center gap-2">
                             <button
                               type="button"
                               onClick={() => setIsPlaying(!isPlaying)}
-                              className="w-7 h-7 rounded-lg bg-[#D9A441] text-[#3D0C0C] flex items-center justify-center font-bold transition hover:bg-amber-300 cursor-pointer"
+                              className="w-7 h-7 rounded-lg bg-[#D9A441] text-[#3D0C0C] flex items-center justify-center font-bold transition hover:bg-[#FFD21F] cursor-pointer"
                             >
                               {isPlaying ? <Pause className="w-3.5 h-3.5 fill-current" /> : <Play className="w-3.5 h-3.5 fill-current" />}
                             </button>
-                            <div className="text-stone-300 font-mono text-[13px]">
+                            <div className="text-[#EAEAEA] font-mono text-[14px]">
                               <span>01:42</span> / <span>{currentOrder.pujaVideo.duration}</span>
                             </div>
                           </div>
@@ -1275,11 +1287,11 @@ export default function TrackOrderClient() {
                             <button
                               type="button"
                               onClick={() => setIsMuted(!isMuted)}
-                              className="text-stone-300 hover:text-white cursor-pointer"
+                              className="text-[#EAEAEA] hover:text-white cursor-pointer"
                             >
                               <Volume2 className="w-3.5 h-3.5" />
                             </button>
-                            <span className="text-[13px] text-amber-300 font-bold bg-[#4A0E0E] px-2 py-0.5 rounded border border-[#D9A441]/50">
+                            <span className="text-[14px] text-[#111111] font-bold bg-[#4A0E0E] px-2 py-0.5 rounded border border-[#D9A441]/50">
                               HD 60FPS
                             </span>
                           </div>
@@ -1287,18 +1299,18 @@ export default function TrackOrderClient() {
                       </div>
                     </div>
 
-                    <div className="p-3 bg-[#260707] border-t border-[#D9A441]/30 flex flex-col sm:flex-row items-center justify-between gap-2 text-[13px] text-stone-300">
+                    <div className="p-3 bg-[#260707] border-t border-[#D9A441]/30 flex flex-col sm:flex-row items-center justify-between gap-2 text-[14px] text-[#EAEAEA]">
                       <div>
                         <span>Archaka: <strong>{currentOrder.pujaVideo.acharyaName}</strong></span>
                         <span className="mx-2">•</span>
-                        <span>Cert: <strong className="font-mono text-amber-300">{currentOrder.pujaVideo.certificateId}</strong></span>
+                        <span>Cert: <strong className="font-mono text-[#111111]">{currentOrder.pujaVideo.certificateId}</strong></span>
                       </div>
                       <div className="flex gap-2">
                         <a
                           href={currentOrder.pujaVideo.whatsappMessageUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[13px] font-bold text-emerald-400 hover:text-emerald-300 underline"
+                          className="text-[14px] font-bold text-emerald-400 hover:text-emerald-300 underline"
                         >
                           Forward to Family on WhatsApp
                         </a>
@@ -1311,14 +1323,14 @@ export default function TrackOrderClient() {
           )}
 
           {/* 1-Click WhatsApp Family Share Card */}
-          <div className="bg-[#FAF5EB] via-[#FFFFFF] to-[#FAF5EB] rounded-3xl p-5 sm:p-7 border-2 border-[#D9A441] shadow-xl space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-200 pb-3">
+          <div className="bg-[#FFF8DB] via-[#FFFFFF] to-[#FFF8DB] rounded-3xl p-5 sm:p-7 border-2 border-[#D9A441] shadow-xl space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#EAEAEA] pb-3">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-2xl bg-[#25D366]/15 border border-[#25D366]/40 flex items-center justify-center shrink-0">
                   <MessageSquare className="w-6 h-6 text-[#25D366]" />
                 </div>
                 <div>
-                  <span className="text-[13px] font-bold text-[#E65100] uppercase tracking-wider block font-devanagari">
+                  <span className="text-[14px] font-bold text-[#E65100] uppercase tracking-wider block font-devanagari">
                     ॥ सपरिवार दर्शन साझा करें ॥
                   </span>
                   <h3 className="font-sans text-lg sm:text-xl font-bold text-[#4A0E0E]">
@@ -1326,27 +1338,27 @@ export default function TrackOrderClient() {
                   </h3>
                 </div>
               </div>
-              <span className="text-[13px] text-stone-600 font-medium bg-amber-100/70 px-3 py-1 rounded-[8px] border border-amber-300 w-fit">
+              <span className="text-[14px] text-[#555555] font-medium bg-[#FFF8DB] px-3 py-1 rounded-[8px] border border-[#EAEAEA] w-fit">
                 1-Click Family Share
               </span>
             </div>
 
-            <p className="text-[13px] sm:text-sm text-stone-700 leading-relaxed">
+            <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
               Send the consecrated Sanctum video proof, Gotra recitation audio, and live prasad dispatch link to your family members and elders on WhatsApp with a single tap.
             </p>
 
             {/* Pre-formatted Message Preview */}
-            <div className="bg-white p-3.5 rounded-xl border border-amber-200/80 font-sans text-[13px] text-stone-800 leading-relaxed shadow-inner">
+            <div className="bg-white p-3.5 rounded-xl border border-[#EAEAEA] font-sans text-[14px] text-[#111111] leading-relaxed shadow-inner">
               <p className="font-bold text-[#C62828]">
                 🙏 जय श्री राम! / हर हर महादेव!
               </p>
               <p className="mt-1">
                 हमारे परिवार का पावन संकल्प <strong>{currentOrder.templeName}</strong> में सम्पन्न हुआ।
               </p>
-              <p className="text-[13px] text-stone-600 mt-0.5">
+              <p className="text-[14px] text-[#555555] mt-0.5">
                 मुख्य यजमान: <strong>{currentOrder.devoteeName}</strong> (गोत्र: {currentOrder.gotra}) • आदेश क्रमांक: {currentOrder.orderId}
               </p>
-              <p className="text-[13px] text-emerald-700 mt-1 font-mono">
+              <p className="text-[14px] text-emerald-700 mt-1 font-mono">
                 📹 गर्भगृह दर्शन व कूरियर ट्रैकिंग: https://vedatirth.com/track-order?id={currentOrder.orderId}
               </p>
             </div>
@@ -1374,7 +1386,7 @@ export default function TrackOrderClient() {
                   }
                   toast.success("॥ पावन संदेश कॉपी हुआ ॥ Ready to share with family!");
                 }}
-                className="min-h-11 px-5 py-3 rounded-xl bg-white hover:bg-stone-50 border-2 border-amber-300 text-stone-800 font-bold text-[13px] sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer shadow-xs"
+                className="min-h-11 px-5 py-3 rounded-xl bg-white hover:bg-[#FFFFFF] border-2 border-[#EAEAEA] text-[#111111] font-bold text-[14px] sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer shadow-xs"
               >
                 <Copy className="w-4 h-4 text-[#E65100]" />
                 <span>Copy Blessing Link</span>
@@ -1386,9 +1398,9 @@ export default function TrackOrderClient() {
           {/* FEATURE 3: Interactive Visual Temple Timeline (The 4 Steps)    */}
           {/* ============================================================== */}
           <div className="bg-[#FFFFFF] rounded-3xl p-5 sm:p-8 border-2 border-[#D9A441]/80 shadow-xl space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-200 pb-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#EAEAEA] pb-4">
               <div>
-                <span className="text-[13px] uppercase tracking-widest font-bold text-[#E65100]">
+                <span className="text-[14px] uppercase tracking-widest font-bold text-[#E65100]">
                   Sanctified Dispatch Protocol
                 </span>
                 <h3 className="font-sans text-xl sm:text-2xl font-bold text-[#4A0E0E] flex items-center gap-2">
@@ -1396,7 +1408,7 @@ export default function TrackOrderClient() {
                   <span>Interactive Temple Journey (पवित्र प्रेषण यात्रा)</span>
                 </h3>
               </div>
-              <div className="text-[13px] font-semibold text-stone-500 bg-amber-50 px-3 py-1.5 rounded-[8px] border border-amber-200 w-fit">
+              <div className="text-[14px] font-semibold text-[#555555] bg-[#FFF8DB] px-3 py-1.5 rounded-[8px] border border-[#EAEAEA] w-fit">
                 Current Stage: Step {currentOrder.currentStepIndex} of 4
               </div>
             </div>
@@ -1412,7 +1424,7 @@ export default function TrackOrderClient() {
                         className={`absolute left-5 sm:left-6 top-12 -bottom-8 w-1 sm:w-1.5 rounded-[8px] transition-colors ${
                           step.completed
                             ? "bg-[#166534] to-emerald-500"
-                            : "bg-stone-200"
+                            : "bg-[#FFFFFF]"
                         }`}
                       />
                     )}
@@ -1424,7 +1436,7 @@ export default function TrackOrderClient() {
                           ? "bg-[#166534] to-emerald-800 text-white ring-4 ring-emerald-100"
                           : step.active
                           ? "bg-gradient-to-br from-[#E65100] to-[#FF6F00] text-white ring-4 ring-orange-200 animate-pulse shadow-orange-500/30"
-                          : "bg-stone-100 text-stone-400 border border-stone-300"
+                          : "bg-[#FFFFFF] text-[#555555] border border-[#EAEAEA]"
                       }`}
                     >
                       {step.completed ? (
@@ -1444,21 +1456,21 @@ export default function TrackOrderClient() {
                     <div
                       className={`flex-1 p-4 sm:p-5 rounded-2xl border transition-all ${
                         step.active
-                          ? "bg-[#FAF5EB] via-amber-50/50 to-white border-2 border-[#E65100] shadow-md"
+                          ? "bg-[#FFF8DB] via-amber-50/50 to-white border-2 border-[#E65100] shadow-md"
                           : step.completed
-                          ? "bg-white border-amber-200/80 shadow-xs"
-                          : "bg-[#FCFBF7] border-stone-200/60 opacity-80"
+                          ? "bg-white border-[#EAEAEA] shadow-xs"
+                          : "bg-[#FCFBF7] border-[#EAEAEA] opacity-80"
                       }`}
                     >
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
                         <div className="space-y-0.5">
                           <span
-                            className={`text-[13px] font-bold uppercase tracking-wider block ${
+                            className={`text-[14px] font-bold uppercase tracking-wider block ${
                               step.active
                                 ? "text-[#E65100]"
                                 : step.completed
                                 ? "text-emerald-700"
-                                : "text-stone-400"
+                                : "text-[#555555]"
                             }`}
                           >
                             Step {step.stepNumber} •{" "}
@@ -1470,19 +1482,19 @@ export default function TrackOrderClient() {
                           </span>
                           <h4
                             className={`font-sans text-base sm:text-lg font-bold ${
-                              step.active ? "text-[#4A0E0E]" : "text-stone-900"
+                              step.active ? "text-[#4A0E0E]" : "text-[#111111]"
                             }`}
                           >
                             {step.title}
                           </h4>
-                          <p className="font-devanagari text-[13px] sm:text-sm font-semibold text-[#C62828]">
+                          <p className="font-devanagari text-[14px] sm:text-sm font-semibold text-[#C62828]">
                             {step.hindiTitle}
                           </p>
                         </div>
 
                         {/* Timestamp Pill */}
                         <div className="text-right flex-shrink-0">
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-stone-100 text-stone-700 font-mono text-[13px] font-semibold">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#FFFFFF] text-[#555555] font-mono text-[14px] font-semibold">
                             <Clock className="w-3 h-3 text-[#E65100]" />
                             {step.time}
                           </span>
@@ -1490,24 +1502,24 @@ export default function TrackOrderClient() {
                       </div>
 
                       {/* Description & Ritual Details */}
-                      <p className="text-[13px] sm:text-sm text-stone-700 mt-2.5 leading-relaxed">
+                      <p className="text-[14px] sm:text-sm text-[#555555] mt-2.5 leading-relaxed">
                         {step.desc}
                       </p>
 
                       {/* Sub-meta details like Priest & Location */}
-                      <div className="mt-3 pt-2.5 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-[13px] text-stone-600">
+                      <div className="mt-3 pt-2.5 border-t border-[#EAEAEA] flex flex-wrap items-center justify-between gap-2 text-[14px] text-[#555555]">
                         <div className="flex items-center gap-1.5">
                           <MapPin className="w-3.5 h-3.5 text-[#E65100]" />
                           <span>{step.location}</span>
                         </div>
 
                         <div className="flex items-center gap-1.5">
-                          <span className="font-semibold text-stone-800">Conducted By:</span>
+                          <span className="font-semibold text-[#111111]">Conducted By:</span>
                           <span className="text-[#4A0E0E] font-medium">{step.priestOrOfficer}</span>
                         </div>
 
                         {step.sealId && (
-                          <div className="inline-flex items-center gap-1 bg-amber-100/70 text-amber-900 px-2 py-0.5 rounded font-mono text-[13px] font-bold">
+                          <div className="inline-flex items-center gap-1 bg-[#FFF8DB] text-[#111111] px-2 py-0.5 rounded font-mono text-[14px] font-bold">
                             <ShieldCheck className="w-3 h-3 text-emerald-700" />
                             Seal #{step.sealId}
                           </div>
@@ -1520,9 +1532,9 @@ export default function TrackOrderClient() {
             </div>
 
             {/* Sacred Guarantee Notice */}
-            <div className="p-4 rounded-2xl bg-[#FAF5EB] via-orange-50/50 to-amber-50 border-2 border-dashed border-[#D9A441] flex items-start gap-3">
+            <div className="p-4 rounded-2xl bg-[#FFF8DB] via-orange-50/50 to-amber-50 border-2 border-dashed border-[#D9A441] flex items-start gap-3">
               <ShieldCheck className="w-6 h-6 text-emerald-700 flex-shrink-0 mt-0.5" />
-              <div className="space-y-0.5 text-[13px] sm:text-sm text-stone-800">
+              <div className="space-y-0.5 text-[14px] sm:text-sm text-[#111111]">
                 <strong className="text-[#4A0E0E] block font-sans">
                   100% Mandir Authenticated & Tamper-Evident Guarantee
                 </strong>
@@ -1532,13 +1544,15 @@ export default function TrackOrderClient() {
               </div>
             </div>
           </div>
+          </>
+          )}
 
           {/* ============================================================== */}
           {/* FEATURE 5: Devotee Helpdesk & Elder Assistance Card            */}
           {/* ============================================================== */}
           <div className="bg-[#FFFFFF] via-[#FAF6ED] to-[#FFF8E7] rounded-3xl p-6 sm:p-8 border-2 border-[#D9A441] shadow-xl space-y-6">
             <div className="text-center max-w-2xl mx-auto space-y-1.5">
-              <span className="text-[13px] uppercase tracking-widest font-bold text-[#E65100]">
+              <span className="text-[14px] uppercase tracking-widest font-bold text-[#E65100]">
                 Devotee Seva & Support
               </span>
               <h3 className="font-sans text-2xl sm:text-3xl font-bold text-[#4A0E0E]">
@@ -1547,7 +1561,7 @@ export default function TrackOrderClient() {
               <p className="font-devanagari text-sm text-[#C62828]">
                 भक्त सहायता केंद्र • बुजुर्गों एवं परिवारों के लिए विशेष हेल्पलाइन
               </p>
-              <p className="text-[13px] sm:text-sm text-stone-600">
+              <p className="text-[14px] sm:text-sm text-[#555555]">
                 Facing difficulty tracking, or want status read to elderly parents in Hindi/regional language? Our sevadars are available 7:00 AM – 10:00 PM IST daily.
               </p>
             </div>
@@ -1556,7 +1570,7 @@ export default function TrackOrderClient() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
               {/* WhatsApp Support Button */}
               <a
-                href={`https://wa.me/919876543210?text=Namaste+VedaTirth+Seva%2C+I+need+help+tracking+my+order+%23${currentOrder.orderId}`}
+                href={`https://wa.me/919876543210?text=Namaste+VedaTirth+Seva%2C+I+need+help+tracking+my+order${currentOrder ? `+%23${currentOrder.orderId}` : ""}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[#25D366] hover:bg-[#1EBE5D] text-white p-4 sm:p-5 rounded-2xl shadow-lg transition flex items-center gap-4 cursor-pointer group"
@@ -1565,13 +1579,13 @@ export default function TrackOrderClient() {
                   <MessageSquare className="w-6 h-6 fill-white" />
                 </div>
                 <div className="min-w-0">
-                  <span className="text-[13px] uppercase tracking-wider text-emerald-100 font-bold block">
+                  <span className="text-[14px] uppercase tracking-wider text-emerald-100 font-bold block">
                     Fastest Response
                   </span>
                   <strong className="text-base sm:text-lg block leading-tight font-sans">
                     Live WhatsApp Seva
                   </strong>
-                  <span className="text-[13px] text-white/90 truncate block">
+                  <span className="text-[14px] text-white/90 truncate block">
                     Chat with Temple Coordinator
                   </span>
                 </div>
@@ -1586,13 +1600,13 @@ export default function TrackOrderClient() {
                   <PhoneCall className="w-6 h-6 text-[#D9A441]" />
                 </div>
                 <div className="min-w-0">
-                  <span className="text-[13px] uppercase tracking-wider text-amber-200 font-bold block">
+                  <span className="text-[14px] uppercase tracking-wider text-[#111111] font-bold block">
                     Toll-Free Devotee Helpline
                   </span>
-                  <strong className="text-base sm:text-lg block leading-tight font-sans font-bold text-amber-300">
+                  <strong className="text-base sm:text-lg block leading-tight font-sans font-bold text-[#111111]">
                     1800-VEDA-TIRTH
                   </strong>
-                  <span className="text-[13px] text-stone-200 truncate block">
+                  <span className="text-[14px] text-[#EAEAEA] truncate block">
                     1800-833-2847 (Toll-Free Across India)
                   </span>
                 </div>
@@ -1600,14 +1614,14 @@ export default function TrackOrderClient() {
             </div>
 
             {/* Temple Coordinators Desk */}
-            <div className="pt-4 border-t border-amber-200/80">
-              <h4 className="text-[13px] font-bold text-stone-700 uppercase tracking-wider text-center mb-3">
+            <div className="pt-4 border-t border-[#EAEAEA]">
+              <h4 className="text-[14px] font-bold text-[#555555] uppercase tracking-wider text-center mb-3">
                 Direct Teerth Seva Coordinators (प्रत्यक्ष मंदिर सेवादार संपर्क)
               </h4>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-[13px]">
-                <div className="bg-white p-3 rounded-xl border border-amber-200/60 text-center space-y-1">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-[14px]">
+                <div className="bg-white p-3 rounded-xl border border-[#EAEAEA] text-center space-y-1">
                   <span className="font-bold text-[#4A0E0E] block">Kashi Vishwanath Desk</span>
-                  <p className="text-stone-600">Acharya Ramanand Shastri</p>
+                  <p className="text-[#555555]">Acharya Ramanand Shastri</p>
                   <a
                     href="tel:+919450012345"
                     className="font-mono font-bold text-[#E65100] hover:underline block"
@@ -1616,9 +1630,9 @@ export default function TrackOrderClient() {
                   </a>
                 </div>
 
-                <div className="bg-white p-3 rounded-xl border border-amber-200/60 text-center space-y-1">
+                <div className="bg-white p-3 rounded-xl border border-[#EAEAEA] text-center space-y-1">
                   <span className="font-bold text-[#4A0E0E] block">Ayodhya Ram Mandir Desk</span>
-                  <p className="text-stone-600">Pandit Vidyadhar Shukla</p>
+                  <p className="text-[#555555]">Pandit Vidyadhar Shukla</p>
                   <a
                     href="tel:+919450067890"
                     className="font-mono font-bold text-[#E65100] hover:underline block"
@@ -1627,9 +1641,9 @@ export default function TrackOrderClient() {
                   </a>
                 </div>
 
-                <div className="bg-white p-3 rounded-xl border border-amber-200/60 text-center space-y-1">
+                <div className="bg-white p-3 rounded-xl border border-[#EAEAEA] text-center space-y-1">
                   <span className="font-bold text-[#4A0E0E] block">Vrindavan Seva Desk</span>
-                  <p className="text-stone-600">Goswami Brajesh Ji</p>
+                  <p className="text-[#555555]">Goswami Brajesh Ji</p>
                   <a
                     href="tel:+919450054321"
                     className="font-mono font-bold text-[#E65100] hover:underline block"
@@ -1644,9 +1658,9 @@ export default function TrackOrderClient() {
           {/* ============================================================== */}
           {/* TRACKING FAQS ACCORDION: Clarity for Elders & Families          */}
           {/* ============================================================== */}
-          <div className="bg-[#FFFFFF] rounded-3xl p-5 sm:p-8 border border-stone-200/80 shadow-md space-y-4">
+          <div className="bg-[#FFFFFF] rounded-3xl p-5 sm:p-8 border border-[#EAEAEA] shadow-md space-y-4">
             <div className="text-center max-w-xl mx-auto space-y-1">
-              <span className="text-[13px] uppercase tracking-widest font-bold text-[#E65100]">
+              <span className="text-[14px] uppercase tracking-widest font-bold text-[#E65100]">
                 Common Devotee Inquiries
               </span>
               <h3 className="font-sans text-xl sm:text-2xl font-bold text-[#4A0E0E]">
@@ -1654,22 +1668,22 @@ export default function TrackOrderClient() {
               </h3>
             </div>
 
-            <div className="divide-y divide-stone-200 pt-2">
+            <div className="divide-y divide-[#EAEAEA] pt-2">
               {trackingFaqs.map((faq, idx) => (
                 <div key={idx} className="py-3.5">
                   <button
                     type="button"
                     onClick={() => setOpenFaqIndex(openFaqIndex === idx ? null : idx)}
-                    className="w-full text-left flex items-center justify-between gap-4 font-sans text-sm sm:text-base font-bold text-stone-900 hover:text-[#4A0E0E] transition cursor-pointer"
+                    className="w-full text-left flex items-center justify-between gap-4 font-sans text-sm sm:text-base font-bold text-[#111111] hover:text-[#4A0E0E] transition cursor-pointer"
                   >
                     <div className="space-y-0.5">
                       <span>{faq.q}</span>
-                      <span className="block font-devanagari text-[13px] text-[#C62828] font-semibold">
+                      <span className="block font-devanagari text-[14px] text-[#C62828] font-semibold">
                         {faq.hindiQ}
                       </span>
                     </div>
                     <ChevronDown
-                      className={`w-5 h-5 text-amber-700 flex-shrink-0 transition-transform duration-300 ${
+                      className={`w-5 h-5 text-[#555555] flex-shrink-0 transition-transform duration-300 ${
                         openFaqIndex === idx ? "rotate-180 text-[#E65100]" : ""
                       }`}
                     />
@@ -1684,7 +1698,7 @@ export default function TrackOrderClient() {
                         transition={{ duration: 0.25 }}
                         className="overflow-hidden"
                       >
-                        <p className="text-[13px] sm:text-sm text-stone-700 pt-2 leading-relaxed bg-[#FAF7F0] p-3.5 rounded-xl mt-2 border border-amber-200/70">
+                        <p className="text-[14px] sm:text-sm text-[#555555] pt-2 leading-relaxed bg-[#FAF7F0] p-3.5 rounded-xl mt-2 border border-[#EAEAEA]">
                           {faq.a}
                         </p>
                       </motion.div>

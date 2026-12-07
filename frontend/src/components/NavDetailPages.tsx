@@ -141,17 +141,17 @@ export function TirthDetailPage({ id }: { id: string }) {
       <Navbar />
 
       {/* 1. Clean Breadcrumb Navigation */}
-      <div className="bg-[#FAF6F0] border-b border-amber-200/60 py-2.5 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto flex items-center gap-2 text-[13px] text-stone-600">
+      <div className="bg-[#FAF6F0] border-b border-[#EAEAEA] py-2.5 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto flex items-center gap-2 text-[14px] text-[#555555]">
           <Link href="/" className="hover:text-[#E65100] transition">
             Home
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+          <ChevronRight className="w-3.5 h-3.5 text-[#555555]" />
           <Link href="/tirthas" className="hover:text-[#E65100] transition">
             Holy Tirthas
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
-          <span className="font-semibold text-stone-900">{destination.name}</span>
+          <ChevronRight className="w-3.5 h-3.5 text-[#555555]" />
+          <span className="font-semibold text-[#111111]">{destination.name}</span>
         </div>
       </div>
 
@@ -161,10 +161,10 @@ export function TirthDetailPage({ id }: { id: string }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
             {/* Left Column: Title & Key Details */}
             <div className="lg:col-span-7 space-y-2 sm:space-y-4">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-black/40 border border-[#D9A441]/60 text-amber-200 text-[13px] font-semibold">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-black/40 border border-[#D9A441]/60 text-[#111111] text-[14px] font-semibold">
                 <DiyaIcon className="w-3.5 h-3.5 text-[#D9A441]" />
                 <span>{destination.hindiName}</span>
-                <span className="text-amber-400/40">|</span>
+                <span className="text-[#D9A441]/40">|</span>
                 <span>{specifics.state}</span>
               </div>
 
@@ -172,34 +172,34 @@ export function TirthDetailPage({ id }: { id: string }) {
                 {destination.name}
               </h1>
 
-              <p className="font-devanagari text-[13px] sm:text-sm text-amber-200/90 font-medium tracking-wide">
+              <p className="font-devanagari text-[14px] sm:text-sm text-[#111111] font-medium tracking-wide">
                 ॥ {destination.mantra} ॥ {destination.tagline}
               </p>
 
-              <p className="hidden sm:block text-[13px] sm:text-sm text-stone-300 leading-relaxed max-w-xl">
+              <p className="hidden sm:block text-[14px] sm:text-sm text-[#EAEAEA] leading-relaxed max-w-xl">
                 {destination.description}
               </p>
 
               {/* Quick Fact Badges */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1 text-[13px] text-stone-200">
-                <div className="bg-black/30 border border-amber-300/30 rounded-lg p-2.5">
-                  <span className="block text-[13px] text-amber-300 uppercase tracking-wider font-semibold">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1 text-[14px] text-[#EAEAEA]">
+                <div className="bg-black/30 border border-[#EAEAEA] rounded-lg p-2.5">
+                  <span className="block text-[14px] text-[#111111] uppercase tracking-wider font-semibold">
                     Presiding Deity
                   </span>
                   <span className="font-semibold text-white mt-0.5 block truncate">
                     {destination.mainDeity}
                   </span>
                 </div>
-                <div className="bg-black/30 border border-amber-300/30 rounded-lg p-2.5">
-                  <span className="block text-[13px] text-amber-300 uppercase tracking-wider font-semibold">
+                <div className="bg-black/30 border border-[#EAEAEA] rounded-lg p-2.5">
+                  <span className="block text-[14px] text-[#111111] uppercase tracking-wider font-semibold">
                     Holy Waters
                   </span>
                   <span className="font-semibold text-white mt-0.5 block truncate">
                     {specifics.river.split("(")[0]}
                   </span>
                 </div>
-                <div className="bg-black/30 border border-amber-300/30 rounded-lg p-2.5 col-span-2 sm:col-span-1">
-                  <span className="block text-[13px] text-amber-300 uppercase tracking-wider font-semibold">
+                <div className="bg-black/30 border border-[#EAEAEA] rounded-lg p-2.5 col-span-2 sm:col-span-1">
+                  <span className="block text-[14px] text-[#111111] uppercase tracking-wider font-semibold">
                     Yearly Pilgrims
                   </span>
                   <span className="font-semibold text-white mt-0.5 block">
@@ -212,16 +212,16 @@ export function TirthDetailPage({ id }: { id: string }) {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <a
                   href="#available-sevas"
-                  className="bg-[#E65100] hover:bg-[#BF360C] text-white text-white font-bold text-[13px] sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl flex items-center gap-1.5 shadow-lg"
+                  className="bg-[#E65100] hover:bg-[#BF360C] text-white text-white font-bold text-[14px] sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl flex items-center gap-1.5 shadow-lg"
                 >
-                  <Flame className="w-4 h-4 text-amber-200" />
+                  <Flame className="w-4 h-4 text-[#111111]" />
                   <span>View Puja Sevas</span>
                 </a>
                 <Link
                   href="/prasad"
-                  className="bg-black/40 hover:bg-black/60 text-amber-100 font-semibold text-[13px] sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl border border-amber-300/60 transition flex items-center gap-1.5"
+                  className="bg-black/40 hover:bg-black/60 text-[#111111] font-semibold text-[14px] sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl border border-[#EAEAEA] transition flex items-center gap-1.5"
                 >
-                  <Package className="w-4 h-4 text-amber-200" />
+                  <Package className="w-4 h-4 text-[#111111]" />
                   <span>Consecrated Prasad</span>
                 </Link>
               </div>
@@ -238,11 +238,11 @@ export function TirthDetailPage({ id }: { id: string }) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                 <div className="absolute bottom-3 left-3 right-3 text-white">
-                  <p className="text-[13px] font-bold text-amber-200 flex items-center gap-1">
+                  <p className="text-[14px] font-bold text-[#111111] flex items-center gap-1">
                     <MapPin className="w-3.5 h-3.5 text-[#E65100]" />
                     {destination.name} Sanctum
                   </p>
-                  <p className="text-[13px] text-stone-300 mt-0.5">
+                  <p className="text-[14px] text-[#EAEAEA] mt-0.5">
                     {specifics.jyotirlingaInfo}
                   </p>
                 </div>
@@ -256,28 +256,28 @@ export function TirthDetailPage({ id }: { id: string }) {
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
           {/* Box 1: Daily Darshan Timings */}
-          <div className="bg-white rounded-xl border border-stone-200/90 shadow-sm p-4 sm:p-5">
-            <div className="flex items-center gap-2 text-stone-900 font-sans font-bold text-sm sm:text-base border-b border-amber-100 pb-2.5">
+          <div className="bg-white rounded-xl border border-[#EAEAEA] shadow-sm p-4 sm:p-5">
+            <div className="flex items-center gap-2 text-[#111111] font-sans font-bold text-sm sm:text-base border-b border-[#EAEAEA] pb-2.5">
               <Clock className="w-4 h-4 text-[#E65100]" />
               <span>Sanctum Aarti & Darshan Timings</span>
             </div>
-            <ul className="mt-3 space-y-2 text-[13px] sm:text-sm text-stone-700">
+            <ul className="mt-3 space-y-2 text-[14px] sm:text-sm text-[#555555]">
               {specifics.timings.map((t, idx) => (
                 <li key={idx} className="flex justify-between items-center py-0.5">
-                  <span className="font-medium text-stone-600">{t.name}</span>
-                  <span className="font-semibold text-stone-900">{t.time}</span>
+                  <span className="font-medium text-[#555555]">{t.name}</span>
+                  <span className="font-semibold text-[#111111]">{t.time}</span>
                 </li>
               ))}
             </ul>
           </div>
 
           {/* Box 2: Authentic Prasad Inclusions */}
-          <div className="bg-white rounded-xl border border-stone-200/90 shadow-sm p-4 sm:p-5">
-            <div className="flex items-center gap-2 text-stone-900 font-sans font-bold text-sm sm:text-base border-b border-amber-100 pb-2.5">
+          <div className="bg-white rounded-xl border border-[#EAEAEA] shadow-sm p-4 sm:p-5">
+            <div className="flex items-center gap-2 text-[#111111] font-sans font-bold text-sm sm:text-base border-b border-[#EAEAEA] pb-2.5">
               <Package className="w-4 h-4 text-[#E65100]" />
               <span>Consecrated Prasad Offering</span>
             </div>
-            <ul className="mt-3 space-y-2 text-[13px] sm:text-sm text-stone-700">
+            <ul className="mt-3 space-y-2 text-[14px] sm:text-sm text-[#555555]">
               {specifics.prasadHighlights.map((h, idx) => (
                 <li key={idx} className="flex items-start gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 mt-0.5" />
@@ -288,20 +288,20 @@ export function TirthDetailPage({ id }: { id: string }) {
           </div>
 
           {/* Box 3: Sanctity & Archaka Credentials */}
-          <div className="bg-white rounded-xl border border-stone-200/90 shadow-sm p-4 sm:p-5">
-            <div className="flex items-center gap-2 text-stone-900 font-sans font-bold text-sm sm:text-base border-b border-amber-100 pb-2.5">
+          <div className="bg-white rounded-xl border border-[#EAEAEA] shadow-sm p-4 sm:p-5">
+            <div className="flex items-center gap-2 text-[#111111] font-sans font-bold text-sm sm:text-base border-b border-[#EAEAEA] pb-2.5">
               <ShieldCheck className="w-4 h-4 text-emerald-700" />
               <span>Pavitra & Vedic Assurance</span>
             </div>
-            <p className="mt-3 text-[13px] sm:text-sm text-stone-600 leading-relaxed">
+            <p className="mt-3 text-[14px] sm:text-sm text-[#555555] leading-relaxed">
               {specifics.archakaTrust}
             </p>
-            <div className="mt-4 pt-3 border-t border-amber-100 text-[13px] text-stone-500 space-y-1">
-              <p className="flex items-center gap-1.5 font-medium text-stone-700">
+            <div className="mt-4 pt-3 border-t border-[#EAEAEA] text-[14px] text-[#555555] space-y-1">
+              <p className="flex items-center gap-1.5 font-medium text-[#555555]">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                 100% Satvik Desi Cow Ghee Preparation
               </p>
-              <p className="flex items-center gap-1.5 font-medium text-stone-700">
+              <p className="flex items-center gap-1.5 font-medium text-[#555555]">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                 Personalized Gotra & Family Sankalp
               </p>
@@ -315,19 +315,19 @@ export function TirthDetailPage({ id }: { id: string }) {
         id="available-sevas"
         className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-12"
       >
-        <div className="border-t border-stone-200 pt-6">
+        <div className="border-t border-[#EAEAEA] pt-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <p className="text-[13px] font-bold text-[#E65100] uppercase tracking-wider">
+              <p className="text-[14px] font-bold text-[#E65100] uppercase tracking-wider">
                 Vedic Rituals & Archana
               </p>
-              <h2 className="font-sans text-xl sm:text-2xl font-bold text-stone-900">
+              <h2 className="font-sans text-xl sm:text-2xl font-bold text-[#111111]">
                 Puja Seva at {destination.name}
               </h2>
             </div>
             <Link
               href="/all-pujas"
-              className="text-[13px] font-bold text-[#C62828] hover:text-[#E65100] flex items-center gap-1 transition"
+              className="text-[14px] font-bold text-[#C62828] hover:text-[#E65100] flex items-center gap-1 transition"
             >
               <span>View All Dhams</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -338,46 +338,46 @@ export function TirthDetailPage({ id }: { id: string }) {
             {pujas.map((puja) => (
               <div
                 key={puja.id}
-                className="bg-white rounded-xl border border-amber-200/80 shadow-sm p-4 sm:p-5 flex flex-col justify-between hover:shadow-md transition"
+                className="bg-white rounded-xl border border-[#EAEAEA] shadow-sm p-4 sm:p-5 flex flex-col justify-between hover:shadow-md transition"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 text-[13px]">
-                    <span className="font-semibold text-[#E65100] bg-orange-50 px-2 py-0.5 rounded border border-orange-200">
+                  <div className="flex items-center justify-between gap-2 text-[14px]">
+                    <span className="font-semibold text-[#E65100] bg-[#FFF8DB] px-2 py-0.5 rounded border border-[#EAEAEA]">
                       {puja.tag || "Vedic Seva"}
                     </span>
-                    <span className="text-stone-500 font-medium flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5 text-stone-400" />
+                    <span className="text-[#555555] font-medium flex items-center gap-1">
+                      <Clock className="w-3.5 h-3.5 text-[#555555]" />
                       {puja.duration}
                     </span>
                   </div>
 
-                  <h3 className="font-sans text-base sm:text-lg font-bold text-stone-900 mt-2 leading-snug">
+                  <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111] mt-2 leading-snug">
                     {puja.title}
                   </h3>
-                  <p className="font-devanagari text-[13px] text-amber-900/80 mt-0.5 font-medium">
+                  <p className="font-devanagari text-[14px] text-[#111111]/80 mt-0.5 font-medium">
                     {puja.hindiTitle}
                   </p>
 
-                  <p className="text-[13px] sm:text-sm text-stone-600 mt-2.5 leading-relaxed">
+                  <p className="text-[14px] sm:text-sm text-[#555555] mt-2.5 leading-relaxed">
                     {puja.description}
                   </p>
 
-                  <div className="mt-3.5 pt-3 border-t border-stone-100 flex flex-wrap items-center gap-3 text-[13px] text-stone-600">
+                  <div className="mt-3.5 pt-3 border-t border-[#EAEAEA] flex flex-wrap items-center gap-3 text-[14px] text-[#555555]">
                     <span className="flex items-center gap-1 text-emerald-800 font-medium">
                       <Video className="w-3.5 h-3.5 text-emerald-600" />
                       WhatsApp Video Proof
                     </span>
-                    <span className="text-stone-300">•</span>
+                    <span className="text-[#EAEAEA]">•</span>
                     <span className="flex items-center gap-1 font-medium">
-                      <Package className="w-3.5 h-3.5 text-stone-500" />
+                      <Package className="w-3.5 h-3.5 text-[#555555]" />
                       Prasad Included
                     </span>
                   </div>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between">
+                <div className="mt-4 pt-3 border-t border-[#EAEAEA] flex items-center justify-between">
                   <div>
-                    <span className="text-[13px] text-stone-500 uppercase font-semibold block">
+                    <span className="text-[14px] text-[#555555] uppercase font-semibold block">
                       Seva Dakshina
                     </span>
                     <span className="text-base sm:text-lg font-black text-[#E65100]">
@@ -388,13 +388,13 @@ export function TirthDetailPage({ id }: { id: string }) {
                   <div className="flex items-center gap-2">
                     <Link
                       href={`/pujas/${puja.id}`}
-                      className="px-3 py-2 rounded-lg border border-stone-300 hover:bg-stone-50 text-[13px] font-semibold text-stone-700 transition"
+                      className="px-3 py-2 rounded-lg border border-[#EAEAEA] hover:bg-[#FFFFFF] text-[14px] font-semibold text-[#555555] transition"
                     >
                       Details
                     </Link>
                     <Link
                       href={`/puja-booking?puja=${puja.id}`}
-                      className="bg-[#E65100] hover:bg-[#BF360C] text-white text-white font-bold text-[13px] px-3.5 py-2 rounded-lg flex items-center gap-1 shadow"
+                      className="bg-[#E65100] hover:bg-[#BF360C] text-white text-white font-bold text-[14px] px-3.5 py-2 rounded-lg flex items-center gap-1 shadow"
                     >
                       <span>Book Seva</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -407,13 +407,13 @@ export function TirthDetailPage({ id }: { id: string }) {
 
           {/* Connected Chadhava Offerings at this Dham */}
           {chadhavaList.length > 0 && (
-            <div className="mt-10 pt-8 border-t border-stone-200">
+            <div className="mt-10 pt-8 border-t border-[#EAEAEA]">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <p className="text-[13px] font-bold text-[#E65100] uppercase tracking-wider">
+                  <p className="text-[14px] font-bold text-[#E65100] uppercase tracking-wider">
                     Sacred Offerings
                   </p>
-                  <h2 className="font-sans text-xl sm:text-2xl font-bold text-stone-900">
+                  <h2 className="font-sans text-xl sm:text-2xl font-bold text-[#111111]">
                     Chadhava Offerings for {destination.name}
                   </h2>
                 </div>
@@ -422,24 +422,24 @@ export function TirthDetailPage({ id }: { id: string }) {
                 {chadhavaList.map((ch) => (
                   <div
                     key={ch.id}
-                    className="bg-white rounded-xl border border-stone-200 p-3.5 flex flex-col justify-between gap-3"
+                    className="bg-white rounded-xl border border-[#EAEAEA] p-3.5 flex flex-col justify-between gap-3"
                   >
                     <div className="space-y-2">
                       <img
                         src={ch.image}
                         alt={ch.name}
-                        className="w-full h-28 rounded-lg object-cover border border-stone-100"
+                        className="w-full h-28 rounded-lg object-cover border border-[#EAEAEA]"
                       />
                       <div>
-                        <p className="text-[13px] font-bold text-stone-900 leading-snug">{ch.name}</p>
-                        <p className="text-[13px] text-stone-500 mt-0.5 line-clamp-2">{ch.description}</p>
+                        <p className="text-[14px] font-bold text-[#111111] leading-snug">{ch.name}</p>
+                        <p className="text-[14px] text-[#555555] mt-0.5 line-clamp-2">{ch.description}</p>
                       </div>
                     </div>
-                    <div className="flex items-center justify-between pt-2 border-t border-stone-100">
+                    <div className="flex items-center justify-between pt-2 border-t border-[#EAEAEA]">
                       <span className="text-sm font-bold text-[#E65100]">₹{ch.price}</span>
                       <Link
                         href={`/puja-booking?puja=${pujas[0]?.id || ""}&chadhava=${ch.id}`}
-                        className="text-[13px] font-semibold text-[#C62828] hover:text-[#E65100] underline underline-offset-2"
+                        className="text-[14px] font-semibold text-[#C62828] hover:text-[#E65100] underline underline-offset-2"
                       >
                         Offer with Puja →
                       </Link>
@@ -452,19 +452,19 @@ export function TirthDetailPage({ id }: { id: string }) {
 
           {/* Connected Prasad at this Dham */}
           {prasadList.length > 0 && (
-            <div className="mt-10 pt-8 border-t border-stone-200">
+            <div className="mt-10 pt-8 border-t border-[#EAEAEA]">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <p className="text-[13px] font-bold text-[#E65100] uppercase tracking-wider">
+                  <p className="text-[14px] font-bold text-[#E65100] uppercase tracking-wider">
                     Temple Prasad
                   </p>
-                  <h2 className="font-sans text-xl sm:text-2xl font-bold text-stone-900">
+                  <h2 className="font-sans text-xl sm:text-2xl font-bold text-[#111111]">
                     Consecrated Prasad from {destination.name}
                   </h2>
                 </div>
                 <Link
                   href="/prasad"
-                  className="text-[13px] font-bold text-[#C62828] hover:text-[#E65100] flex items-center gap-1"
+                  className="text-[14px] font-bold text-[#C62828] hover:text-[#E65100] flex items-center gap-1"
                 >
                   <span>All Prasad</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -475,16 +475,16 @@ export function TirthDetailPage({ id }: { id: string }) {
                   <Link
                     key={prasad.id}
                     href={`/prasad/${prasad.slug}`}
-                    className="bg-white rounded-xl border border-stone-200 hover:border-[#D9A441] p-3.5 flex items-center gap-3 transition"
+                    className="bg-white rounded-xl border border-[#EAEAEA] hover:border-[#D9A441] p-3.5 flex items-center gap-3 transition"
                   >
                     <img
                       src={prasad.images[0]}
                       alt={prasad.name}
-                      className="w-16 h-16 rounded-lg object-cover border border-stone-100 shrink-0"
+                      className="w-16 h-16 rounded-lg object-cover border border-[#EAEAEA] shrink-0"
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-bold text-stone-900 truncate">{prasad.name}</p>
-                      <p className="text-[13px] text-stone-500 truncate">{prasad.templeName}</p>
+                      <p className="text-sm font-bold text-[#111111] truncate">{prasad.name}</p>
+                      <p className="text-[14px] text-[#555555] truncate">{prasad.templeName}</p>
                       <p className="text-sm font-bold text-[#E65100] mt-1">₹{prasad.price}</p>
                     </div>
                   </Link>
@@ -496,9 +496,9 @@ export function TirthDetailPage({ id }: { id: string }) {
       </section>
 
       {/* 5. Frequently Asked Questions (Factual, Concise) */}
-      <section className="bg-[#FAF6F0] border-t border-amber-200/60 py-8 sm:py-10">
+      <section className="bg-[#FAF6F0] border-t border-[#EAEAEA] py-8 sm:py-10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <h2 className="font-sans text-lg sm:text-xl font-bold text-stone-900 text-center">
+          <h2 className="font-sans text-lg sm:text-xl font-bold text-[#111111] text-center">
             Frequently Asked Questions — {destination.name}
           </h2>
 
@@ -521,22 +521,22 @@ export function TirthDetailPage({ id }: { id: string }) {
               return (
                 <div
                   key={idx}
-                  className="bg-white rounded-lg border border-stone-200 overflow-hidden text-[13px] sm:text-sm"
+                  className="bg-white rounded-lg border border-[#EAEAEA] overflow-hidden text-[14px] sm:text-sm"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full text-left p-3.5 font-semibold text-stone-800 flex justify-between items-center gap-2 cursor-pointer hover:bg-amber-50/50"
+                    className="w-full text-left p-3.5 font-semibold text-[#111111] flex justify-between items-center gap-2 cursor-pointer hover:bg-[#FFF8DB]"
                   >
                     <span>{faq.q}</span>
                     <ChevronDown
-                      className={`w-4 h-4 text-stone-400 transition-transform ${
+                      className={`w-4 h-4 text-[#555555] transition-transform ${
                         isOpen ? "rotate-180 text-[#E65100]" : ""
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-3.5 pb-3.5 text-stone-600 leading-relaxed border-t border-stone-100 pt-2.5">
+                    <div className="px-3.5 pb-3.5 text-[#555555] leading-relaxed border-t border-[#EAEAEA] pt-2.5">
                       {faq.a}
                     </div>
                   )}
@@ -662,16 +662,16 @@ export function PujaDetailPage({ id }: { id: string }) {
       <Navbar />
 
       {/* 1. Breadcrumbs */}
-      <div className="bg-[#FAF6F0] border-b border-amber-200/60 py-2.5 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto flex items-center gap-2 text-[13px] text-stone-600">
+      <div className="bg-[#FAF6F0] border-b border-[#EAEAEA] py-2.5 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto flex items-center gap-2 text-[14px] text-[#555555]">
           <Link href="/" className="hover:text-[#E65100] transition">
             Home
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+          <ChevronRight className="w-3.5 h-3.5 text-[#555555]" />
           <Link href="/all-pujas" className="hover:text-[#E65100] transition">
             Online Puja
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+          <ChevronRight className="w-3.5 h-3.5 text-[#555555]" />
           {destination && (
             <>
               <Link
@@ -680,10 +680,10 @@ export function PujaDetailPage({ id }: { id: string }) {
               >
                 {destination.name}
               </Link>
-              <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+              <ChevronRight className="w-3.5 h-3.5 text-[#555555]" />
             </>
           )}
-          <span className="font-semibold text-stone-900 truncate">
+          <span className="font-semibold text-[#111111] truncate">
             {puja.title}
           </span>
         </div>
@@ -696,71 +696,71 @@ export function PujaDetailPage({ id }: { id: string }) {
           <div className="lg:col-span-7 space-y-6">
             {/* Header Block */}
             <div className="space-y-2.5">
-              <div className="flex flex-wrap items-center gap-2 text-[13px]">
-                <span className="font-bold text-[#E65100] bg-orange-50 px-2.5 py-1 rounded-md border border-orange-200 uppercase tracking-wider">
+              <div className="flex flex-wrap items-center gap-2 text-[14px]">
+                <span className="font-bold text-[#E65100] bg-[#FFF8DB] px-2.5 py-1 rounded-md border border-[#EAEAEA] uppercase tracking-wider">
                   {puja.temple}
                 </span>
-                <span className="text-stone-400">•</span>
-                <span className="text-stone-600 font-medium">
+                <span className="text-[#555555]">•</span>
+                <span className="text-[#555555] font-medium">
                   {destination?.name}
                 </span>
               </div>
 
-              <h1 className="font-sans text-2xl sm:text-3xl font-bold text-stone-900 leading-tight">
+              <h1 className="font-sans text-2xl sm:text-3xl font-bold text-[#111111] leading-tight">
                 {puja.title}
               </h1>
 
-              <p className="font-devanagari text-[13px] sm:text-sm text-amber-900 font-semibold tracking-wide">
+              <p className="font-devanagari text-[14px] sm:text-sm text-[#111111] font-semibold tracking-wide">
                 {puja.hindiTitle} • {details.mantraText}
               </p>
 
-              <p className="text-[13px] sm:text-sm text-stone-700 leading-relaxed pt-1">
+              <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed pt-1">
                 {puja.description}
               </p>
             </div>
 
             {/* Key Quick Facts Strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 py-3 border-y border-stone-200/80 text-[13px] text-stone-800">
-              <div className="p-2.5 bg-amber-50/60 rounded-lg">
-                <span className="text-[13px] text-stone-500 uppercase font-semibold block">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 py-3 border-y border-[#EAEAEA] text-[14px] text-[#111111]">
+              <div className="p-2.5 bg-[#FFF8DB] rounded-lg">
+                <span className="text-[14px] text-[#555555] uppercase font-semibold block">
                   Duration
                 </span>
-                <span className="font-bold text-stone-900 mt-0.5 block">
+                <span className="font-bold text-[#111111] mt-0.5 block">
                   {puja.duration}
                 </span>
               </div>
-              <div className="p-2.5 bg-amber-50/60 rounded-lg">
-                <span className="text-[13px] text-stone-500 uppercase font-semibold block">
+              <div className="p-2.5 bg-[#FFF8DB] rounded-lg">
+                <span className="text-[14px] text-[#555555] uppercase font-semibold block">
                   Sankalp
                 </span>
-                <span className="font-bold text-stone-900 mt-0.5 block">
+                <span className="font-bold text-[#111111] mt-0.5 block">
                   Family Gotra
                 </span>
               </div>
-              <div className="p-2.5 bg-amber-50/60 rounded-lg">
-                <span className="text-[13px] text-stone-500 uppercase font-semibold block">
+              <div className="p-2.5 bg-[#FFF8DB] rounded-lg">
+                <span className="text-[14px] text-[#555555] uppercase font-semibold block">
                   Video Proof
                 </span>
                 <span className="font-bold text-emerald-800 mt-0.5 block">
                   WhatsApp 1080p
                 </span>
               </div>
-              <div className="p-2.5 bg-amber-50/60 rounded-lg">
-                <span className="text-[13px] text-stone-500 uppercase font-semibold block">
+              <div className="p-2.5 bg-[#FFF8DB] rounded-lg">
+                <span className="text-[14px] text-[#555555] uppercase font-semibold block">
                   Prasad
                 </span>
-                <span className="font-bold text-stone-900 mt-0.5 block">
+                <span className="font-bold text-[#111111] mt-0.5 block">
                   Shipped Home
                 </span>
               </div>
             </div>
 
             {/* Authentic Priest Authority */}
-            <div className="flex items-start gap-3 p-3.5 rounded-xl bg-[#FAF5EB] border border-[#D9A441]/50 text-[13px] sm:text-sm text-stone-800">
+            <div className="flex items-start gap-3 p-3.5 rounded-xl bg-[#FFF8DB] border border-[#D9A441]/50 text-[14px] sm:text-sm text-[#111111]">
               <Award className="w-5 h-5 text-[#E65100] flex-shrink-0 mt-0.5" />
               <div>
-                <p className="font-bold text-stone-900">Vedic Archaka Authority</p>
-                <p className="text-stone-600 mt-0.5 leading-relaxed text-[13px]">
+                <p className="font-bold text-[#111111]">Vedic Archaka Authority</p>
+                <p className="text-[#555555] mt-0.5 leading-relaxed text-[14px]">
                   {details.authority}. Every mantra is recited with authentic Vedic intonation (Svara).
                 </p>
               </div>
@@ -768,7 +768,7 @@ export function PujaDetailPage({ id }: { id: string }) {
 
             {/* Ritual Sequence Vidhi (Step-by-Step) */}
             <div className="space-y-3 pt-2">
-              <h2 className="font-sans text-lg font-bold text-stone-900 flex items-center gap-2">
+              <h2 className="font-sans text-lg font-bold text-[#111111] flex items-center gap-2">
                 <Flame className="w-4 h-4 text-[#E65100]" />
                 <span>Puja Vidhi & Ritual Sequence</span>
               </h2>
@@ -777,10 +777,10 @@ export function PujaDetailPage({ id }: { id: string }) {
                 {details.steps.map((step, idx) => (
                   <div
                     key={idx}
-                    className="p-3.5 bg-white rounded-xl border border-stone-200/90 shadow-2xs text-[13px] sm:text-sm"
+                    className="p-3.5 bg-white rounded-xl border border-[#EAEAEA] shadow-2xs text-[14px] sm:text-sm"
                   >
-                    <p className="font-bold text-stone-900">{step.title}</p>
-                    <p className="text-stone-600 mt-1 leading-relaxed text-[13px] sm:text-sm">
+                    <p className="font-bold text-[#111111]">{step.title}</p>
+                    <p className="text-[#555555] mt-1 leading-relaxed text-[14px] sm:text-sm">
                       {step.desc}
                     </p>
                   </div>
@@ -790,16 +790,16 @@ export function PujaDetailPage({ id }: { id: string }) {
 
             {/* Consecrated Prasad Inclusions */}
             <div className="space-y-3 pt-2">
-              <h2 className="font-sans text-lg font-bold text-stone-900 flex items-center gap-2">
+              <h2 className="font-sans text-lg font-bold text-[#111111] flex items-center gap-2">
                 <Package className="w-4 h-4 text-[#E65100]" />
                 <span>What Devotees Receive in Prasad Box</span>
               </h2>
 
-              <div className="bg-white rounded-xl border border-stone-200/90 shadow-2xs p-4 space-y-2 text-[13px] sm:text-sm">
+              <div className="bg-white rounded-xl border border-[#EAEAEA] shadow-2xs p-4 space-y-2 text-[14px] sm:text-sm">
                 {details.prasadItems.map((item, idx) => (
                   <div key={idx} className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
-                    <span className="text-stone-800 font-medium">{item}</span>
+                    <span className="text-[#111111] font-medium">{item}</span>
                   </div>
                 ))}
               </div>
@@ -807,7 +807,7 @@ export function PujaDetailPage({ id }: { id: string }) {
 
             {/* FAQ Accordion */}
             <div className="space-y-3 pt-2">
-              <h2 className="font-sans text-lg font-bold text-stone-900 flex items-center gap-2">
+              <h2 className="font-sans text-lg font-bold text-[#111111] flex items-center gap-2">
                 <HelpCircle className="w-4 h-4 text-[#E65100]" />
                 <span>Questions About This Seva</span>
               </h2>
@@ -818,22 +818,22 @@ export function PujaDetailPage({ id }: { id: string }) {
                   return (
                     <div
                       key={idx}
-                      className="bg-white rounded-lg border border-stone-200 overflow-hidden text-[13px] sm:text-sm"
+                      className="bg-white rounded-lg border border-[#EAEAEA] overflow-hidden text-[14px] sm:text-sm"
                     >
                       <button
                         type="button"
                         onClick={() => setOpenFaq(isOpen ? null : idx)}
-                        className="w-full text-left p-3.5 font-semibold text-stone-800 flex justify-between items-center gap-2 cursor-pointer hover:bg-amber-50/50"
+                        className="w-full text-left p-3.5 font-semibold text-[#111111] flex justify-between items-center gap-2 cursor-pointer hover:bg-[#FFF8DB]"
                       >
                         <span>{faq.q}</span>
                         <ChevronDown
-                          className={`w-4 h-4 text-stone-400 transition-transform ${
+                          className={`w-4 h-4 text-[#555555] transition-transform ${
                             isOpen ? "rotate-180 text-[#E65100]" : ""
                           }`}
                         />
                       </button>
                       {isOpen && (
-                        <div className="px-3.5 pb-3.5 text-stone-600 leading-relaxed border-t border-stone-100 pt-2 text-[13px] sm:text-sm">
+                        <div className="px-3.5 pb-3.5 text-[#555555] leading-relaxed border-t border-[#EAEAEA] pt-2 text-[14px] sm:text-sm">
                           {faq.a}
                         </div>
                       )}
@@ -856,7 +856,7 @@ export function PujaDetailPage({ id }: { id: string }) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                 <div className="absolute bottom-3 left-4 right-4 text-white">
-                  <span className="text-[13px] font-bold uppercase tracking-wider text-amber-300 bg-black/60 px-2 py-0.5 rounded border border-amber-400/40">
+                  <span className="text-[14px] font-bold uppercase tracking-wider text-[#111111] bg-black/60 px-2 py-0.5 rounded border border-[#EAEAEA]">
                     Authentic Temple Seva
                   </span>
                   <p className="font-sans font-bold text-sm sm:text-base mt-1 text-white">
@@ -867,21 +867,21 @@ export function PujaDetailPage({ id }: { id: string }) {
 
               {/* Pricing & Booking Action */}
               <div className="p-5 sm:p-6 space-y-4">
-                <div className="flex items-baseline justify-between border-b border-stone-100 pb-3">
+                <div className="flex items-baseline justify-between border-b border-[#EAEAEA] pb-3">
                   <div>
-                    <span className="text-[13px] text-stone-500 font-semibold uppercase tracking-wider block">
+                    <span className="text-[14px] text-[#555555] font-semibold uppercase tracking-wider block">
                       Total Seva Dakshina
                     </span>
                     <span className="text-2xl sm:text-3xl font-black text-[#E65100]">
                       ₹{puja.onlinePrice.toLocaleString("en-IN")}
                     </span>
                   </div>
-                  <span className="text-[13px] text-emerald-800 font-bold bg-emerald-50 px-2.5 py-1 rounded-[8px] border border-emerald-200">
+                  <span className="text-[14px] text-emerald-800 font-bold bg-emerald-50 px-2.5 py-1 rounded-[8px] border border-emerald-200">
                     All Inclusive
                   </span>
                 </div>
 
-                <div className="space-y-2 text-[13px] text-stone-600">
+                <div className="space-y-2 text-[14px] text-[#555555]">
                   <p className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
                     <span>Personalized Gotra & Family Sankalp recitation</span>
@@ -905,13 +905,13 @@ export function PujaDetailPage({ id }: { id: string }) {
                   href={`/puja-booking?puja=${puja.id}`}
                   className="w-full bg-[#E65100] hover:bg-[#BF360C] text-white text-white font-extrabold text-sm sm:text-base py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md hover:scale-[1.01] transition cursor-pointer text-center"
                 >
-                  <Flame className="w-4 h-4 text-amber-200" />
+                  <Flame className="w-4 h-4 text-[#111111]" />
                   <span>Continue to Gotra Booking</span>
-                  <ArrowRight className="w-4 h-4 text-amber-200" />
+                  <ArrowRight className="w-4 h-4 text-[#111111]" />
                 </Link>
 
                 <div className="pt-2 text-center">
-                  <p className="text-[13px] text-stone-500 flex items-center justify-center gap-1">
+                  <p className="text-[14px] text-[#555555] flex items-center justify-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                     <span>Need priest assistance? Call 1800-VEDA-TIRTH</span>
                   </p>
@@ -935,13 +935,13 @@ export function ReviewsPage() {
     <main className="min-h-screen bg-[#FFFFFF] text-[#111111]">
       <Navbar />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-4 text-center">
-        <p className="text-[13px] font-bold text-[#E65100] uppercase tracking-wider">
+        <p className="text-[14px] font-bold text-[#E65100] uppercase tracking-wider">
           Devotee Experiences & Blessings
         </p>
-        <h1 className="font-sans text-2xl sm:text-3xl font-bold text-stone-900 mt-1">
+        <h1 className="font-sans text-2xl sm:text-3xl font-bold text-[#111111] mt-1">
           Reviews from Devotee Families
         </h1>
-        <p className="text-[13px] sm:text-sm text-stone-600 max-w-xl mx-auto mt-2">
+        <p className="text-[14px] sm:text-sm text-[#555555] max-w-xl mx-auto mt-2">
           Read verified experiences of devotees across India and worldwide who received sacred Mandir Prasad and participated in remote Vedic Gotra pujas.
         </p>
       </div>
@@ -958,15 +958,15 @@ function MissingPage() {
     <main className="min-h-screen bg-[#FFFFFF] text-[#111111]">
       <Navbar />
       <section className="max-w-2xl mx-auto px-4 py-8 sm:py-12 text-center space-y-4">
-        <h1 className="font-sans text-2xl font-bold text-stone-900">
+        <h1 className="font-sans text-2xl font-bold text-[#111111]">
           Page Not Found
         </h1>
-        <p className="text-[13px] sm:text-sm text-stone-600">
+        <p className="text-[14px] sm:text-sm text-[#555555]">
           The requested sacred destination or puja service could not be located.
         </p>
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 bg-[#E65100] hover:bg-[#BF360C] text-white text-white font-bold text-[13px] px-4 py-2.5 rounded-xl shadow"
+          className="inline-flex items-center gap-1.5 bg-[#E65100] hover:bg-[#BF360C] text-white text-white font-bold text-[14px] px-4 py-2.5 rounded-xl shadow"
         >
           <span>Return to Home</span>
           <ArrowRight className="w-3.5 h-3.5" />

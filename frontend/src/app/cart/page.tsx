@@ -19,7 +19,7 @@ export default function CartPage() {
     <div className="min-h-screen flex flex-col bg-[#FFFFFF]">
       <Navbar />
       <main className="flex-1 max-w-3xl mx-auto px-4 py-16 text-center space-y-5">
-        <div className="w-16 h-16 mx-auto rounded-[8px] bg-[#FAF5EB] border border-[#D9A441] flex items-center justify-center text-[#C62828]">
+        <div className="w-16 h-16 mx-auto rounded-[8px] bg-[#FFF8DB] border border-[#D9A441] flex items-center justify-center text-[#C62828]">
           <ShoppingBag className="w-7 h-7" />
         </div>
         <h1 className="font-sans text-3xl font-bold text-[#111111]">

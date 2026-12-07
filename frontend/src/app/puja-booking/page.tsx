@@ -505,24 +505,24 @@ function PujaBookingContent() {
       <Navbar />
 
       {/* Compact Top Header */}
-      <section className="bg-[#FFFFFF] text-[#111111] py-5 border-b border-[#E5E5E5]">
+      <section className="bg-[#FFFFFF] text-[#111111] py-5 border-b border-[#EAEAEA]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             {isPreselectedPuja && (
               <img
                 src={selectedPuja.image}
                 alt={selectedPuja.title}
-                className="w-12 h-12 rounded-[10px] object-cover border border-[#E5E5E5] shrink-0"
+                className="w-12 h-12 rounded-[10px] object-cover border border-[#EAEAEA] shrink-0"
               />
             )}
             <div>
-              <p className="text-[13px] font-semibold text-[#C62828] uppercase tracking-wider">
+              <p className="text-[14px] font-semibold text-[#C62828] uppercase tracking-wider">
                 {mode === "online" ? "Online Sankalp" : "In-Person Mandir Seva"}
               </p>
               <h1 className="font-sans text-[22px] sm:text-[26px] font-bold leading-snug text-[#111111]">
                 {selectedPuja.title}
               </h1>
-              <p className="text-[13px] text-[#555555] flex items-center gap-1.5">
+              <p className="text-[14px] text-[#555555] flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5 text-[#C62828]" />
                 <span>{selectedPuja.temple}</span>
               </p>
@@ -539,7 +539,7 @@ function PujaBookingContent() {
                   setSelectedPackageId("");
                   setErrors({});
                 }}
-                className="w-full min-h-[44px] rounded-[10px] bg-[#FFFFFF] border border-[#E5E5E5] text-[#111111] text-[14px] font-semibold px-3 py-2 focus:outline-none focus:border-[#111111]"
+                className="w-full min-h-[44px] rounded-[10px] bg-[#FFFFFF] border border-[#EAEAEA] text-[#111111] text-[14px] font-semibold px-3 py-2 focus:outline-none focus:border-[#111111]"
               >
                 {ALL_PUJAS.map((p) => (
                   <option key={p.id} value={p.id} className="text-[#111111]">
@@ -554,7 +554,7 @@ function PujaBookingContent() {
 
       {/* 4-Step Progress Bar */}
       {!bookingConfirmed && (
-        <div className="bg-[#FAF5EB] border-b border-[#E5E5E5] py-3">
+        <div className="bg-[#FFF8DB] border-b border-[#EAEAEA] py-3">
           <div className="max-w-4xl mx-auto px-4">
             <div className="grid grid-cols-4 gap-1.5 sm:gap-3">
               {[
@@ -572,12 +572,12 @@ function PujaBookingContent() {
                     onClick={() => {
                       if (s.id < step) setStep(s.id as 1 | 2 | 3 | 4);
                     }}
-                    className={`min-h-[44px] px-2.5 py-2 rounded-[10px] text-[13px] font-semibold flex items-center justify-center gap-1 border transition ${
+                    className={`min-h-[44px] px-2.5 py-2 rounded-[10px] text-[14px] font-semibold flex items-center justify-center gap-1 border transition ${
                       active
                         ? "bg-[#FFD21F] text-[#111111] border-[#D9A441]"
                         : done
                         ? "bg-[#ECFDF5] text-[#166534] border-[#166534]/30 cursor-pointer"
-                        : "bg-[#FFFFFF] text-[#555555] border-[#E5E5E5]"
+                        : "bg-[#FFFFFF] text-[#555555] border-[#EAEAEA]"
                     }`}
                   >
                     {done && <Check className="w-3 h-3 shrink-0" />}
@@ -620,7 +620,7 @@ function PujaBookingContent() {
               </Link>
               <Link
                 href="/"
-                className="min-h-[44px] px-6 py-2.5 rounded-xl border border-[#E5E5E5] text-[#555555] font-bold text-sm inline-flex items-center justify-center"
+                className="min-h-[44px] px-6 py-2.5 rounded-xl border border-[#EAEAEA] text-[#555555] font-bold text-sm inline-flex items-center justify-center"
               >
                 Return Home
               </Link>
@@ -634,18 +634,18 @@ function PujaBookingContent() {
               {step === 1 && (
                 <div className="space-y-5">
                   {/* Mode Switcher */}
-                  <div className="bg-white rounded-2xl border border-[#E5E5E5] p-4 space-y-2.5">
-                    <label className="block text-[13px] font-bold text-[#111111] uppercase tracking-wider">
+                  <div className="bg-white rounded-2xl border border-[#EAEAEA] p-4 space-y-2.5">
+                    <label className="block text-[14px] font-bold text-[#111111] uppercase tracking-wider">
                       Participation Mode
                     </label>
                     <div className="grid grid-cols-2 gap-2.5">
                       <button
                         type="button"
                         onClick={() => setMode("online")}
-                        className={`min-h-[44px] px-3 py-2 rounded-xl border-2 text-[13px] sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer ${
+                        className={`min-h-[44px] px-3 py-2 rounded-xl border-2 text-[14px] sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer ${
                           mode === "online"
                             ? "bg-[#FFF9EE] border-[#E65100] text-[#C62828]"
-                            : "bg-white border-[#E5E5E5] text-[#555555]"
+                            : "bg-white border-[#EAEAEA] text-[#555555]"
                         }`}
                       >
                         <Video className="w-4 h-4 shrink-0" />
@@ -654,10 +654,10 @@ function PujaBookingContent() {
                       <button
                         type="button"
                         onClick={() => setMode("in-person")}
-                        className={`min-h-[44px] px-3 py-2 rounded-xl border-2 text-[13px] sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer ${
+                        className={`min-h-[44px] px-3 py-2 rounded-xl border-2 text-[14px] sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer ${
                           mode === "in-person"
                             ? "bg-[#FFF9EE] border-[#E65100] text-[#C62828]"
-                            : "bg-white border-[#E5E5E5] text-[#555555]"
+                            : "bg-white border-[#EAEAEA] text-[#555555]"
                         }`}
                       >
                         <MapPin className="w-4 h-4 shrink-0" />
@@ -667,7 +667,7 @@ function PujaBookingContent() {
                   </div>
 
                   {/* Package Selection */}
-                  <div className="bg-white rounded-2xl border border-[#E5E5E5] p-4 sm:p-5 space-y-3">
+                  <div className="bg-white rounded-2xl border border-[#EAEAEA] p-4 sm:p-5 space-y-3">
                     <h2 className="font-sans text-lg font-bold text-[#111111]">
                       Select Package ({mode === "online" ? "Online" : "In-Person"})
                     </h2>
@@ -683,17 +683,17 @@ function PujaBookingContent() {
                             className={`w-full text-left p-4 rounded-xl border-2 transition cursor-pointer flex items-start justify-between gap-3 ${
                               isSelected
                                 ? "bg-[#FFF9EE] border-[#E65100] shadow-xs"
-                                : "bg-white border-[#E5E5E5] hover:border-[#D9A441]"
+                                : "bg-white border-[#EAEAEA] hover:border-[#D9A441]"
                             }`}
                           >
                             <div className="space-y-1">
                               <p className="font-bold text-sm sm:text-base text-[#111111]">
                                 {pkg.name}
                               </p>
-                              <p className="text-[13px] text-[#555555]">{pkg.description}</p>
+                              <p className="text-[14px] text-[#555555]">{pkg.description}</p>
                             </div>
                             <div className="text-right shrink-0">
-                              <span className="text-[13px] text-[#555555] block uppercase font-semibold">
+                              <span className="text-[14px] text-[#555555] block uppercase font-semibold">
                                 Dakshina
                               </span>
                               <span className="text-lg font-black text-[#E65100]">
@@ -707,18 +707,18 @@ function PujaBookingContent() {
                   </div>
 
                   {/* Date & Muhurat Slot */}
-                  <div className="bg-white rounded-2xl border border-[#E5E5E5] p-4 sm:p-5 space-y-4">
+                  <div className="bg-white rounded-2xl border border-[#EAEAEA] p-4 sm:p-5 space-y-4">
                     <h2 className="font-sans text-lg font-bold text-[#111111]">
                       Select Puja Date &amp; Slot
                     </h2>
 
                     {ritualType === "festival" ? (
-                      <div className="p-3.5 rounded-xl bg-[#FAF5EB] border border-[#D9A441]/60 text-[13px] sm:text-sm">
+                      <div className="p-3.5 rounded-xl bg-[#FFF8DB] border border-[#D9A441]/60 text-[14px] sm:text-sm">
                         <p className="font-bold text-[#C62828]">
                           Fixed Festival Date:{" "}
                           {selectedPuja.fixedFestivalDate || "Fixed Panchang Tithi (Confirmed on WhatsApp)"}
                         </p>
-                        <p className="text-[13px] text-[#555555] mt-0.5">
+                        <p className="text-[14px] text-[#555555] mt-0.5">
                           Festival pujas are performed only on the designated Panchang tithi.
                         </p>
                       </div>
@@ -726,7 +726,7 @@ function PujaBookingContent() {
                       <div>
                         <label
                           htmlFor="field-pujaDate"
-                          className="block text-[13px] font-bold text-[#111111] mb-1.5"
+                          className="block text-[14px] font-bold text-[#111111] mb-1.5"
                         >
                           Preferred Puja Date *
                         </label>
@@ -742,11 +742,11 @@ function PujaBookingContent() {
                               setPujaSlot("");
                               setErrors((prev) => ({ ...prev, pujaDate: "" }));
                             }}
-                            className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl border border-[#E5E5E5] text-sm focus:outline-none focus:border-[#E65100]"
+                            className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm focus:outline-none focus:border-[#E65100]"
                           />
                         </div>
                         {errors.pujaDate && (
-                          <p className="text-[13px] text-red-700 font-semibold mt-1 flex items-center gap-1">
+                          <p className="text-[14px] text-red-700 font-semibold mt-1 flex items-center gap-1">
                             <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                             <span>{errors.pujaDate}</span>
                           </p>
@@ -755,7 +755,7 @@ function PujaBookingContent() {
                     )}
 
                     <div>
-                      <label className="block text-[13px] font-bold text-[#111111] mb-1.5">
+                      <label className="block text-[14px] font-bold text-[#111111] mb-1.5">
                         Select Muhurat Slot *
                       </label>
                       <div id="field-pujaSlot" tabIndex={-1} className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -771,12 +771,12 @@ function PujaBookingContent() {
                                 setPujaSlot(slot.label);
                                 setErrors((prev) => ({ ...prev, pujaSlot: "" }));
                               }}
-                              className={`min-h-[48px] p-3 rounded-xl border text-left text-[13px] font-bold transition ${
+                              className={`min-h-[48px] p-3 rounded-xl border text-left text-[14px] font-bold transition ${
                                 disabled
-                                  ? "bg-stone-100 text-stone-400 border-stone-200 cursor-not-allowed line-through"
+                                  ? "bg-[#FFFFFF] text-[#555555] border-[#EAEAEA] cursor-not-allowed line-through"
                                   : isSelected
                                   ? "bg-[#FFF9EE] border-[#E65100] text-[#C62828] cursor-pointer"
-                                  : "bg-white border-[#E5E5E5] text-[#111111] hover:border-[#D9A441] cursor-pointer"
+                                  : "bg-white border-[#EAEAEA] text-[#111111] hover:border-[#D9A441] cursor-pointer"
                               }`}
                             >
                               <Clock className="w-3.5 h-3.5 mb-1 text-[#E65100]" />
@@ -786,7 +786,7 @@ function PujaBookingContent() {
                         })}
                       </div>
                       {errors.pujaSlot && (
-                        <p className="text-[13px] text-red-700 font-semibold mt-1 flex items-center gap-1">
+                        <p className="text-[14px] text-red-700 font-semibold mt-1 flex items-center gap-1">
                           <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                           <span>{errors.pujaSlot}</span>
                         </p>
@@ -798,15 +798,15 @@ function PujaBookingContent() {
 
               {/* STEP 2: DEVOTEE + FAMILY + SANKALP */}
               {step === 2 && (
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-4 sm:p-6 space-y-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#FAF5EB] pb-3">
+                <div className="bg-white rounded-2xl border border-[#EAEAEA] p-4 sm:p-6 space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#FFF8DB] pb-3">
                     <h2 className="font-sans text-lg sm:text-xl font-bold text-[#111111]">
                       Devotee, Family &amp; Sankalp
                     </h2>
                     {!isAuthenticated && (
                       <Link
                         href="/account/login"
-                        className="text-[13px] font-bold text-[#E65100] hover:underline"
+                        className="text-[14px] font-bold text-[#E65100] hover:underline"
                       >
                         Booking as Guest • Login →
                       </Link>
@@ -815,7 +815,7 @@ function PujaBookingContent() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="field-devoteeName" className="block text-[13px] font-bold mb-1">
+                      <label htmlFor="field-devoteeName" className="block text-[14px] font-bold mb-1">
                         Primary Devotee Name *
                       </label>
                       <div className="relative">
@@ -829,16 +829,16 @@ function PujaBookingContent() {
                             setErrors((prev) => ({ ...prev, devoteeName: "" }));
                           }}
                           placeholder="Full Name"
-                          className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl border border-[#E5E5E5] text-sm focus:outline-none focus:border-[#E65100]"
+                          className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm focus:outline-none focus:border-[#E65100]"
                         />
                       </div>
                       {errors.devoteeName && (
-                        <p className="text-[13px] text-red-700 font-semibold mt-1">{errors.devoteeName}</p>
+                        <p className="text-[14px] text-red-700 font-semibold mt-1">{errors.devoteeName}</p>
                       )}
                     </div>
 
                     <div>
-                      <label htmlFor="field-devoteePhone" className="block text-[13px] font-bold mb-1">
+                      <label htmlFor="field-devoteePhone" className="block text-[14px] font-bold mb-1">
                         Mobile / WhatsApp Number *
                       </label>
                       <div className="relative">
@@ -853,18 +853,18 @@ function PujaBookingContent() {
                             setErrors((prev) => ({ ...prev, devoteePhone: "" }));
                           }}
                           placeholder="10-digit Indian mobile"
-                          className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl border border-[#E5E5E5] text-sm focus:outline-none focus:border-[#E65100]"
+                          className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm focus:outline-none focus:border-[#E65100]"
                         />
                       </div>
                       {errors.devoteePhone && (
-                        <p className="text-[13px] text-red-700 font-semibold mt-1">{errors.devoteePhone}</p>
+                        <p className="text-[14px] text-red-700 font-semibold mt-1">{errors.devoteePhone}</p>
                       )}
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="field-devoteeEmail" className="block text-[13px] font-bold mb-1">
+                      <label htmlFor="field-devoteeEmail" className="block text-[14px] font-bold mb-1">
                         Email (Optional)
                       </label>
                       <div className="relative">
@@ -875,20 +875,20 @@ function PujaBookingContent() {
                           value={devoteeEmail}
                           onChange={(e) => setDevoteeEmail(e.target.value)}
                           placeholder="Optional email for receipt"
-                          className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl border border-[#E5E5E5] text-sm focus:outline-none focus:border-[#E65100]"
+                          className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm focus:outline-none focus:border-[#E65100]"
                         />
                       </div>
                     </div>
 
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <label htmlFor="field-gotra" className="text-[13px] font-bold">
+                        <label htmlFor="field-gotra" className="text-[14px] font-bold">
                           Family Gotra
                         </label>
                         <button
                           type="button"
                           onClick={() => setGotra("Kashyap")}
-                          className="text-[13px] font-bold text-[#E65100] hover:underline cursor-pointer"
+                          className="text-[14px] font-bold text-[#E65100] hover:underline cursor-pointer"
                         >
                           Don&apos;t know? Select Kashyap
                         </button>
@@ -899,15 +899,15 @@ function PujaBookingContent() {
                         value={gotra}
                         onChange={(e) => setGotra(e.target.value)}
                         placeholder="e.g. Kashyap, Bharadwaj"
-                        className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E5E5E5] text-sm focus:outline-none focus:border-[#E65100]"
+                        className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm focus:outline-none focus:border-[#E65100]"
                       />
                     </div>
                   </div>
 
                   {/* Saved Family Profile (ONLY for logged-in users with saved members) */}
                   {isAuthenticated && savedFamily.length > 0 && (
-                    <div className="p-3 rounded-xl bg-[#FAF5EB] border border-[#E5E5E5] space-y-2">
-                      <p className="text-[13px] font-bold text-[#C62828]">
+                    <div className="p-3 rounded-xl bg-[#FFF8DB] border border-[#EAEAEA] space-y-2">
+                      <p className="text-[14px] font-bold text-[#C62828]">
                         Add from Your Saved Family Profile:
                       </p>
                       <div className="flex flex-wrap gap-1.5">
@@ -920,7 +920,7 @@ function PujaBookingContent() {
                                 setFamilyList((prev) => [...prev, fm.name]);
                               }
                             }}
-                            className="min-h-[36px] px-3 py-1 rounded-[8px] bg-white border border-[#D9A441] text-[13px] font-semibold text-[#111111] cursor-pointer"
+                            className="min-h-[36px] px-3 py-1 rounded-[8px] bg-white border border-[#D9A441] text-[14px] font-semibold text-[#111111] cursor-pointer"
                           >
                             + {fm.name}
                           </button>
@@ -931,7 +931,7 @@ function PujaBookingContent() {
 
                   {/* Family Members Chips (with duplicate check) */}
                   <div>
-                    <label className="block text-[13px] font-bold mb-1">
+                    <label className="block text-[14px] font-bold mb-1">
                       Additional Family Members (Optional)
                     </label>
                     <div className="flex gap-2">
@@ -948,13 +948,13 @@ function PujaBookingContent() {
                             }
                           }}
                           placeholder="Add family member name"
-                          className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl border border-[#E5E5E5] text-sm focus:outline-none focus:border-[#E65100]"
+                          className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm focus:outline-none focus:border-[#E65100]"
                         />
                       </div>
                       <button
                         type="button"
                         onClick={addFamilyMember}
-                        className="min-h-[44px] px-4 rounded-xl bg-[#FAF5EB] border border-[#D9A441] text-[#C62828] font-bold text-[13px] inline-flex items-center gap-1 cursor-pointer"
+                        className="min-h-[44px] px-4 rounded-xl bg-[#FFF8DB] border border-[#D9A441] text-[#C62828] font-bold text-[14px] inline-flex items-center gap-1 cursor-pointer"
                       >
                         <Plus className="w-4 h-4" />
                         <span>Add</span>
@@ -965,7 +965,7 @@ function PujaBookingContent() {
                         {familyList.map((member) => (
                           <span
                             key={member}
-                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-[#FFF9EE] border border-[#D9A441] text-[13px] font-semibold"
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-[#FFF9EE] border border-[#D9A441] text-[14px] font-semibold"
                           >
                             <span>{member}</span>
                             <button
@@ -983,13 +983,13 @@ function PujaBookingContent() {
 
                   {/* Dynamic Pitru Puja Fields */}
                   {ritualType === "pitru" && (
-                    <div className="p-4 rounded-xl bg-[#FAF5EB] border border-[#D9A441]/60 space-y-3">
+                    <div className="p-4 rounded-xl bg-[#FFF8DB] border border-[#D9A441]/60 space-y-3">
                       <h3 className="text-sm font-bold text-[#C62828]">
                         Pitru Tarpan / Ancestor Details
                       </h3>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
-                          <label htmlFor="field-ancestorName" className="block text-[13px] font-bold mb-1">
+                          <label htmlFor="field-ancestorName" className="block text-[14px] font-bold mb-1">
                             Ancestor Name *
                           </label>
                           <input
@@ -1001,14 +1001,14 @@ function PujaBookingContent() {
                               setErrors((prev) => ({ ...prev, ancestorName: "" }));
                             }}
                             placeholder="e.g. Late Shri ..."
-                            className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#E5E5E5] bg-white text-sm"
+                            className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#EAEAEA] bg-white text-sm"
                           />
                           {errors.ancestorName && (
-                            <p className="text-[13px] text-red-700 font-semibold mt-1">{errors.ancestorName}</p>
+                            <p className="text-[14px] text-red-700 font-semibold mt-1">{errors.ancestorName}</p>
                           )}
                         </div>
                         <div>
-                          <label htmlFor="field-ancestorRelation" className="block text-[13px] font-bold mb-1">
+                          <label htmlFor="field-ancestorRelation" className="block text-[14px] font-bold mb-1">
                             Relation *
                           </label>
                           <input
@@ -1020,14 +1020,14 @@ function PujaBookingContent() {
                               setErrors((prev) => ({ ...prev, ancestorRelation: "" }));
                             }}
                             placeholder="Father / Grandfather"
-                            className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#E5E5E5] bg-white text-sm"
+                            className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#EAEAEA] bg-white text-sm"
                           />
                           {errors.ancestorRelation && (
-                            <p className="text-[13px] text-red-700 font-semibold mt-1">{errors.ancestorRelation}</p>
+                            <p className="text-[14px] text-red-700 font-semibold mt-1">{errors.ancestorRelation}</p>
                           )}
                         </div>
                         <div>
-                          <label htmlFor="field-ancestorTithi" className="block text-[13px] font-bold mb-1">
+                          <label htmlFor="field-ancestorTithi" className="block text-[14px] font-bold mb-1">
                             Death Tithi (Optional)
                           </label>
                           <input
@@ -1036,7 +1036,7 @@ function PujaBookingContent() {
                             value={ancestorTithi}
                             onChange={(e) => setAncestorTithi(e.target.value)}
                             placeholder="e.g. Amavasya / Shukla Paksha"
-                            className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#E5E5E5] bg-white text-sm"
+                            className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#EAEAEA] bg-white text-sm"
                           />
                         </div>
                       </div>
@@ -1045,13 +1045,13 @@ function PujaBookingContent() {
 
                   {/* Dynamic Dosh Puja Fields */}
                   {ritualType === "dosh" && (
-                    <div className="p-4 rounded-xl bg-[#FAF5EB] border border-[#D9A441]/60 space-y-3">
+                    <div className="p-4 rounded-xl bg-[#FFF8DB] border border-[#D9A441]/60 space-y-3">
                       <h3 className="text-sm font-bold text-[#C62828]">
                         Kundali / Birth Details for Dosh Nivaran
                       </h3>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
-                          <label htmlFor="field-birthDate" className="block text-[13px] font-bold mb-1">
+                          <label htmlFor="field-birthDate" className="block text-[14px] font-bold mb-1">
                             Birth Date *
                           </label>
                           <input
@@ -1062,14 +1062,14 @@ function PujaBookingContent() {
                               setBirthDate(e.target.value);
                               setErrors((prev) => ({ ...prev, birthDate: "" }));
                             }}
-                            className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#E5E5E5] bg-white text-sm"
+                            className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#EAEAEA] bg-white text-sm"
                           />
                           {errors.birthDate && (
-                            <p className="text-[13px] text-red-700 font-semibold mt-1">{errors.birthDate}</p>
+                            <p className="text-[14px] text-red-700 font-semibold mt-1">{errors.birthDate}</p>
                           )}
                         </div>
                         <div>
-                          <label htmlFor="field-birthTime" className="block text-[13px] font-bold mb-1">
+                          <label htmlFor="field-birthTime" className="block text-[14px] font-bold mb-1">
                             Birth Time (Optional)
                           </label>
                           <input
@@ -1077,11 +1077,11 @@ function PujaBookingContent() {
                             type="time"
                             value={birthTime}
                             onChange={(e) => setBirthTime(e.target.value)}
-                            className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#E5E5E5] bg-white text-sm"
+                            className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#EAEAEA] bg-white text-sm"
                           />
                         </div>
                         <div>
-                          <label htmlFor="field-birthPlace" className="block text-[13px] font-bold mb-1">
+                          <label htmlFor="field-birthPlace" className="block text-[14px] font-bold mb-1">
                             Birth Place *
                           </label>
                           <input
@@ -1093,10 +1093,10 @@ function PujaBookingContent() {
                               setErrors((prev) => ({ ...prev, birthPlace: "" }));
                             }}
                             placeholder="City, State"
-                            className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#E5E5E5] bg-white text-sm"
+                            className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#EAEAEA] bg-white text-sm"
                           />
                           {errors.birthPlace && (
-                            <p className="text-[13px] text-red-700 font-semibold mt-1">{errors.birthPlace}</p>
+                            <p className="text-[14px] text-red-700 font-semibold mt-1">{errors.birthPlace}</p>
                           )}
                         </div>
                       </div>
@@ -1105,7 +1105,7 @@ function PujaBookingContent() {
 
                   {/* Sankalp Objective */}
                   <div>
-                    <label className="block text-[13px] font-bold mb-1.5">
+                    <label className="block text-[14px] font-bold mb-1.5">
                       Sankalp Objective / Purpose
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -1114,10 +1114,10 @@ function PujaBookingContent() {
                           key={wish}
                           type="button"
                           onClick={() => setSankalpWish(wish)}
-                          className={`min-h-[44px] px-3 py-2 rounded-xl text-[13px] font-bold border transition cursor-pointer ${
+                          className={`min-h-[44px] px-3 py-2 rounded-xl text-[14px] font-bold border transition cursor-pointer ${
                             sankalpWish === wish
                               ? "bg-[#FFF9EE] border-[#E65100] text-[#C62828]"
-                              : "bg-white border-[#E5E5E5] text-[#555555]"
+                              : "bg-white border-[#EAEAEA] text-[#555555]"
                           }`}
                         >
                           {wish}
@@ -1133,7 +1133,7 @@ function PujaBookingContent() {
                 <div className="space-y-5">
                   {/* Optional Chadhava Add-ons */}
                   {templeChadhava.length > 0 && (
-                    <div className="bg-white rounded-2xl border border-[#E5E5E5] p-4 sm:p-5 space-y-3">
+                    <div className="bg-white rounded-2xl border border-[#EAEAEA] p-4 sm:p-5 space-y-3">
                       <h2 className="font-sans text-lg font-bold text-[#111111]">
                         Optional Temple Chadhava
                       </h2>
@@ -1148,14 +1148,14 @@ function PujaBookingContent() {
                               className={`min-h-[56px] p-3 rounded-xl border text-left flex items-center justify-between gap-2 cursor-pointer transition ${
                                 checked
                                   ? "bg-[#FFF9EE] border-[#E65100]"
-                                  : "bg-white border-[#E5E5E5] hover:border-[#D9A441]"
+                                  : "bg-white border-[#EAEAEA] hover:border-[#D9A441]"
                               }`}
                             >
                               <div className="min-w-0">
-                                <p className="text-[13px] font-bold text-[#111111] truncate">{item.name}</p>
-                                <p className="text-[13px] text-[#555555] truncate">{item.category}</p>
+                                <p className="text-[14px] font-bold text-[#111111] truncate">{item.name}</p>
+                                <p className="text-[14px] text-[#555555] truncate">{item.category}</p>
                               </div>
-                              <span className="text-[13px] font-black text-[#E65100] shrink-0">
+                              <span className="text-[14px] font-black text-[#E65100] shrink-0">
                                 +₹{item.price}
                               </span>
                             </button>
@@ -1167,11 +1167,11 @@ function PujaBookingContent() {
 
                   {/* Mode-Aware In-Person Visit Info */}
                   {mode === "in-person" && (
-                    <div className="bg-white rounded-2xl border border-[#E5E5E5] p-4 sm:p-5 space-y-4">
+                    <div className="bg-white rounded-2xl border border-[#EAEAEA] p-4 sm:p-5 space-y-4">
                       <h2 className="font-sans text-lg font-bold text-[#111111]">
                         In-Person Temple Visit Info
                       </h2>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[13px] bg-[#FAF5EB] p-4 rounded-xl border border-[#E5E5E5]">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[14px] bg-[#FFF8DB] p-4 rounded-xl border border-[#EAEAEA]">
                         <div>
                           <span className="font-bold text-[#C62828] block">Meeting Point / Address</span>
                           <span className="text-[#555555]">
@@ -1204,13 +1204,13 @@ function PujaBookingContent() {
                             max={15}
                             value={attendeeCount}
                             onChange={(e) => setAttendeeCount(Math.max(1, Number(e.target.value) || 1))}
-                            className="w-24 min-h-[36px] px-2.5 py-1 rounded-lg border border-[#E5E5E5] bg-white text-sm font-bold"
+                            className="w-24 min-h-[36px] px-2.5 py-1 rounded-lg border border-[#EAEAEA] bg-white text-sm font-bold"
                           />
                         </div>
                       </div>
 
                       {selectedPuja.includesPrasad && (
-                        <label className="flex items-center gap-2.5 text-[13px] font-bold text-[#111111] cursor-pointer pt-1">
+                        <label className="flex items-center gap-2.5 text-[14px] font-bold text-[#111111] cursor-pointer pt-1">
                           <input
                             type="checkbox"
                             checked={wantPrasadShipping}
@@ -1225,7 +1225,7 @@ function PujaBookingContent() {
 
                   {/* Prasad Delivery Address (Empty by default; only prefilled if logged in user has saved address) */}
                   {needsPrasadAddress && (
-                    <div className="bg-white rounded-2xl border border-[#E5E5E5] p-4 sm:p-5 space-y-4">
+                    <div className="bg-white rounded-2xl border border-[#EAEAEA] p-4 sm:p-5 space-y-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <h2 className="font-sans text-lg font-bold text-[#111111] flex items-center gap-2">
                           <Package className="w-4 h-4 text-[#E65100]" />
@@ -1234,7 +1234,7 @@ function PujaBookingContent() {
                         <button
                           type="button"
                           onClick={copySameAsDevotee}
-                          className="text-[13px] font-bold text-[#E65100] hover:underline cursor-pointer"
+                          className="text-[14px] font-bold text-[#E65100] hover:underline cursor-pointer"
                         >
                           Same as devotee (Name &amp; Phone)
                         </button>
@@ -1242,7 +1242,7 @@ function PujaBookingContent() {
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                          <label htmlFor="field-recipientName" className="block text-[13px] font-bold mb-1">
+                          <label htmlFor="field-recipientName" className="block text-[14px] font-bold mb-1">
                             Recipient Name *
                           </label>
                           <input
@@ -1254,14 +1254,14 @@ function PujaBookingContent() {
                               setErrors((prev) => ({ ...prev, recipientName: "" }));
                             }}
                             placeholder="Recipient Full Name"
-                            className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E5E5E5] text-sm"
+                            className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm"
                           />
                           {errors.recipientName && (
-                            <p className="text-[13px] text-red-700 font-semibold mt-1">{errors.recipientName}</p>
+                            <p className="text-[14px] text-red-700 font-semibold mt-1">{errors.recipientName}</p>
                           )}
                         </div>
                         <div>
-                          <label htmlFor="field-recipientPhone" className="block text-[13px] font-bold mb-1">
+                          <label htmlFor="field-recipientPhone" className="block text-[14px] font-bold mb-1">
                             Delivery Mobile *
                           </label>
                           <input
@@ -1274,16 +1274,16 @@ function PujaBookingContent() {
                               setErrors((prev) => ({ ...prev, recipientPhone: "" }));
                             }}
                             placeholder="10-digit mobile"
-                            className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E5E5E5] text-sm"
+                            className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm"
                           />
                           {errors.recipientPhone && (
-                            <p className="text-[13px] text-red-700 font-semibold mt-1">{errors.recipientPhone}</p>
+                            <p className="text-[14px] text-red-700 font-semibold mt-1">{errors.recipientPhone}</p>
                           )}
                         </div>
                       </div>
 
                       <div>
-                        <label htmlFor="field-addressLine" className="block text-[13px] font-bold mb-1">
+                        <label htmlFor="field-addressLine" className="block text-[14px] font-bold mb-1">
                           House / Street / Locality *
                         </label>
                         <input
@@ -1295,16 +1295,16 @@ function PujaBookingContent() {
                             setErrors((prev) => ({ ...prev, addressLine: "" }));
                           }}
                           placeholder="Full street address"
-                          className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E5E5E5] text-sm"
+                          className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm"
                         />
                         {errors.addressLine && (
-                          <p className="text-[13px] text-red-700 font-semibold mt-1">{errors.addressLine}</p>
+                          <p className="text-[14px] text-red-700 font-semibold mt-1">{errors.addressLine}</p>
                         )}
                       </div>
 
                       <div className="grid grid-cols-2 gap-3">
                         <div>
-                          <label htmlFor="field-city" className="block text-[13px] font-bold mb-1">
+                          <label htmlFor="field-city" className="block text-[14px] font-bold mb-1">
                             City *
                           </label>
                           <input
@@ -1316,14 +1316,14 @@ function PujaBookingContent() {
                               setErrors((prev) => ({ ...prev, city: "" }));
                             }}
                             placeholder="City"
-                            className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E5E5E5] text-sm"
+                            className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm"
                           />
                           {errors.city && (
-                            <p className="text-[13px] text-red-700 font-semibold mt-1">{errors.city}</p>
+                            <p className="text-[14px] text-red-700 font-semibold mt-1">{errors.city}</p>
                           )}
                         </div>
                         <div>
-                          <label htmlFor="field-pincode" className="block text-[13px] font-bold mb-1">
+                          <label htmlFor="field-pincode" className="block text-[14px] font-bold mb-1">
                             6-Digit PIN Code *
                           </label>
                           <input
@@ -1336,10 +1336,10 @@ function PujaBookingContent() {
                               setErrors((prev) => ({ ...prev, pincode: "" }));
                             }}
                             placeholder="6-digit PIN"
-                            className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E5E5E5] text-sm"
+                            className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm"
                           />
                           {errors.pincode && (
-                            <p className="text-[13px] text-red-700 font-semibold mt-1">{errors.pincode}</p>
+                            <p className="text-[14px] text-red-700 font-semibold mt-1">{errors.pincode}</p>
                           )}
                         </div>
                       </div>
@@ -1350,14 +1350,14 @@ function PujaBookingContent() {
 
               {/* STEP 4: REVIEW & PAY */}
               {step === 4 && (
-                <div className="bg-white rounded-2xl border border-[#E5E5E5] p-5 sm:p-6 space-y-5">
+                <div className="bg-white rounded-2xl border border-[#EAEAEA] p-5 sm:p-6 space-y-5">
                   <h2 className="font-sans text-xl font-bold text-[#111111]">
                     Review Your Sankalp Booking
                   </h2>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px] sm:text-sm bg-[#FAF5EB] p-4 rounded-xl border border-[#E5E5E5]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[14px] sm:text-sm bg-[#FFF8DB] p-4 rounded-xl border border-[#EAEAEA]">
                     <div className="space-y-1.5">
-                      <p className="font-bold text-[#C62828] uppercase text-[13px]">Puja &amp; Schedule</p>
+                      <p className="font-bold text-[#C62828] uppercase text-[14px]">Puja &amp; Schedule</p>
                       <p><strong>Puja:</strong> {selectedPuja.title}</p>
                       <p><strong>Mode:</strong> {mode === "online" ? "Online Sankalp" : `In-Person (${attendeeCount} attendees)`}</p>
                       <p><strong>Package:</strong> {selectedPackage?.name}</p>
@@ -1371,7 +1371,7 @@ function PujaBookingContent() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <p className="font-bold text-[#C62828] uppercase text-[13px]">Devotee &amp; Sankalp</p>
+                      <p className="font-bold text-[#C62828] uppercase text-[14px]">Devotee &amp; Sankalp</p>
                       <p><strong>Name:</strong> {devoteeName}</p>
                       <p><strong>Mobile:</strong> {devoteePhone}</p>
                       <p><strong>Email:</strong> {devoteeEmail.trim() || "Not provided"}</p>
@@ -1384,25 +1384,25 @@ function PujaBookingContent() {
                   </div>
 
                   {ritualType === "pitru" && (
-                    <div className="text-[13px] bg-amber-50 p-3 rounded-xl border border-amber-200">
+                    <div className="text-[14px] bg-[#FFF8DB] p-3 rounded-xl border border-[#EAEAEA]">
                       <strong>Pitru Details:</strong> {ancestorName} ({ancestorRelation})
                       {ancestorTithi ? ` • Tithi: ${ancestorTithi}` : ""}
                     </div>
                   )}
 
                   {ritualType === "dosh" && (
-                    <div className="text-[13px] bg-amber-50 p-3 rounded-xl border border-amber-200">
+                    <div className="text-[14px] bg-[#FFF8DB] p-3 rounded-xl border border-[#EAEAEA]">
                       <strong>Birth Details:</strong> {birthDate} {birthTime ? `at ${birthTime}` : ""} • {birthPlace}
                     </div>
                   )}
 
                   {needsPrasadAddress && (
-                    <div className="text-[13px] bg-white p-3.5 rounded-xl border border-[#E5E5E5]">
+                    <div className="text-[14px] bg-white p-3.5 rounded-xl border border-[#EAEAEA]">
                       <strong>Prasad Delivery:</strong> {recipientName} ({recipientPhone}) — {addressLine}, {city} - {pincode}
                     </div>
                   )}
 
-                  <div className="p-4 rounded-xl bg-[#FFF9EE] border border-[#D9A441] text-[13px] sm:text-sm text-[#C62828] font-semibold">
+                  <div className="p-4 rounded-xl bg-[#FFF9EE] border border-[#D9A441] text-[14px] sm:text-sm text-[#C62828] font-semibold">
                     Online payment coming soon, our team will contact you on WhatsApp to confirm your Sankalp and share payment details.
                   </div>
                 </div>
@@ -1414,7 +1414,7 @@ function PujaBookingContent() {
                   <button
                     type="button"
                     onClick={() => setStep((step - 1) as 1 | 2 | 3 | 4)}
-                    className="min-h-[44px] px-5 py-2.5 rounded-xl border border-[#E5E5E5] bg-white text-sm font-bold text-[#555555] inline-flex items-center gap-1.5 cursor-pointer"
+                    className="min-h-[44px] px-5 py-2.5 rounded-xl border border-[#EAEAEA] bg-white text-sm font-bold text-[#555555] inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <ArrowLeft className="w-4 h-4" />
                     <span>Back</span>
@@ -1446,13 +1446,13 @@ function PujaBookingContent() {
             </div>
 
             {/* Right Column: Booking Summary (Single Pricing Source) */}
-            <aside className="lg:col-span-4 bg-[#FAF5EB] rounded-2xl border border-[#D9A441]/70 p-5 space-y-4 lg:sticky lg:top-20">
+            <aside className="lg:col-span-4 bg-[#FFF8DB] rounded-2xl border border-[#D9A441]/70 p-5 space-y-4 lg:sticky lg:top-20">
               <h3 className="font-sans text-lg font-bold text-[#111111] flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-[#E65100]" />
                 <span>Booking Summary</span>
               </h3>
 
-              <div className="bg-white rounded-xl p-3.5 border border-[#E5E5E5] text-[13px] space-y-1.5">
+              <div className="bg-white rounded-xl p-3.5 border border-[#EAEAEA] text-[14px] space-y-1.5">
                 <p className="font-bold text-[#C62828]">{selectedPuja.title}</p>
                 <p className="text-[#555555]">{selectedPackage?.name}</p>
                 <p className="text-[#555555]">
@@ -1460,7 +1460,7 @@ function PujaBookingContent() {
                 </p>
               </div>
 
-              <div className="space-y-1.5 text-sm border-t border-[#E5E5E5] pt-3">
+              <div className="space-y-1.5 text-sm border-t border-[#EAEAEA] pt-3">
                 <div className="flex justify-between text-[#555555]">
                   <span>Package Dakshina</span>
                   <span>₹{packageDakshina.toLocaleString("en-IN")}</span>
@@ -1471,13 +1471,13 @@ function PujaBookingContent() {
                     <span>₹{chadhavaTotal.toLocaleString("en-IN")}</span>
                   </div>
                 )}
-                <div className="flex justify-between font-black text-lg text-[#111111] pt-2 border-t border-[#E5E5E5]">
+                <div className="flex justify-between font-black text-lg text-[#111111] pt-2 border-t border-[#EAEAEA]">
                   <span>Dakshina</span>
                   <span className="text-[#E65100]">₹{totalDakshina.toLocaleString("en-IN")}</span>
                 </div>
               </div>
 
-              <p className="text-[13px] text-[#555555] flex items-center gap-1.5">
+              <p className="text-[14px] text-[#555555] flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#166534] shrink-0" />
                 <span>Includes Puja Samagri &amp; Purohit Dakshina</span>
               </p>
@@ -1488,10 +1488,10 @@ function PujaBookingContent() {
 
       {/* Mobile Sticky Bottom Bar (Total + Continue/Confirm) */}
       {!bookingConfirmed && (
-        <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FFFFFF] border-t border-[#E5E5E5] px-4 py-2.5 shadow-[0_-4px_16px_rgba(17,17,17,0.08)]">
+        <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FFFFFF] border-t border-[#EAEAEA] px-4 py-2.5 shadow-[0_-4px_16px_rgba(17,17,17,0.08)]">
           <div className="flex items-center justify-between gap-3 max-w-md mx-auto">
             <div>
-              <span className="text-[13px] text-[#555555] font-medium block">
+              <span className="text-[14px] text-[#555555] font-medium block">
                 Dakshina
               </span>
               <span className="text-[18px] font-bold text-[#111111]">
@@ -1504,7 +1504,7 @@ function PujaBookingContent() {
                 <button
                   type="button"
                   onClick={() => setStep((step - 1) as 1 | 2 | 3 | 4)}
-                  className="min-h-[44px] px-3.5 rounded-[10px] border border-[#E5E5E5] bg-[#FFFFFF] text-[#111111] text-[14px] font-semibold cursor-pointer"
+                  className="min-h-[44px] px-3.5 rounded-[10px] border border-[#EAEAEA] bg-[#FFFFFF] text-[#111111] text-[14px] font-semibold cursor-pointer"
                 >
                   Back
                 </button>
