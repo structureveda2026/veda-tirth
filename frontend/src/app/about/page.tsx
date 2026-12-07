@@ -16,7 +16,7 @@ export default function AboutPage() {
     <div className="min-h-screen flex flex-col bg-[#FFFFFF]">
       <Navbar />
 
-      <section className="bg-[#111111] text-white py-12 border-b border-[#D9A441]/50">
+      <section className="bg-[#FFFFFF] text-[#111111] py-12 border-b border-[#D9A441]/50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-3">
           <p className="text-[13px] font-bold uppercase tracking-wider text-amber-200">
             Our Sacred Mission

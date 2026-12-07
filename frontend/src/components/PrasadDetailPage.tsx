@@ -312,7 +312,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
 
         {/* Top Auspicious Holy Shloka Strip */}
         {destinationInfo?.mantra && (
-          <div className="bg-[#111111] text-amber-100 py-1.5 px-4 text-center border-b border-[#D9A441]/50 shadow-inner">
+          <div className="bg-[#FAF5EB] text-[#111111] py-1.5 px-4 text-center border-b border-[#D9A441]/50 shadow-inner">
             <p className="font-devanagari text-[13px] sm:text-sm font-bold tracking-wide flex items-center justify-center gap-2">
               <span className="text-amber-300">ॐ</span>
               <span>{destinationInfo.mantra}</span>

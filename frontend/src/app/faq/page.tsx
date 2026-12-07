@@ -36,7 +36,7 @@ export default function FaqPage() {
     <div className="min-h-screen flex flex-col bg-[#FFFFFF]">
       <Navbar />
 
-      <section className="bg-[#111111] text-white py-10 border-b border-[#D9A441]/50">
+      <section className="bg-[#FFFFFF] text-[#111111] py-10 border-b border-[#D9A441]/50">
         <div className="max-w-3xl mx-auto px-4 text-center space-y-2">
           <p className="text-[13px] font-bold uppercase tracking-wider text-amber-200">
             Devotee Help Center

@@ -109,15 +109,15 @@ export default function TirthasPage() {
       <Navbar />
 
       {/* Header */}
-      <section className="bg-[#111111] text-white py-10 border-b border-[#D9A441]/50">
+      <section className="bg-[#FFFFFF] text-[#111111] py-10 border-b border-[#E5E5E5]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center space-y-2">
-          <p className="text-[13px] font-bold uppercase tracking-wider text-amber-200">
+          <p className="text-[13px] font-semibold uppercase tracking-wider text-[#C62828]">
             Temple Travel &amp; Darshan Directory
           </p>
-          <h1 className="font-sans text-3xl sm:text-4xl font-bold">
+          <h1 className="font-sans text-[32px] sm:text-[42px] font-bold text-[#111111] tracking-[-0.01em]">
             Sacred Tirth Guide &amp; Aarti Timings
           </h1>
-          <p className="text-sm text-amber-100/90 max-w-2xl mx-auto">
+          <p className="text-[15px] sm:text-[17px] text-[#555555] max-w-2xl mx-auto">
             Essential darshan timings, daily Aarti schedules, and how-to-reach details for Kashi, Ayodhya, Vrindavan, and Haridwar.
           </p>
         </div>

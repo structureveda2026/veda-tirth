@@ -256,7 +256,7 @@ export default function CartDrawer() {
       <div className="absolute inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
         <div className="w-screen max-w-full sm:max-w-md bg-[#FFFFFF] shadow-2xl border-l-2 border-[#D9A441] flex flex-col h-full">
           {/* Drawer Header */}
-          <div className="p-4 sm:p-5 bg-[#111111] text-amber-100 flex items-center justify-between border-b border-[#D9A441]/50 flex-shrink-0">
+          <div className="p-4 sm:p-5 bg-[#FAF5EB] text-[#111111] flex items-center justify-between border-b border-[#D9A441]/50 flex-shrink-0">
             <div className="flex items-center gap-2">
               {step !== "thali" && step !== "confirmed" ? (
                 <button
@@ -487,17 +487,17 @@ export default function CartDrawer() {
 
                 {/* Sanctum Freshness & Holographic Tamper Seal Preview Badge */}
                 {items.length > 0 && (
-                  <div className="rounded-2xl p-3.5 bg-[#111111] border-2 border-[#D9A441] text-white shadow-md space-y-2">
+                  <div className="rounded-[14px] p-3.5 bg-[#FAF5EB] border border-[#E5E5E5] text-[#111111] space-y-2">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <div className="w-7 h-7 rounded-lg bg-amber-400/20 border border-amber-300/60 flex items-center justify-center text-amber-300">
+                        <div className="w-8 h-8 rounded-[8px] bg-[#FFD21F] flex items-center justify-center text-[#111111]">
                           <ShieldCheck className="w-4 h-4" />
                         </div>
                         <div>
-                          <span className="text-[13px] uppercase font-bold text-amber-300 tracking-wider block font-sans">
+                          <span className="text-[13px] font-semibold text-[#C62828] block font-sacred">
                             ॥ गर्भगृह भोग सुरक्षा प्रतिज्ञा ॥
                           </span>
-                          <span className="text-[13px] font-bold text-amber-100">
+                          <span className="text-[13px] font-bold text-[#111111]">
                             Sanctum Freshness & Tamper-Proof Seal
                           </span>
                         </div>

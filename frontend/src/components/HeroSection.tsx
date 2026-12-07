@@ -218,9 +218,9 @@ export default function HeroSection() {
               className="bg-[#FFFFFF] text-[#111111] rounded-[16px] border border-[#D9A441] shadow-2xl overflow-hidden"
             >
               {/* Card Top Banner */}
-              <div className="bg-[#111111] px-4 py-2.5 flex items-center justify-between text-white border-b border-[#E5E5E5]">
+              <div className="bg-[#FAF5EB] px-4 py-2.5 flex items-center justify-between text-[#111111] border-b border-[#E5E5E5]">
                 <div className="flex items-center gap-2 text-[13px] font-semibold">
-                  <Calendar className="w-4 h-4 text-[#FFD21F]" />
+                  <Calendar className="w-4 h-4 text-[#C62828]" />
                   <span>{currentSlide.tithi}</span>
                 </div>
                 <span className="text-[13px] font-semibold bg-[#FFD21F] text-[#111111] px-2.5 py-0.5 rounded-[6px]">

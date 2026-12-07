@@ -108,12 +108,12 @@ export default function VedicTrustAndFaqSection() {
         </div>
 
         {/* Live Help Callout */}
-        <div className="mt-6 sm:mt-8 max-w-2xl mx-auto bg-[#111111] p-3.5 sm:p-5 rounded-2xl text-white text-center shadow-lg border border-[#D9A441] flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+        <div className="mt-6 sm:mt-8 max-w-2xl mx-auto bg-[#FAF5EB] p-4 sm:p-5 rounded-[14px] text-[#111111] text-center border border-[#E5E5E5] flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
           <div className="text-center sm:text-left">
-            <p className="font-sans text-sm sm:text-base font-bold text-amber-100">
+            <p className="font-sans text-[15px] sm:text-[16px] font-semibold text-[#111111]">
               Have questions about your family Sankalp?
             </p>
-            <p className="text-[13px] text-amber-200/80">
+            <p className="text-[13px] text-[#555555]">
               Speak directly with our Vedic temple coordinators.
             </p>
           </div>

@@ -155,8 +155,8 @@ export default function PrasadCatalog({
                   )}
 
                   {/* Weight Overlay */}
-                  <div className="absolute bottom-3 left-3 text-white text-[13px] z-10">
-                    <span className="bg-[#111111] px-2.5 py-0.5 rounded-[6px] font-medium">
+                  <div className="absolute bottom-3 left-3 text-[#111111] text-[13px] z-10">
+                    <span className="bg-[#FFFFFF] border border-[#E5E5E5] px-2.5 py-0.5 rounded-[6px] font-semibold">
                       {product.packageWeight}
                     </span>
                   </div>

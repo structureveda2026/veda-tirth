@@ -806,7 +806,7 @@ export default function DevoteeSupportPage() {
                   </div>
 
                   {/* Sacred Mantra Vignette */}
-                  <div className="p-3 bg-[#111111]/35 border border-[#D9A441]/50 rounded-xl ">
+                  <div className="p-3 bg-[#FAF5EB] border border-[#D9A441]/50 rounded-xl ">
                     <p className="font-devanagari text-[13px] sm:text-sm font-bold text-amber-200 text-center tracking-wide">
                       {selectedOffice.mantra}
                     </p>

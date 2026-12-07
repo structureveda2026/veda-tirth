@@ -703,7 +703,7 @@ export default function TrackOrderClient() {
         {/* ============================================================== */}
         {/* HERO BANNER: Royal Vedic Temple Aesthetic                      */}
         {/* ============================================================== */}
-        <section className="relative overflow-hidden bg-[#111111] via-[#380A0A] to-[#240606] text-white py-5 sm:py-8 md:py-10 border-b-4 border-[#D9A441] shadow-xl">
+        <section className="relative overflow-hidden bg-[#FFFFFF] text-[#111111] py-5 sm:py-8 md:py-10 border-b-4 border-[#D9A441] shadow-xl">
           {/* Authentic Temple Dispatch Background Banner - Vivid & Clear */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden">
             <div 
@@ -900,7 +900,7 @@ export default function TrackOrderClient() {
           {/* Active Order Overview Card (Royal Velvet Maroon & Gold Trim) */}
           <div className="bg-[#FFFFFF] rounded-3xl border-2 border-[#D9A441] shadow-xl overflow-hidden">
             {/* Top Bar of the Order Card */}
-            <div className="bg-[#111111] via-[#631414] to-[#4A0E0E] p-4 sm:p-6 text-white border-b-2 border-[#D9A441]">
+            <div className="bg-[#FAF5EB] text-[#111111] p-4 sm:p-6 text-white border-b-2 border-[#D9A441]">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
@@ -1164,15 +1164,15 @@ export default function TrackOrderClient() {
               {/* Inline Embedded WhatsApp Video Proof (Zero-Modal Architecture) */}
               {isVideoModalOpen && (
                 <div className="mt-4 pt-4 border-t border-[#D9A441]/40 w-full animate-in fade-in duration-200">
-                  <div className="bg-[#1A0505] border-2 border-[#D9A441] rounded-2xl overflow-hidden shadow-2xl text-white">
+                  <div className="bg-[#FFFFFF] border border-[#E5E5E5] rounded-[14px] overflow-hidden shadow-[0_6px_20px_rgba(17,17,17,0.08)] text-[#111111]">
                     {/* Player header */}
-                    <div className="p-3 bg-[#111111] via-[#5C1313] to-[#4A0E0E] flex items-center justify-between border-b border-[#D9A441]/50">
+                    <div className="p-3 bg-[#FAF5EB] flex items-center justify-between border-b border-[#E5E5E5]">
                       <div className="flex items-center gap-2">
-                        <div className="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-400 flex items-center justify-center text-emerald-400">
+                        <div className="w-7 h-7 rounded-[8px] bg-[#ECFDF5] border border-[#166534]/20 flex items-center justify-center text-[#166534]">
                           <Video className="w-3.5 h-3.5" />
                         </div>
                         <div>
-                          <h4 className="font-sans text-[13px] sm:text-sm font-bold text-white">
+                          <h4 className="font-sans text-[13px] sm:text-sm font-bold text-[#111111]">
                             Sanctum Sankalp Video Proof ({currentOrder.templeName})
                           </h4>
                         </div>
@@ -1580,7 +1580,7 @@ export default function TrackOrderClient() {
               {/* Toll-Free Helpline Button */}
               <a
                 href="tel:18008332847"
-                className="bg-[#111111] to-[#6E1515] hover:from-[#380A0A] hover:to-[#4A0E0E] text-white p-4 sm:p-5 rounded-2xl shadow-lg transition flex items-center gap-4 cursor-pointer border border-[#D9A441]/50 group"
+                className="bg-[#E65100] hover:from-[#380A0A] hover:to-[#4A0E0E] text-white p-4 sm:p-5 rounded-2xl shadow-lg transition flex items-center gap-4 cursor-pointer border border-[#D9A441]/50 group"
               >
                 <div className="w-12 h-12 rounded-xl bg-[#D9A441]/20 border border-[#D9A441]/50 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
                   <PhoneCall className="w-6 h-6 text-[#D9A441]" />

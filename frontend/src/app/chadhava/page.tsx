@@ -146,7 +146,7 @@ function ChadhavaContent() {
       <Navbar />
 
       {/* Header Banner */}
-      <section className="bg-[#111111] text-white py-10 sm:py-12 border-b border-[#D9A441]/50">
+      <section className="bg-[#FFFFFF] text-[#111111] py-10 sm:py-12 border-b border-[#D9A441]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[8px] bg-black/30 border border-[#D9A441]/60 text-amber-200 text-[13px] font-bold">
             <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
@@ -258,7 +258,7 @@ function ChadhavaContent() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65  p-4">
           <div className="bg-[#FFFFFF] rounded-2xl border-2 border-[#D9A441] max-w-md w-full overflow-hidden shadow-2xl">
             {/* Modal Header */}
-            <div className="bg-[#111111] px-5 py-4 text-white flex items-center justify-between">
+            <div className="bg-[#FAF5EB] px-5 py-4 text-[#111111] border-b border-[#E5E5E5] flex items-center justify-between">
               <div>
                 <p className="text-[13px] text-amber-200 font-bold uppercase tracking-wider">
                   {checkoutStep === 1

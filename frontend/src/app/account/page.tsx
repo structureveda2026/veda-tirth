@@ -177,7 +177,7 @@ export default function AccountOverviewPage() {
             />
             <button
               type="submit"
-              className="w-full min-h-[44px] rounded-xl bg-[#C62828] hover:bg-[#111111] text-white font-bold text-sm cursor-pointer"
+              className="w-full min-h-[44px] rounded-xl bg-[#C62828] hover:bg-[#FFFFFF] text-[#111111] font-bold text-sm cursor-pointer"
             >
               Track Booking Status
             </button>
@@ -305,7 +305,7 @@ export default function AccountOverviewPage() {
               Janma Rashi (राशि)
             </span>
             <div className="flex items-center gap-1.5 mt-1">
-              <span className="text-sm">♉</span>
+              <Sparkles className="w-4 h-4 text-[#D9A441] shrink-0" />
               <span className="text-[13px] sm:text-sm font-bold text-[#111111] truncate">
                 {devotee?.rashi || "Vrishabha (Taurus)"}
               </span>
@@ -316,70 +316,70 @@ export default function AccountOverviewPage() {
 
       {/* 2. Spiritual Stats 4-Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-[#FFF8E7] to-amber-50 border border-[#D9A441]/50 shadow-sm">
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[13px] font-bold text-amber-900 uppercase tracking-wider">
+        <div className="p-4 rounded-[14px] bg-[#FFFFFF] border border-[#E5E5E5] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(17,17,17,0.04)] transition-colors">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-[13px] font-semibold text-[#555555] uppercase tracking-wider">
               Pujas Consecrated
             </span>
-            <span className="w-7 h-7 rounded-lg bg-amber-200/60 text-amber-800 flex items-center justify-center">
-              <Flame className="w-4 h-4 text-amber-700" />
+            <span className="w-8 h-8 rounded-[8px] bg-[#FAF5EB] border border-[#E5E5E5] text-[#C62828] flex items-center justify-center">
+              <Flame className="w-4 h-4 text-[#C62828]" />
             </span>
           </div>
-          <div className="text-xl sm:text-2xl font-bold font-sans text-[#C62828]">
-            {totalPujas} <span className="text-[13px] font-sans font-medium text-stone-600">Pujas</span>
+          <div className="text-[22px] sm:text-[24px] font-bold font-sans text-[#111111]">
+            {totalPujas} <span className="text-[13px] font-sans font-medium text-[#555555]">Pujas</span>
           </div>
-          <p className="text-[13px] text-amber-800/80 mt-1">
+          <p className="text-[13px] text-[#555555] mt-1">
             Archana recited in sanctum
           </p>
         </div>
 
-        <div className="p-3.5 sm:p-4 rounded-2xl bg-[#FFFFFF] to-[#FAF4E6] border border-[#D9A441]/50 shadow-sm">
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[13px] font-bold text-stone-700 uppercase tracking-wider">
+        <div className="p-4 rounded-[14px] bg-[#FFFFFF] border border-[#E5E5E5] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(17,17,17,0.04)] transition-colors">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-[13px] font-semibold text-[#555555] uppercase tracking-wider">
               Prasad Blessings
             </span>
-            <span className="w-7 h-7 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center">
+            <span className="w-8 h-8 rounded-[8px] bg-[#FAF5EB] border border-[#E5E5E5] text-[#111111] flex items-center justify-center">
               <Package className="w-4 h-4 text-[#D9A441]" />
             </span>
           </div>
-          <div className="text-xl sm:text-2xl font-bold font-sans text-[#111111]">
-            {totalPrasads} <span className="text-[13px] font-sans font-medium text-stone-600">Parcels</span>
+          <div className="text-[22px] sm:text-[24px] font-bold font-sans text-[#111111]">
+            {totalPrasads} <span className="text-[13px] font-sans font-medium text-[#555555]">Parcels</span>
           </div>
-          <p className="text-[13px] text-stone-500 mt-1">
+          <p className="text-[13px] text-[#555555] mt-1">
             Satvik pure ghee mahaprasad
           </p>
         </div>
 
-        <div className="p-3.5 sm:p-4 rounded-2xl bg-[#ECFDF5] to-teal-50/50 border border-emerald-300/60 shadow-sm">
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[13px] font-bold text-emerald-900 uppercase tracking-wider">
+        <div className="p-4 rounded-[14px] bg-[#FFFFFF] border border-[#E5E5E5] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(17,17,17,0.04)] transition-colors">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-[13px] font-semibold text-[#555555] uppercase tracking-wider">
               Active Deliveries
             </span>
-            <span className="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center">
-              <Truck className="w-4 h-4 text-emerald-700" />
+            <span className="w-8 h-8 rounded-[8px] bg-[#ECFDF5] border border-[#166534]/20 text-[#166534] flex items-center justify-center">
+              <Truck className="w-4 h-4 text-[#166534]" />
             </span>
           </div>
-          <div className="text-xl sm:text-2xl font-bold font-sans text-emerald-900">
-            {activeOrders.length} <span className="text-[13px] font-sans font-medium text-emerald-700">In Transit</span>
+          <div className="text-[22px] sm:text-[24px] font-bold font-sans text-[#111111]">
+            {activeOrders.length} <span className="text-[13px] font-sans font-medium text-[#166534]">In Transit</span>
           </div>
-          <p className="text-[13px] text-emerald-800/80 mt-1">
+          <p className="text-[13px] text-[#555555] mt-1">
             Priority Air dispatch
           </p>
         </div>
 
-        <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-purple-50/70 to-pink-50/50 border border-purple-200/60 shadow-sm">
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[13px] font-bold text-purple-900 uppercase tracking-wider">
+        <div className="p-4 rounded-[14px] bg-[#FFFFFF] border border-[#E5E5E5] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(17,17,17,0.04)] transition-colors">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-[13px] font-semibold text-[#555555] uppercase tracking-wider">
               Family Enrolled
             </span>
-            <span className="w-7 h-7 rounded-lg bg-purple-100 text-purple-800 flex items-center justify-center">
-              <Users className="w-4 h-4 text-purple-700" />
+            <span className="w-8 h-8 rounded-[8px] bg-[#FAF5EB] border border-[#E5E5E5] text-[#111111] flex items-center justify-center">
+              <Users className="w-4 h-4 text-[#111111]" />
             </span>
           </div>
-          <div className="text-xl sm:text-2xl font-bold font-sans text-purple-950">
-            {familyMembers.length} <span className="text-[13px] font-sans font-medium text-purple-700">Members</span>
+          <div className="text-[22px] sm:text-[24px] font-bold font-sans text-[#111111]">
+            {familyMembers.length} <span className="text-[13px] font-sans font-medium text-[#555555]">Members</span>
           </div>
-          <p className="text-[13px] text-purple-800/80 mt-1">
+          <p className="text-[13px] text-[#555555] mt-1">
             In annual Sankalp registry
           </p>
         </div>
@@ -387,7 +387,7 @@ export default function AccountOverviewPage() {
 
       {/* 3. Active Order Live Status Card */}
       {mostRecentActive && (
-        <div className="rounded-2xl bg-[#FFFFFF] via-[#FAF5EC] to-[#F5ECE0] border border-[#D9A441]/60 shadow-md p-4 sm:p-5">
+        <div className="rounded-[14px] bg-[#FFFFFF] border border-[#E5E5E5] shadow-[0_2px_8px_rgba(17,17,17,0.04)] p-4 sm:p-5">
           <div className="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-[#D9A441]/30">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-[8px] bg-amber-500 animate-pulse" />
@@ -594,7 +594,7 @@ export default function AccountOverviewPage() {
       </div>
 
       {/* 5. Gold-Foil Sankalp Certificate Download Card */}
-      <div className="rounded-2xl bg-[#111111] via-[#C62828] to-[#4A0E0E] text-white p-4 sm:p-5 shadow-lg border border-[#D9A441]/50">
+      <div className="rounded-2xl bg-[#FFFFFF] text-[#111111] p-4 sm:p-5 shadow-lg border border-[#D9A441]/50">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-[#D9A441] to-amber-200 text-[#C62828] flex items-center justify-center shrink-0 shadow">

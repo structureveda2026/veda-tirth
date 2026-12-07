@@ -20,7 +20,6 @@ import {
   Sparkles,
   Flame,
 } from "lucide-react";
-import { DiyaIcon, KalashIcon, OmIcon } from "@/components/icons/VedicIcons";
 
 function AccountLayoutInner({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -74,94 +73,92 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFDF9] text-[#261612]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#111111]">
       <Navbar />
       <CartDrawer />
 
-      <main className="flex-1 w-full pb-20 md:pb-12">
+      <main className="flex-1 w-full pb-20 md:pb-12 bg-[#FFFFFF]">
         {/* Sacred Top Ribbon */}
-        <div className="w-full bg-[#111111] via-[#7A1B1B] to-[#4A0E0E] text-amber-100/90 text-xs py-1.5 px-3 border-b border-[#D4AF37]/40 shadow-sm">
-          <div className="max-w-6xl mx-auto flex items-center justify-between">
-            <span className="flex items-center gap-1.5 font-serif tracking-wide truncate">
-              <span className="text-[#FFB300]">॥</span> ॐ श्री विष्णवे नमः • पावन भक्तजन सेवा
-              <span className="text-[#FFB300]">॥</span>
+        <div className="w-full bg-[#FAF5EB] text-[#111111] text-[13px] py-2 px-3 border-b border-[#E5E5E5]">
+          <div className="max-w-6xl mx-auto flex items-center justify-between gap-2">
+            <span className="flex items-center gap-1.5 font-sacred tracking-wide truncate text-[#111111]">
+              <span className="text-[#C62828]">॥</span> ॐ श्री विष्णवे नमः • पावन भक्तजन सेवा
+              <span className="text-[#C62828]">॥</span>
             </span>
-            <span className="hidden sm:inline-flex items-center gap-1 text-[11px] text-amber-200/80 font-medium">
-              <Sparkles className="w-3 h-3 text-amber-300" />
-              100% Mandir Verified & Sanctified
+            <span className="hidden sm:inline-flex items-center gap-1.5 text-[13px] text-[#555555] font-medium">
+              <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
+              100% Mandir Verified &amp; Sanctified
             </span>
           </div>
         </div>
 
         {/* Content Container */}
-        <div className="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-6">
           {/* Breadcrumbs */}
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-stone-500 mb-3 sm:mb-4">
-            <Link href="/" className="hover:text-[#B33925] transition-colors whitespace-nowrap">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[13px] text-[#555555] mb-4">
+            <Link href="/" className="hover:text-[#E65100] transition-colors whitespace-nowrap">
               Home
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
-            <Link href="/account" className="hover:text-[#B33925] transition-colors whitespace-nowrap">
+            <ChevronRight className="w-3.5 h-3.5 text-[#555555] shrink-0" />
+            <Link href="/account" className="hover:text-[#E65100] transition-colors whitespace-nowrap">
               Devotee Account
             </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
-            <span className="text-[#7A1B1B] font-semibold truncate whitespace-nowrap">
+            <ChevronRight className="w-3.5 h-3.5 text-[#555555] shrink-0" />
+            <span className="text-[#111111] font-semibold truncate whitespace-nowrap">
               {getCurrentViewLabel()}
             </span>
           </nav>
 
           {/* Devotee Banner Card */}
-          <div className="rounded-2xl bg-gradient-to-br from-[#FAF5EC] via-[#FFFDF9] to-[#F5ECE0] border border-[#D4AF37]/50 shadow-[0_4px_20px_rgba(212,175,55,0.12)] p-4 sm:p-5 mb-4 sm:mb-6">
+          <div className="rounded-[14px] bg-[#FFFFFF] border border-[#E5E5E5] shadow-[0_2px_8px_rgba(17,17,17,0.04)] p-4 sm:p-5 mb-5 sm:mb-6">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               {/* Left Identity Info */}
               <div className="flex items-center gap-3.5">
                 <div className="relative">
-                  <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-tr from-[#7A1B1B] via-[#942718] to-[#D4AF37] p-0.5 shadow-md">
-                    <div className="w-full h-full bg-[#FFFDF9] rounded-[14px] flex items-center justify-center text-[#7A1B1B] font-bold text-lg sm:text-xl font-serif">
-                      {isAuthenticated && devotee ? getInitials(devotee.fullName) : "🕉️"}
-                    </div>
+                  <div className="w-14 h-14 rounded-[12px] bg-[#FFD21F] border border-[#D9A441] flex items-center justify-center text-[#111111] font-bold text-[18px] sm:text-[20px] font-sans">
+                    {isAuthenticated && devotee ? getInitials(devotee.fullName) : "ॐ"}
                   </div>
-                  <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-emerald-600 rounded-full border-2 border-white flex items-center justify-center text-white">
+                  <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-[#166534] rounded-[6px] border-2 border-white flex items-center justify-center text-white">
                     <ShieldCheck className="w-3 h-3" />
                   </div>
                 </div>
 
                 <div>
                   <div className="flex items-center flex-wrap gap-2">
-                    <h1 className="text-base sm:text-xl font-bold font-serif text-[#3D140C] tracking-tight">
+                    <h1 className="text-[20px] sm:text-[22px] font-bold font-sans text-[#111111] tracking-[-0.01em]">
                       {isAuthenticated && devotee
                         ? `Hari Om, ${devotee.fullName}`
                         : "Devotee Guest • पावन अतिथि"}
                     </h1>
                     {isAuthenticated && devotee?.isVerified && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300 whitespace-nowrap">
-                        <ShieldCheck className="w-3 h-3 text-emerald-700" />
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[6px] text-[13px] font-semibold bg-[#ECFDF5] text-[#166534] border border-[#166534]/20 whitespace-nowrap">
+                        <ShieldCheck className="w-3.5 h-3.5 text-[#166534]" />
                         प्रमाणित यजमान
                       </span>
                     )}
                   </div>
 
-                  <div className="flex items-center flex-wrap gap-x-3 gap-y-1 mt-1 text-xs text-stone-600">
+                  <div className="flex items-center flex-wrap gap-x-3 gap-y-1 mt-1 text-[13px] text-[#555555]">
                     {isAuthenticated && devotee ? (
                       <>
-                        <span className="inline-flex items-center gap-1 text-[#7A1B1B] font-semibold whitespace-nowrap">
-                          <Flame className="w-3 h-3 text-amber-600" />
+                        <span className="inline-flex items-center gap-1 text-[#C62828] font-semibold whitespace-nowrap">
+                          <Flame className="w-3.5 h-3.5 text-[#C62828]" />
                           {devotee.primaryGotra ? `${devotee.primaryGotra} गोत्र` : "Kashyap Gotra"}
                         </span>
-                        <span className="text-stone-300">•</span>
-                        <span className="whitespace-nowrap">+91 {devotee.phone}</span>
+                        <span className="text-[#E5E5E5]">•</span>
+                        <span className="whitespace-nowrap text-[#111111] font-medium">+91 {devotee.phone}</span>
                         {devotee.kuldevi && (
                           <>
-                            <span className="text-stone-300 hidden md:inline">•</span>
-                            <span className="hidden md:inline text-stone-600 whitespace-nowrap">
+                            <span className="text-[#E5E5E5] hidden md:inline">•</span>
+                            <span className="hidden md:inline text-[#555555] whitespace-nowrap font-devanagari">
                               कुलदेवी: {devotee.kuldevi}
                             </span>
                           </>
                         )}
                       </>
                     ) : (
-                      <span className="text-amber-800 whitespace-nowrap">
-                        Sign in to access your sacred gotra records, past puja videos & orders
+                      <span className="text-[#555555] whitespace-nowrap">
+                        Sign in to access your sacred gotra records, past puja videos &amp; orders
                       </span>
                     )}
                   </div>
@@ -173,19 +170,19 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
                 {isAuthenticated ? (
                   <button
                     onClick={logout}
-                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-stone-700 bg-white hover:bg-rose-50 hover:text-rose-700 border border-stone-200 hover:border-rose-300 transition-all shadow-sm whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] rounded-[10px] text-[14px] font-semibold text-[#111111] bg-[#FFFFFF] hover:bg-[#FAF5EB] border border-[#E5E5E5] hover:border-[#D9A441] transition-colors whitespace-nowrap"
                     title="Sign out of Devotee Account"
                   >
-                    <LogOut className="w-3.5 h-3.5 text-stone-500" />
+                    <LogOut className="w-4 h-4 text-[#555555]" />
                     <span className="whitespace-nowrap">Logout • प्रस्थान</span>
                   </button>
                 ) : (
                   <Link
                     href="/account/login"
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#B33925] via-[#E65100] to-[#B33925] hover:opacity-95 shadow-md transition-all whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 min-h-[44px] rounded-[10px] text-[16px] font-semibold text-white bg-[#E65100] hover:bg-[#BF360C] transition-colors whitespace-nowrap"
                   >
-                    <LogIn className="w-3.5 h-3.5" />
-                    <span className="whitespace-nowrap">Login with OTP • प्रवेश</span>
+                    <LogIn className="w-4 h-4" />
+                    <span className="whitespace-nowrap">Login with OTP</span>
                   </Link>
                 )}
               </div>
@@ -193,8 +190,8 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
           </div>
 
           {/* Tab Navigation */}
-          <div className="border-b border-[#D4AF37]/30 mb-5 sm:mb-6 overflow-x-auto no-scrollbar">
-            <nav className="flex space-x-2 sm:space-x-3 min-w-max pb-1">
+          <div className="border-b border-[#E5E5E5] mb-5 sm:mb-6 overflow-x-auto no-scrollbar pb-2">
+            <nav className="flex space-x-2 sm:space-x-3 min-w-max">
               {navTabs.map((tab) => {
                 const isActive = tab.exact
                   ? pathname === tab.href
@@ -205,21 +202,21 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
                   <Link
                     key={tab.href}
                     href={tab.href}
-                    className={`inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap border ${
+                    className={`inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-[10px] text-[14px] font-semibold transition-colors whitespace-nowrap border ${
                       isActive
-                        ? "bg-gradient-to-r from-[#7A1B1B] to-[#942718] text-amber-100 border-[#D4AF37] shadow-sm"
-                        : "bg-white/80 hover:bg-amber-50/80 text-stone-700 border-stone-200/80 hover:border-amber-300"
+                        ? "bg-[#FFD21F] text-[#111111] border-[#D9A441]"
+                        : "bg-[#FFFFFF] hover:bg-[#FAF5EB] text-[#111111] border-[#E5E5E5] hover:border-[#D9A441]"
                     }`}
                   >
                     <IconComponent
                       className={`w-4 h-4 shrink-0 ${
-                        isActive ? "text-[#FFD54F]" : "text-stone-500"
+                        isActive ? "text-[#111111]" : "text-[#555555]"
                       }`}
                     />
                     <span className="whitespace-nowrap">{tab.label}</span>
                     <span
-                      className={`text-[10px] hidden sm:inline ${
-                        isActive ? "text-amber-200/90 font-normal" : "text-stone-400"
+                      className={`text-[13px] hidden sm:inline font-devanagari ${
+                        isActive ? "text-[#111111]/80 font-medium" : "text-[#555555]"
                       }`}
                     >
                       ({tab.hindiLabel})

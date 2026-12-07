@@ -70,8 +70,8 @@ export default function PujaPreviewSection() {
                       alt={puja.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute top-3 right-3 bg-[#111111] text-white text-[13px] font-medium px-2.5 py-0.5 rounded-[6px] flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-[#FFD21F]" />
+                    <div className="absolute top-3 right-3 bg-[#FFFFFF] border border-[#E5E5E5] text-[#111111] text-[13px] font-semibold px-2.5 py-0.5 rounded-[6px] flex items-center gap-1.5">
+                      <Clock className="w-3.5 h-3.5 text-[#C62828]" />
                       <span>{puja.duration}</span>
                     </div>
                   </Link>

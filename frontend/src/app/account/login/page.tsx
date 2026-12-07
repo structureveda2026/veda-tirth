@@ -165,7 +165,7 @@ function DevoteeLoginContent() {
       {/* Main Login Card */}
       <div className="rounded-2xl bg-white border border-[#D9A441]/40 shadow-[0_8px_30px_rgba(122,27,27,0.08)] overflow-hidden">
         {/* Card Header */}
-        <div className="bg-[#111111] via-[#C62828] to-[#4A0E0E] text-white p-5 sm:p-6 text-center relative">
+        <div className="bg-[#FFFFFF] text-[#111111] p-5 sm:p-6 text-center relative">
           <div className="w-12 h-12 mx-auto mb-2 rounded-2xl bg-gradient-to-tr from-[#D9A441] to-amber-200 text-[#C62828] flex items-center justify-center font-bold text-xl shadow-md">
             ॐ
           </div>

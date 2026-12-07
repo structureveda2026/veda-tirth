@@ -447,7 +447,7 @@ export default function PrasadPage() {
       <Navbar />
 
       {/* 1. Auspicious Top Sacred Mantra Ribbon & Elder Hotline Quick Strip */}
-      <div className="bg-[#111111] via-[#651515] to-[#4A0E0E] text-amber-200 border-b border-[#D9A441]/40 py-2 px-3 sm:px-4 shadow-inner">
+      <div className="bg-[#FAF5EB] text-[#111111] border-b border-[#D9A441]/40 py-2 px-3 sm:px-4 shadow-inner">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[13px] sm:text-sm">
           {/* Breadcrumb Navigation */}
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-amber-200/80 text-[13px] sm:text-[13px]">
@@ -1005,7 +1005,7 @@ export default function PrasadPage() {
       </section>
 
       {/* 7. Dedicated Elder Assistance & Direct Telephone/WhatsApp Ordering Strip */}
-      <section className="bg-[#111111] via-[#C62828] to-[#5C1010] text-amber-100 py-8 px-4 sm:px-6 lg:px-8 border-t-2 border-b-2 border-[#D9A441]">
+      <section className="bg-[#FAF5EB] text-[#111111] py-8 px-4 sm:px-6 lg:px-8 border-t-2 border-b-2 border-[#D9A441]">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4 text-center lg:text-left">
             <div className="w-14 h-14 rounded-2xl bg-amber-500/20 border-2 border-[#D9A441] flex items-center justify-center flex-shrink-0 text-[#D9A441]">

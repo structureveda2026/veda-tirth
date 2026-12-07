@@ -78,8 +78,8 @@ function PujaCard({
           </span>
         )}
 
-        <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-[6px] bg-[#111111] text-white text-[13px] font-medium">
-          <Clock className="w-3.5 h-3.5 text-[#FFD21F]" />
+        <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-[6px] bg-[#FFFFFF] border border-[#E5E5E5] text-[#111111] text-[13px] font-semibold">
+          <Clock className="w-3.5 h-3.5 text-[#C62828]" />
           {puja.duration}
         </span>
 
@@ -202,54 +202,47 @@ function AllPujasContent() {
     <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#111111]">
       <Navbar />
 
-      {/* Devotional Hero Banner Section */}
-      <section className="relative bg-[#111111] text-white border-b border-[#E5E5E5] py-10 sm:py-14 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <img
-          src="/banner_puja_hero.jpg"
-          alt="Vedic Puja Sanctum Altar"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-50"
-        />
-        <div className="absolute inset-0 bg-black/50" />
-
-        <div className="max-w-4xl mx-auto text-center space-y-4 relative z-10">
-          <nav className="flex items-center justify-center gap-2 text-[13px] text-amber-200/80 font-medium">
-            <Link href="/" className="hover:text-white transition">
+      {/* White Hero Banner Section */}
+      <section className="bg-[#FFFFFF] text-[#111111] border-b border-[#E5E5E5] py-10 sm:py-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto text-center space-y-4">
+          <nav className="flex items-center justify-center gap-2 text-[13px] text-[#555555] font-medium">
+            <Link href="/" className="hover:text-[#E65100] transition">
               Home
             </Link>
             <span>/</span>
-            <span className="text-[#F5D77F] font-semibold">Sacred Pujas</span>
+            <span className="text-[#111111] font-semibold">Sacred Pujas</span>
           </nav>
 
-          <p className="font-devanagari text-[13px] sm:text-sm font-semibold text-amber-200">
+          <p className="font-devanagari text-[14px] font-semibold text-[#C62828]">
             ॥ वैदिक पूजा एवं संकल्प सेवा ॥
           </p>
 
-          <h1 className="font-sans text-[32px] sm:text-[44px] lg:text-[48px] font-bold text-white tracking-[-0.01em] leading-tight">
+          <h1 className="font-sans text-[32px] sm:text-[44px] lg:text-[48px] font-bold text-[#111111] tracking-[-0.01em] leading-tight">
             Online Vedic Pujas Across Sacred Tirths
           </h1>
 
-          <p className="text-sm sm:text-base text-stone-100 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-[15px] sm:text-[17px] text-[#555555] max-w-2xl mx-auto leading-relaxed">
             Book temple rituals performed in your family Gotra at Kashi, Ayodhya, Vrindavan, and Haridwar, with ritual video sharing and Prasad delivery where applicable.
           </p>
 
           {/* Search Console */}
           <div className="max-w-xl mx-auto pt-2">
             <div className="relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#555555]" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by Puja, Deity, or Temple (e.g. Rudrabhishek, Kashi, Ram Lalla)..."
                 aria-label="Search Pujas by name, deity, or temple"
-                className="w-full pl-11 pr-10 py-3 rounded-xl border border-amber-200/40 bg-white text-sm text-[#111111] placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-[#D9A441] shadow-md"
+                className="w-full pl-11 pr-10 py-3 rounded-[10px] border border-[#E5E5E5] bg-[#FFFFFF] text-[15px] text-[#111111] placeholder-[#555555] focus:outline-none focus:border-[#111111] focus:ring-2 focus:ring-[#FFD21F]/50"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
                   aria-label="Clear search"
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 p-1"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#555555] hover:text-[#111111] p-1"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -258,17 +251,17 @@ function AllPujasContent() {
           </div>
 
           {/* Connected Tirth & Prasad Quick Links */}
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-1 text-[13px]">
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1 text-[14px]">
             <Link
               href="/tirthas"
-              className="text-amber-200 hover:text-white font-semibold underline underline-offset-4"
+              className="text-[#111111] hover:text-[#E65100] font-semibold underline decoration-[#FFD21F] decoration-2 underline-offset-4"
             >
               Explore Sacred Tirths
             </Link>
-            <span className="text-amber-200/40">•</span>
+            <span className="text-[#E5E5E5]">•</span>
             <Link
               href="/prasad"
-              className="text-amber-200 hover:text-white font-semibold underline underline-offset-4"
+              className="text-[#111111] hover:text-[#E65100] font-semibold underline decoration-[#FFD21F] decoration-2 underline-offset-4"
             >
               Browse Temple Prasad
             </Link>
