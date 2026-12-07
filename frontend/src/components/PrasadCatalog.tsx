@@ -10,6 +10,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import DhamSwitcher from "@/components/DhamSwitcher";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
@@ -89,36 +90,19 @@ export default function PrasadCatalog({
             </Link>
           ) : null}
 
-          {/* Filter Tabs */}
-          <div className="overflow-x-auto no-scrollbar pb-1">
-            <div className="flex flex-nowrap items-center gap-1.5 p-1 bg-[#FFFFFF] rounded-[10px] border border-[#EAEAEA] min-w-max">
-              {DESTINATION_TABS.map((tab) => {
-                const isSelected = activeTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => handleTabChange(tab.id)}
-                    className={`inline-flex items-center gap-2 px-3 py-2 min-h-[40px] rounded-[8px] text-[14px] font-semibold whitespace-nowrap transition-colors flex-shrink-0 cursor-pointer ${
-                      isSelected
-                        ? "bg-[#FFD21F] text-[#111111]"
-                        : "text-[#111111] hover:bg-[#FFF8DB]"
-                    }`}
-                  >
-                    <img
-                      src={tab.image}
-                      alt={tab.label}
-                      className="w-5 h-5 rounded-[4px] object-cover shrink-0 border border-[#EAEAEA]"
-                    />
-                    <span>
-                      {tab.label}
-                      {tab.id === "all" ? ` (${PRASAD_PRODUCTS.length})` : ""}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          {/* Filter Tabs (DhamSwitcher) */}
+          <DhamSwitcher
+            selected={activeTab}
+            onSelect={handleTabChange}
+            allLabel="All"
+            counts={{
+              all: PRASAD_PRODUCTS.length,
+              kashi: PRASAD_PRODUCTS.filter((p) => p.destination === "kashi").length,
+              ayodhya: PRASAD_PRODUCTS.filter((p) => p.destination === "ayodhya").length,
+              vrindavan: PRASAD_PRODUCTS.filter((p) => p.destination === "vrindavan").length,
+              haridwar: PRASAD_PRODUCTS.filter((p) => p.destination === "haridwar").length,
+            }}
+          />
         </div>
 
         {/* Product Grid — horizontal snap-scroll on mobile when limit is set */}

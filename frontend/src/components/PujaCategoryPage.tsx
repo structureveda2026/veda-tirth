@@ -556,7 +556,7 @@ export default function PujaCategoryPage({
               href="tel:18002035544"
               className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#C62828] hover:bg-[#5C1414] text-white text-[14px] font-bold rounded-lg transition-colors whitespace-nowrap shadow-xs"
             >
-              <span>Call Helpline: 1800-VEDA-TIRTH</span>
+              <span>Call Helpline: +91 96213 40116</span>
             </a>
           </div>
         </section>

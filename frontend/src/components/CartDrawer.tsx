@@ -271,7 +271,7 @@ export default function CartDrawer() {
                 <ShoppingBag className="w-5 h-5 text-[#111111]" />
               )}
               <div>
-                <h3 className="font-sans text-base sm:text-lg font-bold text-white">
+                <h3 className="font-sans text-[18px] font-semibold text-[#111111]">
                   {step === "thali" && "Sacred Prasad Thali (प्रसाद थाली)"}
                   {step === "sankalp" && "Devotee Sankalp & Address"}
                   {step === "payment" && "Auspicious Dakshina & Payment"}
@@ -807,9 +807,9 @@ export default function CartDrawer() {
                 <button
                   type="submit"
                   disabled={isProcessing}
-                  className="w-full inline-flex items-center justify-center gap-2 bg-[#111111] hover:brightness-110 text-[#111111] font-bold text-sm py-3 px-4 rounded-xl shadow-lg border border-[#D9A441] active:scale-95 transition cursor-pointer disabled:opacity-60"
+                  className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#E65100] hover:bg-[#BF360C] text-white font-semibold text-[16px] py-3 px-4 rounded-[10px] transition-colors cursor-pointer disabled:opacity-60"
                 >
-                  <Lock className="w-4 h-4 text-[#D9A441]" />
+                  <Lock className="w-4 h-4 text-white" />
                   <span>
                     {isProcessing ? "Consecrating Order & Confirming..." : `Confirm & Pay ₹${effectiveGrandTotal}`}
                   </span>

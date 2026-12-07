@@ -21,6 +21,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import AccountHeaderPill from "@/components/AccountHeaderPill";
+import { SITE_CONFIG } from "@/data/siteConfig";
 import {
   KalashIcon,
   DiyaIcon,
@@ -98,10 +99,6 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-3 text-[14px] text-[#111111] flex-shrink-0">
-            <span className="hidden lg:flex items-center gap-1.5 font-medium text-[#111111]">
-              <ShieldCheck className="w-4 h-4 text-[#111111]" /> FSSAI Certified
-            </span>
-            <span className="hidden lg:inline text-[#111111]/30">|</span>
             <Link
               href="/track-order"
               className="flex hover:text-[#E65100] transition items-center gap-1.5 font-semibold cursor-pointer"
@@ -110,10 +107,10 @@ export default function Navbar() {
             </Link>
             <span className="hidden md:inline text-[#111111]/30">|</span>
             <a
-              href="tel:18008332847"
+              href={`tel:+${SITE_CONFIG.contact.phoneRaw}`}
               className="hidden md:flex hover:text-[#E65100] transition items-center gap-1.5 font-semibold text-[#111111]"
             >
-              <PhoneCall className="w-4 h-4 text-[#111111]" /> 1800-VEDA-TIRTH
+              <PhoneCall className="w-4 h-4 text-[#111111]" /> {SITE_CONFIG.contact.phoneShort}
             </a>
           </div>
         </div>
@@ -743,15 +740,12 @@ export default function Navbar() {
                     <span>Explore All 21 Sacred Pujas</span>
                   </Link>
 
-                  <div className="pt-2 flex items-center justify-between text-[14px] text-[#555555] border-t border-[#EAEAEA]">
-                    <span className="flex items-center gap-1 font-semibold text-[#111111]">
-                      <ShieldCheck className="w-4 h-4 text-[#166534]" /> FSSAI Certified
-                    </span>
+                  <div className="pt-2 flex items-center justify-end text-[14px] text-[#555555] border-t border-[#EAEAEA]">
                     <a
-                      href="tel:18008332847"
-                      className="flex items-center gap-1 font-semibold text-[#E65100] hover:underline"
+                      href={`tel:+${SITE_CONFIG.contact.phoneRaw}`}
+                      className="flex items-center gap-1.5 font-semibold text-[#E65100] hover:underline"
                     >
-                      <PhoneCall className="w-4 h-4" /> 1800-VEDA-TIRTH
+                      <PhoneCall className="w-4 h-4" /> {SITE_CONFIG.contact.phoneDisplay}
                     </a>
                   </div>
                 </div>

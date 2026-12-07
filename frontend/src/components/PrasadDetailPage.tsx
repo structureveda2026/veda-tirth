@@ -768,11 +768,11 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                     </p>
                     <div className="flex items-center justify-center gap-3 pt-1">
                       <a
-                        href="tel:18008332847"
+                        href="tel:+919621340116"
                         className="inline-flex items-center gap-1 text-[14px] font-bold text-[#C62828] hover:text-[#E65100] transition whitespace-nowrap"
                       >
                         <PhoneCall className="w-3.5 h-3.5" />
-                        <span>1800-VEDA-TIRTH</span>
+                        <span>+91 96213 40116</span>
                       </a>
                       <span className="text-[#EAEAEA]">•</span>
                       <a

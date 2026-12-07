@@ -13,33 +13,27 @@ export default function PrivacyPolicyPage() {
       <Navbar />
 
       <main className="flex-1 pb-10 sm:pb-14">
-        {/* Header Hero Banner */}
-        <section className="bg-gradient-to-b from-[#2D0F09] via-[#3C140D] to-[#250906] text-white py-6 sm:py-9 px-4 sm:px-6 relative border-b-2 border-[#D9A441]/50 shadow-md overflow-hidden">
-          <div className="absolute inset-0 opacity-[0.035] pointer-events-none bg-[radial-gradient(#D9A441_1px,transparent_1px)] [background-size:24px_24px]" />
-          <div className="max-w-4xl mx-auto relative z-10 text-center space-y-3.5">
+        {/* Header Banner */}
+        <section className="bg-[#FFFFFF] text-[#111111] py-8 px-4 sm:px-6 border-b border-[#EAEAEA]">
+          <div className="max-w-4xl mx-auto text-center space-y-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#111111] hover:text-white transition bg-black/30 px-3 py-1.5 rounded-[8px] border border-[#EAEAEA]"
+              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#111111] hover:text-[#E65100] transition bg-[#FFF8DB] px-3 py-1.5 rounded-[8px] border border-[#EAEAEA]"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Sanctum</span>
+              <ArrowLeft className="w-4 h-4" />
+              <span>Back to Home</span>
             </Link>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[8px] bg-amber-950/60 border border-[#D9A441]/50 text-[#111111] text-[14px] font-bold">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Devotee Trust & Sanctity Policy</span>
-            </div>
-
-            <h1 className="font-sans text-2xl sm:text-4xl font-bold tracking-tight text-white">
-              Privacy & Devotee Gotra Confidentiality Policy
+            <h1 className="font-sans text-[30px] leading-[38px] sm:text-[40px] sm:leading-[48px] font-bold tracking-[-0.01em] text-[#111111]">
+              Privacy &amp; Devotee Confidentiality Policy
             </h1>
-            <p className="text-[14px] sm:text-sm text-[#111111] max-w-xl mx-auto leading-relaxed">
-              गोपनीयता नीति • Respecting your sacred intentions, family lineage, and personal data with utmost Vedic reverence.
+            <p className="text-[16px] leading-[26px] text-[#555555] max-w-xl mx-auto">
+              Respecting your family lineage and personal data with complete confidentiality.
             </p>
 
             {/* Policy Interlinking Navigation Switcher */}
             <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
-              <span className="px-3.5 py-1.5 rounded-[8px] text-[14px] font-bold bg-[#D9A441] text-[#1E0808] border border-[#D9A441] shadow-sm">
+              <span className="px-3.5 py-1.5 rounded-[8px] text-[14px] font-semibold bg-[#FFD21F] text-[#111111] border border-[#D9A441]">
                 Privacy Policy
               </span>
               <Link
@@ -254,7 +248,7 @@ export default function PrivacyPolicyPage() {
                 <div className="space-y-1">
                   <p className="font-bold text-sm text-[#C62828]">Devotee Privacy & Grievance Cell</p>
                   <p className="text-[#555555]">VedaTirth Seva Trust, Assi Ghat Road, Kashi (Varanasi), Uttar Pradesh - 221005</p>
-                  <p className="text-[#555555]">Email: <strong>privacy@vedatirth.com</strong> | Devotee Helpline: <strong>+91 98765 43210</strong></p>
+                  <p className="text-[#555555]">Email: <strong>privacy@vedatirth.com</strong> | Devotee Helpline: <strong>+91 96213 40116</strong></p>
                 </div>
                 <a
                   href="mailto:privacy@vedatirth.com"

@@ -13,35 +13,29 @@ export default function RefundPolicyPage() {
       <Navbar />
 
       <main className="flex-1 pb-10 sm:pb-14">
-        {/* Header Hero Banner */}
-        <section className="bg-gradient-to-b from-[#2D0F09] via-[#3C140D] to-[#250906] text-white py-6 sm:py-9 px-4 sm:px-6 relative border-b-2 border-[#D9A441]/50 shadow-md overflow-hidden">
-          <div className="absolute inset-0 opacity-[0.035] pointer-events-none bg-[radial-gradient(#D9A441_1px,transparent_1px)] [background-size:24px_24px]" />
-          <div className="max-w-4xl mx-auto relative z-10 text-center space-y-3.5">
+        {/* Header Banner */}
+        <section className="bg-[#FFFFFF] text-[#111111] py-8 px-4 sm:px-6 border-b border-[#EAEAEA]">
+          <div className="max-w-4xl mx-auto text-center space-y-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#111111] hover:text-white transition bg-black/30 px-3 py-1.5 rounded-[8px] border border-[#EAEAEA]"
+              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#111111] hover:text-[#E65100] transition bg-[#FFF8DB] px-3 py-1.5 rounded-[8px] border border-[#EAEAEA]"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Sanctum</span>
+              <ArrowLeft className="w-4 h-4" />
+              <span>Back to Home</span>
             </Link>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[8px] bg-amber-950/60 border border-[#D9A441]/50 text-[#111111] text-[14px] font-bold">
-              <RefreshCw className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Devotee Satisfaction & Dakshina Guarantee</span>
-            </div>
-
-            <h1 className="font-sans text-2xl sm:text-4xl font-bold tracking-tight text-white">
-              Refund, Cancellation & Sanctum Guarantee Policy
+            <h1 className="font-sans text-[30px] leading-[38px] sm:text-[40px] sm:leading-[48px] font-bold tracking-[-0.01em] text-[#111111]">
+              Refund &amp; Cancellation Policy
             </h1>
-            <p className="text-[14px] sm:text-sm text-[#111111] max-w-xl mx-auto leading-relaxed">
-              धनवापसी एवं रद्दीकरण नीति • Transparent, fair, and respectful guidelines for puja cancellation, rescheduling, and fresh prasad replacements.
+            <p className="text-[16px] leading-[26px] text-[#555555] max-w-xl mx-auto">
+              Clear guidelines for puja cancellation, rescheduling, and parcel replacements.
             </p>
 
             {/* Policy Interlinking Navigation Switcher */}
             <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
               <Link
                 href="/privacy-policy"
-                className="px-3.5 py-1.5 rounded-[8px] text-[14px] font-bold bg-black/30 text-[#111111] border border-[#D9A441]/30 hover:bg-black/50 hover:text-white transition"
+                className="px-3.5 py-1.5 rounded-[8px] text-[14px] font-semibold bg-[#FFFFFF] text-[#111111] border border-[#EAEAEA] hover:bg-[#FFF8DB] transition"
               >
                 Privacy Policy
               </Link>
@@ -118,7 +112,7 @@ export default function RefundPolicyPage() {
                 <li className="flex items-start gap-2.5 p-3 rounded-xl bg-[#FFF8DB] border border-[#EAEAEA]">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                   <span>
-                    <strong>Immediate WhatsApp Photo Re-dispatch:</strong> If your prasad arrives damaged, with a broken food-grade seal, or dented in transit, simply share a photograph with our Devotee Desk at <strong>+91 98765 43210</strong> within 48 hours of delivery. A brand-new freshly consecrated prasad box is dispatched from the next morning's aarti at zero extra cost.
+                    <strong>Immediate WhatsApp Photo Re-dispatch:</strong> If your prasad arrives damaged, with a broken food-grade seal, or dented in transit, simply share a photograph with our Devotee Desk at <strong>+91 96213 40116</strong> within 48 hours of delivery. A brand-new freshly consecrated prasad box is dispatched from the next morning's aarti at zero extra cost.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5 p-3 rounded-xl bg-[#FFF8DB] border border-[#EAEAEA]">
@@ -190,14 +184,14 @@ export default function RefundPolicyPage() {
                 </div>
                 <div>
                   <p className="font-bold text-sm text-[#C62828]">Devotee Seva Helpline (Toll-Free)</p>
-                  <p className="text-[#555555]">Need immediate help with cancellation, date change, or prasad dispatch? Call 1800-VEDA-TIRTH (06:00 AM – 10:00 PM IST)</p>
+                  <p className="text-[#555555]">Need immediate help with cancellation, date change, or prasad dispatch? Call +91 96213 40116 (06:00 AM – 10:00 PM IST)</p>
                 </div>
               </div>
               <a
-                href="tel:18008332847"
+                href="tel:+919621340116"
                 className="px-4 py-2 rounded-xl bg-[#E65100] hover:bg-[#BF360C] text-white font-bold transition shrink-0 shadow-md text-center"
               >
-                Call 1800-833-2847
+                Call +91 96213 40116
               </a>
             </div>
           </div>

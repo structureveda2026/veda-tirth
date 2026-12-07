@@ -82,7 +82,7 @@ const TEMPLE_OFFICES: TempleOffice[] = [
     pincode: "221001",
     inCharge: "Acharya Ramendra Nath Tripathi",
     inChargeTitle: "Pradhan Mandir Seva Coordinator & Vedic Archaka",
-    phone: "+91 98765 43211",
+    phone: "+91 96213 40116",
     officeHours: "05:00 AM – 10:00 PM IST (Mangala to Shayan Aarti, All 7 Days)",
     aartiTimings: "Mangala Aarti: 03:00 AM | Bhog: 11:30 AM | Sandhya: 07:00 PM | Shayan: 10:30 PM",
     sanctumSpecialty:
@@ -101,7 +101,7 @@ const TEMPLE_OFFICES: TempleOffice[] = [
     pincode: "224123",
     inCharge: "Pandit Vishwambhar Das",
     inChargeTitle: "Ayodhya Dham Seva Incharge & Gotra Sankalp Custodian",
-    phone: "+91 98765 43212",
+    phone: "+91 96213 40116",
     officeHours: "06:00 AM – 09:30 PM IST (Shringaar Aarti to Sandhya Aarti)",
     aartiTimings: "Shringaar Aarti: 06:30 AM | Bhog: 12:00 PM | Sandhya: 07:30 PM | Shayan: 09:30 PM",
     sanctumSpecialty:
@@ -120,7 +120,7 @@ const TEMPLE_OFFICES: TempleOffice[] = [
     pincode: "281121",
     inCharge: "Goswami Shyam Bihari Maharaj",
     inChargeTitle: "Vrindavan Dham Seva Adhyaksha & Prasad Supervisor",
-    phone: "+91 98765 43213",
+    phone: "+91 96213 40116",
     officeHours: "06:30 AM – 09:00 PM IST (Morning Shringaar to Shayan Darshan)",
     aartiTimings: "Shringaar Darshan: 07:45 AM | Rajbhog: 12:00 PM | Utthapan: 05:30 PM | Shayan: 09:30 PM",
     sanctumSpecialty:
@@ -265,7 +265,7 @@ const FAQS: FAQItem[] = [
     question: "What is your Sanctity & Damage Guarantee if the holy package is delayed or outer seal is broken?",
     hindiQuestion: "यदि पार्सल रास्ते में क्षतिग्रस्त हो जाए या सील टूटी मिले तो क्या होगा?",
     answer:
-      "We treat every holy parcel with utmost divine reverence. If your package arrives with a compromised tamper-evident seal, transit box damage, or if delivery is unusually delayed, simply send a photo to our WhatsApp Devotee Helpline (+91 98765 43210). Without any interrogation or delay, our Seva desk will immediately dispatch a fresh, reconsecrated Mahaprasad box from the next morning's Aarti with zero additional dakshina. That is our inviolable Devotee Seva Vow.",
+      "We treat every holy parcel with utmost divine reverence. If your package arrives with a compromised tamper-evident seal, transit box damage, or if delivery is unusually delayed, simply send a photo to our WhatsApp Devotee Helpline (+91 96213 40116). Without any interrogation or delay, our Seva desk will immediately dispatch a fresh, reconsecrated Mahaprasad box from the next morning's Aarti with zero additional dakshina. That is our inviolable Devotee Seva Vow.",
     highlight: "Zero-Hassle Instant Reconsecrated Replacement • 100% Divine Reverence Guarantee",
     tag: "Sanctity Guarantee",
   },
@@ -489,157 +489,115 @@ export default function DevoteeSupportPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
             
             {/* 1. WhatsApp Devotee Helpline */}
-            <div className="veda-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 relative overflow-hidden flex flex-col justify-between group hover:border-[#25D366] transition-all">
-              <div className="absolute top-0 right-0 w-28 h-28 bg-[#25D366]/10 rounded-bl-full pointer-events-none transition group-hover:scale-110" />
-              
-              <div className="space-y-4">
+            <div className="bg-[#FFFFFF] rounded-[12px] border border-[#EAEAEA] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(17,17,17,0.04)] p-5 flex flex-col justify-between space-y-4">
+              <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="w-13 h-13 rounded-2xl bg-[#25D366]/15 border-2 border-[#25D366] text-[#25D366] flex items-center justify-center shadow-md">
-                    <MessageCircle className="w-7 h-7 fill-[#25D366]" />
+                  <div className="w-11 h-11 rounded-[10px] bg-[#ECFDF5] border border-[#166534]/20 text-[#166534] flex items-center justify-center">
+                    <svg className="w-5 h-5" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                      <path d="M16.002 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.352.616 4.648 1.787 6.672L2.667 29.333l6.832-1.792A13.28 13.28 0 0 0 16.002 29.333C23.36 29.333 29.333 23.36 29.333 16c0-7.36-5.973-13.333-13.331-13.333zm0 24.448a11.07 11.07 0 0 1-5.643-1.544l-.405-.24-4.053 1.064 1.083-3.952-.264-.421A11.065 11.065 0 0 1 4.907 16c0-6.117 4.976-11.093 11.095-11.093S27.093 9.883 27.093 16s-4.976 11.115-11.091 11.115zm6.085-8.304c-.333-.168-1.973-.973-2.277-1.085-.304-.112-.528-.168-.752.168-.224.336-.864 1.085-1.059 1.309-.195.224-.389.253-.723.085-.333-.168-1.408-.517-2.683-1.653-.992-.885-1.661-1.979-1.856-2.312-.195-.336-.021-.517.147-.685.152-.149.333-.389.501-.584.168-.195.224-.336.336-.56.112-.224.056-.419-.027-.584-.083-.168-.752-1.811-1.032-2.48-.272-.651-.549-.563-.752-.573-.195-.011-.419-.011-.643-.011-.224 0-.587.083-.893.419-.307.336-1.173 1.147-1.173 2.795s1.203 3.24 1.371 3.464c.168.224 2.368 3.616 5.736 5.069.803.347 1.429.555 1.917.709.805.256 1.539.219 2.117.133.645-.096 1.973-.805 2.253-1.584.28-.779.28-1.445.195-1.584-.083-.141-.307-.224-.64-.392z" />
+                    </svg>
                   </div>
-                  <span className="text-[14px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[8px] bg-emerald-50 text-emerald-800 border border-emerald-300 flex items-center gap-1">
-                    <span className="w-2 h-2 rounded-[8px] bg-emerald-500 animate-ping" />
+                  <span className="text-[12px] leading-[18px] font-semibold px-2.5 py-0.5 rounded-[6px] bg-[#ECFDF5] text-[#166534] border border-[#166534]/20">
                     Instant Chat
                   </span>
                 </div>
 
                 <div>
-                  <p className="text-[14px] font-bold text-[#555555] uppercase tracking-wider">
-                    Official WhatsApp Helpdesk
+                  <p className="text-[14px] font-semibold text-[#555555]">
+                    WhatsApp Helpdesk
                   </p>
-                  <h3 className="font-sans text-2xl font-bold text-[#111111]">
-                    +91 98765 43210
+                  <h3 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111]">
+                    +91 96213 40116
                   </h3>
-                  <p className="font-devanagari text-[14px] text-[#C62828] font-bold mt-0.5">
-                    व्हाट्सएप सहायता • त्वरित प्रत्युत्तर
-                  </p>
                 </div>
 
-                <p className="text-[#555555] text-[14px] sm:text-sm leading-relaxed">
-                  Best for non-technical elders! Send voice notes, gotra details, address corrections,
-                  or ask our sevaks for live dispatch photos.
+                <p className="text-[#555555] text-[14px] leading-[22px]">
+                  Send voice notes, Gotra details, address updates, or request Puja video status.
                 </p>
-
-                <div className="bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-200 text-[14px] text-emerald-900 flex items-center gap-2">
-                  <UserCheck className="w-4 h-4 text-emerald-700 flex-shrink-0" />
-                  <span>Devotee Sevak on duty • Voice notes warmly received</span>
-                </div>
               </div>
 
-              <div className="pt-6">
-                <a
-                  href="https://wa.me/919876543210?text=Pranam%20VedaTirth%20Seva%2C%20I%20am%20a%20devotee%20seeking%20assistance%20with%20my%20prasad%2Fpuja%20seva."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold py-3 px-4 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 text-sm cursor-pointer"
-                >
-                  <MessageCircle className="w-4 h-4 fill-white" />
-                  <span>Start WhatsApp Chat</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
+              <a
+                href="https://wa.me/919621340116?text=Pranam%20VedaTirth%2C%20I%20am%20seeking%20assistance%20with%20my%20puja%20or%20prasad%20order."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full min-h-[44px] bg-[#25D366] hover:bg-[#1EBE5D] text-white font-semibold py-2.5 px-4 rounded-[10px] transition-colors flex items-center justify-center gap-2 text-[16px] cursor-pointer"
+              >
+                <svg className="w-4 h-4" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                  <path d="M16.002 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.352.616 4.648 1.787 6.672L2.667 29.333l6.832-1.792A13.28 13.28 0 0 0 16.002 29.333C23.36 29.333 29.333 23.36 29.333 16c0-7.36-5.973-13.333-13.331-13.333zm0 24.448a11.07 11.07 0 0 1-5.643-1.544l-.405-.24-4.053 1.064 1.083-3.952-.264-.421A11.065 11.065 0 0 1 4.907 16c0-6.117 4.976-11.093 11.095-11.093S27.093 9.883 27.093 16s-4.976 11.115-11.091 11.115zm6.085-8.304c-.333-.168-1.973-.973-2.277-1.085-.304-.112-.528-.168-.752.168-.224.336-.864 1.085-1.059 1.309-.195.224-.389.253-.723.085-.333-.168-1.408-.517-2.683-1.653-.992-.885-1.661-1.979-1.856-2.312-.195-.336-.021-.517.147-.685.152-.149.333-.389.501-.584.168-.195.224-.336.336-.56.112-.224.056-.419-.027-.584-.083-.168-.752-1.811-1.032-2.48-.272-.651-.549-.563-.752-.573-.195-.011-.419-.011-.643-.011-.224 0-.587.083-.893.419-.307.336-1.173 1.147-1.173 2.795s1.203 3.24 1.371 3.464c.168.224 2.368 3.616 5.736 5.069.803.347 1.429.555 1.917.709.805.256 1.539.219 2.117.133.645-.096 1.973-.805 2.253-1.584.28-.779.28-1.445.195-1.584-.083-.141-.307-.224-.64-.392z" />
+                </svg>
+                <span>Start WhatsApp Chat</span>
+              </a>
             </div>
 
-            {/* 2. Toll-Free Sacred Helpline */}
-            <div className="veda-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 relative overflow-hidden flex flex-col justify-between group hover:border-[#D9A441] transition-all">
-              <div className="absolute top-0 right-0 w-28 h-28 bg-[#D9A441]/15 rounded-bl-full pointer-events-none transition group-hover:scale-110" />
-
-              <div className="space-y-4">
+            {/* 2. Phone Helpline */}
+            <div className="bg-[#FFFFFF] rounded-[12px] border border-[#EAEAEA] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(17,17,17,0.04)] p-5 flex flex-col justify-between space-y-4">
+              <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="w-13 h-13 rounded-2xl bg-[#FFF8DB] border-2 border-[#D9A441] text-[#C62828] flex items-center justify-center shadow-md">
-                    <Phone className="w-7 h-7 text-[#C62828]" />
+                  <div className="w-11 h-11 rounded-[10px] bg-[#FFF8DB] border border-[#EAEAEA] text-[#C62828] flex items-center justify-center">
+                    <Phone className="w-5 h-5 text-[#C62828]" />
                   </div>
-                  <span className="text-[14px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[8px] bg-[#FFF8DB] text-[#C62828] border border-[#D9A441] flex items-center gap-1">
-                    <Award className="w-3 h-3 text-[#E65100]" />
-                    Toll-Free All India
+                  <span className="text-[12px] leading-[18px] font-semibold px-2.5 py-0.5 rounded-[6px] bg-[#FFD21F] text-[#111111]">
+                    Call Support
                   </span>
                 </div>
 
                 <div>
-                  <p className="text-[14px] font-bold text-[#555555] uppercase tracking-wider">
-                    National Devotee Helpline
+                  <p className="text-[14px] font-semibold text-[#555555]">
+                    Devotee Helpline
                   </p>
-                  <h3 className="font-sans text-2xl font-bold text-[#111111]">
-                    1800-VEDA-TIRTH
+                  <h3 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111]">
+                    +91 96213 40116
                   </h3>
-                  <p className="text-[14px] text-[#555555] font-mono font-semibold">
-                    (1800-833-2847)
-                  </p>
                 </div>
 
-                <div className="space-y-1.5 text-[#555555] text-[14px] sm:text-sm leading-relaxed">
-                  <p className="flex items-center gap-1.5 font-medium text-[#555555]">
-                    <Clock className="w-4 h-4 text-[#D9A441] flex-shrink-0" />
-                    <span>Mon – Sun: 06:00 AM – 10:00 PM IST</span>
-                  </p>
-                  <p className="text-[14px] text-[#555555]">
-                    Active 365 Days a year, including all Ekadashi, Purnima & Festival Days.
-                  </p>
-                </div>
-
-                <div className="bg-[#FFF8DB] p-2.5 rounded-xl border border-[#EAEAEA] text-[14px] text-[#C62828] flex items-center gap-2">
-                  <Languages className="w-4 h-4 text-[#E65100] flex-shrink-0" />
-                  <span>Hindi, English, Sanskrit, Gujarati, Marathi, Bengali & Telugu</span>
-                </div>
+                <p className="flex items-center gap-1.5 text-[#555555] text-[14px] leading-[22px]">
+                  <Clock className="w-4 h-4 text-[#111111] flex-shrink-0" />
+                  <span>Mon – Sun: 06:00 AM – 10:00 PM IST</span>
+                </p>
               </div>
 
-              <div className="pt-6">
-                <a
-                  href="tel:18008332847"
-                  className="w-full bg-[#E65100] hover:bg-[#BF360C] text-white text-white font-bold py-3 px-4 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 text-sm cursor-pointer"
-                >
-                  <Phone className="w-4 h-4" />
-                  <span>Call 1800-VEDA-TIRTH</span>
-                </a>
-              </div>
+              <a
+                href="tel:+919621340116"
+                className="w-full min-h-[44px] bg-[#E65100] hover:bg-[#BF360C] text-white font-semibold py-2.5 px-4 rounded-[10px] transition-colors flex items-center justify-center gap-2 text-[16px] cursor-pointer"
+              >
+                <Phone className="w-4 h-4" />
+                <span>Call +91 96213 40116</span>
+              </a>
             </div>
 
-            {/* 3. Official Seva Patra (Email) */}
-            <div className="veda-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 relative overflow-hidden flex flex-col justify-between group hover:border-[#C62828] transition-all">
-              <div className="absolute top-0 right-0 w-28 h-28 bg-[#C62828]/10 rounded-bl-full pointer-events-none transition group-hover:scale-110" />
-
-              <div className="space-y-4">
+            {/* 3. Email Support */}
+            <div className="bg-[#FFFFFF] rounded-[12px] border border-[#EAEAEA] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(17,17,17,0.04)] p-5 flex flex-col justify-between space-y-4">
+              <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="w-13 h-13 rounded-2xl bg-rose-50 border-2 border-[#C62828] text-[#C62828] flex items-center justify-center shadow-md">
-                    <Mail className="w-7 h-7 text-[#C62828]" />
+                  <div className="w-11 h-11 rounded-[10px] bg-[#FFF8DB] border border-[#EAEAEA] text-[#111111] flex items-center justify-center">
+                    <Mail className="w-5 h-5 text-[#111111]" />
                   </div>
-                  <span className="text-[14px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[8px] bg-[#FFF8DB] text-[#555555] border border-[#EAEAEA]">
-                    Temple Trust Mail
+                  <span className="text-[12px] leading-[18px] font-semibold px-2.5 py-0.5 rounded-[6px] bg-[#FFF8DB] text-[#111111] border border-[#EAEAEA]">
+                    Email
                   </span>
                 </div>
 
                 <div>
-                  <p className="text-[14px] font-bold text-[#555555] uppercase tracking-wider">
-                    Written Seva Inquiries
+                  <p className="text-[14px] font-semibold text-[#555555]">
+                    Written Inquiries
                   </p>
-                  <h3 className="font-sans text-lg sm:text-xl lg:text-2xl font-bold text-[#111111] break-all">
+                  <h3 className="font-sans text-[18px] leading-[26px] font-semibold text-[#111111] break-all">
                     support@vedastructure.com
                   </h3>
-                  <p className="font-devanagari text-[14px] text-[#C62828] font-bold mt-0.5">
-                    ईमेल सेवा • आधिकारिक पत्राचार
-                  </p>
                 </div>
 
-                <p className="text-[#555555] text-[14px] sm:text-sm leading-relaxed">
-                  Ideal for detailed Gotra family genealogies, international bulk shipments,
-                  mandir trust inquiries, and formal grievance documentation.
+                <p className="text-[#555555] text-[14px] leading-[22px]">
+                  For Gotra records, bulk inquiries, or order support.
                 </p>
-
-                <div className="bg-[#FFF8DB] p-2.5 rounded-xl border border-[#EAEAEA] text-[14px] text-[#555555] flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-emerald-700 flex-shrink-0" />
-                  <span>Guaranteed response within 2 to 4 business hours</span>
-                </div>
               </div>
 
-              <div className="pt-6">
-                <a
-                  href="mailto:support@vedastructure.com?subject=Devotee%20Seva%20Inquiry%20-%20VedaStructure"
-                  className="w-full bg-[#111111] hover:bg-[#380A0A] text-amber-200 font-bold py-3 px-4 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 text-sm border border-[#D9A441]/50 cursor-pointer"
-                >
-                  <Mail className="w-4 h-4" />
-                  <span>Send Official Email</span>
-                </a>
-              </div>
+              <a
+                href="mailto:support@vedastructure.com?subject=Devotee%20Seva%20Inquiry%20-%20VedaStructure"
+                className="w-full min-h-[44px] bg-[#111111] hover:bg-[#262626] text-[#FFD21F] font-semibold py-2.5 px-4 rounded-[10px] transition-colors flex items-center justify-center gap-2 text-[16px] cursor-pointer"
+              >
+                <Mail className="w-4 h-4" />
+                <span>Send Official Email</span>
+              </a>
             </div>
 
           </div>
@@ -661,7 +619,7 @@ export default function DevoteeSupportPage() {
               </div>
             </div>
             <a
-              href="tel:18008332847"
+              href="tel:+919621340116"
               className="px-4 py-2 rounded-xl bg-[#C62828] text-amber-200 font-bold text-[14px] sm:text-sm whitespace-nowrap shadow hover:bg-[#5C1414] transition border border-[#D9A441]/60 flex items-center gap-1.5 cursor-pointer"
             >
               <Phone className="w-3.5 h-3.5" />
@@ -672,211 +630,8 @@ export default function DevoteeSupportPage() {
       </section>
 
       {/* ================================================================== */}
-      {/* 3. SANCTUM TEMPLE SEVA OFFICES (PHYSICAL TRUST LOCATIONS) */}
+      {/* 3. SANCTUM TEMPLE SEVA OFFICES (gated) */}
       {/* ================================================================== */}
-      <section id="temple-offices" className="py-6 sm:py-10 bg-[#F7F1E5] border-y border-[#D9A441]/40 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
-          
-          {/* Section Header */}
-          <div className="text-center max-w-3xl mx-auto space-y-2">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[8px] bg-[#FFF8DB] border border-[#D9A441] text-[#C62828] text-[14px] font-bold uppercase tracking-wider">
-              <MandirIcon className="w-3.5 h-3.5 text-[#E65100]" />
-              Physical Presence • प्रत्यक्ष मंदिर सेवा केंद्र
-            </div>
-            <h2 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111111]">
-              Sanctum <span className="text-[#D9A441] font-black">Temple Seva Offices</span>
-            </h2>
-            <p className="text-[#555555] text-sm sm:text-base leading-relaxed">
-              We operate registered on-ground Seva offices adjacent to the holy sanctum sanctorums.
-              Devotees visiting the pilgrim shrines are warmly welcome to meet our Archakas in person.
-            </p>
-          </div>
-
-          {/* Interactive Office Switcher Tabs */}
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-            {TEMPLE_OFFICES.map((office) => {
-              const isSelected = selectedOfficeId === office.id;
-              return (
-                <button
-                  key={office.id}
-                  onClick={() => setSelectedOfficeId(office.id)}
-                  className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl font-bold text-[14px] sm:text-sm transition-all flex items-center gap-2 cursor-pointer shadow-sm ${
-                    isSelected
-                      ? "bg-[#FFFFFF] to-[#111111] text-amber-200 border-2 border-[#D9A441] shadow-lg scale-105"
-                      : "bg-white text-[#555555] hover:bg-[#FFF8DB] border border-[#EAEAEA]"
-                  }`}
-                >
-                  {office.icon}
-                  <span>
-                    {office.id === "varanasi"
-                      ? "Kashi Vishwanath Office"
-                      : office.id === "ayodhya"
-                      ? "Ayodhya Ram Mandir Office"
-                      : "Vrindavan Banke Bihari Office"}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Active Office Showcase Card */}
-          <div className="bg-white rounded-3xl border-2 border-[#D9A441]/50 shadow-xl overflow-hidden">
-            <div className="grid grid-cols-1 lg:grid-cols-12">
-              
-              {/* Left Column: Office Identity & Sacred Inscription */}
-              <div className={`lg:col-span-5 bg-gradient-to-br ${selectedOffice.accentColor} text-white p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#D9A441]/40 relative overflow-hidden`}>
-                <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#D9A441_1px,transparent_1px)] [background-size:16px_16px]" />
-                
-                <div className="space-y-4 relative z-10">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-white/10 border border-[#D9A441]/60 text-amber-300 text-[14px] font-semibold">
-                    {selectedOffice.icon}
-                    <span>Mandir Sansthan Kendra</span>
-                  </div>
-
-                  <div>
-                    <p className="font-devanagari text-amber-300 text-sm font-bold">
-                      {selectedOffice.hindiName}
-                    </p>
-                    <h3 className="font-sans text-2xl sm:text-3xl font-bold text-white mt-1">
-                      {selectedOffice.tirthName}
-                    </h3>
-                  </div>
-
-                  {/* Sacred Mantra Vignette */}
-                  <div className="p-3 bg-[#FFF8DB] border border-[#D9A441]/50 rounded-xl ">
-                    <p className="font-devanagari text-[14px] sm:text-sm font-bold text-amber-200 text-center tracking-wide">
-                      {selectedOffice.mantra}
-                    </p>
-                  </div>
-
-                  {/* In-charge Person Badge */}
-                  <div className="pt-2 border-t border-white/10 space-y-1">
-                    <span className="text-[14px] text-amber-300/80 uppercase tracking-wider font-semibold">
-                      Temple Seva In-Charge
-                    </span>
-                    <p className="font-bold text-white text-sm sm:text-base">
-                      {selectedOffice.inCharge}
-                    </p>
-                    <p className="text-[14px] text-amber-100/70">
-                      {selectedOffice.inChargeTitle}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="pt-6 relative z-10">
-                  <div className="flex items-center gap-2 text-[14px] text-amber-200/90 bg-white/10 p-2.5 rounded-xl border border-white/15">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                    <span>Registered with District Pilgrim Administration & Temple Trust</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Column: Physical Address, Timings & Services */}
-              <div className="lg:col-span-7 p-6 sm:p-8 space-y-6">
-                
-                {/* Physical Location */}
-                <div className="space-y-1.5">
-                  <div className="flex items-center gap-2 text-[14px] font-bold text-[#C62828] uppercase tracking-wider">
-                    <MapPin className="w-4 h-4 text-[#E65100]" />
-                    <span>Exact Physical Location & Postal Address</span>
-                  </div>
-                  <p className="text-[#111111] font-semibold text-base sm:text-lg">
-                    {selectedOffice.address}
-                  </p>
-                  <p className="text-[14px] text-[#555555] font-medium">
-                    PIN Code: <span className="font-bold text-[#111111]">{selectedOffice.pincode}</span> • Landmark: {selectedOffice.landmarks}
-                  </p>
-                </div>
-
-                {/* Operating & Aarti Timings */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-3.5 rounded-2xl bg-[#FFF8DB] border border-[#EAEAEA] space-y-1">
-                    <div className="flex items-center gap-1.5 text-[14px] font-bold text-[#C62828]">
-                      <Clock className="w-3.5 h-3.5 text-[#E65100]" />
-                      <span>Office Open Hours</span>
-                    </div>
-                    <p className="text-[14px] sm:text-sm font-semibold text-[#111111]">
-                      {selectedOffice.officeHours}
-                    </p>
-                  </div>
-
-                  <div className="p-3.5 rounded-2xl bg-[#FFF8DB] border border-[#EAEAEA] space-y-1">
-                    <div className="flex items-center gap-1.5 text-[14px] font-bold text-[#E65100]">
-                      <Flame className="w-3.5 h-3.5 text-[#E65100]" />
-                      <span>Sanctum Aarti Timings</span>
-                    </div>
-                    <p className="text-[14px] font-medium text-[#555555] leading-snug">
-                      {selectedOffice.aartiTimings}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Sanctum Seva Capabilities */}
-                <div className="space-y-1.5">
-                  <span className="text-[14px] font-bold text-[#555555] uppercase tracking-wider block">
-                    Special Sanctum Operations Conducted Here:
-                  </span>
-                  <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed bg-[#FFFFFF] p-3 rounded-xl border border-[#EAEAEA]">
-                    {selectedOffice.sanctumSpecialty}
-                  </p>
-                </div>
-
-                {/* Direct Office Contact Buttons */}
-                <div className="pt-2 flex flex-wrap items-center gap-3">
-                  <a
-                    href={`tel:${selectedOffice.phone.replace(/\s+/g, "")}`}
-                    className="flex-1 bg-[#E65100] hover:bg-[#BF360C] text-white text-white text-[14px] sm:text-sm font-bold py-2.5 px-4 rounded-xl shadow transition flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    <Phone className="w-3.5 h-3.5" />
-                    <span>Call {selectedOffice.phone}</span>
-                  </a>
-
-                  <a
-                    href={`https://wa.me/${selectedOffice.phone.replace(/[^0-9]/g, "")}?text=Pranam%2C%20I%20am%20inquiring%20about%20the%20${encodeURIComponent(selectedOffice.tirthName)}.`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 bg-[#25D366] hover:bg-[#1EBE5D] text-white text-[14px] sm:text-sm font-bold py-2.5 px-4 rounded-xl shadow transition flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5" />
-                    <span>WhatsApp Sanctum Desk</span>
-                  </a>
-                </div>
-
-              </div>
-
-            </div>
-          </div>
-
-          {/* All 3 Offices Summary Quick Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-            {TEMPLE_OFFICES.map((off) => (
-              <div
-                key={off.id}
-                onClick={() => setSelectedOfficeId(off.id)}
-                className={`p-4 rounded-2xl bg-white border cursor-pointer transition-all ${
-                  selectedOfficeId === off.id
-                    ? "border-[#D9A441] ring-2 ring-[#D9A441]/30 shadow-md"
-                    : "border-[#EAEAEA] hover:border-[#EAEAEA]"
-                }`}
-              >
-                <div className="flex items-center gap-2 mb-1">
-                  {off.icon}
-                  <h4 className="font-sans font-bold text-sm text-[#111111]">
-                    {off.id === "varanasi"
-                      ? "Varanasi (Kashi)"
-                      : off.id === "ayodhya"
-                      ? "Ayodhya Dham"
-                      : "Vrindavan"}
-                  </h4>
-                </div>
-                <p className="text-[14px] text-[#555555] line-clamp-1">{off.address}</p>
-                <p className="text-[14px] text-[#C62828] font-bold mt-1">{off.phone}</p>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
 
       {/* ================================================================== */}
       {/* 4. INTERACTIVE CATEGORIZED DEVOTEE FAQ ACCORDION */}
@@ -1025,14 +780,14 @@ export default function DevoteeSupportPage() {
             <p className="text-[14px] text-[#555555]">
               Have a question not listed here? Connect with our Acharya directly on{" "}
               <a
-                href="https://wa.me/919876543210"
+                href="https://wa.me/919621340116"
                 className="text-[#C62828] font-bold underline hover:text-[#E65100]"
               >
                 WhatsApp Devotee Helpline
               </a>{" "}
               or call Toll-Free{" "}
-              <a href="tel:18008332847" className="text-[#C62828] font-bold underline">
-                1800-VEDA-TIRTH
+              <a href="tel:+919621340116" className="text-[#C62828] font-bold underline">
+                +91 96213 40116
               </a>
               .
             </p>
@@ -1125,7 +880,7 @@ export default function DevoteeSupportPage() {
                 {/* Action Buttons for Devotee */}
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
                   <a
-                    href={`https://wa.me/919876543210?text=Pranam%20VedaTirth%20Seva%2C%20I%20have%20submitted%20inquiry%20ticket%20${referenceId}.%20Kindly%20assist.`}
+                    href={`https://wa.me/919621340116?text=Pranam%20VedaTirth%20Seva%2C%20I%20have%20submitted%20inquiry%20ticket%20${referenceId}.%20Kindly%20assist.`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full sm:w-auto bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold py-3 px-6 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm cursor-pointer"
@@ -1174,7 +929,7 @@ export default function DevoteeSupportPage() {
                       required
                       value={formData.mobileNumber}
                       onChange={(e) => setFormData({ ...formData, mobileNumber: e.target.value })}
-                      placeholder="+91 98765 43210"
+                      placeholder="+91 96213 40116"
                       className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[#FFFFFF] border border-[#EAEAEA] focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[14px] sm:text-sm font-medium text-[#111111] outline-none transition"
                     />
                   </div>

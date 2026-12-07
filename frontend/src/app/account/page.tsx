@@ -570,7 +570,7 @@ export default function AccountOverviewPage() {
           </Link>
 
           <a
-            href="https://wa.me/919876543210?text=Namaste%2C+I+need+assistance+with+my+VedaTirth+Devotee+Account"
+            href="https://wa.me/919621340116?text=Namaste%2C+I+need+assistance+with+my+VedaTirth+Devotee+Account"
             target="_blank"
             rel="noopener noreferrer"
             className="group p-3.5 rounded-2xl bg-white border border-[#EAEAEA] hover:border-emerald-300 hover:shadow-md transition-all flex items-center justify-between"

@@ -303,10 +303,10 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                   <Clock className="w-3 h-3 text-[#555555]" />
                   <span>{offering.duration}</span>
                 </span>
-                {category && (
+                {category && category.hindiTitle?.trim() && (
                   <Link
                     href={`/pujas/category/${category.slug}`}
-                    className="inline-flex items-center gap-1 text-[14px] font-semibold text-[#111111] bg-[#FFF8DB] hover:bg-[#FFF8DB] px-2 py-0.5 rounded border border-[#EAEAEA] transition"
+                    className="inline-flex items-center gap-1 text-[14px] font-semibold text-[#111111] bg-[#FFF8DB] px-2.5 py-1 rounded-[6px] border border-[#EAEAEA] transition"
                   >
                     <span>{category.hindiTitle}</span>
                   </Link>
@@ -850,10 +850,10 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                     <PhoneCall className="w-3.5 h-3.5 text-[#E65100]" />
                     <span>Need priest assistance? Call </span>
                     <a
-                      href="tel:18008332847"
+                      href="tel:+919621340116"
                       className="font-bold text-[#111111] hover:text-[#E65100] transition"
                     >
-                      1800-VEDA-TIRTH
+                      +91 96213 40116
                     </a>
                   </p>
                   <div className="flex items-center justify-center gap-3 text-[14px] text-[#555555] pt-1">

@@ -113,24 +113,18 @@ export default function PujaCategoriesIndexPage() {
         </nav>
 
         {/* 2. HERO HEADER */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-[#2A0808] via-[#3E0C0C] to-[#1F0505] text-white py-6 sm:py-8 border-b-2 border-[#D9A441]/40 shadow-md">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(230,81,0,0.18),transparent_60%)] pointer-events-none" />
-          <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-2.5">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] text-[14px] font-semibold bg-[#E65100]/30 border border-[#E65100]/60 text-[#111111] tracking-wide">
-              <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
-              <span>7 Canonical Vedic Seva Categories • ७ पावन पूजा श्रेणियां</span>
-            </span>
-
-            <h1 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
+        <section className="bg-[#FFFFFF] text-[#111111] py-8 sm:py-10 border-b border-[#EAEAEA]">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
+            <h1 className="font-sans text-[30px] leading-[38px] sm:text-[40px] sm:leading-[48px] font-bold text-[#111111] tracking-[-0.01em]">
               Online Puja Categories
             </h1>
 
-            <p className="font-devanagari text-[14px] sm:text-sm text-[#111111] italic max-w-2xl mx-auto">
+            <p className="font-sacred text-[16px] text-[#555555] italic max-w-2xl mx-auto">
               ॥ यत्र योगेश्वरः कृष्णो यत्र पार्थो धनुर्धरः । तत्र श्रीर्विजयो भूतिर्ध्रुवा नीतिर्मतिर्मम ॥
             </p>
 
-            <p className="text-[14px] sm:text-sm text-[#EAEAEA] leading-relaxed max-w-3xl mx-auto">
-              Select from 7 canonical Puja categories conducted strictly under Agamic traditions at Kashi, Ayodhya, Vrindavan, and Haridwar. Every puja includes personalized family Gotra Sankalp, 1080p live video proof on WhatsApp, and door-delivered consecrated temple Mahaprasad.
+            <p className="text-[16px] leading-[26px] text-[#555555] max-w-3xl mx-auto">
+              Select from 7 Puja categories conducted at Kashi, Ayodhya, Vrindavan, and Haridwar. Every puja includes family Gotra Sankalp, 1080p video proof on WhatsApp, and temple Prasad.
             </p>
 
             {/* Quick stats strip */}
@@ -280,7 +274,7 @@ export default function PujaCategoriesIndexPage() {
               href="tel:18002035544"
               className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#C62828] hover:bg-[#5C1414] text-white text-[14px] font-bold rounded-lg transition-colors whitespace-nowrap shadow-xs"
             >
-              <span>Call Toll-Free: 1800-VEDA-TIRTH</span>
+              <span>Call Toll-Free: +91 96213 40116</span>
             </a>
           </div>
         </section>

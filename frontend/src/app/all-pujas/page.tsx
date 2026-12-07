@@ -5,6 +5,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
+import DhamSwitcher from "@/components/DhamSwitcher";
 import { ALL_PUJAS, PUJA_CATEGORIES, PujaOffering, TirthDestination, getPujaStartingDakshina } from "@/data/pujaData";
 import {
   MapPin,
@@ -188,44 +189,19 @@ function AllPujasContent() {
       {/* Temple & Category Filter Bar */}
       <section className="bg-[#FFFFFF] border-b border-[#EAEAEA] py-4 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto space-y-3">
-          {/* Temple Filters */}
-          <div className="relative">
-            <div className="overflow-x-auto no-scrollbar pr-8">
-              <div className="flex items-center gap-2 min-w-max">
-                <span className="text-[14px] font-semibold text-[#555555] mr-1 flex items-center gap-1">
-                  <MapPin className="w-4 h-4 text-[#C62828]" /> Temple:
-                </span>
-                {DHAM_FILTERS.map((dham) => {
-                  const isActive = activeDham === dham.id;
-                  const count =
-                    dham.id === "all"
-                      ? ALL_PUJAS.length
-                      : ALL_PUJAS.filter((p) => p.destination === dham.id).length;
-
-                  return (
-                    <button
-                      key={dham.id}
-                      type="button"
-                      onClick={() => setActiveDham(dham.id)}
-                      className={`inline-flex items-center gap-2 pl-2 pr-3 py-2 min-h-[40px] rounded-[8px] text-[14px] font-semibold transition border whitespace-nowrap ${
-                        isActive
-                          ? "bg-[#FFD21F] text-[#111111] border-[#D9A441]"
-                          : "bg-[#FFFFFF] text-[#111111] hover:bg-[#FFF8DB] border-[#EAEAEA]"
-                      }`}
-                    >
-                      <img
-                        src={dham.image}
-                        alt={dham.label}
-                        className="w-5 h-5 rounded-[4px] object-cover shrink-0 border border-[#EAEAEA]"
-                      />
-                      <span>{dham.label} ({count})</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-[#FFFFFF] to-transparent md:hidden" />
-          </div>
+          {/* Temple Filters (DhamSwitcher) */}
+          <DhamSwitcher
+            selected={activeDham}
+            onSelect={setActiveDham}
+            allLabel="All Temples"
+            counts={{
+              all: ALL_PUJAS.length,
+              kashi: ALL_PUJAS.filter((p) => p.destination === "kashi").length,
+              ayodhya: ALL_PUJAS.filter((p) => p.destination === "ayodhya").length,
+              vrindavan: ALL_PUJAS.filter((p) => p.destination === "vrindavan").length,
+              haridwar: ALL_PUJAS.filter((p) => p.destination === "haridwar").length,
+            }}
+          />
 
           {/* Category Filters with scroll fade hint */}
           <div className="relative pt-3 border-t border-[#EAEAEA]">
@@ -341,11 +317,11 @@ function AllPujasContent() {
             </p>
           </div>
           <a
-            href="tel:18008332847"
+            href="tel:+919621340116"
             className="px-5 py-2.5 min-h-[44px] rounded-[10px] bg-[#FFFFFF] border border-[#111111] text-[14px] font-semibold text-[#111111] hover:bg-[#FFD21F] transition whitespace-nowrap flex items-center gap-2 shrink-0"
           >
             <Phone className="w-4 h-4 text-[#111111]" />
-            <span>1800-VEDA-TIRTH</span>
+            <span>+91 96213 40116</span>
           </a>
         </section>
       </main>

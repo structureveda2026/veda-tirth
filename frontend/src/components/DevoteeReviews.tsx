@@ -5,6 +5,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import { Star, ShieldCheck, CheckCircle2, Quote, ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function DevoteeReviews() {
+  return null;
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
     containScroll: "trimSnaps",

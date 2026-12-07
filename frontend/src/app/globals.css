@@ -78,7 +78,7 @@
 }
 
 .font-sacred {
-  font-family: var(--font-inter), var(--font-devanagari), system-ui, sans-serif;
+  font-family: var(--font-lora), Georgia, serif;
 }
 
 .font-devanagari {

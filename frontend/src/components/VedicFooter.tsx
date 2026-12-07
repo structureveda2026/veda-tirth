@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { SITE_CONFIG } from "@/data/siteConfig";
 import {
   PhoneCall,
   Mail,
@@ -35,7 +36,7 @@ function WhatsAppIcon({ className = "w-4 h-4" }: { className?: string }) {
 
 export default function VedicFooter() {
   const whatsappLink =
-    "https://wa.me/919621340116?text=Jai%20Shri%20Krishna%2C%20I%20would%20like%20assistance%20with%20VedaTirth%20services";
+    `${SITE_CONFIG.contact.whatsappUrl}?text=Jai%20Shri%20Krishna%2C%20I%20would%20like%20assistance%20with%20VedaTirth%20services`;
 
   return (
     <footer className="bg-[#FAF5EB] text-[#555555] pt-10 pb-12 md:pb-8 border-t border-[#E5E5E5] text-[14px] leading-relaxed">
@@ -210,11 +211,11 @@ export default function VedicFooter() {
             </h4>
             <div className="space-y-2.5 text-[#111111]">
               <a
-                href="tel:919621340116"
+                href={`tel:+${SITE_CONFIG.contact.phoneRaw}`}
                 className="flex items-center gap-2.5 hover:text-[#E65100] transition"
               >
                 <PhoneCall className="w-4 h-4 text-[#555555] shrink-0" />
-                <span className="font-medium">+91 96213 40116</span>
+                <span className="font-medium">{SITE_CONFIG.contact.phoneDisplay}</span>
               </a>
 
               <a
@@ -228,11 +229,11 @@ export default function VedicFooter() {
               </a>
 
               <a
-                href="mailto:support@vedastructure.com"
+                href={`mailto:${SITE_CONFIG.contact.email}`}
                 className="flex items-center gap-2.5 hover:text-[#E65100] transition"
               >
                 <Mail className="w-4 h-4 text-[#555555] shrink-0" />
-                <span>support@vedastructure.com</span>
+                <span>{SITE_CONFIG.contact.email}</span>
               </a>
 
               <div className="pt-2 space-y-2">

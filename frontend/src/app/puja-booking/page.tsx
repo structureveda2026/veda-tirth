@@ -556,7 +556,33 @@ function PujaBookingContent() {
       {!bookingConfirmed && (
         <div className="bg-[#FFF8DB] border-b border-[#EAEAEA] py-3">
           <div className="max-w-4xl mx-auto px-4">
-            <div className="grid grid-cols-4 gap-1.5 sm:gap-3">
+            {/* Mobile Compact Progress Indicator */}
+            <div className="md:hidden space-y-2">
+              <div className="flex items-center justify-between text-[14px] font-semibold text-[#111111]">
+                <span>
+                  Step {step} of 4 ·{" "}
+                  {step === 1
+                    ? "Package & Date"
+                    : step === 2
+                    ? "Devotee & Sankalp"
+                    : step === 3
+                    ? mode === "in-person"
+                      ? "Visit & Chadhava"
+                      : "Chadhava & Prasad"
+                    : "Review & Pay"}
+                </span>
+                <span className="text-[#555555]">{Math.round((step / 4) * 100)}%</span>
+              </div>
+              <div className="w-full h-2 bg-[#FFFFFF] rounded-[4px] border border-[#EAEAEA] overflow-hidden">
+                <div
+                  className="h-full bg-[#FFD21F] transition-all duration-300"
+                  style={{ width: `${(step / 4) * 100}%` }}
+                />
+              </div>
+            </div>
+
+            {/* Desktop 4-Step Bar */}
+            <div className="hidden md:grid grid-cols-4 gap-3">
               {[
                 { id: 1, label: "1. Package & Date" },
                 { id: 2, label: "2. Devotee & Sankalp" },

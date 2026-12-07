@@ -13,35 +13,29 @@ export default function TermsAndConditionsPage() {
       <Navbar />
 
       <main className="flex-1 pb-10 sm:pb-14">
-        {/* Header Hero Banner */}
-        <section className="bg-gradient-to-b from-[#2D0F09] via-[#3C140D] to-[#250906] text-white py-6 sm:py-9 px-4 sm:px-6 relative border-b-2 border-[#D9A441]/50 shadow-md overflow-hidden">
-          <div className="absolute inset-0 opacity-[0.035] pointer-events-none bg-[radial-gradient(#D9A441_1px,transparent_1px)] [background-size:24px_24px]" />
-          <div className="max-w-4xl mx-auto relative z-10 text-center space-y-3.5">
+        {/* Header Banner */}
+        <section className="bg-[#FFFFFF] text-[#111111] py-8 px-4 sm:px-6 border-b border-[#EAEAEA]">
+          <div className="max-w-4xl mx-auto text-center space-y-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#111111] hover:text-white transition bg-black/30 px-3 py-1.5 rounded-[8px] border border-[#EAEAEA]"
+              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#111111] hover:text-[#E65100] transition bg-[#FFF8DB] px-3 py-1.5 rounded-[8px] border border-[#EAEAEA]"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Sanctum</span>
+              <ArrowLeft className="w-4 h-4" />
+              <span>Back to Home</span>
             </Link>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[8px] bg-amber-950/60 border border-[#D9A441]/50 text-[#111111] text-[14px] font-bold">
-              <Scale className="w-3.5 h-3.5 text-[#D9A441]" />
-              <span>Devotional Terms of Service</span>
-            </div>
-
-            <h1 className="font-sans text-2xl sm:text-4xl font-bold tracking-tight text-white">
-              Terms & Conditions of Sacred Seva
+            <h1 className="font-sans text-[30px] leading-[38px] sm:text-[40px] sm:leading-[48px] font-bold tracking-[-0.01em] text-[#111111]">
+              Terms &amp; Conditions
             </h1>
-            <p className="text-[14px] sm:text-sm text-[#111111] max-w-xl mx-auto leading-relaxed">
-              नियम एवं सेवा शर्तें • Devotional covenants governing our sacred puja facilitation and consecrated temple prasad delivery services.
+            <p className="text-[16px] leading-[26px] text-[#555555] max-w-xl mx-auto">
+              Terms governing our puja facilitation and temple prasad delivery services.
             </p>
 
             {/* Policy Interlinking Navigation Switcher */}
             <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
               <Link
                 href="/privacy-policy"
-                className="px-3.5 py-1.5 rounded-[8px] text-[14px] font-bold bg-black/30 text-[#111111] border border-[#D9A441]/30 hover:bg-black/50 hover:text-white transition"
+                className="px-3.5 py-1.5 rounded-[8px] text-[14px] font-semibold bg-[#FFFFFF] text-[#111111] border border-[#EAEAEA] hover:bg-[#FFF8DB] transition"
               >
                 Privacy Policy
               </Link>

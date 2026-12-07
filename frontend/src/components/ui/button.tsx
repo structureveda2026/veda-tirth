@@ -12,7 +12,7 @@ const buttonVariants = cva(
         primary:
           "bg-[#E65100] text-white hover:bg-[#BF360C]",
         secondary:
-          "bg-[#FFFFFF] border border-[#111111] text-[#111111] hover:bg-[#FFF8DB]",
+          "bg-[#111111] text-[#FFD21F] hover:bg-[#262626]",
         outline:
           "bg-[#FFFFFF] border border-[#111111] text-[#111111] hover:bg-[#FFF8DB]",
         brand:

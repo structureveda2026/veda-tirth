@@ -65,7 +65,7 @@ export default function TrackOrderPage() {
       "@type": "ReligiousOrganization",
       name: "VedaTirth Seva",
       url: "https://vedatirth.com",
-      telephone: "+91-1800-833-2847",
+      telephone: "+91-+91 96213 40116",
       areaServed: "India",
     },
     potentialAction: {

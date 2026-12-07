@@ -201,14 +201,6 @@ export default function SanctityClientView() {
                 <span>Read 4 Pillars of Purity</span>
                 <ChevronDown className="w-4 h-4" />
               </a>
-
-              <a
-                href="#lab-reports"
-                className="min-h-[44px] bg-[#FFFFFF] hover:bg-[#FFF8DB] text-[#111111] font-semibold px-5 py-2.5 rounded-[10px] text-[16px] border border-[#111111] transition flex items-center gap-2"
-              >
-                <FileText className="w-4 h-4 text-[#111111]" />
-                <span>View NABL Lab Reports</span>
-              </a>
             </div>
 
           </div>
@@ -467,134 +459,8 @@ export default function SanctityClientView() {
         </section>
 
         {/* ==================================================================
-            3. LAB REPORTS & FSSAI CERTIFICATION SHOWCASE
+            3. LAB REPORTS & FSSAI CERTIFICATION SHOWCASE (gated)
             ================================================================== */}
-        <section id="lab-reports" className="py-5 sm:py-8 bg-[#FFFFFF] border-y border-[#D9A441]/30">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-            
-            {/* Header */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[#D9A441]/30">
-              <div className="space-y-2 max-w-2xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[8px] bg-[#FFF8DB] text-[#111111] text-[14px] font-bold border border-[#EAEAEA]">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#111111]" />
-                  <span>GOVERNMENT OF INDIA CENTRAL FSSAI LICENSE #10024099000128</span>
-                </div>
-                <h2 className="font-sans text-2xl sm:text-3xl md:text-4xl font-bold text-[#111111]">
-                  Scientific Validation & NABL Lab Reports
-                </h2>
-                <p className="text-[14px] sm:text-sm text-[#555555]">
-                  Devotion paired with rigorous modern science. Every production batch undergoes independent multi-parameter testing before sacred dispatch.
-                </p>
-              </div>
-
-              <div className="flex items-center gap-3 bg-white p-3.5 rounded-2xl border border-[#D9A441]/50 shadow-md flex-shrink-0">
-                <div className="w-12 h-12 rounded-xl bg-[#FFD21F] to-[#D9A441] text-[#111111] font-extrabold flex items-center justify-center text-sm shadow-inner">
-                  NABL
-                </div>
-                <div className="text-left">
-                  <p className="text-[14px] font-bold text-[#111111]">ISO/IEC 17025:2017</p>
-                  <p className="text-[14px] text-[#111111] font-semibold">Accredited Testing Laboratory</p>
-                  <p className="text-[14px] text-[#555555]">Batch Validity: Active Daily</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Interactive Tab Selectors */}
-            <div className="flex flex-wrap gap-2 p-1.5 bg-[#FFF8DB] rounded-2xl border border-[#D9A441]/40">
-              {LAB_REPORTS.map((report) => (
-                <button
-                  key={report.id}
-                  onClick={() => setActiveLabTab(report.id)}
-                  className={`flex-1 min-w-[160px] py-2 px-3 rounded-lg text-[14px] font-bold transition-all text-center flex items-center justify-center gap-2 cursor-pointer ${
-                    activeLabTab === report.id
-                      ? "bg-[#FFF8DB] text-[#111111] shadow-md ring-1 ring-[#D9A441]"
-                      : "text-[#555555] hover:bg-white hover:text-[#C62828]"
-                  }`}
-                >
-                  <FileText className="w-4 h-4 text-[#D9A441]" />
-                  <span>{report.title}</span>
-                </button>
-              ))}
-            </div>
-
-            {/* Tab Content Display Card */}
-            <div className="bg-white rounded-2xl border border-[#D9A441]/50 shadow-md overflow-hidden p-4 sm:p-5 space-y-4">
-              
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#EAEAEA]">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[14px] font-bold uppercase tracking-wider text-[#E65100]">
-                      {currentTab.hindiTitle}
-                    </span>
-                    <span className="text-[14px] font-semibold text-[#111111] bg-[#FFF8DB] px-2 py-0.5 rounded-[8px] border border-[#EAEAEA]">
-                      {currentTab.badge}
-                    </span>
-                  </div>
-                  <h3 className="font-sans text-lg sm:text-xl font-bold text-[#111111] mt-1">
-                    {currentTab.title}
-                  </h3>
-                  <p className="text-[14px] text-[#555555] mt-0.5">
-                    <strong>Testing Standard:</strong> {currentTab.testStandard} • <strong>Accredited Facility:</strong> {currentTab.nablLab}
-                  </p>
-                </div>
-
-                <button
-                  onClick={() => setSelectedReportForModal(currentTab)}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFF8DB] hover:bg-[#FFD21F] text-[#C62828] text-[14px] font-bold transition border border-[#EAEAEA] shadow-xs cursor-pointer whitespace-nowrap self-start sm:self-auto"
-                >
-                  <Eye className="w-4 h-4 text-[#E65100]" />
-                  <span>Inspect Official Certificate</span>
-                </button>
-              </div>
-
-              {/* Metrics Table */}
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-[14px] sm:text-sm">
-                  <thead>
-                    <tr className="bg-[#FFF8DB] text-[#555555] font-bold border-b border-[#EAEAEA]">
-                      <th className="py-2 px-3 rounded-l-xl">Test Parameter</th>
-                      <th className="py-2 px-3">FSSAI / Shastric Benchmark</th>
-                      <th className="py-2 px-3">VedaTirth Batch Result</th>
-                      <th className="py-2 px-3 rounded-r-xl text-right">Certification</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#EAEAEA]">
-                    {currentTab.metrics.map((row, idx) => (
-                      <tr key={idx} className="hover:bg-[#FFF8DB] transition">
-                        <td className="py-2 px-3 font-semibold text-[#111111]">
-                          {row.parameter}
-                        </td>
-                        <td className="py-2 px-3 text-[#555555] font-mono text-[14px]">
-                          {row.fssaiLimit}
-                        </td>
-                        <td className="py-2 px-3 font-bold text-[#111111] font-mono text-[14px] bg-[#FFF8DB]">
-                          {row.vedaTirthResult}
-                        </td>
-                        <td className="py-2 px-3 text-right">
-                          <span className="inline-flex items-center gap-1 text-[14px] font-bold text-[#111111] bg-[#FFF8DB] px-2.5 py-1 rounded-[8px] border border-[#EAEAEA]">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#166534]" />
-                            <span>100% PASS</span>
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              {/* Lab Verdict Bar */}
-              <div className="p-4 rounded-2xl bg-[#FFF8DB] border border-[#EAEAEA] flex items-start gap-3">
-                <ShieldCheck className="w-5 h-5 text-[#111111] mt-0.5 flex-shrink-0" />
-                <div className="space-y-0.5 text-[14px] text-[#111111]">
-                  <p className="font-bold">Chief Food Technologist & Vedic Quality Assessor Verdict:</p>
-                  <p className="text-[#111111]/90 leading-relaxed">{currentTab.verdict}</p>
-                </div>
-              </div>
-
-            </div>
-
-          </div>
-        </section>
 
         {/* ==================================================================
             4. SACRED INCLUSIONS IN EVERY OFFERING
@@ -807,95 +673,97 @@ export default function SanctityClientView() {
 
               {/* Right Column: Interactive WhatsApp Mobile Simulator */}
               <div className="lg:col-span-5 flex justify-center">
-                <div className="w-full max-w-sm rounded-[36px] bg-[#111B21] border-4 border-[#D9A441]/80 shadow-2xl overflow-hidden text-white flex flex-col">
+                <div className="w-full max-w-sm rounded-[24px] bg-[#111B21] border border-[#EAEAEA] shadow-xl overflow-hidden text-white flex flex-col">
                   
                   {/* Phone Header */}
                   <div className="bg-[#202C33] px-4 py-3 flex items-center justify-between border-b border-white/10">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 rounded-[8px] bg-[#FFD21F] flex items-center justify-center text-[14px] font-bold text-white shadow-inner">
-                        <KalashIcon className="w-5 h-5 text-white" />
+                      <div className="w-9 h-9 rounded-[8px] bg-[#FFD21F] flex items-center justify-center text-[#111111]">
+                        <KalashIcon className="w-5 h-5 text-[#111111]" />
                       </div>
                       <div>
                         <div className="flex items-center gap-1.5">
                           <p className="text-[14px] font-bold text-white">VedaTirth Seva Official</p>
-                          <span className="w-3.5 h-3.5 rounded-[8px] bg-emerald-500 text-white flex items-center justify-center text-[14px] font-bold">
+                          <span className="w-4 h-4 rounded-[4px] bg-[#166534] text-white flex items-center justify-center text-[12px] font-bold">
                             ✓
                           </span>
                         </div>
-                        <p className="text-[14px] text-emerald-400">Verified Mandir Sanctum Dispatch</p>
+                        <p className="text-[12px] text-[#FFD21F]">Verified Mandir Sanctum Dispatch</p>
                       </div>
                     </div>
-                    <PhoneCall className="w-4 h-4 text-[#EAEAEA]" />
+                    <PhoneCall className="w-4 h-4 text-white/80" />
                   </div>
 
                   {/* Chat Area */}
-                  <div className="p-3 space-y-3 bg-[#0B141A] text-[14px] font-sans min-h-[360px] flex flex-col justify-end">
+                  <div className="p-3.5 space-y-3 bg-[#0B141A] text-[14px] font-sans min-h-[360px] flex flex-col justify-end">
                     
                     <div className="text-center">
-                      <span className="bg-[#182229] text-[14px] text-[#555555] px-3 py-1 rounded-md border border-white/5">
+                      <span className="bg-[#182229] text-[12px] text-white/85 px-3 py-1 rounded-[6px] border border-white/10">
                         Today • Morning Mangala Aarti
                       </span>
                     </div>
 
                     {/* WhatsApp Inbound Message */}
-                    <div className="bg-[#202C33] p-3 rounded-2xl rounded-tl-sm max-w-[90%] space-y-2 border border-white/5 shadow-md">
-                      <p className="text-[14px] text-[#111111] font-semibold flex items-center gap-1">
-                        <Sparkles className="w-3 h-3 text-[#D9A441]" />
-                        <span>Pranam! Blessed Gotra Sankalp Completed</span>
+                    <div className="bg-[#202C33] p-3.5 rounded-[12px] rounded-tl-sm max-w-[92%] space-y-2.5 border border-white/10">
+                      <p className="text-[14px] text-[#FFD21F] font-semibold flex items-center gap-1.5">
+                        <Sparkles className="w-4 h-4 text-[#FFD21F] shrink-0" />
+                        <span>Pranam! Gotra Sankalp Completed</span>
                       </p>
-                      <p className="text-[14px] text-[#EAEAEA] leading-relaxed">
-                        Shri Kashi Vishwanath Mangala Aarti has concluded. Below is your sacred video darshan proof and Sankalp recitation:
+                      <p className="text-[14px] text-white/90 leading-[22px]">
+                        Shri Kashi Vishwanath Mangala Aarti has concluded. Below is your video darshan proof and Sankalp recitation:
                       </p>
                       
                       {/* Video Player Card Mockup */}
-                      <div className="relative rounded-xl overflow-hidden bg-black border border-[#D9A441]/50 shadow-inner group">
+                      <div className="relative rounded-[10px] overflow-hidden bg-[#111111] border border-white/15 group">
                         <img
                           src="/hero_kashi_temple.jpg"
                           alt="Mandir Aarti Video Darshan"
                           className="w-full h-36 object-cover opacity-80 group-hover:opacity-95 transition"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/35" />
                         
-                        <div className="absolute top-2 left-2 flex items-center gap-1 bg-black/60 px-2 py-0.5 rounded text-[14px] text-emerald-400 font-mono">
-                          <span className="w-1.5 h-1.5 rounded-[8px] bg-emerald-400 animate-pulse" />
+                        <div className="absolute top-2 left-2 flex items-center gap-1.5 bg-black/75 px-2 py-0.5 rounded-[6px] text-[12px] text-[#FFD21F] font-mono">
+                          <span className="w-1.5 h-1.5 rounded-[4px] bg-[#FFD21F]" />
                           <span>02:18 • 1080p HD</span>
                         </div>
 
                         <button
+                          type="button"
                           onClick={() => setIsVideoPlaying(!isVideoPlaying)}
-                          className="absolute inset-0 m-auto w-12 h-12 rounded-[8px] bg-[#E65100]/90 text-white flex items-center justify-center hover:scale-110 transition shadow-lg cursor-pointer"
+                          aria-label="Play video preview"
+                          className="absolute inset-0 m-auto w-12 h-12 rounded-[10px] bg-[#E65100] text-white flex items-center justify-center hover:bg-[#BF360C] transition cursor-pointer"
                         >
                           <Play className="w-5 h-5 ml-0.5 fill-white" />
                         </button>
 
-                        <div className="absolute bottom-2 left-2 right-2 text-[14px] text-white truncate flex items-center justify-between">
-                          <span className="font-semibold text-[#111111]">Gotra Sankalp: Kashyap Gotra</span>
-                          <span className="text-[14px] text-[#EAEAEA]">Priest: Pt. Ramesh Shastri</span>
+                        <div className="absolute bottom-2 left-2.5 right-2.5 text-[12px] text-white truncate flex items-center justify-between gap-2">
+                          <span className="font-semibold text-white truncate">Gotra: Kashyap</span>
+                          <span className="text-white/90 truncate">Pt. Ramesh Shastri</span>
                         </div>
                       </div>
 
                       {/* Attached PDF Slip */}
-                      <div className="p-2 bg-[#111B21] rounded-xl border border-white/10 flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <FileText className="w-4 h-4 text-red-400" />
+                      <div className="p-2.5 bg-[#111B21] rounded-[10px] border border-white/10 flex items-center justify-between">
+                        <div className="flex items-center gap-2.5">
+                          <FileText className="w-4 h-4 text-[#FFD21F]" />
                           <div>
-                            <p className="text-[14px] font-bold text-white">Sankalp_Seal_2026.pdf</p>
-                            <p className="text-[14px] text-[#555555]">142 KB • Digital Mandir Seal</p>
+                            <p className="text-[14px] font-semibold text-white">Sankalp_Seal_2026.pdf</p>
+                            <p className="text-[12px] text-white/75">142 KB • Digital Mandir Seal</p>
                           </div>
                         </div>
-                        <Download className="w-3.5 h-3.5 text-[#555555]" />
+                        <Download className="w-4 h-4 text-white/80" />
                       </div>
 
-                      <div className="flex items-center justify-end gap-1 text-[14px] text-[#555555]">
+                      <div className="flex items-center justify-end gap-1.5 text-[12px] text-white/75">
                         <span>08:12 AM</span>
-                        <span className="text-[#111111]">✓✓</span>
+                        <span className="text-[#FFD21F] font-bold">✓✓</span>
                       </div>
                     </div>
 
                   </div>
 
                   {/* Simulator Footer Note */}
-                  <div className="bg-[#202C33] px-3 py-2 text-center text-[14px] text-[#111111] border-t border-white/5">
+                  <div className="bg-[#202C33] px-3 py-2.5 text-center text-[12px] text-white/85 border-t border-white/10">
                     Live Video sent automatically to your registered WhatsApp
                   </div>
 
@@ -1069,7 +937,7 @@ export default function SanctityClientView() {
                 <p className="text-[14px] text-[#111111] mt-0.5 flex flex-wrap items-center justify-center md:justify-start gap-x-2 gap-y-0.5">
                   <span className="flex items-center gap-1">
                     <PhoneCall className="w-2.5 h-2.5 text-[#D9A441]" />
-                    <span>Helpline: <strong>1800-833-2847</strong> (Toll Free)</span>
+                    <span>Helpline: <strong>+91 96213 40116</strong> (Toll Free)</span>
                   </span>
                   <span>•</span>
                   <span className="flex items-center gap-1">

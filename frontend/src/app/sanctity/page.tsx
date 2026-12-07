@@ -100,7 +100,7 @@ export default function SanctityPage() {
         logo: "https://vedatirth.com/logo.png",
         contactPoint: {
           "@type": "ContactPoint",
-          telephone: "+91-1800-833-2847",
+          telephone: "+91-+91 96213 40116",
           contactType: "Devotee Helpline",
           areaServed: "India",
           availableLanguage: ["Hindi", "English", "Sanskrit"],

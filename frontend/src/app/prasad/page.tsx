@@ -266,7 +266,7 @@ const PRASAD_FAQS = [
   {
     q: "Can non-technical Indian elders easily order by phone or WhatsApp?",
     hindiQ: "क्या बुजुर्ग या फोन से अपरिचित श्रद्धालु फोन/व्हाट्सएप द्वारा ऑर्डर कर सकते हैं?",
-    a: "Absolutely! Devotees and elders can call our Toll-Free Helpline (1800-889-VEDA) or WhatsApp our dedicated Seva team (+91 98765 43210). Our sevaks will record your family Gotra, preferred temple prasad, and address directly with zero online complications.",
+    a: "Absolutely! Devotees and elders can call our Toll-Free Helpline (1800-889-VEDA) or WhatsApp our dedicated Seva team (+91 96213 40116). Our sevaks will record your family Gotra, preferred temple prasad, and address directly with zero online complications.",
   },
   {
     q: "Can this prasad be used for Graha Pravesh, Annaprashan, or Festivals?",
@@ -668,25 +668,23 @@ export default function PrasadPage() {
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveDhamTab(tab.id)}
-                    className={`inline-flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-[8px] text-[14px] font-bold transition-all cursor-pointer border whitespace-nowrap shadow-2xs ${
+                    className={`inline-flex items-center gap-2 pl-2 pr-3 py-2 min-h-[40px] rounded-[8px] text-[14px] font-semibold transition-colors cursor-pointer border whitespace-nowrap ${
                       isActive
-                        ? "bg-[#C62828] text-[#111111] border-[#D9A441] shadow-xs ring-1 ring-[#D9A441]"
-                        : "bg-white text-[#555555] hover:text-[#C62828] hover:bg-[#FFF8DB] border-[#EAEAEA]"
+                        ? "bg-[#FFD21F] text-[#111111] border-[#D9A441]"
+                        : "bg-[#FFFFFF] text-[#111111] hover:bg-[#FFF8DB] border-[#EAEAEA]"
                     }`}
                   >
                     <img
                       src={tab.image}
                       alt={tab.label}
-                      className={`w-5 h-5 rounded-[8px] object-cover shrink-0 border ${
-                        isActive ? "border-[#EAEAEA]" : "border-[#EAEAEA]"
-                      }`}
+                      className="w-5 h-5 rounded-[4px] object-cover shrink-0 border border-[#EAEAEA]"
                     />
                     <span>{tab.label}</span>
                     <span
-                      className={`ml-0.5 px-1.5 py-0.2 rounded-[8px] text-[14px] font-bold ${
+                      className={`ml-0.5 px-1.5 py-0.5 rounded-[4px] text-[14px] font-semibold ${
                         isActive
-                          ? "bg-[#D9A441] text-[#111111]"
-                          : "bg-[#FFFFFF] text-[#555555]"
+                          ? "bg-[#111111]/10 text-[#111111]"
+                          : "bg-[#FFF8DB] text-[#555555]"
                       }`}
                     >
                       {tab.count}
@@ -803,10 +801,10 @@ export default function PrasadPage() {
                   key={chip.id}
                   type="button"
                   onClick={() => setSelectedSweetType(chip.id)}
-                  className={`px-3 py-1 rounded-lg text-[14px] font-bold transition whitespace-nowrap cursor-pointer border ${
+                  className={`px-3 py-1.5 min-h-[38px] rounded-[8px] text-[14px] font-semibold transition whitespace-nowrap cursor-pointer border ${
                     active
-                      ? "bg-[#C62828] text-[#111111] border-[#C62828] shadow-xs"
-                      : "bg-[#FAF4E6] text-[#555555] hover:bg-[#FFF8DB] border-[#EAEAEA]"
+                      ? "bg-[#FFD21F] text-[#111111] border-[#D9A441]"
+                      : "bg-[#FFFFFF] text-[#111111] hover:bg-[#FFF8DB] border-[#EAEAEA]"
                   }`}
                 >
                   {chip.label}
@@ -844,8 +842,8 @@ export default function PrasadPage() {
         {/* Section Heading */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 border-b border-[#EAEAEA] pb-4">
           <div>
-            <h2 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111111] tracking-tight">
-              Consecrated Prasad <span className="text-[#D9A441] font-black">Offerings</span>
+            <h2 className="font-sans text-[24px] leading-[32px] sm:text-[28px] sm:leading-[36px] font-bold text-[#111111] tracking-[-0.01em]">
+              Prasad Offerings
             </h2>
             <p className="text-[14px] sm:text-sm text-[#555555] mt-1">
               Select your holy tirth offering to receive daily morning Aarti blessings and consecrated relics.
@@ -1004,41 +1002,41 @@ export default function PrasadPage() {
       </section>
 
       {/* 7. Dedicated Elder Assistance & Direct Telephone/WhatsApp Ordering Strip */}
-      <section className="bg-[#FFF8DB] text-[#111111] py-8 px-4 sm:px-6 lg:px-8 border-t-2 border-b-2 border-[#D9A441]">
+      <section className="bg-[#FFF8DB] text-[#111111] py-8 px-4 sm:px-6 lg:px-8 border-t border-b border-[#EAEAEA]">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4 text-center lg:text-left">
-            <div className="w-14 h-14 rounded-2xl bg-[#FFD21F] border-2 border-[#D9A441] flex items-center justify-center flex-shrink-0 text-[#D9A441]">
-              <PhoneCall className="w-7 h-7 text-[#FFB300] animate-pulse" />
+            <div className="w-12 h-12 rounded-[10px] bg-[#FFD21F] flex items-center justify-center flex-shrink-0 text-[#111111]">
+              <PhoneCall className="w-6 h-6 text-[#111111]" />
             </div>
             <div className="space-y-1">
-              <span className="inline-block px-2.5 py-0.5 rounded-[8px] bg-emerald-950/80 text-emerald-300 border border-emerald-500/50 text-[14px] font-bold">
-                Elder-Friendly Support • वरिष्ठ नागरिक सहायता
+              <span className="inline-block px-2.5 py-0.5 rounded-[6px] bg-[#FFD21F] text-[#111111] text-[12px] leading-[18px] font-semibold">
+                Elder-Friendly Support
               </span>
-              <h3 className="font-sans text-lg sm:text-2xl font-bold text-white">
+              <h3 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111]">
                 Difficulty Ordering Online? Call or WhatsApp Our Sevaks
               </h3>
-              <p className="text-[14px] sm:text-sm text-[#111111] max-w-2xl leading-relaxed">
-                Indian elders can directly connect with our temple sevaks. We will record your family Gotra, preferred prasad box, and doorstep delivery address with zero online payment complexity.
+              <p className="text-[14px] leading-[22px] text-[#555555] max-w-2xl">
+                Elders can directly connect with our seva team. We will record your family Gotra, preferred prasad box, and delivery address over phone or WhatsApp.
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3 flex-shrink-0">
             <a
-              href="tel:18008898332"
-              className="bg-[#E65100] hover:bg-[#BF360C] text-white text-white font-black text-[14px] sm:text-sm px-5 py-3 rounded-xl shadow-lg flex items-center gap-2 whitespace-nowrap cursor-pointer hover:scale-105 transition"
+              href="tel:+919621340116"
+              className="min-h-[44px] bg-[#E65100] hover:bg-[#BF360C] text-white font-semibold text-[16px] px-5 py-2.5 rounded-[10px] flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
             >
-              <PhoneCall className="w-4 h-4 text-[#111111]" />
-              <span>Toll-Free: 1800-889-VEDA</span>
+              <PhoneCall className="w-4 h-4 text-white" />
+              <span>Call: +91 96213 40116</span>
             </a>
             <a
-              href="https://wa.me/919876543210?text=Pranam%20Sevaks%2C%20I%20would%20like%20to%20order%20sacred%20temple%20prasad."
+              href="https://wa.me/919621340116?text=Pranam%2C%20I%20would%20like%20assistance%20ordering%20temple%20prasad."
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[14px] sm:text-sm px-5 py-3 rounded-xl shadow-lg border border-emerald-400 flex items-center gap-2 whitespace-nowrap cursor-pointer hover:scale-105 transition"
+              className="min-h-[44px] bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#111111] text-[#111111] font-semibold text-[16px] px-5 py-2.5 rounded-[10px] flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
             >
-              <MessageSquare className="w-4 h-4 text-emerald-100" />
-              <span>WhatsApp Seva Helpline</span>
+              <MessageSquare className="w-4 h-4 text-[#166534]" />
+              <span>WhatsApp Helpline</span>
             </a>
           </div>
         </div>
@@ -1175,20 +1173,20 @@ export default function PrasadPage() {
           </div>
 
           {/* Devotee Helpline Card */}
-          <div className="bg-gradient-to-r from-[#C62828] to-[#5C1010] text-[#111111] p-5 sm:p-6 rounded-3xl border-2 border-[#D9A441] flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+          <div className="bg-[#FFF8DB] text-[#111111] p-5 sm:p-6 rounded-[12px] border border-[#EAEAEA] flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="space-y-1 text-center sm:text-left">
-              <h4 className="font-sans text-base sm:text-lg font-bold text-white">
+              <h4 className="font-sans text-[18px] font-semibold text-[#111111]">
                 Need Help or Elder Ordering Assistance?
               </h4>
-              <p className="text-[14px] text-[#111111]">
-                Our Sevaks are available daily from 06:00 AM to 10:00 PM for phone and WhatsApp assistance.
+              <p className="text-[14px] text-[#555555]">
+                Our team is available daily from 06:00 AM to 10:00 PM for phone and WhatsApp assistance.
               </p>
             </div>
             <a
-              href="tel:18008898332"
-              className="bg-[#E65100] hover:bg-[#BF360C] text-white text-white font-extrabold text-[14px] sm:text-sm px-5 py-2.5 rounded-xl shadow-md flex items-center gap-2 whitespace-nowrap cursor-pointer"
+              href="tel:+919621340116"
+              className="min-h-[44px] bg-[#E65100] hover:bg-[#BF360C] text-white font-semibold text-[16px] px-5 py-2.5 rounded-[10px] flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
             >
-              <span>Call Toll-Free: 1800-889-VEDA</span>
+              <span>Call: +91 96213 40116</span>
             </a>
           </div>
         </div>

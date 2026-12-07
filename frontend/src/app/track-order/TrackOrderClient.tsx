@@ -354,7 +354,7 @@ const MOCK_ORDERS: Record<string, DevoteeOrder> = {
       acharyaName: "Acharya Vidyadhar Shukla (Sankalp Acharya)",
       resolution: "Full HD 1080p 60fps",
       whatsappMessageUrl:
-        "https://wa.me/919876543210?text=Namaste%2C+I+am+devotee+Sunita+Rao.+Please+share+my+Ayodhya+Ram+Lalla+Puja+Video+Proof+for+Order+AY-PJ-540192",
+        "https://wa.me/919621340116?text=Namaste%2C+I+am+devotee+Sunita+Rao.+Please+share+my+Ayodhya+Ram+Lalla+Puja+Video+Proof+for+Order+AY-PJ-540192",
       thumbnail: "/prasad_ayodhya_ram_lalla.jpg",
       sankalpQuote:
         "॥ ॐ आश्विन मासे, भारद्वाज गोत्रोत्पन्न श्रीमती सुनीता एवं श्री राजेश्वर राव सकल परिवारस्य कल्याणार्थे, प्रभु श्री राम लला चरणे सहस्त्रार्चनम् समर्पितम् ॥",
@@ -578,25 +578,11 @@ export default function TrackOrderClient() {
         return;
       }
 
-      // 2. Secondary check: Seeded Mock Orders
-      if (MOCK_ORDERS[formatted]) {
-        setCurrentOrder(MOCK_ORDERS[formatted]);
-        setIsSearching(false);
-        return;
-      } else if (formatted.startsWith("AY") || formatted.includes("PUJA") || formatted.includes("PJ")) {
-        // Fallback to Ayodhya Puja
-        setCurrentOrder({
-          ...MOCK_ORDERS["AY-PJ-540192"],
-          orderId: formatted,
-        });
-      } else {
-        // Dynamic simulated order for any entered order ID
-        setCurrentOrder({
-          ...MOCK_ORDERS["TS-KP-839211"],
-          orderId: formatted,
-          devoteeName: "Devotee Family (सादर भक्तजन)",
-        });
-      }
+      // 2. No fabricated demo fallback
+      setCurrentOrder(null);
+      setSearchError(
+        `No order found for "${formatted}". Please verify your Order ID or contact +91 96213 40116.`
+      );
       setIsSearching(false);
     }, 350);
   };
@@ -629,14 +615,11 @@ export default function TrackOrderClient() {
         return;
       }
 
-      // 2. Secondary check: mock phone numbers
-      if (clean === "9415201234") {
-        setCurrentOrder(MOCK_ORDERS["AY-PJ-540192"]);
-      } else if (clean === "9810012345") {
-        setCurrentOrder(MOCK_ORDERS["VR-BB-320491"]);
-      } else {
-        setCurrentOrder(MOCK_ORDERS["TS-KP-839211"]);
-      }
+      // 2. No fabricated demo fallback
+      setCurrentOrder(null);
+      setSearchError(
+        "No order found for this mobile number. Please check your number or contact +91 96213 40116."
+      );
       setIsSearching(false);
     }, 350);
   };
@@ -686,7 +669,7 @@ export default function TrackOrderClient() {
     {
       q: "Can my elderly parents track this order without using the computer?",
       hindiQ: "क्या बुजुर्ग माता-पिता बिना कंप्यूटर के भी स्थिति जान सकते हैं?",
-      a: "Yes! Elders can simply call our toll-free devotee helpline at 1800-833-2847 (1800-VEDA-TIRTH) or send 'STATUS' via WhatsApp to +91 98765 43210. Our Hindi & regional language sevadars will gladly read the live location over the phone.",
+      a: "Yes! Elders can simply call our toll-free devotee helpline at +91 96213 40116 (+91 96213 40116) or send 'STATUS' via WhatsApp to +91 96213 40116. Our Hindi & regional language sevadars will gladly read the live location over the phone.",
     },
     {
       q: "What should we do when the sacred box arrives at our home?",
@@ -718,51 +701,15 @@ export default function TrackOrderClient() {
           {/* Subtle Golden Mandala Watermark */}
           <div className="absolute inset-0 opacity-[0.06] pointer-events-none bg-[radial-gradient(#D9A441_1.5px,transparent_1.5px)] [background-size:24px_24px]" />
 
-          {/* Divine Gold Aura Ambient Spots */}
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#D9A441]/15 rounded-[8px] blur-[120px] pointer-events-none" />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#FF6F00]/15 rounded-[8px] blur-[120px] pointer-events-none" />
-
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-3 sm:space-y-4">
-            {/* Top Invocation Ribbon */}
-            <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2 sm:gap-3 border-b border-[#D9A441]/30 pb-2 sm:pb-3">
-              <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 rounded-[8px] bg-black/40 border border-[#D9A441]/50 shadow-sm ">
-                <DiyaIcon className="w-3.5 h-3.5 text-[#D9A441] flex-shrink-0" />
-                <span className="font-devanagari text-[14px] sm:text-sm font-bold text-[#111111] tracking-wider">
-                  ॥ श्री गणेशाय नमः ॥ ॐ गं गणपतये नमः
-                </span>
-              </div>
-
-              {/* Devotee Sanctum Dispatch Assurance Badge */}
-              <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-white/10 text-[#111111] border border-[#D9A441]/40 text-[14px] sm:text-sm font-semibold">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#111111]" />
-                <span>100% Consecrated Temple Dispatch</span>
-              </div>
-            </div>
-
-            {/* Page Title & Sacred Header */}
-            <div className="text-center max-w-3xl mx-auto space-y-1 sm:space-y-2 pt-0.5 sm:pt-1">
-              <div className="flex items-center justify-center gap-2 text-[#111111] text-[14px] sm:text-[14px] uppercase tracking-widest font-semibold">
-                <span className="hidden sm:inline">VedaTirth Live Temple Dispatch Engine</span>
-                <span className="hidden sm:inline">•</span>
-                <span className="text-emerald-400 font-bold flex items-center gap-1">
-                  <span className="w-2 h-2 rounded-[8px] bg-emerald-400 animate-ping inline-block" />
-                  Live Sanctorum Tracking
-                </span>
-              </div>
-
-              <h1 className="font-sans text-xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight">
-                Track Your Sacred{" "}
-                <span className="text-[#D9A441] font-black drop-shadow-sm">
-                  Temple Dispatch
-                </span>
+            {/* Page Title & Header */}
+            <div className="text-center max-w-3xl mx-auto space-y-2 pt-1">
+              <h1 className="font-sans text-[30px] leading-[38px] sm:text-[40px] sm:leading-[48px] font-bold tracking-[-0.01em] text-[#111111]">
+                Track Your Order
               </h1>
 
-              <p className="font-devanagari text-[14px] sm:text-sm md:text-base text-[#111111] font-medium">
-                सत्यं शिवं सुन्दरम् • पवित्र तीर्थ महाप्रसाद एवं पूजा संकल्प स्थिति
-              </p>
-
-              <p className="hidden sm:block text-[14px] sm:text-sm text-[#EAEAEA] max-w-2xl mx-auto leading-relaxed">
-                Track your consecrated Mahaprasad box from the Garbhagriha to your home altar. For online Puja bookings, view your personalized Vedic Sankalp video proof right here.
+              <p className="text-[16px] leading-[26px] text-[#555555] max-w-2xl mx-auto">
+                Enter your Order ID or registered mobile number to check your Prasad parcel or Puja video status.
               </p>
             </div>
 
@@ -791,7 +738,7 @@ export default function TrackOrderClient() {
                       type="text"
                       value={searchInput}
                       onChange={(e) => setSearchInput(e.target.value)}
-                      placeholder="e.g. TS-KP-839211 or 9876543210"
+                      placeholder="Enter Order ID or 10-digit mobile number"
                       className="w-full font-mono font-bold px-4 py-3 rounded-xl border-2 border-[#EAEAEA] focus:outline-none focus:ring-2 focus:ring-[#E65100] focus:border-[#E65100] bg-white text-[#111111] placeholder:text-[#555555] placeholder:font-sans uppercase transition text-sm sm:text-base"
                     />
                     {searchInput && (
@@ -831,63 +778,6 @@ export default function TrackOrderClient() {
                   </p>
                 )}
 
-                {/* Quick Demo Buttons for Instant Devotee & Reviewer Testing */}
-                <div className="pt-2 border-t border-[#EAEAEA]">
-                  <div className="flex flex-wrap items-center gap-2 text-[14px]">
-                    <span className="font-bold text-[#4A0E0E] flex items-center gap-1">
-                      <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
-                      Quick Demo Orders:
-                    </span>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSearchInput("TS-KP-839211");
-                        lookupOrder("TS-KP-839211");
-                      }}
-                      className={`px-3 py-1.5 rounded-[8px] border font-medium transition cursor-pointer text-left flex items-center gap-1.5 ${
-                        currentOrder?.orderId === "TS-KP-839211"
-                          ? "bg-[#FFD21F] text-[#111111] border-[#D9A441] font-semibold"
-                          : "bg-[#FFFFFF] hover:bg-[#FFF8DB] text-[#111111] border-[#EAEAEA]"
-                      }`}
-                    >
-                      <TrishulIcon className="w-3 h-3 text-[#D9A441]" />
-                      <span>Demo #1: Kashi Prasad</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSearchInput("AY-PJ-540192");
-                        lookupOrder("AY-PJ-540192");
-                      }}
-                      className={`px-3 py-1.5 rounded-[8px] border font-medium transition cursor-pointer text-left flex items-center gap-1.5 ${
-                        currentOrder?.orderId === "AY-PJ-540192"
-                          ? "bg-[#FFD21F] text-[#111111] border-[#D9A441] font-semibold"
-                          : "bg-[#FFFFFF] hover:bg-[#FFF8DB] text-[#111111] border-[#EAEAEA]"
-                      }`}
-                    >
-                      <BowArrowIcon className="w-3 h-3 text-[#D9A441]" />
-                      <span>Demo #2: Ayodhya Puja & Video</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSearchInput("VR-BB-320491");
-                        lookupOrder("VR-BB-320491");
-                      }}
-                      className={`px-3 py-1.5 rounded-[8px] border font-medium transition cursor-pointer text-left flex items-center gap-1.5 hidden md:inline-flex ${
-                        currentOrder?.orderId === "VR-BB-320491"
-                          ? "bg-[#FFD21F] text-[#111111] border-[#D9A441] font-semibold"
-                          : "bg-[#FFFFFF] hover:bg-[#FFF8DB] text-[#111111] border-[#EAEAEA]"
-                      }`}
-                    >
-                      <PeacockFeatherIcon className="w-3 h-3 text-[#D9A441]" />
-                      <span>Demo #3: Vrindavan Seva</span>
-                    </button>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
@@ -1126,7 +1016,7 @@ export default function TrackOrderClient() {
                     Watch Your Garbhagriha Puja Sankalp Video
                   </h3>
 
-                  <p className="font-devanagari text-[14px] sm:text-sm text-[#111111] font-medium">
+                  <p className="font-devanagari text-[14px] text-[#FFD21F] font-medium">
                     {currentOrder.pujaVideo.sankalpQuote}
                   </p>
 
@@ -1570,7 +1460,7 @@ export default function TrackOrderClient() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
               {/* WhatsApp Support Button */}
               <a
-                href={`https://wa.me/919876543210?text=Namaste+VedaTirth+Seva%2C+I+need+help+tracking+my+order${currentOrder ? `+%23${currentOrder.orderId}` : ""}`}
+                href={`https://wa.me/919621340116?text=Namaste+VedaTirth+Seva%2C+I+need+help+tracking+my+order${currentOrder ? `+%23${currentOrder.orderId}` : ""}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[#25D366] hover:bg-[#1EBE5D] text-white p-4 sm:p-5 rounded-2xl shadow-lg transition flex items-center gap-4 cursor-pointer group"
@@ -1593,7 +1483,7 @@ export default function TrackOrderClient() {
 
               {/* Toll-Free Helpline Button */}
               <a
-                href="tel:18008332847"
+                href="tel:+919621340116"
                 className="bg-[#E65100] hover:from-[#380A0A] hover:to-[#4A0E0E] text-white p-4 sm:p-5 rounded-2xl shadow-lg transition flex items-center gap-4 cursor-pointer border border-[#D9A441]/50 group"
               >
                 <div className="w-12 h-12 rounded-xl bg-[#D9A441]/20 border border-[#D9A441]/50 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
@@ -1604,10 +1494,10 @@ export default function TrackOrderClient() {
                     Toll-Free Devotee Helpline
                   </span>
                   <strong className="text-base sm:text-lg block leading-tight font-sans font-bold text-[#111111]">
-                    1800-VEDA-TIRTH
+                    +91 96213 40116
                   </strong>
                   <span className="text-[14px] text-[#EAEAEA] truncate block">
-                    1800-833-2847 (Toll-Free Across India)
+                    +91 96213 40116 (Toll-Free Across India)
                   </span>
                 </div>
               </a>
@@ -1626,7 +1516,7 @@ export default function TrackOrderClient() {
                     href="tel:+919450012345"
                     className="font-mono font-bold text-[#E65100] hover:underline block"
                   >
-                    +91 94500 12345
+                    +91 96213 40116
                   </a>
                 </div>
 
@@ -1637,7 +1527,7 @@ export default function TrackOrderClient() {
                     href="tel:+919450067890"
                     className="font-mono font-bold text-[#E65100] hover:underline block"
                   >
-                    +91 94500 67890
+                    +91 96213 40116
                   </a>
                 </div>
 
@@ -1648,7 +1538,7 @@ export default function TrackOrderClient() {
                     href="tel:+919450054321"
                     className="font-mono font-bold text-[#E65100] hover:underline block"
                   >
-                    +91 94500 54321
+                    +91 96213 40116
                   </a>
                 </div>
               </div>

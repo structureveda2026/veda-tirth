@@ -7,7 +7,6 @@ import Autoplay from "embla-carousel-autoplay";
 import {
   Calendar,
   MapPin,
-  Users,
   ArrowRight,
   ChevronLeft,
   ChevronRight,
@@ -132,24 +131,21 @@ export default function HeroSection() {
       {/* Background Embla Carousel */}
       <div className="absolute inset-0 overflow-hidden z-0" ref={emblaRef}>
         <div className="flex h-full touch-pan-y">
-          {UPCOMING_PUJA_SLIDES.map((slide, index) => {
-            const isActive = index === selectedIndex;
-            return (
-              <div
-                key={slide.id}
-                className="relative flex-[0_0_100%] h-full min-w-0 select-none overflow-hidden"
-              >
-                <img
-                  src={slide.imageSrc}
-                  alt={slide.imageAlt}
-                  className={`w-full h-full object-cover object-center transition-all duration-700 ease-out ${
-                    isActive ? "scale-105 opacity-100" : "scale-100 opacity-0"
-                  }`}
-                  loading={index === 0 ? "eager" : "lazy"}
-                />
-              </div>
-            );
-          })}
+          {UPCOMING_PUJA_SLIDES.map((slide, index) => (
+            <div
+              key={slide.id}
+              className="relative flex-[0_0_100%] h-full min-w-0 select-none overflow-hidden"
+            >
+              <img
+                src={slide.imageSrc}
+                alt={slide.imageAlt}
+                className="w-full h-full object-cover object-center"
+                loading="eager"
+                decoding={index === 0 ? "sync" : "async"}
+                fetchPriority={index === 0 ? "high" : "auto"}
+              />
+            </div>
+          ))}
         </div>
       </div>
 
@@ -240,23 +236,6 @@ export default function HeroSection() {
                   <h2 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111]">
                     {currentSlide.pujaTitle}
                   </h2>
-                </div>
-
-                {/* Live Devotee Counter */}
-                <div className="flex items-center justify-between bg-[#FFF8DB] border border-[#EAEAEA] rounded-[10px] px-3.5 py-2.5">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-[8px] bg-[#FFFFFF] border border-[#EAEAEA] text-[#111111] flex items-center justify-center">
-                      <Users className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <p className="text-[14px] font-semibold text-[#111111]">
-                        {currentSlide.devoteeCount}
-                      </p>
-                      <p className="text-[14px] text-[#555555]">
-                        Includes Gotra Sankalp &amp; Prasad
-                      </p>
-                    </div>
-                  </div>
                 </div>
 
                 {/* Primary & Secondary CTAs (1 filled + 1 outline) */}

@@ -241,7 +241,7 @@ const DEFAULT_ORDERS: DevoteeOrder[] = [
       acharyaName: "Acharya Vidyadhar Shukla (Sankalp Acharya)",
       resolution: "Full HD 1080p 60fps",
       whatsappMessageUrl:
-        "https://wa.me/919876543210?text=Namaste%2C+I+am+devotee+Rameshwar+Sharma.+Please+share+my+Ayodhya+Ram+Lalla+Puja+Video+Proof+for+Order+AY-PJ-540192",
+        "https://wa.me/919621340116?text=Namaste%2C+I+am+devotee+Rameshwar+Sharma.+Please+share+my+Ayodhya+Ram+Lalla+Puja+Video+Proof+for+Order+AY-PJ-540192",
       thumbnail: "/prasad_ayodhya_ram_lalla.jpg",
       sankalpQuote:
         "॥ ॐ आश्विन मासे, कश्यप गोत्रोत्पन्न श्री रामेश्वर दयाल शर्मा सकल परिवारस्य कल्याणार्थे, प्रभु श्री राम लला चरणे सहस्त्रार्चनम् समर्पितम् ॥",

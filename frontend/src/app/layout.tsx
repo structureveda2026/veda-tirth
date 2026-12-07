@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Noto_Sans_Devanagari } from "next/font/google";
+import { Inter, Lora, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import { AccountProvider } from "@/context/AccountContext";
@@ -10,6 +10,13 @@ const inter = Inter({
   weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const lora = Lora({
+  weight: ["500", "600"],
+  subsets: ["latin"],
+  variable: "--font-lora",
   display: "swap",
 });
 
@@ -92,7 +99,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${notoDevanagari.variable}`}
+      className={`${inter.variable} ${lora.variable} ${notoDevanagari.variable}`}
     >
       <head>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -100,6 +107,7 @@ export default function RootLayout({
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="shortcut icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="preload" as="image" href="/hero_vedic_altar_banner.jpg" fetchPriority="high" />
         {/* Structured Data: Organization & Website Schema */}
         <script
           type="application/ld+json"

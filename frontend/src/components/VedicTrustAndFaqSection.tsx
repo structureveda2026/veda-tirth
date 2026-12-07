@@ -119,11 +119,11 @@ export default function VedicTrustAndFaqSection() {
           </div>
           <div className="flex items-center gap-2">
             <a
-              href="tel:18008332847"
+              href="tel:+919621340116"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FFF8DB] hover:bg-[#FFD21F] text-[#C62828] text-[14px] font-bold shadow transition cursor-pointer"
             >
               <PhoneCall className="w-3.5 h-3.5" />
-              <span>1800-VEDA-TIRTH</span>
+              <span>+91 96213 40116</span>
             </a>
           </div>
         </div>

@@ -2,69 +2,55 @@
 
 import React from "react";
 import Link from "next/link";
-import { Flame, Sparkles, Package, ScrollText, ArrowRight } from "lucide-react";
+import { Flame, Sparkles, Package, ArrowRight } from "lucide-react";
 
-const CATEGORY_PILLS = [
+const SERVICE_DOORS = [
   {
     label: "Puja",
-    desktopLabel: "Live Vedic Pujas",
+    desc: "Gotra Sankalp & 1080p video proof",
     icon: Flame,
     iconColor: "text-[#C62828]",
     href: "/all-pujas",
-    subtext: "Gotra Sankalp",
   },
   {
     label: "Chadhava",
-    desktopLabel: "Chadhava",
+    desc: "Direct Mandir offerings from ₹101",
     icon: Sparkles,
     iconColor: "text-[#D9A441]",
     href: "/chadhava",
-    subtext: "From ₹101",
   },
   {
     label: "Prasad",
-    desktopLabel: "Temple Prasad",
+    desc: "Vacuum-sealed temple Prasad delivery",
     icon: Package,
     iconColor: "text-[#111111]",
     href: "/prasad",
-    subtext: "Pan-India Delivery",
-  },
-  {
-    label: "Tirth",
-    desktopLabel: "Tirth Guide",
-    icon: ScrollText,
-    iconColor: "text-[#111111]",
-    href: "/tirthas",
-    subtext: "Aarti & Timings",
   },
 ];
 
 export default function QuickCategoryPills() {
   return (
-    <section className="bg-[#FFFFFF] border-b border-[#EAEAEA] py-4">
+    <section className="bg-[#FFFFFF] border-b border-[#EAEAEA] py-6">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          {CATEGORY_PILLS.map((pill) => {
-            const Icon = pill.icon;
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {SERVICE_DOORS.map((door) => {
+            const Icon = door.icon;
             return (
               <Link
-                key={pill.href}
-                href={pill.href}
-                className="min-h-[52px] flex items-center justify-between gap-2 px-3.5 sm:px-4 py-3 rounded-[12px] bg-[#FFFFFF] hover:bg-[#FFF8DB] border border-[#EAEAEA] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(17,17,17,0.03)] transition-all group"
+                key={door.href}
+                href={door.href}
+                className="min-h-[60px] flex items-center justify-between gap-3 px-4 py-3.5 rounded-[12px] bg-[#FFFFFF] hover:bg-[#FFF8DB] border border-[#EAEAEA] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(17,17,17,0.03)] transition-all group"
               >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-9 h-9 rounded-[8px] bg-[#FFF8DB] border border-[#EAEAEA] flex items-center justify-center shrink-0">
-                    <Icon className={`w-4 h-4 ${pill.iconColor}`} />
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-[8px] bg-[#FFF8DB] border border-[#EAEAEA] flex items-center justify-center shrink-0">
+                    <Icon className={`w-5 h-5 ${door.iconColor}`} />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[14px] sm:text-[15px] font-semibold text-[#111111] sm:hidden">
-                      {pill.label}
+                    <p className="text-[16px] font-semibold text-[#111111]">
+                      {door.label}
                     </p>
-                    <p className="text-[15px] font-semibold text-[#111111] hidden sm:block truncate">
-                      {pill.desktopLabel}
-                    </p>
-                    <p className="text-[14px] text-[#555555] truncate hidden sm:block">
-                      {pill.subtext}
+                    <p className="text-[14px] text-[#555555] truncate">
+                      {door.desc}
                     </p>
                   </div>
                 </div>

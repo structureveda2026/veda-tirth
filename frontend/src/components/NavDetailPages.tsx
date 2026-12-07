@@ -913,7 +913,7 @@ export function PujaDetailPage({ id }: { id: string }) {
                 <div className="pt-2 text-center">
                   <p className="text-[14px] text-[#555555] flex items-center justify-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Need priest assistance? Call 1800-VEDA-TIRTH</span>
+                    <span>Need priest assistance? Call +91 96213 40116</span>
                   </p>
                 </div>
               </div>
