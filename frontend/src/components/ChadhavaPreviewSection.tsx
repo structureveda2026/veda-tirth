@@ -11,22 +11,22 @@ export default function ChadhavaPreviewSection() {
   return (
     <section
       id="chadhava-offerings"
-      className="py-8 sm:py-10 bg-[#FDFBF7] border-b border-[#E8DFCE]"
+      className="py-10 sm:py-12 bg-[#FFFFFF] border-b border-[#E5E5E5]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#E65100] mb-1">
+            <p className="text-[13px] font-semibold uppercase tracking-wider text-[#C62828] mb-1">
               Sacred Micro-Offerings (₹101 – ₹501)
             </p>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#261612]">
-              Offer Sacred <span className="text-[#7A1B1B]">Chadhava</span> at Mandirs
+            <h2 className="font-sans text-[26px] sm:text-[36px] font-bold tracking-[-0.01em] text-[#111111] leading-tight">
+              Offer Sacred <span className="text-[#D9A441]">Chadhava</span> at Mandirs
             </h2>
           </div>
           <Link
             href="/chadhava"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#7A1B1B] hover:text-[#E65100] transition min-h-[44px]"
+            className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#111111] hover:text-[#E65100] transition min-h-[44px]"
           >
             <span>Explore All Chadhava</span>
             <ArrowRight className="w-4 h-4" />
@@ -38,52 +38,51 @@ export default function ChadhavaPreviewSection() {
           {featuredChadhavas.map((item) => (
             <div
               key={item.id}
-              className="bg-white rounded-2xl border border-[#E8DFCE] hover:border-[#D4AF37] shadow-2xs hover:shadow-md transition-all overflow-hidden flex flex-col justify-between"
+              className="bg-[#FFFFFF] rounded-[14px] border border-[#E5E5E5] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(17,17,17,0.04)] hover:shadow-[0_6px_20px_rgba(17,17,17,0.08)] transition-all overflow-hidden flex flex-col justify-between"
             >
               <div>
-                <div className="relative h-40 bg-stone-900 overflow-hidden">
+                <div className="relative h-44 bg-[#FAF5EB] overflow-hidden">
                   <img
                     src={item.image}
                     alt={item.name}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                  <div className="absolute bottom-2.5 left-3 right-3 text-white">
-                    <p className="text-[11px] font-bold text-amber-300 uppercase tracking-wide">
+                  <div className="absolute top-3 left-3">
+                    <span className="inline-block bg-[#FFFFFF] text-[#111111] border border-[#E5E5E5] text-[13px] font-semibold px-2.5 py-0.5 rounded-[6px]">
                       {item.deityName || "Sacred Deity"}
-                    </p>
-                    <h3 className="font-serif text-base font-bold leading-snug">
-                      {item.name}
-                    </h3>
+                    </span>
                   </div>
                 </div>
 
                 <div className="p-4 space-y-2">
-                  <div className="flex items-start gap-1.5 text-xs text-[#7A1B1B] font-semibold">
-                    <MapPin className="w-3.5 h-3.5 text-[#E65100] shrink-0 mt-0.5" />
+                  <h3 className="font-sans text-[18px] sm:text-[20px] font-semibold leading-snug text-[#111111]">
+                    {item.name}
+                  </h3>
+                  <div className="flex items-start gap-1.5 text-[13px] text-[#C62828] font-semibold">
+                    <MapPin className="w-4 h-4 text-[#C62828] shrink-0 mt-0.5" />
                     <span>
                       {item.templeName}
                       {item.templeLocation ? ` • ${item.templeLocation}` : ""}
                     </span>
                   </div>
-                  <p className="text-xs text-[#59443D] line-clamp-2 leading-relaxed">
+                  <p className="text-[14px] text-[#555555] line-clamp-2 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
               </div>
 
-              <div className="px-4 pb-4 pt-2 border-t border-[#FAF5EB] flex items-center justify-between gap-2">
+              <div className="px-4 pb-4 pt-3 border-t border-[#E5E5E5] flex items-center justify-between gap-2">
                 <div>
-                  <span className="text-[10px] text-[#786861] block uppercase font-semibold">
+                  <span className="text-[13px] text-[#555555] block font-medium">
                     Dakshina
                   </span>
-                  <span className="text-lg font-black text-[#E65100]">₹{item.price}</span>
+                  <span className="text-[20px] font-bold text-[#111111]">₹{item.price}</span>
                 </div>
                 <Link
                   href={`/chadhava?offer=${item.id}`}
-                  className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#E65100] to-[#BF360C] hover:from-[#BF360C] hover:to-[#9F2B07] text-white text-xs font-bold shadow-xs transition"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-[10px] bg-[#E65100] hover:bg-[#BF360C] text-white text-[16px] font-semibold transition-colors"
                 >
-                  <Flame className="w-3.5 h-3.5 text-amber-200 shrink-0" />
+                  <Flame className="w-4 h-4 text-white shrink-0" />
                   <span>Arpan Karein</span>
                 </Link>
               </div>

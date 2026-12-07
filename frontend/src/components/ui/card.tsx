@@ -8,7 +8,7 @@ const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "rounded-3xl border-2 border-[#D4AF37]/50 bg-[#FFFDF9] text-[#261612] shadow-md hover:shadow-xl transition-all duration-300",
+      "rounded-[14px] border border-[#E5E5E5] bg-[#FFFFFF] text-[#111111] shadow-[0_2px_8px_rgba(17,17,17,0.04)] hover:border-[#D9A441] hover:shadow-[0_6px_20px_rgba(17,17,17,0.08)] transition-all duration-200",
       className
     )}
     {...props}
@@ -35,7 +35,7 @@ const CardTitle = React.forwardRef<
   <h3
     ref={ref}
     className={cn(
-      "font-serif text-lg sm:text-xl font-bold leading-none tracking-tight text-[#261612]",
+      "font-sans text-[20px] sm:text-[22px] font-semibold leading-snug tracking-[-0.01em] text-[#111111]",
       className
     )}
     {...props}
@@ -49,7 +49,7 @@ const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn("text-xs sm:text-sm text-stone-600 leading-relaxed", className)}
+    className={cn("text-[14px] sm:text-[15px] text-[#555555] leading-relaxed", className)}
     {...props}
   />
 ));

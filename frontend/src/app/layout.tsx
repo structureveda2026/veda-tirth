@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
-import { Lora, DM_Sans, Noto_Serif_Devanagari } from "next/font/google";
+import { Inter, Lora, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import { AccountProvider } from "@/context/AccountContext";
 import SmoothScroll from "@/components/SmoothScroll";
 import { Toaster } from "sonner";
+
+const inter = Inter({
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 const lora = Lora({
   weight: ["500", "600", "700"],
@@ -13,15 +20,8 @@ const lora = Lora({
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const notoDevanagari = Noto_Sans_Devanagari({
   weight: ["400", "500", "600", "700"],
-  subsets: ["latin"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-
-const notoDevanagari = Noto_Serif_Devanagari({
-  weight: ["400", "600", "700"],
   subsets: ["devanagari"],
   variable: "--font-devanagari",
   display: "swap",
@@ -99,7 +99,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${lora.variable} ${dmSans.variable} ${notoDevanagari.variable}`}
+      className={`${inter.variable} ${lora.variable} ${notoDevanagari.variable}`}
     >
       <head>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -142,7 +142,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-[#FDFBF7] text-[#261612] antialiased font-sans selection:bg-[#FF6F00]/20 selection:text-[#BF360C]">
+      <body className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#111111] antialiased font-sans selection:bg-[#FFD21F]/40 selection:text-[#111111]">
         <AccountProvider>
           <CartProvider>
             <SmoothScroll>

@@ -3,30 +3,42 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-xs sm:text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 disabled:pointer-events-none disabled:opacity-50 active:scale-98 cursor-pointer select-none",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[10px] text-[16px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD21F] disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none",
   {
     variants: {
       variant: {
         default:
-          "bg-gradient-to-r from-[#E65100] to-[#FF6F00] text-white hover:from-[#BF360C] hover:to-[#E65100] shadow-md shadow-orange-950/20 border border-[#D4AF37]/50",
+          "bg-[#E65100] text-white hover:bg-[#BF360C]",
+        primary:
+          "bg-[#E65100] text-white hover:bg-[#BF360C]",
+        brand:
+          "bg-[#FFD21F] text-[#111111] hover:bg-[#D9A441]",
+        yellow:
+          "bg-[#FFD21F] text-[#111111] hover:bg-[#D9A441]",
+        dark:
+          "bg-[#111111] text-[#FFD21F] hover:bg-[#262626]",
+        spiritual:
+          "bg-[#C62828] text-white hover:bg-[#A51F1F]",
+        premium:
+          "bg-[#D9A441] text-[#111111] hover:bg-[#C49032]",
         luxury:
-          "btn-gold-luxury text-white ring-1 ring-[#D4AF37]/60 shadow-lg shadow-orange-900/25",
+          "bg-[#E65100] text-white hover:bg-[#BF360C]",
         maroon:
-          "bg-gradient-to-r from-[#7A1B1B] via-[#8B0000] to-[#7A1B1B] text-amber-100 hover:brightness-110 border-2 border-[#D4AF37] shadow-md",
+          "bg-[#C62828] text-white hover:bg-[#A51F1F]",
         secondary:
-          "bg-amber-100/90 text-[#7A1B1B] hover:bg-amber-200 border border-amber-300 shadow-xs",
+          "bg-[#FFD21F] text-[#111111] hover:bg-[#D9A441]",
         outline:
-          "border-2 border-[#D4AF37] bg-white hover:bg-amber-50/80 text-[#7A1B1B] shadow-xs",
+          "border border-[#E5E5E5] bg-[#FFFFFF] text-[#111111] hover:border-[#D9A441] hover:bg-[#FAF5EB]",
         ghost:
-          "text-stone-700 hover:text-[#7A1B1B] hover:bg-amber-100/50",
+          "text-[#111111] hover:bg-[#F5F5F5]",
         link:
           "text-[#E65100] underline-offset-4 hover:underline p-0 h-auto font-semibold",
       },
       size: {
-        default: "h-11 px-4 py-2",
-        sm: "h-9 rounded-lg px-3 text-xs",
-        lg: "h-12 rounded-2xl px-6 text-sm sm:text-base",
-        icon: "h-10 w-10 p-0",
+        default: "min-h-11 px-5 py-2.5 text-[16px]",
+        sm: "min-h-10 rounded-[8px] px-4 py-2 text-[14px]",
+        lg: "min-h-12 rounded-[10px] px-6 py-3 text-[16px]",
+        icon: "h-11 w-11 rounded-[10px] p-0",
       },
     },
     defaultVariants: {

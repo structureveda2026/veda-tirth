@@ -90,9 +90,9 @@ export default function TrackOrderPage() {
       />
       <Suspense
         fallback={
-          <div className="min-h-screen bg-[#FFFDF9] flex flex-col items-center justify-center p-6 text-center space-y-3">
-            <div className="w-12 h-12 rounded-full border-4 border-[#D4AF37] border-t-transparent animate-spin" />
-            <p className="font-serif text-lg font-bold text-[#4A0E0E]">
+          <div className="min-h-screen bg-[#FFFFFF] flex flex-col items-center justify-center p-6 text-center space-y-3">
+            <div className="w-12 h-12 rounded-[8px] border-4 border-[#D9A441] border-t-transparent animate-spin" />
+            <p className="font-sans text-lg font-bold text-[#4A0E0E]">
               ॥ श्री गणेशाय नमः ॥
             </p>
             <p className="font-devanagari text-sm text-stone-600">

@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { User, ShieldCheck, Sparkles } from "lucide-react";
+import { User, ShieldCheck } from "lucide-react";
 import { useAccount } from "@/context/AccountContext";
 
 interface AccountHeaderPillProps {
@@ -33,20 +33,20 @@ export default function AccountHeaderPill({ className = "inline-flex", compact =
       <Link
         href="/account"
         title="Devotee Sacred Account & Orders"
-        className={`group items-center gap-2 px-3 py-1.5 rounded-full border border-[#D4AF37]/50 bg-gradient-to-r from-[#FFFDF9] via-[#FAF4E6] to-[#FFF8E7] hover:border-[#D4AF37] hover:shadow-md transition-all whitespace-nowrap text-[#5C1D11] ${className}`}
+        className={`group items-center gap-2 px-3 py-1.5 min-h-[42px] sm:min-h-[44px] rounded-[10px] border border-[#E5E5E5] bg-[#FFFFFF] hover:border-[#D9A441] hover:bg-[#FAF5EB] transition-colors whitespace-nowrap text-[#111111] ${className}`}
       >
-        <span className="w-6 h-6 rounded-full bg-gradient-to-tr from-[#7A1B1B] to-[#B33925] text-amber-200 flex items-center justify-center text-[11px] font-bold shadow-inner font-serif">
+        <span className="w-7 h-7 rounded-[8px] bg-[#FFD21F] text-[#111111] flex items-center justify-center text-[13px] font-bold">
           {getInitials(devotee.fullName)}
         </span>
         <div className="flex flex-col text-left leading-tight">
           <div className="flex items-center gap-1">
-            <span className="text-xs font-semibold text-[#3D140C] group-hover:text-[#B33925] transition-colors whitespace-nowrap">
+            <span className="text-[13px] font-semibold text-[#111111] whitespace-nowrap">
               {compact ? devotee.fullName.split(" ")[0] : devotee.fullName}
             </span>
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" aria-label="Verified Devotee" />
+            <ShieldCheck className="w-4 h-4 text-[#166534] shrink-0" aria-label="Verified Devotee" />
           </div>
           {!compact && (
-            <span className="text-[10px] text-amber-800/80 font-medium whitespace-nowrap">
+            <span className="text-[13px] text-[#555555] font-medium whitespace-nowrap font-devanagari">
               {devotee.primaryGotra ? `${devotee.primaryGotra} गोत्र` : "Devotee"}
             </span>
           )}
@@ -59,10 +59,10 @@ export default function AccountHeaderPill({ className = "inline-flex", compact =
     <Link
       href="/account/login"
       title="Devotee Login & Register"
-      className={`group items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-amber-300/80 bg-white hover:bg-amber-50 hover:border-amber-400 text-[#5C1D11] hover:text-[#7A1B1B] transition-all whitespace-nowrap shadow-xs text-xs font-semibold ${className}`}
+      className={`group items-center gap-2 px-3 py-1.5 min-h-[42px] sm:min-h-[44px] rounded-[10px] border border-[#E5E5E5] bg-[#FFFFFF] hover:border-[#D9A441] hover:bg-[#FAF5EB] text-[#111111] transition-colors whitespace-nowrap text-[13px] font-semibold ${className}`}
     >
-      <span className="w-5 h-5 rounded-full bg-amber-100 flex items-center justify-center text-amber-800 group-hover:scale-105 transition-transform">
-        <User className="w-3 h-3" />
+      <span className="w-6 h-6 rounded-[6px] bg-[#FFD21F] flex items-center justify-center text-[#111111]">
+        <User className="w-3.5 h-3.5" />
       </span>
       <span className="whitespace-nowrap">{compact ? "Profile" : "Devotee Profile"}</span>
     </Link>

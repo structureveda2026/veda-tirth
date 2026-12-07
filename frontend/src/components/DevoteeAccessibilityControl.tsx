@@ -29,9 +29,9 @@ export default function DevoteeAccessibilityControl() {
       <button
         type="button"
         onClick={toggleSound}
-        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold border transition cursor-pointer active:scale-95 ${
+        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-[8px] text-[13px] sm:text-[13px] font-bold border transition cursor-pointer active:scale-95 ${
           soundEnabled
-            ? "bg-amber-500/20 text-amber-200 border-[#D4AF37]/60 hover:bg-amber-500/30 shadow-xs"
+            ? "bg-amber-500/20 text-amber-200 border-[#D9A441]/60 hover:bg-amber-500/30 shadow-xs"
             : "bg-black/40 text-stone-400 border-stone-600 hover:text-stone-300"
         }`}
         title={soundEnabled ? "Temple Sound Active: Click to Mute" : "Temple Sound Muted: Click to Enable"}
@@ -39,7 +39,7 @@ export default function DevoteeAccessibilityControl() {
       >
         {soundEnabled ? (
           <>
-            <Volume2 className="w-3.5 h-3.5 text-[#D4AF37] animate-pulse flex-shrink-0" />
+            <Volume2 className="w-3.5 h-3.5 text-[#D9A441] animate-pulse flex-shrink-0" />
             <span>मन्दिर ध्वनि ऑन</span>
           </>
         ) : (

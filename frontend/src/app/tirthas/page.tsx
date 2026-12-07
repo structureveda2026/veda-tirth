@@ -105,16 +105,16 @@ const TIRTH_GUIDES: TirthGuide[] = [
 
 export default function TirthasPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FDFBF7]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF]">
       <Navbar />
 
       {/* Header */}
-      <section className="bg-gradient-to-r from-[#5E1212] via-[#7A1B1B] to-[#5E1212] text-white py-10 border-b border-[#D4AF37]/50">
+      <section className="bg-[#111111] text-white py-10 border-b border-[#D9A441]/50">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center space-y-2">
-          <p className="text-xs font-bold uppercase tracking-wider text-amber-200">
+          <p className="text-[13px] font-bold uppercase tracking-wider text-amber-200">
             Temple Travel &amp; Darshan Directory
           </p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold">
+          <h1 className="font-sans text-3xl sm:text-4xl font-bold">
             Sacred Tirth Guide &amp; Aarti Timings
           </h1>
           <p className="text-sm text-amber-100/90 max-w-2xl mx-auto">
@@ -128,7 +128,7 @@ export default function TirthasPage() {
         {TIRTH_GUIDES.map((tirth) => (
           <div
             key={tirth.id}
-            className="bg-white rounded-2xl border border-[#E8DFCE] overflow-hidden shadow-2xs grid grid-cols-1 lg:grid-cols-12"
+            className="bg-white rounded-2xl border border-[#E5E5E5] overflow-hidden shadow-2xs grid grid-cols-1 lg:grid-cols-12"
           >
             {/* Left Image */}
             <div className="lg:col-span-4 relative min-h-[220px] bg-stone-900">
@@ -139,12 +139,12 @@ export default function TirthasPage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <div className="absolute bottom-4 left-4 right-4 text-white">
-                <p className="text-xs font-bold text-amber-300 flex items-center gap-1">
+                <p className="text-[13px] font-bold text-amber-300 flex items-center gap-1">
                   <MapPin className="w-3.5 h-3.5" />
                   <span>{tirth.location}</span>
                 </p>
-                <h2 className="font-serif text-xl font-bold mt-0.5">{tirth.name}</h2>
-                <p className="text-xs text-stone-200">{tirth.temple}</p>
+                <h2 className="font-sans text-xl font-bold mt-0.5">{tirth.name}</h2>
+                <p className="text-[13px] text-stone-200">{tirth.temple}</p>
               </div>
             </div>
 
@@ -154,24 +154,24 @@ export default function TirthasPage() {
                 {/* Aarti Schedule Table */}
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-bold text-[#7A1B1B] flex items-center gap-1.5">
+                    <h3 className="text-sm font-bold text-[#C62828] flex items-center gap-1.5">
                       <Clock className="w-4 h-4 text-[#E65100]" />
                       <span>Daily Aarti Schedule</span>
                     </h3>
-                    <span className="text-[11px] font-semibold bg-[#FAF5EB] text-[#59443D] px-2.5 py-0.5 rounded-full border border-[#E8DFCE]">
+                    <span className="text-[13px] font-semibold bg-[#FAF5EB] text-[#555555] px-2.5 py-0.5 rounded-[8px] border border-[#E5E5E5]">
                       {tirth.darshanTimings}
                     </span>
                   </div>
 
-                  <div className="rounded-xl border border-[#E8DFCE] overflow-hidden text-xs">
+                  <div className="rounded-xl border border-[#E5E5E5] overflow-hidden text-[13px]">
                     <table className="w-full text-left">
                       <tbody className="divide-y divide-[#FAF5EB]">
                         {tirth.aartiSchedule.map((row) => (
                           <tr key={row.name} className="bg-white">
-                            <td className="px-3 py-2 font-semibold text-[#261612]">
+                            <td className="px-3 py-2 font-semibold text-[#111111]">
                               {row.name}
                             </td>
-                            <td className="px-3 py-2 text-[#59443D] text-right">
+                            <td className="px-3 py-2 text-[#555555] text-right">
                               {row.time}
                             </td>
                           </tr>
@@ -183,19 +183,19 @@ export default function TirthasPage() {
 
                 {/* How to Reach */}
                 <div className="space-y-2.5">
-                  <h3 className="text-sm font-bold text-[#7A1B1B]">How to Reach</h3>
-                  <div className="space-y-2.5 text-xs text-[#59443D] bg-[#FAF5EB] p-3.5 rounded-xl border border-[#E8DFCE]">
+                  <h3 className="text-sm font-bold text-[#C62828]">How to Reach</h3>
+                  <div className="space-y-2.5 text-[13px] text-[#555555] bg-[#FAF5EB] p-3.5 rounded-xl border border-[#E5E5E5]">
                     <div className="flex items-start gap-2">
                       <Plane className="w-4 h-4 text-[#E65100] shrink-0 mt-0.5" />
                       <div>
-                        <p className="font-bold text-[#261612]">By Air</p>
+                        <p className="font-bold text-[#111111]">By Air</p>
                         <p>{tirth.howToReach.air}</p>
                       </div>
                     </div>
-                    <div className="flex items-start gap-2 pt-2 border-t border-[#E8DFCE]">
-                      <Train className="w-4 h-4 text-[#7A1B1B] shrink-0 mt-0.5" />
+                    <div className="flex items-start gap-2 pt-2 border-t border-[#E5E5E5]">
+                      <Train className="w-4 h-4 text-[#C62828] shrink-0 mt-0.5" />
                       <div>
-                        <p className="font-bold text-[#261612]">By Rail</p>
+                        <p className="font-bold text-[#111111]">By Rail</p>
                         <p>{tirth.howToReach.rail}</p>
                       </div>
                     </div>
@@ -207,21 +207,21 @@ export default function TirthasPage() {
               <div className="flex flex-wrap gap-2.5 pt-2 border-t border-[#FAF5EB]">
                 <Link
                   href={tirth.pujaHref}
-                  className="min-h-[44px] px-4 py-2 rounded-xl bg-gradient-to-r from-[#E65100] to-[#BF360C] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-1.5"
+                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[#E65100] hover:bg-[#BF360C] text-white font-bold text-[13px] sm:text-sm inline-flex items-center gap-1.5"
                 >
                   <Flame className="w-4 h-4 text-amber-200" />
                   <span>Book Puja Sankalp</span>
                 </Link>
                 <Link
                   href={tirth.chadhavaHref}
-                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[#FFF9EE] border border-[#D4AF37] text-[#7A1B1B] font-bold text-xs sm:text-sm inline-flex items-center gap-1.5"
+                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[#FFF9EE] border border-[#D9A441] text-[#C62828] font-bold text-[13px] sm:text-sm inline-flex items-center gap-1.5"
                 >
                   <span>Offer Chadhava</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href={`/tirthas/${tirth.id}`}
-                  className="min-h-[44px] px-4 py-2 rounded-xl border border-[#E8DFCE] text-[#59443D] hover:text-[#7A1B1B] font-bold text-xs sm:text-sm inline-flex items-center gap-1.5"
+                  className="min-h-[44px] px-4 py-2 rounded-xl border border-[#E5E5E5] text-[#555555] hover:text-[#C62828] font-bold text-[13px] sm:text-sm inline-flex items-center gap-1.5"
                 >
                   <span>Temple Details</span>
                 </Link>

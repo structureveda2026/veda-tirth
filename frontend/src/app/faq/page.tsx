@@ -33,15 +33,15 @@ export default function FaqPage() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FDFBF7]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF]">
       <Navbar />
 
-      <section className="bg-gradient-to-r from-[#5E1212] via-[#7A1B1B] to-[#5E1212] text-white py-10 border-b border-[#D4AF37]/50">
+      <section className="bg-[#111111] text-white py-10 border-b border-[#D9A441]/50">
         <div className="max-w-3xl mx-auto px-4 text-center space-y-2">
-          <p className="text-xs font-bold uppercase tracking-wider text-amber-200">
+          <p className="text-[13px] font-bold uppercase tracking-wider text-amber-200">
             Devotee Help Center
           </p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold">
+          <h1 className="font-sans text-3xl sm:text-4xl font-bold">
             Frequently Asked Questions
           </h1>
           <p className="text-sm text-amber-100/90">
@@ -56,22 +56,22 @@ export default function FaqPage() {
           return (
             <div
               key={item.q}
-              className="bg-white rounded-2xl border border-[#E8DFCE] overflow-hidden shadow-2xs"
+              className="bg-white rounded-2xl border border-[#E5E5E5] overflow-hidden shadow-2xs"
             >
               <button
                 type="button"
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
-                className="w-full min-h-[52px] px-5 py-4 flex items-center justify-between gap-3 text-left font-serif font-bold text-base text-[#261612] hover:bg-[#FAF5EB]/50 transition cursor-pointer"
+                className="w-full min-h-[52px] px-5 py-4 flex items-center justify-between gap-3 text-left font-sans font-bold text-base text-[#111111] hover:bg-[#FAF5EB]/50 transition cursor-pointer"
               >
                 <span>{item.q}</span>
                 <ChevronDown
-                  className={`w-5 h-5 text-[#7A1B1B] shrink-0 transition-transform ${
+                  className={`w-5 h-5 text-[#C62828] shrink-0 transition-transform ${
                     isOpen ? "rotate-180" : ""
                   }`}
                 />
               </button>
               {isOpen && (
-                <div className="px-5 pb-4 pt-1 text-sm text-[#59443D] leading-relaxed border-t border-[#FAF5EB]">
+                <div className="px-5 pb-4 pt-1 text-sm text-[#555555] leading-relaxed border-t border-[#FAF5EB]">
                   {item.a}
                 </div>
               )}

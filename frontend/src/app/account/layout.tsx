@@ -80,7 +80,7 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
 
       <main className="flex-1 w-full pb-20 md:pb-12">
         {/* Sacred Top Ribbon */}
-        <div className="w-full bg-gradient-to-r from-[#4A0E0E] via-[#7A1B1B] to-[#4A0E0E] text-amber-100/90 text-xs py-1.5 px-3 border-b border-[#D4AF37]/40 shadow-sm">
+        <div className="w-full bg-[#111111] via-[#7A1B1B] to-[#4A0E0E] text-amber-100/90 text-xs py-1.5 px-3 border-b border-[#D4AF37]/40 shadow-sm">
           <div className="max-w-6xl mx-auto flex items-center justify-between">
             <span className="flex items-center gap-1.5 font-serif tracking-wide truncate">
               <span className="text-[#FFB300]">॥</span> ॐ श्री विष्णवे नमः • पावन भक्तजन सेवा

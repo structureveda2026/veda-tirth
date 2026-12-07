@@ -151,29 +151,29 @@ export default function FamilyGotraPage() {
   return (
     <div className="space-y-6">
       {/* 1. Header Card with Shastric Quote */}
-      <div className="rounded-2xl bg-white border border-[#D4AF37]/40 shadow-sm p-4 sm:p-5">
+      <div className="rounded-2xl bg-white border border-[#D9A441]/40 shadow-sm p-4 sm:p-5">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#7A1B1B] to-[#B33925] text-amber-200 flex items-center justify-center shrink-0 shadow">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#C62828] to-[#B33925] text-amber-200 flex items-center justify-center shrink-0 shadow">
             <Flame className="w-5 h-5 text-amber-300" />
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-bold font-serif text-[#3D140C]">
+            <h2 className="text-base sm:text-lg font-bold font-sans text-[#111111]">
               Vedic Gotra, Kuldevi & Lineage Registry • कुल गोत्र व वंश
             </h2>
-            <p className="text-xs text-stone-600 mt-0.5">
+            <p className="text-[13px] text-stone-600 mt-0.5">
               Accurate Gotra and Nakshatra chanting ensures the divine vibrations of temple pujas and sankalps directly reach you and your ancestors.
             </p>
           </div>
         </div>
 
         {/* Shastric Callout */}
-        <div className="mt-4 p-3.5 rounded-xl bg-gradient-to-r from-amber-50 to-[#FFFDF9] border border-amber-300/80 text-xs text-amber-950 flex items-start gap-3">
+        <div className="mt-4 p-3.5 rounded-xl bg-[#FAF5EB] to-[#FFFFFF] border border-amber-300/80 text-[13px] text-amber-950 flex items-start gap-3">
           <span className="text-xl shrink-0 mt-0.5">📜</span>
           <div className="space-y-1">
-            <p className="font-serif font-bold text-[#7A1B1B]">
+            <p className="font-sans font-bold text-[#C62828]">
               ॥ अज्ञाते काश्यपो गोत्रः — Dharmashastra Canon ॥
             </p>
-            <p className="text-stone-700 leading-relaxed text-[11px]">
+            <p className="text-stone-700 leading-relaxed text-[13px]">
               According to Parashara Smriti and canonical Dharmashastras, devotees unaware of their biological Vedic Gotra are reverently consecrated under <strong>Sage Kashyapa Gotra (कश्यप गोत्र)</strong>, universal father and progenitor of humanity.
             </p>
           </div>
@@ -181,8 +181,8 @@ export default function FamilyGotraPage() {
       </div>
 
       {/* 2. Lineage Configuration Form */}
-      <div className="rounded-2xl bg-white border border-[#D4AF37]/40 shadow-sm p-4 sm:p-5">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-stone-700 mb-4 pb-2 border-b border-stone-200">
+      <div className="rounded-2xl bg-white border border-[#D9A441]/40 shadow-sm p-4 sm:p-5">
+        <h3 className="text-[13px] font-bold uppercase tracking-wider text-stone-700 mb-4 pb-2 border-b border-stone-200">
           Devotee Lineage & Astrological Attributes (गोत्र एवं नक्षत्र)
         </h3>
 
@@ -192,7 +192,7 @@ export default function FamilyGotraPage() {
             <div>
               <label
                 htmlFor="primary-gotra"
-                className="block text-xs font-bold text-stone-700 mb-1"
+                className="block text-[13px] font-bold text-stone-700 mb-1"
               >
                 Primary Gotra (मूल गोत्र) *
               </label>
@@ -200,7 +200,7 @@ export default function FamilyGotraPage() {
                 id="primary-gotra"
                 value={primaryGotra}
                 onChange={(e) => setPrimaryGotra(e.target.value)}
-                className="w-full px-3 py-2 text-xs font-medium rounded-xl border border-stone-300 bg-[#FFFDF9] text-[#261612] focus:border-[#B33925] focus:ring-1 focus:ring-[#B33925] outline-none"
+                className="w-full px-3 py-2 text-[13px] font-medium rounded-xl border border-stone-300 bg-[#FFFFFF] text-[#111111] focus:border-[#B33925] focus:ring-1 focus:ring-[#B33925] outline-none"
               >
                 {VEDIC_GOTRAS.map((g) => (
                   <option key={g.name} value={g.name}>
@@ -215,7 +215,7 @@ export default function FamilyGotraPage() {
               <div>
                 <label
                   htmlFor="custom-gotra"
-                  className="block text-xs font-bold text-stone-700 mb-1"
+                  className="block text-[13px] font-bold text-stone-700 mb-1"
                 >
                   Enter Custom Gotra Name (अपना गोत्र लिखें) *
                 </label>
@@ -225,7 +225,7 @@ export default function FamilyGotraPage() {
                   value={customGotra}
                   onChange={(e) => setCustomGotra(e.target.value)}
                   placeholder="e.g. Mudgala, Atri, Upamanyu"
-                  className="w-full px-3 py-2 text-xs font-medium rounded-xl border border-stone-300 bg-[#FFFDF9] text-[#261612] focus:border-[#B33925] outline-none"
+                  className="w-full px-3 py-2 text-[13px] font-medium rounded-xl border border-stone-300 bg-[#FFFFFF] text-[#111111] focus:border-[#B33925] outline-none"
                   required
                 />
               </div>
@@ -235,7 +235,7 @@ export default function FamilyGotraPage() {
             <div>
               <label
                 htmlFor="devotee-kuldevi"
-                className="block text-xs font-bold text-stone-700 mb-1"
+                className="block text-[13px] font-bold text-stone-700 mb-1"
               >
                 Kuldevi / Patron Goddess (कुलदेवी)
               </label>
@@ -245,7 +245,7 @@ export default function FamilyGotraPage() {
                 value={kuldevi}
                 onChange={(e) => setKuldevi(e.target.value)}
                 placeholder="e.g. Maa Durga Bhavani, Maa Kamakhya, Maa Sharda"
-                className="w-full px-3 py-2 text-xs font-medium rounded-xl border border-stone-300 bg-[#FFFDF9] text-[#261612] focus:border-[#B33925] outline-none"
+                className="w-full px-3 py-2 text-[13px] font-medium rounded-xl border border-stone-300 bg-[#FFFFFF] text-[#111111] focus:border-[#B33925] outline-none"
               />
             </div>
 
@@ -253,7 +253,7 @@ export default function FamilyGotraPage() {
             <div>
               <label
                 htmlFor="devotee-kuldevta"
-                className="block text-xs font-bold text-stone-700 mb-1"
+                className="block text-[13px] font-bold text-stone-700 mb-1"
               >
                 Kuldevta / Family Deity (कुलदेवता)
               </label>
@@ -263,7 +263,7 @@ export default function FamilyGotraPage() {
                 value={kuldevta}
                 onChange={(e) => setKuldevta(e.target.value)}
                 placeholder="e.g. Devadhidev Mahadev, Prabhu Shri Ram, Hanuman Ji"
-                className="w-full px-3 py-2 text-xs font-medium rounded-xl border border-stone-300 bg-[#FFFDF9] text-[#261612] focus:border-[#B33925] outline-none"
+                className="w-full px-3 py-2 text-[13px] font-medium rounded-xl border border-stone-300 bg-[#FFFFFF] text-[#111111] focus:border-[#B33925] outline-none"
               />
             </div>
 
@@ -271,7 +271,7 @@ export default function FamilyGotraPage() {
             <div>
               <label
                 htmlFor="devotee-nakshatra"
-                className="block text-xs font-bold text-stone-700 mb-1"
+                className="block text-[13px] font-bold text-stone-700 mb-1"
               >
                 Janma Nakshatra (जन्म नक्षत्र)
               </label>
@@ -279,7 +279,7 @@ export default function FamilyGotraPage() {
                 id="devotee-nakshatra"
                 value={nakshatra}
                 onChange={(e) => setNakshatra(e.target.value)}
-                className="w-full px-3 py-2 text-xs font-medium rounded-xl border border-stone-300 bg-[#FFFDF9] text-[#261612] focus:border-[#B33925] outline-none"
+                className="w-full px-3 py-2 text-[13px] font-medium rounded-xl border border-stone-300 bg-[#FFFFFF] text-[#111111] focus:border-[#B33925] outline-none"
               >
                 <option value="">Select Nakshatra (Optional)</option>
                 {VEDIC_NAKSHATRAS.map((nak) => (
@@ -294,7 +294,7 @@ export default function FamilyGotraPage() {
             <div>
               <label
                 htmlFor="devotee-rashi"
-                className="block text-xs font-bold text-stone-700 mb-1"
+                className="block text-[13px] font-bold text-stone-700 mb-1"
               >
                 Janma Rashi (जन्म राशि)
               </label>
@@ -302,7 +302,7 @@ export default function FamilyGotraPage() {
                 id="devotee-rashi"
                 value={rashi}
                 onChange={(e) => setRashi(e.target.value)}
-                className="w-full px-3 py-2 text-xs font-medium rounded-xl border border-stone-300 bg-[#FFFDF9] text-[#261612] focus:border-[#B33925] outline-none"
+                className="w-full px-3 py-2 text-[13px] font-medium rounded-xl border border-stone-300 bg-[#FFFFFF] text-[#111111] focus:border-[#B33925] outline-none"
               >
                 <option value="">Select Rashi (Optional)</option>
                 {VEDIC_RASHIS.map((r) => (
@@ -317,7 +317,7 @@ export default function FamilyGotraPage() {
           <div className="pt-2 flex justify-end">
             <button
               type="submit"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#7A1B1B] to-[#942718] text-amber-100 text-xs font-bold shadow-sm hover:opacity-95 transition-all whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#C62828] to-[#942718] text-amber-100 text-[13px] font-bold shadow-sm hover:opacity-95 transition-all whitespace-nowrap"
             >
               <Save className="w-3.5 h-3.5 text-amber-300" />
               <span className="whitespace-nowrap">Save Gotra & Lineage (संरक्षित करें)</span>
@@ -327,20 +327,20 @@ export default function FamilyGotraPage() {
       </div>
 
       {/* 3. Family Members Sankalp Roster */}
-      <div className="rounded-2xl bg-white border border-[#D4AF37]/40 shadow-sm p-4 sm:p-5">
+      <div className="rounded-2xl bg-white border border-[#D9A441]/40 shadow-sm p-4 sm:p-5">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-stone-200">
           <div>
-            <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#3D140C]">
+            <h3 className="text-[13px] sm:text-sm font-bold uppercase tracking-wider text-[#111111]">
               Annual Family Sankalp Roster • परिवारजन सूची ({familyMembers.length})
             </h3>
-            <p className="text-[11px] text-stone-500 mt-0.5">
+            <p className="text-[13px] text-stone-500 mt-0.5">
               These family members are audibly recited by Mandir Acharyas during holy Vedic Pujas and rituals.
             </p>
           </div>
 
           <button
             onClick={() => setIsAddingMemberOpen(!isAddingMemberOpen)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-[#7A1B1B] text-xs font-bold border border-[#D4AF37]/50 transition-all whitespace-nowrap shadow-sm"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-[#C62828] text-[13px] font-bold border border-[#D9A441]/50 transition-all whitespace-nowrap shadow-sm"
           >
             <UserPlus className="w-3.5 h-3.5" />
             <span className="whitespace-nowrap">
@@ -353,16 +353,16 @@ export default function FamilyGotraPage() {
         {isAddingMemberOpen && (
           <form
             onSubmit={handleAddMember}
-            className="mt-4 p-4 rounded-xl bg-[#FFFDF9] border border-amber-300/80 shadow-inner space-y-3"
+            className="mt-4 p-4 rounded-xl bg-[#FFFFFF] border border-amber-300/80 shadow-inner space-y-3"
           >
-            <div className="flex items-center gap-1.5 text-xs font-bold text-[#7A1B1B]">
+            <div className="flex items-center gap-1.5 text-[13px] font-bold text-[#C62828]">
               <Sparkles className="w-3.5 h-3.5 text-amber-600" />
               <span>Enroll New Family Member in Sankalp Roster</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
               <div>
-                <label className="block text-[11px] font-bold text-stone-700 mb-1">
+                <label className="block text-[13px] font-bold text-stone-700 mb-1">
                   Full Name (पूरा नाम) *
                 </label>
                 <input
@@ -370,20 +370,20 @@ export default function FamilyGotraPage() {
                   value={newMemberName}
                   onChange={(e) => setNewMemberName(e.target.value)}
                   placeholder="e.g. Sharda Sharma"
-                  className="w-full px-3 py-2 text-xs font-medium rounded-lg border border-stone-300 bg-white text-[#261612] outline-none focus:border-[#B33925]"
+                  className="w-full px-3 py-2 text-[13px] font-medium rounded-lg border border-stone-300 bg-white text-[#111111] outline-none focus:border-[#B33925]"
                   autoFocus
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-stone-700 mb-1">
+                <label className="block text-[13px] font-bold text-stone-700 mb-1">
                   Relationship (सम्बन्ध) *
                 </label>
                 <select
                   value={newMemberRel}
                   onChange={(e) => setNewMemberRel(e.target.value as FamilyMember["relationship"])}
-                  className="w-full px-3 py-2 text-xs font-medium rounded-lg border border-stone-300 bg-white text-[#261612] outline-none focus:border-[#B33925]"
+                  className="w-full px-3 py-2 text-[13px] font-medium rounded-lg border border-stone-300 bg-white text-[#111111] outline-none focus:border-[#B33925]"
                 >
                   {RELATIONSHIPS.map((rel) => (
                     <option key={rel} value={rel}>
@@ -394,13 +394,13 @@ export default function FamilyGotraPage() {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-stone-700 mb-1">
+                <label className="block text-[13px] font-bold text-stone-700 mb-1">
                   Nakshatra (नक्षत्र)
                 </label>
                 <select
                   value={newMemberNakshatra}
                   onChange={(e) => setNewMemberNakshatra(e.target.value)}
-                  className="w-full px-3 py-2 text-xs font-medium rounded-lg border border-stone-300 bg-white text-[#261612] outline-none focus:border-[#B33925]"
+                  className="w-full px-3 py-2 text-[13px] font-medium rounded-lg border border-stone-300 bg-white text-[#111111] outline-none focus:border-[#B33925]"
                 >
                   <option value="">Optional</option>
                   {VEDIC_NAKSHATRAS.map((nak) => (
@@ -412,13 +412,13 @@ export default function FamilyGotraPage() {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-stone-700 mb-1">
+                <label className="block text-[13px] font-bold text-stone-700 mb-1">
                   Rashi (राशि)
                 </label>
                 <select
                   value={newMemberRashi}
                   onChange={(e) => setNewMemberRashi(e.target.value)}
-                  className="w-full px-3 py-2 text-xs font-medium rounded-lg border border-stone-300 bg-white text-[#261612] outline-none focus:border-[#B33925]"
+                  className="w-full px-3 py-2 text-[13px] font-medium rounded-lg border border-stone-300 bg-white text-[#111111] outline-none focus:border-[#B33925]"
                 >
                   <option value="">Optional</option>
                   {VEDIC_RASHIS.map((r) => (
@@ -434,13 +434,13 @@ export default function FamilyGotraPage() {
               <button
                 type="button"
                 onClick={() => setIsAddingMemberOpen(false)}
-                className="px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-stone-700 text-xs font-semibold whitespace-nowrap"
+                className="px-3 py-1.5 rounded-lg border border-stone-300 bg-white text-stone-700 text-[13px] font-semibold whitespace-nowrap"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-gradient-to-r from-[#7A1B1B] to-[#942718] text-amber-100 text-xs font-bold shadow whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-gradient-to-r from-[#C62828] to-[#942718] text-amber-100 text-[13px] font-bold shadow whitespace-nowrap"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span className="whitespace-nowrap">Add Member to List</span>
@@ -457,19 +457,19 @@ export default function FamilyGotraPage() {
               className="py-3 flex items-center justify-between gap-3 flex-wrap"
             >
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-amber-100 text-[#7A1B1B] font-bold flex items-center justify-center text-xs font-serif shrink-0">
+                <div className="w-8 h-8 rounded-[8px] bg-amber-100 text-[#C62828] font-bold flex items-center justify-center text-[13px] font-sans shrink-0">
                   {member.name.slice(0, 1).toUpperCase()}
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h4 className="text-xs sm:text-sm font-bold text-[#261612]">
+                    <h4 className="text-[13px] sm:text-sm font-bold text-[#111111]">
                       {member.name}
                     </h4>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-stone-100 text-stone-700 border border-stone-200 whitespace-nowrap">
+                    <span className="px-2 py-0.5 rounded-[8px] text-[13px] font-semibold bg-stone-100 text-stone-700 border border-stone-200 whitespace-nowrap">
                       {member.relationship}
                     </span>
                   </div>
-                  <div className="flex items-center gap-2 text-[11px] text-stone-500 mt-0.5">
+                  <div className="flex items-center gap-2 text-[13px] text-stone-500 mt-0.5">
                     {member.nakshatra && (
                       <span className="whitespace-nowrap">
                         Nakshatra: <strong>{member.nakshatra}</strong>
@@ -500,7 +500,7 @@ export default function FamilyGotraPage() {
           ))}
 
           {familyMembers.length === 0 && (
-            <div className="py-8 text-center text-xs text-stone-500">
+            <div className="py-8 text-center text-[13px] text-stone-500">
               No family members registered yet. Click &quot;Add Family Member&quot; to enroll your family in the annual Sankalp roster.
             </div>
           )}

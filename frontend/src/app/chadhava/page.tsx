@@ -142,18 +142,18 @@ function ChadhavaContent() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FDFBF7]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF]">
       <Navbar />
 
       {/* Header Banner */}
-      <section className="bg-gradient-to-r from-[#5E1212] via-[#7A1B1B] to-[#5E1212] text-white py-10 sm:py-12 border-b border-[#D4AF37]/50">
+      <section className="bg-[#111111] text-white py-10 sm:py-12 border-b border-[#D9A441]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/30 border border-[#D4AF37]/60 text-amber-200 text-xs font-bold">
-            <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[8px] bg-black/30 border border-[#D9A441]/60 text-amber-200 text-[13px] font-bold">
+            <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
             <span>Direct Sanctum Offerings • Starting ₹101</span>
           </div>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold">
-            Sacred Mandir <span className="gold-foil-text font-black">Chadhava</span>
+          <h1 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-bold">
+            Sacred Mandir <span className="text-[#D9A441] font-black">Chadhava</span>
           </h1>
           <p className="text-amber-100/90 text-sm sm:text-base max-w-2xl mx-auto">
             Offer Bilva Patra, Sindoor Chola, Ganga Deep Daan, or Shani Tel Abhishek directly at India&apos;s revered temples in your Gotra with 2-step instant checkout.
@@ -162,7 +162,7 @@ function ChadhavaContent() {
       </section>
 
       {/* Filter Bar */}
-      <section className="bg-[#FAF5EB] border-b border-[#E8DFCE] py-4">
+      <section className="bg-[#FAF5EB] border-b border-[#E5E5E5] py-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center gap-2">
           {[
             { id: "all", label: "All Mandirs" },
@@ -176,10 +176,10 @@ function ChadhavaContent() {
               key={tab.id}
               type="button"
               onClick={() => setSelectedFilter(tab.id)}
-              className={`min-h-[44px] px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+              className={`min-h-[44px] px-4 py-2 rounded-xl text-[13px] sm:text-sm font-bold transition cursor-pointer ${
                 selectedFilter === tab.id
-                  ? "bg-[#7A1B1B] text-amber-100 shadow-xs ring-1 ring-[#D4AF37]"
-                  : "bg-white text-[#59443D] border border-[#E8DFCE] hover:border-[#D4AF37]"
+                  ? "bg-[#C62828] text-amber-100 shadow-xs ring-1 ring-[#D9A441]"
+                  : "bg-white text-[#555555] border border-[#E5E5E5] hover:border-[#D9A441]"
               }`}
             >
               {tab.label}
@@ -195,7 +195,7 @@ function ChadhavaContent() {
             {filteredOfferings.map((item) => (
               <div
                 key={item.id}
-                className="bg-white rounded-2xl border border-[#E8DFCE] hover:border-[#D4AF37] shadow-2xs hover:shadow-md transition-all overflow-hidden flex flex-col justify-between"
+                className="bg-white rounded-2xl border border-[#E5E5E5] hover:border-[#D9A441] shadow-2xs hover:shadow-md transition-all overflow-hidden flex flex-col justify-between"
               >
                 <div>
                   <div className="relative h-44 bg-stone-900 overflow-hidden">
@@ -206,24 +206,24 @@ function ChadhavaContent() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                     <div className="absolute bottom-3 left-3 right-3 text-white">
-                      <p className="text-[11px] font-bold text-amber-300 uppercase tracking-wide">
+                      <p className="text-[13px] font-bold text-amber-300 uppercase tracking-wide">
                         {item.deityName || item.category}
                       </p>
-                      <h2 className="font-serif text-lg font-bold leading-snug">
+                      <h2 className="font-sans text-lg font-bold leading-snug">
                         {item.name}
                       </h2>
                     </div>
                   </div>
 
                   <div className="p-4 space-y-2">
-                    <div className="flex items-start gap-1.5 text-xs font-semibold text-[#7A1B1B]">
+                    <div className="flex items-start gap-1.5 text-[13px] font-semibold text-[#C62828]">
                       <MapPin className="w-3.5 h-3.5 text-[#E65100] shrink-0 mt-0.5" />
                       <span>
                         {item.templeName}
                         {item.templeLocation ? ` • ${item.templeLocation}` : ""}
                       </span>
                     </div>
-                    <p className="text-xs text-[#59443D] leading-relaxed line-clamp-2">
+                    <p className="text-[13px] text-[#555555] leading-relaxed line-clamp-2">
                       {item.description}
                     </p>
                   </div>
@@ -231,7 +231,7 @@ function ChadhavaContent() {
 
                 <div className="p-4 pt-3 border-t border-[#FAF5EB] space-y-3">
                   <div className="flex items-baseline justify-between">
-                    <span className="text-xs font-semibold text-[#786861]">
+                    <span className="text-[13px] font-semibold text-[#555555]">
                       Offering Dakshina
                     </span>
                     <span className="text-xl font-black text-[#E65100]">
@@ -241,7 +241,7 @@ function ChadhavaContent() {
                   <button
                     type="button"
                     onClick={() => openCheckout(item)}
-                    className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#E65100] to-[#BF360C] hover:from-[#BF360C] hover:to-[#9F2B07] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer"
+                    className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 bg-[#E65100] hover:bg-[#BF360C] text-white font-bold text-[13px] sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer"
                   >
                     <Flame className="w-4 h-4 text-amber-200 shrink-0" />
                     <span>Chadhava Arpan Karein</span>
@@ -255,19 +255,19 @@ function ChadhavaContent() {
 
       {/* Ultra-Fast 2-Step Chadhava Checkout Modal */}
       {activeOffering && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-xs p-4">
-          <div className="bg-[#FFFDF9] rounded-2xl border-2 border-[#D4AF37] max-w-md w-full overflow-hidden shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65  p-4">
+          <div className="bg-[#FFFFFF] rounded-2xl border-2 border-[#D9A441] max-w-md w-full overflow-hidden shadow-2xl">
             {/* Modal Header */}
-            <div className="bg-gradient-to-r from-[#5E1212] to-[#7A1B1B] px-5 py-4 text-white flex items-center justify-between">
+            <div className="bg-[#111111] px-5 py-4 text-white flex items-center justify-between">
               <div>
-                <p className="text-[11px] text-amber-200 font-bold uppercase tracking-wider">
+                <p className="text-[13px] text-amber-200 font-bold uppercase tracking-wider">
                   {checkoutStep === 1
                     ? "Step 1 of 2 • Devotee Sankalp"
                     : checkoutStep === 2
                     ? "Step 2 of 2 • Instant UPI Payment"
                     : "Sankalp Confirmed"}
                 </p>
-                <h3 className="font-serif text-lg font-bold leading-snug">
+                <h3 className="font-sans text-lg font-bold leading-snug">
                   {activeOffering.name}
                 </h3>
               </div>
@@ -275,7 +275,7 @@ function ChadhavaContent() {
                 type="button"
                 onClick={closeCheckout}
                 aria-label="Close modal"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer"
+                className="w-9 h-9 rounded-[8px] bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -284,10 +284,10 @@ function ChadhavaContent() {
             {/* Step 1: Name + Gotra */}
             {checkoutStep === 1 && (
               <form onSubmit={handleProceedToPayment} className="p-5 space-y-4">
-                <div className="bg-[#FAF5EB] border border-[#E8DFCE] rounded-xl p-3 flex items-center justify-between text-xs">
+                <div className="bg-[#FAF5EB] border border-[#E5E5E5] rounded-xl p-3 flex items-center justify-between text-[13px]">
                   <div>
-                    <p className="font-bold text-[#261612]">{activeOffering.templeName}</p>
-                    <p className="text-[#786861]">{activeOffering.deityName}</p>
+                    <p className="font-bold text-[#111111]">{activeOffering.templeName}</p>
+                    <p className="text-[#555555]">{activeOffering.deityName}</p>
                   </div>
                   <span className="text-lg font-black text-[#E65100]">
                     ₹{activeOffering.price}
@@ -295,7 +295,7 @@ function ChadhavaContent() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#261612] mb-1">
+                  <label className="block text-[13px] font-bold text-[#111111] mb-1">
                     Devotee Full Name *
                   </label>
                   <input
@@ -304,19 +304,19 @@ function ChadhavaContent() {
                     value={devoteeName}
                     onChange={(e) => setDevoteeName(e.target.value)}
                     placeholder="Enter name for Sankalp"
-                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E8DFCE] bg-white text-sm focus:outline-none focus:border-[#E65100]"
+                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E5E5E5] bg-white text-sm focus:outline-none focus:border-[#E65100]"
                   />
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-xs font-bold text-[#261612]">
+                    <label className="text-[13px] font-bold text-[#111111]">
                       Family Gotra
                     </label>
                     <button
                       type="button"
                       onClick={() => setGotra("Kashyap")}
-                      className="text-[11px] font-bold text-[#E65100] hover:underline cursor-pointer"
+                      className="text-[13px] font-bold text-[#E65100] hover:underline cursor-pointer"
                     >
                       Don&apos;t know? Select Kashyap
                     </button>
@@ -326,12 +326,12 @@ function ChadhavaContent() {
                     value={gotra}
                     onChange={(e) => setGotra(e.target.value)}
                     placeholder="e.g. Bharadwaj, Kashyap"
-                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E8DFCE] bg-white text-sm focus:outline-none focus:border-[#E65100]"
+                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E5E5E5] bg-white text-sm focus:outline-none focus:border-[#E65100]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#261612] mb-1">
+                  <label className="block text-[13px] font-bold text-[#111111] mb-1">
                     WhatsApp Number (for Darshan Video)
                   </label>
                   <input
@@ -339,13 +339,13 @@ function ChadhavaContent() {
                     value={whatsapp}
                     onChange={(e) => setWhatsapp(e.target.value)}
                     placeholder="10-digit mobile number"
-                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E8DFCE] bg-white text-sm focus:outline-none focus:border-[#E65100]"
+                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E5E5E5] bg-white text-sm focus:outline-none focus:border-[#E65100]"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#E65100] to-[#BF360C] text-white font-bold text-sm rounded-xl shadow-md cursor-pointer"
+                  className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#E65100] hover:bg-[#BF360C] text-white font-bold text-sm rounded-xl shadow-md cursor-pointer"
                 >
                   <span>Proceed to Instant UPI (₹{activeOffering.price})</span>
                   <ArrowRight className="w-4 h-4" />
@@ -356,29 +356,29 @@ function ChadhavaContent() {
             {/* Step 2: Instant UPI QR Payment */}
             {checkoutStep === 2 && (
               <div className="p-5 space-y-4 text-center">
-                <div className="bg-[#FAF5EB] border border-[#D4AF37]/60 rounded-2xl p-4 space-y-3">
-                  <div className="w-36 h-36 mx-auto bg-white rounded-xl border border-[#E8DFCE] flex flex-col items-center justify-center p-2 shadow-xs">
-                    <QrCode className="w-24 h-24 text-[#261612]" />
-                    <span className="text-[10px] font-bold text-[#7A1B1B] mt-1">
+                <div className="bg-[#FAF5EB] border border-[#D9A441]/60 rounded-2xl p-4 space-y-3">
+                  <div className="w-36 h-36 mx-auto bg-white rounded-xl border border-[#E5E5E5] flex flex-col items-center justify-center p-2 shadow-xs">
+                    <QrCode className="w-24 h-24 text-[#111111]" />
+                    <span className="text-[13px] font-bold text-[#C62828] mt-1">
                       Scan with GPay / PhonePe / Paytm
                     </span>
                   </div>
 
                   <div className="flex items-center justify-center gap-2">
-                    <code className="text-xs font-bold bg-white px-3 py-1.5 rounded-lg border border-[#E8DFCE] text-[#261612]">
+                    <code className="text-[13px] font-bold bg-white px-3 py-1.5 rounded-lg border border-[#E5E5E5] text-[#111111]">
                       vedatirth.seva@okaxis
                     </code>
                     <button
                       type="button"
                       onClick={copyUpiId}
-                      className="min-h-[36px] px-2.5 py-1.5 rounded-lg bg-white border border-[#E8DFCE] text-xs font-bold text-[#7A1B1B] inline-flex items-center gap-1 cursor-pointer"
+                      className="min-h-[36px] px-2.5 py-1.5 rounded-lg bg-white border border-[#E5E5E5] text-[13px] font-bold text-[#C62828] inline-flex items-center gap-1 cursor-pointer"
                     >
                       {copiedUpi ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                       <span>{copiedUpi ? "Copied" : "Copy"}</span>
                     </button>
                   </div>
 
-                  <p className="text-xs text-[#59443D]">
+                  <p className="text-[13px] text-[#555555]">
                     Sankalp for <strong>{devoteeName}</strong> ({gotra || "Kashyap"} Gotra) •{" "}
                     <strong className="text-[#E65100]">₹{activeOffering.price}</strong>
                   </p>
@@ -388,7 +388,7 @@ function ChadhavaContent() {
                   <button
                     type="button"
                     onClick={() => setCheckoutStep(1)}
-                    className="min-h-[44px] px-4 rounded-xl border border-[#E8DFCE] text-xs font-bold text-[#59443D] cursor-pointer"
+                    className="min-h-[44px] px-4 rounded-xl border border-[#E5E5E5] text-[13px] font-bold text-[#555555] cursor-pointer"
                   >
                     Back
                   </button>
@@ -407,25 +407,25 @@ function ChadhavaContent() {
             {/* Step 3: Confirmation */}
             {checkoutStep === 3 && (
               <div className="p-6 text-center space-y-4">
-                <div className="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                <div className="w-14 h-14 mx-auto rounded-[8px] bg-emerald-100 text-emerald-700 flex items-center justify-center">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <div>
-                  <h4 className="font-serif text-xl font-bold text-[#261612]">
+                  <h4 className="font-sans text-xl font-bold text-[#111111]">
                     Chadhava Sankalp Booked!
                   </h4>
-                  <p className="text-xs text-[#59443D] mt-1">
-                    Booking ID: <strong className="text-[#7A1B1B]">{orderId}</strong>
+                  <p className="text-[13px] text-[#555555] mt-1">
+                    Booking ID: <strong className="text-[#C62828]">{orderId}</strong>
                   </p>
                 </div>
-                <p className="text-xs text-[#59443D] bg-[#FAF5EB] p-3 rounded-xl border border-[#E8DFCE]">
+                <p className="text-[13px] text-[#555555] bg-[#FAF5EB] p-3 rounded-xl border border-[#E5E5E5]">
                   Our Mandir Acharya will perform <strong>{activeOffering.name}</strong> in the name of{" "}
                   <strong>{devoteeName}</strong> ({gotra || "Kashyap"} Gotra). You will receive darshan proof on WhatsApp.
                 </p>
                 <button
                   type="button"
                   onClick={closeCheckout}
-                  className="w-full min-h-[44px] bg-[#7A1B1B] text-white font-bold text-sm rounded-xl cursor-pointer"
+                  className="w-full min-h-[44px] bg-[#C62828] text-white font-bold text-sm rounded-xl cursor-pointer"
                 >
                   Done
                 </button>
@@ -443,7 +443,7 @@ function ChadhavaContent() {
 
 export default function ChadhavaPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#FDFBF7]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#FFFFFF]" />}>
       <ChadhavaContent />
     </Suspense>
   );

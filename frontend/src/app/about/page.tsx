@@ -13,15 +13,15 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FDFBF7]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF]">
       <Navbar />
 
-      <section className="bg-gradient-to-r from-[#5E1212] via-[#7A1B1B] to-[#5E1212] text-white py-12 border-b border-[#D4AF37]/50">
+      <section className="bg-[#111111] text-white py-12 border-b border-[#D9A441]/50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-3">
-          <p className="text-xs font-bold uppercase tracking-wider text-amber-200">
+          <p className="text-[13px] font-bold uppercase tracking-wider text-amber-200">
             Our Sacred Mission
           </p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold">
+          <h1 className="font-sans text-3xl sm:text-4xl font-bold">
             Bringing India&apos;s Revered Mandirs to Your Home Altar
           </h1>
           <p className="text-sm sm:text-base text-amber-100/90 max-w-2xl mx-auto">
@@ -53,33 +53,33 @@ export default function AboutPage() {
             return (
               <div
                 key={item.title}
-                className="bg-white rounded-2xl border border-[#E8DFCE] p-5 space-y-3 shadow-2xs"
+                className="bg-white rounded-2xl border border-[#E5E5E5] p-5 space-y-3 shadow-2xs"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#FAF5EB] text-[#7A1B1B] flex items-center justify-center border border-[#D4AF37]/50">
+                <div className="w-10 h-10 rounded-xl bg-[#FAF5EB] text-[#C62828] flex items-center justify-center border border-[#D9A441]/50">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h2 className="font-serif text-lg font-bold text-[#261612]">{item.title}</h2>
-                <p className="text-sm text-[#59443D] leading-relaxed">{item.desc}</p>
+                <h2 className="font-sans text-lg font-bold text-[#111111]">{item.title}</h2>
+                <p className="text-sm text-[#555555] leading-relaxed">{item.desc}</p>
               </div>
             );
           })}
         </div>
 
-        <div className="bg-[#FAF5EB] rounded-2xl border border-[#D4AF37]/60 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-[#FAF5EB] rounded-2xl border border-[#D9A441]/60 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-start gap-3">
             <ShieldCheck className="w-6 h-6 text-[#166534] shrink-0 mt-0.5" />
             <div>
-              <h3 className="font-serif text-lg font-bold text-[#261612]">
+              <h3 className="font-sans text-lg font-bold text-[#111111]">
                 Ready to Book Your Family Sankalp?
               </h3>
-              <p className="text-xs sm:text-sm text-[#59443D]">
+              <p className="text-[13px] sm:text-sm text-[#555555]">
                 Choose from Kashi Vishwanath, Ayodhya Ram Mandir, Banke Bihari, or Har Ki Pauri.
               </p>
             </div>
           </div>
           <Link
             href="/puja-booking"
-            className="min-h-[44px] px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#E65100] to-[#BF360C] text-white font-bold text-sm inline-flex items-center gap-2 shrink-0"
+            className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#E65100] hover:bg-[#BF360C] text-white font-bold text-sm inline-flex items-center gap-2 shrink-0"
           >
             <span>Book Sankalp Now</span>
             <ArrowRight className="w-4 h-4" />
