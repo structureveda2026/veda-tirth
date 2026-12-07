@@ -108,7 +108,7 @@ const TEMPLE_OFFICES: TempleOffice[] = [
       "Consecration at Ram Janmabhoomi sanctum, sacred Sarayu Jal bottling, Hanuman Garhi Sindoor Seva, Satvik Besan Ladoo dispatch within 3 hours of Bhog.",
     landmarks: "Main Ram Path Promenade, Adjacent to Sugriva Fort Complex.",
     icon: <BowArrowIcon className="w-5 h-5 text-amber-300" />,
-    accentColor: "from-[#BF360C] via-[#C62828] to-[#111111]",
+    accentColor: "from-[#FFD21F] via-[#D9A441] to-[#111111]",
   },
   {
     id: "vrindavan",
@@ -558,7 +558,7 @@ export default function DevoteeSupportPage() {
 
               <a
                 href="tel:+919621340116"
-                className="w-full min-h-[44px] bg-[#E65100] hover:bg-[#BF360C] text-white font-semibold py-2.5 px-4 rounded-[10px] transition-colors flex items-center justify-center gap-2 text-[16px] cursor-pointer"
+                className="w-full min-h-[44px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold py-2.5 px-4 rounded-[10px] transition-colors flex items-center justify-center gap-2 text-[16px] cursor-pointer"
               >
                 <Phone className="w-4 h-4" />
                 <span>Call +91 96213 40116</span>
@@ -603,10 +603,10 @@ export default function DevoteeSupportPage() {
           </div>
 
           {/* Dedicated Elderly Devotee Reassurance Banner */}
-          <div className="mt-8 bg-[#FFF8DB] via-[#FFF8DB] to-orange-50 border-2 border-[#D9A441]/60 rounded-2xl p-4 sm:p-6 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="mt-8 bg-[#FFF8DB] border border-[#E5E5E5] rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-start sm:items-center gap-3 sm:gap-4">
               <div className="w-11 h-11 rounded-[8px] bg-[#FFD21F] border border-[#D9A441] text-[#C62828] flex items-center justify-center flex-shrink-0 shadow-inner">
-                <Heart className="w-5 h-5 text-[#E65100]" />
+                <Heart className="w-5 h-5 text-[#C62828]" />
               </div>
               <div className="space-y-0.5">
                 <h4 className="font-sans font-bold text-base sm:text-lg text-[#111111]">
@@ -642,7 +642,7 @@ export default function DevoteeSupportPage() {
           {/* Section Header */}
           <div className="text-center space-y-3">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[8px] bg-[#FFF8DB] border border-[#D9A441] text-[#C62828] text-[14px] font-bold uppercase tracking-wider">
-              <HelpCircle className="w-3.5 h-3.5 text-[#E65100]" />
+              <HelpCircle className="w-3.5 h-3.5 text-[#C62828]" />
               Devotee Questions & Doubts Resolved • शंका समाधान
             </div>
             <h2 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111111]">
@@ -781,7 +781,7 @@ export default function DevoteeSupportPage() {
               Have a question not listed here? Connect with our Acharya directly on{" "}
               <a
                 href="https://wa.me/919621340116"
-                className="text-[#C62828] font-bold underline hover:text-[#E65100]"
+                className="text-[#C62828] font-bold underline hover:text-[#111111]"
               >
                 WhatsApp Devotee Helpline
               </a>{" "}
@@ -805,7 +805,7 @@ export default function DevoteeSupportPage() {
           {/* Section Header */}
           <div className="text-center space-y-2">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[8px] bg-[#FFF8DB] border border-[#D9A441] text-[#C62828] text-[14px] font-bold uppercase tracking-wider">
-              <FileText className="w-3.5 h-3.5 text-[#E65100]" />
+              <FileText className="w-3.5 h-3.5 text-[#C62828]" />
               Official Seva Desk • निवेदन पत्र
             </div>
             <h2 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111111]">
@@ -1038,7 +1038,7 @@ export default function DevoteeSupportPage() {
                   <button
                     type="submit"
                     disabled={formSubmitting}
-                    className="w-full bg-[#E65100] hover:bg-[#BF360C] text-white text-white font-extrabold py-3.5 px-6 rounded-xl shadow-xl hover:scale-[1.01] transition-all flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="w-full bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold py-3.5 px-6 rounded-[10px] transition-all flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {formSubmitting ? (
                       <>

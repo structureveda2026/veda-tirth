@@ -94,11 +94,11 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
         <div className="max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-6 min-w-0">
           {/* Breadcrumbs */}
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[14px] text-[#555555] mb-4 min-w-0 overflow-hidden">
-            <Link href="/" className="hover:text-[#E65100] transition-colors whitespace-nowrap">
+            <Link href="/" className="hover:text-[#C62828] transition-colors whitespace-nowrap">
               Home
             </Link>
             <ChevronRight className="w-4 h-4 text-[#555555] shrink-0" />
-            <Link href="/account" className="hover:text-[#E65100] transition-colors whitespace-nowrap">
+            <Link href="/account" className="hover:text-[#C62828] transition-colors whitespace-nowrap">
               Mera Account
             </Link>
             <ChevronRight className="w-4 h-4 text-[#555555] shrink-0" />
@@ -169,7 +169,7 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
                 ) : (
                   <Link
                     href="/account/login"
-                    className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 min-h-[44px] rounded-[10px] text-[16px] font-semibold text-white bg-[#E65100] hover:bg-[#BF360C] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 min-h-[44px] rounded-[10px] text-[16px] font-semibold text-[#111111] bg-[#FFD21F] hover:bg-[#D9A441] transition-colors whitespace-nowrap"
                   >
                     <LogIn className="w-4 h-4" />
                     <span>Login</span>

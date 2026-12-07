@@ -8,17 +8,17 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-[#E65100] text-white hover:bg-[#BF360C]",
+          "bg-[#FFD21F] text-[#111111] hover:bg-[#D9A441]",
         primary:
-          "bg-[#E65100] text-white hover:bg-[#BF360C]",
+          "bg-[#FFD21F] text-[#111111] hover:bg-[#D9A441]",
         secondary:
           "bg-[#111111] text-[#FFD21F] hover:bg-[#262626]",
         outline:
           "bg-[#FFFFFF] border border-[#111111] text-[#111111] hover:bg-[#FFF8DB]",
         brand:
-          "bg-[#FFD21F] text-[#111111] hover:bg-[#E8BE18]",
+          "bg-[#FFD21F] text-[#111111] hover:bg-[#D9A441]",
         yellow:
-          "bg-[#FFD21F] text-[#111111] hover:bg-[#E8BE18]",
+          "bg-[#FFD21F] text-[#111111] hover:bg-[#D9A441]",
         dark:
           "bg-[#FFFFFF] border border-[#111111] text-[#111111] hover:bg-[#FFF8DB]",
         spiritual:
@@ -26,13 +26,13 @@ const buttonVariants = cva(
         premium:
           "bg-[#D9A441] text-[#111111] hover:bg-[#C49032]",
         luxury:
-          "bg-[#E65100] text-white hover:bg-[#BF360C]",
+          "bg-[#D9A441] text-[#111111] hover:bg-[#C49032]",
         maroon:
           "bg-[#C62828] text-white hover:bg-[#A51F1F]",
         ghost:
           "text-[#111111] hover:bg-[#FFF8DB]",
         link:
-          "text-[#E65100] underline-offset-4 hover:underline p-0 h-auto font-semibold",
+          "text-[#111111] underline-offset-4 hover:underline p-0 h-auto font-semibold",
       },
       size: {
         default: "min-h-11 px-5 py-2.5 text-[16px]",

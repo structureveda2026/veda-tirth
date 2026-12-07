@@ -266,7 +266,7 @@ const PRASAD_FAQS = [
   {
     q: "Can non-technical Indian elders easily order by phone or WhatsApp?",
     hindiQ: "क्या बुजुर्ग या फोन से अपरिचित श्रद्धालु फोन/व्हाट्सएप द्वारा ऑर्डर कर सकते हैं?",
-    a: "Absolutely! Devotees and elders can call our Toll-Free Helpline (1800-889-VEDA) or WhatsApp our dedicated Seva team (+91 96213 40116). Our sevaks will record your family Gotra, preferred temple prasad, and address directly with zero online complications.",
+    a: "Absolutely! Devotees and elders can call or WhatsApp our dedicated Seva team (+91 96213 40116). Our sevaks will record your family Gotra, preferred temple prasad, and address directly with zero online complications.",
   },
   {
     q: "Can this prasad be used for Graha Pravesh, Annaprashan, or Festivals?",
@@ -418,7 +418,7 @@ export default function PrasadPage() {
 
   const getDhamPill = (dest: string, id: string) => {
     if (id === "ayodhya-hanuman-garhi-sindoor-laddoo") {
-      return { label: "Hanuman Garhi • अयोध्या", color: "bg-orange-950/80 text-[#111111] border-[#EAEAEA]" };
+      return { label: "Hanuman Garhi • अयोध्या", color: "bg-[#FFF8DB] text-[#111111] border-[#E5E5E5]" };
     }
     if (id === "kashi-annapurna-akshat-seva") {
       return { label: "Maa Annapurna • काशी", color: "bg-amber-950/80 text-[#111111] border-[#EAEAEA]" };
@@ -454,8 +454,8 @@ export default function PrasadPage() {
             <Link href="/" className="hover:text-[#111111] hover:underline transition">
               Home / मुख्य पृष्ठ
             </Link>
-            <span className="text-[#D9A441] font-bold">›</span>
-            <span className="text-white font-bold tracking-wide">
+            <span className="text-[#555555] font-bold">›</span>
+            <span className="text-[#111111] font-bold tracking-wide">
               Sacred Prasad Store / सिद्ध महाप्रसाद
             </span>
           </nav>
@@ -469,14 +469,14 @@ export default function PrasadPage() {
           {/* Elder Helpline & Daily Dispatch Pill */}
           <div className="flex items-center gap-2">
             <a
-              href="tel:18008898332"
-              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[8px] bg-[#FFD21F] hover:bg-[#FFD21F] border border-[#D9A441]/60 text-[14px] font-bold text-[#111111] transition"
-              title="Toll-Free Senior Devotee Helpline"
+              href="tel:+919621340116"
+              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[8px] bg-[#FFD21F] hover:bg-[#D9A441] border border-[#D9A441]/60 text-[14px] font-bold text-[#111111] transition"
+              title="Senior Devotee Helpline"
             >
-              <PhoneCall className="w-3 h-3 text-[#111111] animate-bounce" />
-              <span>Toll-Free Seva: 1800-889-VEDA</span>
+              <PhoneCall className="w-3 h-3 text-[#111111]" />
+              <span>Seva Helpline: +91 96213 40116</span>
             </a>
-            <div className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[8px] bg-black/40 border border-[#D9A441]/50 text-[14px] font-semibold text-[#111111]">
+            <div className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[8px] bg-[#FFFFFF] border border-[#E5E5E5] text-[14px] font-semibold text-[#111111]">
               <span className="w-2 h-2 rounded-[8px] bg-emerald-400 animate-ping" />
               <span>19,000+ PIN Codes</span>
             </div>
@@ -496,7 +496,7 @@ export default function PrasadPage() {
           </div>
           <div className="text-[14px]">
             <p className="font-bold text-[#111111]">Added to Sacred Thali!</p>
-            <p className="text-[14px] text-[#EAEAEA] truncate max-w-[210px]">
+            <p className="text-[14px] text-[#555555] truncate max-w-[210px]">
               {lastAddedProductName}
             </p>
           </div>
@@ -516,7 +516,7 @@ export default function PrasadPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/30 to-black/50" />
 
         <div className="max-w-4xl mx-auto relative z-10 text-center space-y-3">
-          <p className="font-devanagari text-[14px] sm:text-sm font-semibold text-[#111111] tracking-wide">
+          <p className="font-devanagari text-[14px] sm:text-sm font-semibold text-[#FFD21F] tracking-wide">
             ॥ सिद्ध महाप्रसाद भण्डार ॥
           </p>
 
@@ -559,7 +559,7 @@ export default function PrasadPage() {
                   onClick={() => setActiveUnboxingTab(item.id)}
                   className={`p-4 rounded-2xl border-2 transition-all duration-300 cursor-pointer flex flex-col justify-between space-y-3 ${
                     isSelected
-                      ? "bg-white border-[#E65100] shadow-md scale-[1.01] ring-2 ring-orange-500/15"
+                      ? "bg-white border-[#111111] shadow-md scale-[1.01] ring-2 ring-[#FFD21F]"
                       : "bg-white/80 hover:bg-white border-[#EAEAEA] hover:border-[#D9A441] shadow-xs"
                   }`}
                 >
@@ -624,7 +624,7 @@ export default function PrasadPage() {
               {/* Layer 2 */}
               <div className="p-2 sm:p-3 space-y-1">
                 <div className="flex items-center justify-center md:justify-start gap-1.5 text-[#C62828] font-bold text-[14px] uppercase tracking-wider">
-                  <Layers className="w-3.5 h-3.5 text-[#E65100]" />
+                  <Layers className="w-3.5 h-3.5 text-[#C62828]" />
                   <span>Layer 2: Hermetic Freshness Core</span>
                 </div>
                 <h4 className="font-sans text-[14px] sm:text-sm font-bold text-[#111111]">
@@ -865,7 +865,7 @@ export default function PrasadPage() {
             <button
               type="button"
               onClick={resetAllFilters}
-              className="bg-[#E65100] hover:bg-[#BF360C] text-white text-white text-[14px] sm:text-sm font-bold px-6 py-2.5 rounded-xl shadow-md transition cursor-pointer"
+              className="bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] text-[14px] sm:text-sm font-semibold px-6 py-2.5 rounded-[10px] transition cursor-pointer"
             >
               Reset All Filters • सभी प्रसाद देखें
             </button>
@@ -925,7 +925,7 @@ export default function PrasadPage() {
 
                       {/* Dual-Language Titles - Links to Dedicated Page */}
                       <Link href={`/prasad/${product.slug}`} className="block group/title">
-                        <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111] group-hover/title:text-[#E65100] transition leading-snug">
+                        <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111] group-hover/title:text-[#C62828] transition leading-snug">
                           {product.name}
                         </h3>
                         <p className="font-devanagari text-[14px] font-medium text-[#C62828] mt-0.5">
@@ -944,7 +944,7 @@ export default function PrasadPage() {
                       {/* Price & Savings Row - Strictly Single Line */}
                       <div className="flex items-center justify-between gap-1">
                         <div className="flex items-baseline gap-1.5">
-                          <span className="text-xl sm:text-2xl font-black text-[#E65100]">
+                          <span className="text-xl sm:text-2xl font-black text-[#111111]">
                             ₹{product.price}
                           </span>
                           <span className="text-[14px] text-[#555555] line-through font-semibold">
@@ -964,7 +964,7 @@ export default function PrasadPage() {
                           className={`w-full py-2.5 px-3 rounded-lg font-bold text-[14px] shadow-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 whitespace-nowrap min-h-[38px] h-10 ${
                             isAdded
                               ? "bg-emerald-700 text-white shadow-emerald-700/20 ring-1 ring-emerald-500"
-                              : "bg-[#E65100] hover:bg-[#BF360C] text-white text-white hover:shadow-sm ring-1 ring-[#D9A441]"
+                              : "bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111]"
                           }`}
                         >
                           {isAdded ? (
@@ -989,7 +989,7 @@ export default function PrasadPage() {
                           className="w-full py-2 px-3 rounded-lg font-semibold text-[14px] bg-[#FFF8DB] hover:bg-[#FFF8DB] text-[#C62828] border border-[#EAEAEA] transition flex items-center justify-center gap-1.5 whitespace-nowrap min-h-[38px]"
                         >
                           <span className="whitespace-nowrap">View Details</span>
-                          <ArrowRight className="w-3.5 h-3.5 text-[#E65100] shrink-0" />
+                          <ArrowRight className="w-3.5 h-3.5 text-[#111111] shrink-0" />
                         </Link>
                       </div>
                     </div>
@@ -1024,9 +1024,9 @@ export default function PrasadPage() {
           <div className="flex flex-wrap items-center justify-center gap-3 flex-shrink-0">
             <a
               href="tel:+919621340116"
-              className="min-h-[44px] bg-[#E65100] hover:bg-[#BF360C] text-white font-semibold text-[16px] px-5 py-2.5 rounded-[10px] flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
+              className="min-h-[44px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[16px] px-5 py-2.5 rounded-[10px] flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
             >
-              <PhoneCall className="w-4 h-4 text-white" />
+              <PhoneCall className="w-4 h-4 text-[#111111]" />
               <span>Call: +91 96213 40116</span>
             </a>
             <a
@@ -1184,7 +1184,7 @@ export default function PrasadPage() {
             </div>
             <a
               href="tel:+919621340116"
-              className="min-h-[44px] bg-[#E65100] hover:bg-[#BF360C] text-white font-semibold text-[16px] px-5 py-2.5 rounded-[10px] flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
+              className="min-h-[44px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[16px] px-5 py-2.5 rounded-[10px] flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
             >
               <span>Call: +91 96213 40116</span>
             </a>

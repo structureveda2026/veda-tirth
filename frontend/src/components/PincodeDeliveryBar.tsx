@@ -33,7 +33,7 @@ export default function PincodeDeliveryBar() {
             
             {/* 1. Left Column (lg:col-span-4): Title, Icon & Sanctum Assurance */}
             <div className="lg:col-span-4 flex items-center gap-3 sm:gap-3.5">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-[#FF6F00] to-[#E65100] text-white border-2 border-[#D9A441] flex items-center justify-center flex-shrink-0 shadow-lg">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[#FFF8DB] text-[#111111] border border-[#D9A441] flex items-center justify-center flex-shrink-0">
                 <MapPin className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
               </div>
               <div className="space-y-1">
@@ -70,7 +70,7 @@ export default function PincodeDeliveryBar() {
                 </div>
                 <button
                   type="submit"
-                  className="h-11 px-4 sm:px-6 rounded-xl bg-gradient-to-r from-[#FF6F00] via-[#E65100] to-[#FF6F00] hover:brightness-110 text-white font-black text-[14px] sm:text-sm shadow-md transition-all active:scale-95 cursor-pointer whitespace-nowrap flex items-center justify-center border border-[#D9A441] flex-shrink-0"
+                  className="h-11 px-4 sm:px-6 rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[14px] sm:text-sm transition-colors active:scale-95 cursor-pointer whitespace-nowrap flex items-center justify-center flex-shrink-0"
                 >
                   Verify PIN
                 </button>
@@ -121,7 +121,7 @@ export default function PincodeDeliveryBar() {
                 </div>
               ) : (
                 <div className="flex items-center gap-2 text-[14px] font-bold text-[#111111] bg-black/50 px-3.5 py-2.5 rounded-2xl border border-[#D9A441]/60 w-full lg:w-auto justify-center min-h-[46px]">
-                  <Truck className="w-4 h-4 text-[#FF6F00]" />
+                  <Truck className="w-4 h-4 text-[#C62828]" />
                   <span>Pan-India Express Speed Post</span>
                 </div>
               )}

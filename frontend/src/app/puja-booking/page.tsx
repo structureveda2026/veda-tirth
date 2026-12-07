@@ -670,7 +670,7 @@ function PujaBookingContent() {
                         onClick={() => setMode("online")}
                         className={`min-h-[44px] px-3 py-2 rounded-xl border-2 text-[14px] sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer ${
                           mode === "online"
-                            ? "bg-[#FFF9EE] border-[#E65100] text-[#C62828]"
+                            ? "bg-[#FFF8DB] border-[#111111] text-[#C62828]"
                             : "bg-white border-[#EAEAEA] text-[#555555]"
                         }`}
                       >
@@ -682,7 +682,7 @@ function PujaBookingContent() {
                         onClick={() => setMode("in-person")}
                         className={`min-h-[44px] px-3 py-2 rounded-xl border-2 text-[14px] sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer ${
                           mode === "in-person"
-                            ? "bg-[#FFF9EE] border-[#E65100] text-[#C62828]"
+                            ? "bg-[#FFF8DB] border-[#111111] text-[#C62828]"
                             : "bg-white border-[#EAEAEA] text-[#555555]"
                         }`}
                       >
@@ -708,7 +708,7 @@ function PujaBookingContent() {
                             onClick={() => setSelectedPackageId(pkg.id)}
                             className={`w-full text-left p-4 rounded-xl border-2 transition cursor-pointer flex items-start justify-between gap-3 ${
                               isSelected
-                                ? "bg-[#FFF9EE] border-[#E65100] shadow-xs"
+                                ? "bg-[#FFF8DB] border-[#111111] shadow-xs"
                                 : "bg-white border-[#EAEAEA] hover:border-[#D9A441]"
                             }`}
                           >
@@ -722,7 +722,7 @@ function PujaBookingContent() {
                               <span className="text-[14px] text-[#555555] block uppercase font-semibold">
                                 Dakshina
                               </span>
-                              <span className="text-lg font-black text-[#E65100]">
+                              <span className="text-lg font-black text-[#111111]">
                                 ₹{pkgPrice.toLocaleString("en-IN")}
                               </span>
                             </div>
@@ -768,7 +768,7 @@ function PujaBookingContent() {
                               setPujaSlot("");
                               setErrors((prev) => ({ ...prev, pujaDate: "" }));
                             }}
-                            className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm focus:outline-none focus:border-[#E65100]"
+                            className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm focus:outline-none focus:border-[#111111]"
                           />
                         </div>
                         {errors.pujaDate && (
@@ -801,11 +801,11 @@ function PujaBookingContent() {
                                 disabled
                                   ? "bg-[#FFFFFF] text-[#555555] border-[#EAEAEA] cursor-not-allowed line-through"
                                   : isSelected
-                                  ? "bg-[#FFF9EE] border-[#E65100] text-[#C62828] cursor-pointer"
+                                  ? "bg-[#FFF8DB] border-[#111111] text-[#C62828] cursor-pointer"
                                   : "bg-white border-[#EAEAEA] text-[#111111] hover:border-[#D9A441] cursor-pointer"
                               }`}
                             >
-                              <Clock className="w-3.5 h-3.5 mb-1 text-[#E65100]" />
+                              <Clock className="w-3.5 h-3.5 mb-1 text-[#C62828]" />
                               <span>{slot.label}</span>
                             </button>
                           );
@@ -832,7 +832,7 @@ function PujaBookingContent() {
                     {!isAuthenticated && (
                       <Link
                         href="/account/login"
-                        className="text-[14px] font-bold text-[#E65100] hover:underline"
+                        className="text-[14px] font-bold text-[#111111] underline hover:text-[#C62828]"
                       >
                         Booking as Guest • Login →
                       </Link>
@@ -855,7 +855,7 @@ function PujaBookingContent() {
                             setErrors((prev) => ({ ...prev, devoteeName: "" }));
                           }}
                           placeholder="Full Name"
-                          className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm focus:outline-none focus:border-[#E65100]"
+                          className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm focus:outline-none focus:border-[#111111]"
                         />
                       </div>
                       {errors.devoteeName && (
@@ -879,7 +879,7 @@ function PujaBookingContent() {
                             setErrors((prev) => ({ ...prev, devoteePhone: "" }));
                           }}
                           placeholder="10-digit Indian mobile"
-                          className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm focus:outline-none focus:border-[#E65100]"
+                          className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm focus:outline-none focus:border-[#111111]"
                         />
                       </div>
                       {errors.devoteePhone && (
@@ -901,7 +901,7 @@ function PujaBookingContent() {
                           value={devoteeEmail}
                           onChange={(e) => setDevoteeEmail(e.target.value)}
                           placeholder="Optional email for receipt"
-                          className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm focus:outline-none focus:border-[#E65100]"
+                          className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm focus:outline-none focus:border-[#111111]"
                         />
                       </div>
                     </div>
@@ -914,7 +914,7 @@ function PujaBookingContent() {
                         <button
                           type="button"
                           onClick={() => setGotra("Kashyap")}
-                          className="text-[14px] font-bold text-[#E65100] hover:underline cursor-pointer"
+                          className="text-[14px] font-bold text-[#111111] underline hover:text-[#C62828] cursor-pointer"
                         >
                           Don&apos;t know? Select Kashyap
                         </button>
@@ -925,7 +925,7 @@ function PujaBookingContent() {
                         value={gotra}
                         onChange={(e) => setGotra(e.target.value)}
                         placeholder="e.g. Kashyap, Bharadwaj"
-                        className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm focus:outline-none focus:border-[#E65100]"
+                        className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm focus:outline-none focus:border-[#111111]"
                       />
                     </div>
                   </div>
@@ -974,7 +974,7 @@ function PujaBookingContent() {
                             }
                           }}
                           placeholder="Add family member name"
-                          className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm focus:outline-none focus:border-[#E65100]"
+                          className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm focus:outline-none focus:border-[#111111]"
                         />
                       </div>
                       <button
@@ -1142,7 +1142,7 @@ function PujaBookingContent() {
                           onClick={() => setSankalpWish(wish)}
                           className={`min-h-[44px] px-3 py-2 rounded-xl text-[14px] font-bold border transition cursor-pointer ${
                             sankalpWish === wish
-                              ? "bg-[#FFF9EE] border-[#E65100] text-[#C62828]"
+                              ? "bg-[#FFF8DB] border-[#111111] text-[#C62828]"
                               : "bg-white border-[#EAEAEA] text-[#555555]"
                           }`}
                         >
@@ -1173,7 +1173,7 @@ function PujaBookingContent() {
                               onClick={() => toggleChadhava(item.id)}
                               className={`min-h-[56px] p-3 rounded-xl border text-left flex items-center justify-between gap-2 cursor-pointer transition ${
                                 checked
-                                  ? "bg-[#FFF9EE] border-[#E65100]"
+                                  ? "bg-[#FFF8DB] border-[#111111]"
                                   : "bg-white border-[#EAEAEA] hover:border-[#D9A441]"
                               }`}
                             >
@@ -1181,7 +1181,7 @@ function PujaBookingContent() {
                                 <p className="text-[14px] font-bold text-[#111111] truncate">{item.name}</p>
                                 <p className="text-[14px] text-[#555555] truncate">{item.category}</p>
                               </div>
-                              <span className="text-[14px] font-black text-[#E65100] shrink-0">
+                              <span className="text-[14px] font-black text-[#111111] shrink-0">
                                 +₹{item.price}
                               </span>
                             </button>
@@ -1241,7 +1241,7 @@ function PujaBookingContent() {
                             type="checkbox"
                             checked={wantPrasadShipping}
                             onChange={(e) => setWantPrasadShipping(e.target.checked)}
-                            className="w-4 h-4 accent-[#E65100]"
+                            className="w-4 h-4 accent-[#111111]"
                           />
                           <span>Also ship Prasad box to my home address</span>
                         </label>
@@ -1254,13 +1254,13 @@ function PujaBookingContent() {
                     <div className="bg-white rounded-2xl border border-[#EAEAEA] p-4 sm:p-5 space-y-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <h2 className="font-sans text-lg font-bold text-[#111111] flex items-center gap-2">
-                          <Package className="w-4 h-4 text-[#E65100]" />
+                          <Package className="w-4 h-4 text-[#C62828]" />
                           <span>Prasad Delivery Address</span>
                         </h2>
                         <button
                           type="button"
                           onClick={copySameAsDevotee}
-                          className="text-[14px] font-bold text-[#E65100] hover:underline cursor-pointer"
+                          className="text-[14px] font-bold text-[#111111] underline hover:text-[#C62828] cursor-pointer"
                         >
                           Same as devotee (Name &amp; Phone)
                         </button>
@@ -1453,7 +1453,7 @@ function PujaBookingContent() {
                   <button
                     type="button"
                     onClick={handleContinue}
-                    className="min-h-[46px] px-7 py-2.5 rounded-[10px] bg-[#E65100] hover:bg-[#BF360C] text-white font-semibold text-[16px] inline-flex items-center gap-2 transition cursor-pointer"
+                    className="min-h-[46px] px-7 py-2.5 rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[16px] inline-flex items-center gap-2 transition cursor-pointer"
                   >
                     <span>Continue</span>
                     <ArrowRight className="w-4 h-4" />
@@ -1474,7 +1474,7 @@ function PujaBookingContent() {
             {/* Right Column: Booking Summary (Single Pricing Source) */}
             <aside className="lg:col-span-4 bg-[#FFF8DB] rounded-2xl border border-[#D9A441]/70 p-5 space-y-4 lg:sticky lg:top-20">
               <h3 className="font-sans text-lg font-bold text-[#111111] flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#E65100]" />
+                <Sparkles className="w-4 h-4 text-[#D9A441]" />
                 <span>Booking Summary</span>
               </h3>
 
@@ -1499,7 +1499,7 @@ function PujaBookingContent() {
                 )}
                 <div className="flex justify-between font-black text-lg text-[#111111] pt-2 border-t border-[#EAEAEA]">
                   <span>Dakshina</span>
-                  <span className="text-[#E65100]">₹{totalDakshina.toLocaleString("en-IN")}</span>
+                  <span className="text-[#111111]">₹{totalDakshina.toLocaleString("en-IN")}</span>
                 </div>
               </div>
 
@@ -1538,7 +1538,7 @@ function PujaBookingContent() {
               <button
                 type="button"
                 onClick={step < 4 ? handleContinue : handleConfirmBooking}
-                className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[#E65100] hover:bg-[#BF360C] text-white text-[16px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] text-[16px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <span>{step < 4 ? "Continue" : "Confirm"}</span>
                 <ArrowRight className="w-4 h-4" />

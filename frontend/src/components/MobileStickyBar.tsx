@@ -66,7 +66,7 @@ export default function MobileStickyBar() {
           className="flex flex-col items-center justify-center -mt-5 flex-1"
         >
           <span
-            className={`w-12 h-12 rounded-[8px] bg-gradient-to-br from-[#E65100] via-[#FF6F00] to-[#D9A441] border-2 border-[#EAEAEA] shadow-xl flex items-center justify-center text-white transition-transform ${
+            className={`w-12 h-12 rounded-[8px] bg-[#FFD21F] border-2 border-[#E5E5E5] shadow-xl flex items-center justify-center text-[#111111] transition-transform ${
               isChadhavaActive ? "ring-4 ring-amber-400/50 scale-105" : "hover:scale-105"
             }`}
           >
@@ -86,7 +86,7 @@ export default function MobileStickyBar() {
           <div className="relative">
             <ShoppingBag className="w-5 h-5 text-[#D9A441]" />
             {totalItems > 0 && (
-              <span className="absolute -top-1.5 -right-2 w-4 h-4 rounded-[8px] bg-[#E65100] border border-[#EAEAEA] text-white text-[14px] font-black flex items-center justify-center shadow-md animate-pulse">
+              <span className="absolute -top-1.5 -right-2 w-4 h-4 rounded-[8px] bg-[#FFD21F] border border-[#111111] text-[#111111] text-[14px] font-black flex items-center justify-center shadow-md animate-pulse">
                 {totalItems}
               </span>
             )}

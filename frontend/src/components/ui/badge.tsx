@@ -24,11 +24,11 @@ const badgeVariants = cva(
         success:
           "bg-[#ECFDF5] text-[#166534] border border-[#166534]/20",
         sanctum:
-          "bg-[#FFFFFF] text-[#111111] border border-[#EAEAEA]",
+          "bg-[#FFFFFF] text-[#111111] border border-[#E5E5E5]",
         outline:
           "border border-[#111111] text-[#111111] bg-[#FFFFFF]",
         saffron:
-          "bg-[#E65100] text-white",
+          "bg-[#FFD21F] text-[#111111]",
       },
     },
     defaultVariants: {

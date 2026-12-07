@@ -18,7 +18,7 @@ export default function PrivacyPolicyPage() {
           <div className="max-w-4xl mx-auto text-center space-y-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#111111] hover:text-[#E65100] transition bg-[#FFF8DB] px-3 py-1.5 rounded-[8px] border border-[#EAEAEA]"
+              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#111111] hover:text-[#C62828] transition bg-[#FFF8DB] px-3 py-1.5 rounded-[8px] border border-[#EAEAEA]"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Home</span>
@@ -75,7 +75,7 @@ export default function PrivacyPolicyPage() {
             {/* Section 1: Devotee Information We Collect */}
             <div className="space-y-3.5">
               <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111] flex items-center gap-2">
-                <Lock className="w-4 h-4 text-[#E65100]" />
+                <Lock className="w-4 h-4 text-[#C62828]" />
                 <span>1. Devotee Information We Collect</span>
               </h3>
               <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
@@ -124,7 +124,7 @@ export default function PrivacyPolicyPage() {
             {/* Section 2: Strict Gotra & Sankalp Confidentiality */}
             <div className="space-y-3.5">
               <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111] flex items-center gap-2">
-                <Eye className="w-4 h-4 text-[#E65100]" />
+                <Eye className="w-4 h-4 text-[#C62828]" />
                 <span>2. Strict Gotra & Ritual Sanctity Non-Disclosure</span>
               </h3>
               <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
@@ -149,7 +149,7 @@ export default function PrivacyPolicyPage() {
             {/* Section 3: Physical Dispatch & Transit Confidentiality */}
             <div className="space-y-3.5">
               <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111] flex items-center gap-2">
-                <Database className="w-4 h-4 text-[#E65100]" />
+                <Database className="w-4 h-4 text-[#C62828]" />
                 <span>3. Physical Dispatch & Delivery Partner Confidentiality</span>
               </h3>
               <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
@@ -168,7 +168,7 @@ export default function PrivacyPolicyPage() {
             {/* Section 4: Video Proof Handover & Media Retention */}
             <div className="space-y-3.5">
               <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111] flex items-center gap-2">
-                <Heart className="w-4 h-4 text-[#E65100]" />
+                <Heart className="w-4 h-4 text-[#C62828]" />
                 <span>4. Sankalp Video Proof & Digital Media Sanctity</span>
               </h3>
               <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
@@ -212,7 +212,7 @@ export default function PrivacyPolicyPage() {
             {/* Section 6: Devotee Rights & Data Autonomy */}
             <div className="space-y-3.5">
               <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111] flex items-center gap-2">
-                <UserCheck className="w-4 h-4 text-[#E65100]" />
+                <UserCheck className="w-4 h-4 text-[#C62828]" />
                 <span>6. Devotee Rights & Data Autonomy</span>
               </h3>
               <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
@@ -237,14 +237,14 @@ export default function PrivacyPolicyPage() {
             {/* Section 7: Grievance Redressal & Privacy Officer */}
             <div className="space-y-3 border-t border-[#EAEAEA] pt-6">
               <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111] flex items-center gap-2">
-                <ShieldAlert className="w-4 h-4 text-[#E65100]" />
+                <ShieldAlert className="w-4 h-4 text-[#C62828]" />
                 <span>7. Grievance Redressal Officer & Privacy Contact</span>
               </h3>
               <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
                 In compliance with the Information Technology Act 2000 and the Digital Personal Data Protection Act 2023, our designated Grievance Officer promptly resolves any devotee data inquiries within 48 business hours:
               </p>
 
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#FFF8DB] via-orange-50 to-amber-50 border border-[#D9A441]/50 text-[14px] text-[#555555] flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#FFF8DB] border border-[#E5E5E5] text-[14px] text-[#555555] flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div className="space-y-1">
                   <p className="font-bold text-sm text-[#C62828]">Devotee Privacy & Grievance Cell</p>
                   <p className="text-[#555555]">VedaTirth Seva Trust, Assi Ghat Road, Kashi (Varanasi), Uttar Pradesh - 221005</p>

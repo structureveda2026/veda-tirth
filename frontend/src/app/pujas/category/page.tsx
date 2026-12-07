@@ -98,9 +98,9 @@ export default function PujaCategoriesIndexPage() {
               <li>
                 <Link
                   href="/"
-                  className="hover:text-[#E65100] transition-colors flex items-center gap-1 font-medium"
+                  className="hover:text-[#C62828] transition-colors flex items-center gap-1 font-medium"
                 >
-                  <OmIcon className="w-3.5 h-3.5 text-[#E65100]" />
+                  <OmIcon className="w-3.5 h-3.5 text-[#C62828]" />
                   <span>Home</span>
                 </Link>
               </li>
@@ -193,7 +193,7 @@ export default function PujaCategoriesIndexPage() {
 
                     {/* Card Content */}
                     <div className="p-3.5 sm:p-4 space-y-2.5">
-                      <h2 className="font-sans text-base sm:text-lg font-bold text-[#111111] leading-snug group-hover:text-[#E65100] transition-colors">
+                      <h2 className="font-sans text-base sm:text-lg font-bold text-[#111111] leading-snug group-hover:text-[#C62828] transition-colors">
                         {category.title}
                       </h2>
 
@@ -214,7 +214,7 @@ export default function PujaCategoriesIndexPage() {
                         <ul className="text-[14px] text-[#555555] space-y-0.5">
                           {categoryOfferings.map((offering) => (
                             <li key={offering.id} className="truncate flex items-center gap-1">
-                              <span className="w-1 h-1 rounded-[8px] bg-[#E65100]" />
+                              <span className="w-1 h-1 rounded-[8px] bg-[#C62828]" />
                               <span>{offering.title}</span>
                             </li>
                           ))}
@@ -243,7 +243,7 @@ export default function PujaCategoriesIndexPage() {
 
                       <Link
                         href={`/puja-booking?category=${category.slug}&puja=${categoryOfferings[0]?.id || ""}&mode=online`}
-                        className="inline-flex items-center justify-center gap-1 px-2.5 py-2 text-[14px] font-bold text-white bg-gradient-to-r from-[#E65100] to-[#C83800] hover:from-[#BF360C] hover:to-[#A32A00] rounded-lg transition-all whitespace-nowrap shadow-xs hover:shadow"
+                        className="inline-flex items-center justify-center gap-1 px-2.5 py-2 text-[14px] font-semibold text-[#111111] bg-[#FFD21F] hover:bg-[#D9A441] rounded-[8px] transition-all whitespace-nowrap"
                       >
                         <span>Book Seva</span>
                         <ArrowRight className="w-3 h-3" />
@@ -256,9 +256,9 @@ export default function PujaCategoriesIndexPage() {
           </div>
 
           {/* Devotee Helpline Card */}
-          <div className="mt-8 bg-gradient-to-r from-amber-100/80 via-orange-50 to-amber-100/80 rounded-xl border border-[#EAEAEA] p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+          <div className="mt-8 bg-[#FFF8DB] rounded-xl border border-[#E5E5E5] p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[8px] bg-[#E65100] text-white flex items-center justify-center flex-shrink-0 shadow-xs">
+              <div className="w-10 h-10 rounded-[8px] bg-[#FFD21F] text-[#111111] flex items-center justify-center flex-shrink-0">
                 <PhoneCall className="w-5 h-5" />
               </div>
               <div>
@@ -271,7 +271,7 @@ export default function PujaCategoriesIndexPage() {
               </div>
             </div>
             <a
-              href="tel:18002035544"
+              href="tel:+919621340116"
               className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#C62828] hover:bg-[#5C1414] text-white text-[14px] font-bold rounded-lg transition-colors whitespace-nowrap shadow-xs"
             >
               <span>Call Toll-Free: +91 96213 40116</span>

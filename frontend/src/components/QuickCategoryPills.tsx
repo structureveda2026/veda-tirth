@@ -54,7 +54,7 @@ export default function QuickCategoryPills() {
                     </p>
                   </div>
                 </div>
-                <ArrowRight className="w-4 h-4 text-[#111111] group-hover:text-[#E65100] group-hover:translate-x-0.5 transition-all shrink-0" />
+                <ArrowRight className="w-4 h-4 text-[#111111] group-hover:translate-x-0.5 transition-all shrink-0" />
               </Link>
             );
           })}

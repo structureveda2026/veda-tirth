@@ -83,7 +83,7 @@ export default function PrasadCatalog({
           {limit ? (
             <Link
               href="/prasad"
-              className="inline-flex items-center gap-1.5 text-[16px] font-semibold text-[#111111] hover:text-[#E65100] transition min-h-[44px] shrink-0"
+              className="inline-flex items-center gap-1.5 text-[16px] font-semibold text-[#111111] hover:underline transition min-h-[44px] shrink-0"
             >
               <span>Explore All Prasad</span>
               <ArrowRight className="w-4 h-4" />
@@ -155,7 +155,7 @@ export default function PrasadCatalog({
                     </p>
 
                     <Link href={`/prasad/${product.slug}`} className="block group/title">
-                      <h3 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111] group-hover/title:text-[#E65100] transition-colors">
+                      <h3 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111] group-hover/title:text-[#C62828] transition-colors">
                         {product.name}
                       </h3>
                     </Link>

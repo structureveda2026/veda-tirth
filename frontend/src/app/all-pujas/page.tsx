@@ -56,7 +56,7 @@ function PujaCard({ puja }: { puja: PujaOffering }) {
       <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
         <div className="space-y-2">
           <Link href={`/pujas/${puja.id}`} className="block">
-            <h3 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111] group-hover:text-[#E65100] transition">
+            <h3 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111] group-hover:text-[#C62828] transition">
               {puja.title}
             </h3>
           </Link>
@@ -90,7 +90,7 @@ function PujaCard({ puja }: { puja: PujaOffering }) {
 
           <Link
             href={`/puja-booking?puja=${puja.id}`}
-            className="w-full min-h-[44px] py-2.5 px-4 rounded-[10px] font-semibold text-[16px] flex items-center justify-center gap-2 bg-[#E65100] hover:bg-[#BF360C] text-white transition-colors"
+            className="w-full min-h-[44px] py-2.5 px-4 rounded-[10px] font-semibold text-[16px] flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] transition-colors"
           >
             <span>Book Puja</span>
             <ArrowRight className="w-4 h-4" />
@@ -208,7 +208,7 @@ function AllPujasContent() {
             <div className="overflow-x-auto no-scrollbar pr-10">
               <div className="flex items-center gap-2 min-w-max">
                 <span className="text-[14px] font-semibold text-[#555555] mr-1 flex items-center gap-1">
-                  <Flame className="w-4 h-4 text-[#E65100]" /> Category:
+                  <Flame className="w-4 h-4 text-[#C62828]" /> Category:
                 </span>
                 <button
                   type="button"
@@ -269,7 +269,7 @@ function AllPujasContent() {
                   setActiveCategory("all");
                   setSearchQuery("");
                 }}
-                className="text-[14px] font-semibold text-[#E65100] hover:underline"
+                className="text-[14px] font-semibold text-[#111111] underline hover:text-[#C62828]"
               >
                 Clear Filters
               </button>

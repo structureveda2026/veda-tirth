@@ -111,9 +111,9 @@ export default function PujaCategoryPage({
               <li>
                 <Link
                   href="/"
-                  className="hover:text-[#E65100] transition-colors flex items-center gap-1 font-medium"
+                  className="hover:text-[#C62828] transition-colors flex items-center gap-1 font-medium"
                 >
-                  <OmIcon className="w-3.5 h-3.5 text-[#E65100]" />
+                  <OmIcon className="w-3.5 h-3.5 text-[#C62828]" />
                   <span>Home</span>
                 </Link>
               </li>
@@ -121,7 +121,7 @@ export default function PujaCategoryPage({
               <li>
                 <Link
                   href="/pujas/category"
-                  className="hover:text-[#E65100] transition-colors font-medium"
+                  className="hover:text-[#C62828] transition-colors font-medium"
                 >
                   Puja Categories
                 </Link>
@@ -146,7 +146,7 @@ export default function PujaCategoryPage({
               <div className="lg:col-span-8 space-y-3">
                 {/* Category Badge & Live Seva status */}
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] text-[14px] font-semibold bg-[#E65100]/30 border border-[#E65100]/60 text-[#111111] tracking-wide">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] text-[14px] font-semibold bg-[#FFD21F] text-[#111111] tracking-wide">
                     {getCategoryIcon(category.icon, "w-3.5 h-3.5 text-[#D9A441]")}
                     <span>{category.badge}</span>
                   </span>
@@ -198,7 +198,7 @@ export default function PujaCategoryPage({
               {/* Right Column: Hero Visual & Quick Call to Action */}
               <div className="lg:col-span-4 flex flex-col items-center justify-center">
                 <div className="w-full bg-white/5 border border-[#EAEAEA] rounded-xl p-4  text-center shadow-lg">
-                  <div className="w-12 h-12 rounded-[8px] bg-gradient-to-tr from-[#E65100] to-[#D9A441] flex items-center justify-center mx-auto shadow-md mb-2">
+                  <div className="w-12 h-12 rounded-[8px] bg-[#FFD21F] text-[#111111] flex items-center justify-center mx-auto mb-2">
                     {getCategoryIcon(category.icon, "w-6 h-6 text-white")}
                   </div>
                   <h2 className="font-sans font-bold text-sm sm:text-base text-[#111111]">
@@ -231,7 +231,7 @@ export default function PujaCategoryPage({
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar py-0.5">
               <span className="text-[14px] font-bold text-[#C62828] uppercase tracking-wider whitespace-nowrap flex-shrink-0 flex items-center gap-1">
-                <Flame className="w-3.5 h-3.5 text-[#E65100]" />
+                <Flame className="w-3.5 h-3.5 text-[#C62828]" />
                 <span>Categories:</span>
               </span>
               <div className="flex items-center gap-1.5">
@@ -247,7 +247,7 @@ export default function PujaCategoryPage({
                           : "bg-white text-[#555555] hover:bg-[#FFF8DB] hover:text-[#111111] border border-[#EAEAEA]"
                       }`}
                     >
-                      {getCategoryIcon(cat.icon, `w-3 h-3 ${isActive ? "text-[#111111]" : "text-[#E65100]"}`)}
+                      {getCategoryIcon(cat.icon, `w-3 h-3 ${isActive ? "text-[#111111]" : "text-[#C62828]"}`)}
                       <span>{cat.title}</span>
                     </Link>
                   );
@@ -261,7 +261,7 @@ export default function PujaCategoryPage({
         <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 sm:mb-6 border-b border-[#EAEAEA] pb-3">
             <div>
-              <p className="text-[14px] font-bold text-[#E65100] uppercase tracking-wider">
+              <p className="text-[14px] font-bold text-[#C62828] uppercase tracking-wider">
                 Vedic Sevas Catalog • वैदिक सेवा सूची
               </p>
               <h2 className="font-sans text-xl sm:text-2xl font-bold text-[#111111]">
@@ -309,7 +309,7 @@ export default function PujaCategoryPage({
 
                       {/* Bottom Banner Content on Image */}
                       <div className="absolute bottom-2 left-2.5 right-2.5 text-white">
-                        <span className="text-[14px] font-bold uppercase tracking-wider text-[#111111] bg-[#E65100]/90 px-1.5 py-0.5 rounded">
+                        <span className="text-[14px] font-bold uppercase tracking-wider text-[#111111] bg-[#FFD21F] px-1.5 py-0.5 rounded">
                           {offering.tag || "Vedic Seva"}
                         </span>
                         <p className="font-devanagari text-[14px] text-[#111111] font-medium truncate mt-1">
@@ -324,11 +324,11 @@ export default function PujaCategoryPage({
                         <p className="font-devanagari text-[14px] text-[#111111]/80 font-medium leading-tight">
                           {offering.hindiTitle}
                         </p>
-                        <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111] leading-snug mt-0.5 group-hover:text-[#E65100] transition-colors">
+                        <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111] leading-snug mt-0.5 group-hover:text-[#C62828] transition-colors">
                           {offering.title}
                         </h3>
                         <p className="text-[14px] text-[#555555] flex items-center gap-1 mt-1 font-medium">
-                          <MapPin className="w-3.5 h-3.5 text-[#E65100] flex-shrink-0" />
+                          <MapPin className="w-3.5 h-3.5 text-[#C62828] flex-shrink-0" />
                           <span className="truncate">{offering.temple}</span>
                         </p>
                       </div>
@@ -341,7 +341,7 @@ export default function PujaCategoryPage({
                       {/* Key Benefits Bullets */}
                       <div className="bg-[#FFF8DB] rounded-lg p-2.5 border border-[#EAEAEA] space-y-1.5">
                         <p className="text-[14px] font-bold text-[#C62828] uppercase tracking-wider flex items-center gap-1">
-                          <Sparkles className="w-3 h-3 text-[#E65100]" />
+                          <Sparkles className="w-3 h-3 text-[#D9A441]" />
                           <span>Spiritual Fruits • मुख्य फल</span>
                         </p>
                         <ul className="space-y-1 text-[14px] text-[#555555]">
@@ -366,7 +366,7 @@ export default function PujaCategoryPage({
                           <Video className="w-3.5 h-3.5" />
                           <span>1080p Video Proof</span>
                         </span>
-                        <span className="flex items-center gap-1 text-[#E65100]">
+                        <span className="flex items-center gap-1 text-[#C62828]">
                           <Package className="w-3.5 h-3.5" />
                           <span>Prasad Shipped</span>
                         </span>
@@ -407,7 +407,7 @@ export default function PujaCategoryPage({
 
                       <Link
                         href={`/puja-booking?puja=${offering.id}&mode=online`}
-                        className="inline-flex items-center justify-center gap-1 px-2.5 py-2 text-[14px] font-bold text-white bg-gradient-to-r from-[#E65100] to-[#C83800] hover:from-[#BF360C] hover:to-[#A32A00] rounded-lg transition-all whitespace-nowrap shadow-xs hover:shadow"
+                        className="inline-flex items-center justify-center gap-1 px-2.5 py-2 text-[14px] font-semibold text-[#111111] bg-[#FFD21F] hover:bg-[#D9A441] rounded-[8px] transition-all whitespace-nowrap"
                       >
                         <span>Book Seva</span>
                         <ArrowRight className="w-3 h-3" />
@@ -424,7 +424,7 @@ export default function PujaCategoryPage({
         <section className="bg-[#FFF8DB] border-y border-[#EAEAEA] py-8 sm:py-10">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
-              <span className="text-[14px] font-bold text-[#E65100] uppercase tracking-wider">
+              <span className="text-[14px] font-bold text-[#C62828] uppercase tracking-wider">
                 Authentic Vedic Assurance • प्रामाणिक वैदिक संकल्प
               </span>
               <h2 className="font-sans text-xl sm:text-2xl font-bold text-[#111111] mt-1">
@@ -451,7 +451,7 @@ export default function PujaCategoryPage({
 
               {/* Step 2 */}
               <div className="bg-white rounded-xl border border-[#EAEAEA] p-4 shadow-xs relative">
-                <span className="w-7 h-7 rounded-[8px] bg-[#E65100] text-white text-[14px] font-bold flex items-center justify-center mb-3">
+                <span className="w-7 h-7 rounded-[8px] bg-[#FFD21F] text-[#111111] text-[14px] font-bold flex items-center justify-center mb-3">
                   2
                 </span>
                 <h3 className="font-sans font-bold text-[#111111] text-sm">
@@ -494,7 +494,7 @@ export default function PujaCategoryPage({
         {/* 6. CATEGORY FAQS ACCORDION */}
         <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
           <div className="text-center mb-6">
-            <span className="text-[14px] font-bold text-[#E65100] uppercase tracking-wider">
+            <span className="text-[14px] font-bold text-[#C62828] uppercase tracking-wider">
               Devotee Queries • जिज्ञासा समाधान
             </span>
             <h2 className="font-sans text-xl sm:text-2xl font-bold text-[#111111] mt-1">
@@ -523,7 +523,7 @@ export default function PujaCategoryPage({
                     </span>
                     <ChevronDown
                       className={`w-4 h-4 text-[#555555] transition-transform flex-shrink-0 ${
-                        isOpen ? "rotate-180 text-[#E65100]" : ""
+                        isOpen ? "rotate-180 text-[#111111]" : ""
                       }`}
                     />
                   </button>
@@ -538,9 +538,9 @@ export default function PujaCategoryPage({
           </div>
 
           {/* Devotee Helpline Banner */}
-          <div className="mt-8 bg-gradient-to-r from-amber-100/80 via-orange-50 to-amber-100/80 rounded-xl border border-[#EAEAEA] p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+          <div className="mt-8 bg-[#FFF8DB] rounded-xl border border-[#E5E5E5] p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-[8px] bg-[#E65100] text-white flex items-center justify-center flex-shrink-0 shadow-xs">
+              <div className="w-10 h-10 rounded-[8px] bg-[#FFD21F] text-[#111111] flex items-center justify-center flex-shrink-0">
                 <PhoneCall className="w-5 h-5" />
               </div>
               <div>
@@ -553,7 +553,7 @@ export default function PujaCategoryPage({
               </div>
             </div>
             <a
-              href="tel:18002035544"
+              href="tel:+919621340116"
               className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#C62828] hover:bg-[#5C1414] text-white text-[14px] font-bold rounded-lg transition-colors whitespace-nowrap shadow-xs"
             >
               <span>Call Helpline: +91 96213 40116</span>

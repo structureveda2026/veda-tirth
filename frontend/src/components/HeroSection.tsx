@@ -243,9 +243,9 @@ export default function HeroSection() {
                   <Link
                     id="hero-cta-puja"
                     href={`/puja-booking?puja=${currentSlide.pujaId}`}
-                    className="flex-1 min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#E65100] hover:bg-[#BF360C] text-white font-semibold text-[16px] px-5 py-3 rounded-[10px] transition-colors"
+                    className="flex-1 min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[16px] px-5 py-3 rounded-[10px] transition-colors"
                   >
-                    <Flame className="w-4 h-4 text-white shrink-0" />
+                    <Flame className="w-4 h-4 text-[#111111] shrink-0" />
                     <span>Book Sankalp (₹{currentSlide.startingPrice}+)</span>
                     <ArrowRight className="w-4 h-4 shrink-0" />
                   </Link>

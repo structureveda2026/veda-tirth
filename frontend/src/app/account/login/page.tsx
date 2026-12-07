@@ -220,7 +220,7 @@ function DevoteeLoginContent() {
               <button
                 type="submit"
                 disabled={phone.replace(/\D/g, "").length !== 10}
-                className="w-full min-h-[46px] py-2.5 px-4 rounded-[10px] text-[16px] font-semibold text-white bg-[#E65100] hover:bg-[#BF360C] disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
+                className="w-full min-h-[46px] py-2.5 px-4 rounded-[10px] text-[16px] font-semibold text-[#111111] bg-[#FFD21F] hover:bg-[#D9A441] disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
               >
                 <span>Send OTP</span>
                 <ArrowRight className="w-4 h-4" />

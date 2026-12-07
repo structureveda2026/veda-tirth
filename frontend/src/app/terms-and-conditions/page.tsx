@@ -18,7 +18,7 @@ export default function TermsAndConditionsPage() {
           <div className="max-w-4xl mx-auto text-center space-y-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#111111] hover:text-[#E65100] transition bg-[#FFF8DB] px-3 py-1.5 rounded-[8px] border border-[#EAEAEA]"
+              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#111111] hover:text-[#C62828] transition bg-[#FFF8DB] px-3 py-1.5 rounded-[8px] border border-[#EAEAEA]"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Home</span>
@@ -75,7 +75,7 @@ export default function TermsAndConditionsPage() {
             {/* Section 1: Authentic Archakas & Ritual Execution */}
             <div className="space-y-3.5">
               <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111] flex items-center gap-2">
-                <MandirIcon className="w-4 h-4 text-[#E65100]" />
+                <MandirIcon className="w-4 h-4 text-[#C62828]" />
                 <span>1. Authentic Certified Archakas & Ritual Vidhi</span>
               </h3>
               <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
@@ -100,7 +100,7 @@ export default function TermsAndConditionsPage() {
             {/* Section 2: Ritual Muhurtas & Sanctum Variations */}
             <div className="space-y-3.5">
               <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111] flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 text-[#E65100]" />
+                <AlertCircle className="w-4 h-4 text-[#C62828]" />
                 <span>2. Ritual Muhurtas & Sanctum Variations</span>
               </h3>
               <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
@@ -119,7 +119,7 @@ export default function TermsAndConditionsPage() {
             {/* Section 3: Consecrated Prasad Handling & Purity Standards */}
             <div className="space-y-3.5">
               <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111] flex items-center gap-2">
-                <KalashIcon className="w-4 h-4 text-[#E65100]" />
+                <KalashIcon className="w-4 h-4 text-[#C62828]" />
                 <span>3. Consecrated Prasad Handling & Purity Standards</span>
               </h3>
               <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
@@ -140,7 +140,7 @@ export default function TermsAndConditionsPage() {
             {/* Section 4: Express Courier Dispatch & Real-Time AWB Tracking */}
             <div className="space-y-3.5">
               <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111] flex items-center gap-2">
-                <Truck className="w-4 h-4 text-[#E65100]" />
+                <Truck className="w-4 h-4 text-[#C62828]" />
                 <span>4. Courier Dispatch & Real-Time AWB Tracking</span>
               </h3>
               <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
@@ -149,7 +149,7 @@ export default function TermsAndConditionsPage() {
               <ul className="space-y-2 text-[14px] sm:text-sm text-[#555555]">
                 <li className="flex items-start gap-2 p-2.5 rounded-xl bg-[#FFFFFF] border border-[#EAEAEA]">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span><strong>Live AWB Tracking:</strong> Devotees receive an authentic AWB tracking number to track shipment progress directly on <Link href="/track-order" className="text-[#E65100] underline font-bold">Track Order</Link>.</span>
+                  <span><strong>Live AWB Tracking:</strong> Devotees receive an authentic AWB tracking number to track shipment progress directly on <Link href="/track-order" className="text-[#C62828] underline font-bold">Track Order</Link>.</span>
                 </li>
                 <li className="flex items-start gap-2 p-2.5 rounded-xl bg-[#FFFFFF] border border-[#EAEAEA]">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
@@ -161,7 +161,7 @@ export default function TermsAndConditionsPage() {
             {/* Section 5: Video Proof Handover */}
             <div className="space-y-3.5">
               <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111] flex items-center gap-2">
-                <FileText className="w-4 h-4 text-[#E65100]" />
+                <FileText className="w-4 h-4 text-[#C62828]" />
                 <span>5. Video Proof Handover & Personal Devotion Rights</span>
               </h3>
               <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
@@ -172,7 +172,7 @@ export default function TermsAndConditionsPage() {
             {/* Section 6: Dispute Resolution & Legal Jurisdiction */}
             <div className="space-y-3.5 border-t border-[#EAEAEA] pt-6">
               <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111] flex items-center gap-2">
-                <Scale className="w-4 h-4 text-[#E65100]" />
+                <Scale className="w-4 h-4 text-[#C62828]" />
                 <span>6. Dispute Resolution & Legal Jurisdiction</span>
               </h3>
               <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">

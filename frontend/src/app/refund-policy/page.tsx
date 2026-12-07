@@ -18,7 +18,7 @@ export default function RefundPolicyPage() {
           <div className="max-w-4xl mx-auto text-center space-y-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#111111] hover:text-[#E65100] transition bg-[#FFF8DB] px-3 py-1.5 rounded-[8px] border border-[#EAEAEA]"
+              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#111111] hover:text-[#C62828] transition bg-[#FFF8DB] px-3 py-1.5 rounded-[8px] border border-[#EAEAEA]"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Home</span>
@@ -71,7 +71,7 @@ export default function RefundPolicyPage() {
             {/* Section 1: Vedic Puja Cancellation & Rescheduling */}
             <div className="space-y-3.5 border-b border-[#EAEAEA] pb-6">
               <h2 className="font-sans text-lg sm:text-xl font-bold text-[#C62828] flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[#E65100]" />
+                <Clock className="w-4 h-4 text-[#C62828]" />
                 <span>1. Vedic Puja Cancellation & Rescheduling Guidelines</span>
               </h2>
               <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
@@ -88,7 +88,7 @@ export default function RefundPolicyPage() {
                   </p>
                 </div>
                 <div className="p-4 rounded-xl bg-[#FFF8DB] border border-[#EAEAEA] text-[14px] text-[#555555] space-y-2">
-                  <p className="font-bold text-sm text-[#BF360C] flex items-center gap-1.5">
+                  <p className="font-bold text-sm text-[#C62828] flex items-center gap-1.5">
                     <AlertTriangle className="w-4 h-4 text-[#555555] shrink-0" />
                     <span>Cancellation &lt; 24 Hours Prior to Muhurat:</span>
                   </p>
@@ -102,7 +102,7 @@ export default function RefundPolicyPage() {
             {/* Section 2: Consecrated Prasad & Damaged Package Policy */}
             <div className="space-y-3.5 border-b border-[#EAEAEA] pb-6">
               <h2 className="font-sans text-lg sm:text-xl font-bold text-[#C62828] flex items-center gap-2">
-                <KalashIcon className="w-4 h-4 text-[#E65100]" />
+                <KalashIcon className="w-4 h-4 text-[#C62828]" />
                 <span>2. Consecrated Prasad Orders & Replacement Protocol</span>
               </h2>
               <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
@@ -116,7 +116,7 @@ export default function RefundPolicyPage() {
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5 p-3 rounded-xl bg-[#FFF8DB] border border-[#EAEAEA]">
-                  <Truck className="w-4 h-4 text-[#E65100] shrink-0 mt-0.5" />
+                  <Truck className="w-4 h-4 text-[#C62828] shrink-0 mt-0.5" />
                   <span>
                     <strong>Transit Delay &amp; Lost Consignments:</strong> If shipment exceeds the committed express timeline (3–5 working days) due to courier bottlenecks or natural blockades, devotees may elect either an instant 100% refund or priority air express replacement.
                   </span>
@@ -133,7 +133,7 @@ export default function RefundPolicyPage() {
             {/* Section 3: 100% Money-Back Guarantee Conditions */}
             <div className="space-y-3.5 border-b border-[#EAEAEA] pb-6">
               <h2 className="font-sans text-lg sm:text-xl font-bold text-[#C62828] flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#E65100]" />
+                <ShieldCheck className="w-4 h-4 text-[#C62828]" />
                 <span>3. Unconditional 100% Money-Back Scenarios</span>
               </h2>
               <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
@@ -158,7 +158,7 @@ export default function RefundPolicyPage() {
             {/* Section 4: Refund Processing & Timeline */}
             <div className="space-y-3.5">
               <h2 className="font-sans text-lg sm:text-xl font-bold text-[#C62828] flex items-center gap-2">
-                <RefreshCw className="w-4 h-4 text-[#E65100]" />
+                <RefreshCw className="w-4 h-4 text-[#C62828]" />
                 <span>4. Refund Processing & Banking Timelines</span>
               </h2>
               <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
@@ -177,9 +177,9 @@ export default function RefundPolicyPage() {
             </div>
 
             {/* Devotee Helpline Callout */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-[#FFF8DB] via-orange-50 to-amber-50 border border-[#D9A441]/50 text-[14px] text-[#555555] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="p-4 sm:p-5 rounded-2xl bg-[#FFF8DB] border border-[#E5E5E5] text-[14px] text-[#555555] flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-[8px] bg-[#E65100]/10 flex items-center justify-center text-[#E65100] shrink-0">
+                <div className="w-10 h-10 rounded-[8px] bg-[#FFF8DB] border border-[#E5E5E5] flex items-center justify-center text-[#C62828] shrink-0">
                   <PhoneCall className="w-5 h-5" />
                 </div>
                 <div>
@@ -189,7 +189,7 @@ export default function RefundPolicyPage() {
               </div>
               <a
                 href="tel:+919621340116"
-                className="px-4 py-2 rounded-xl bg-[#E65100] hover:bg-[#BF360C] text-white font-bold transition shrink-0 shadow-md text-center"
+                className="px-4 py-2 rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold transition shrink-0 text-center"
               >
                 Call +91 96213 40116
               </a>

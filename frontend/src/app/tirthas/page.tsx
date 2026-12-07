@@ -164,7 +164,7 @@ export default function TirthasPage() {
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
                     <h3 className="text-sm font-bold text-[#C62828] flex items-center gap-1.5">
-                      <Clock className="w-4 h-4 text-[#E65100]" />
+                      <Clock className="w-4 h-4 text-[#C62828]" />
                       <span>Daily Aarti Schedule</span>
                     </h3>
                     <span className="text-[14px] font-semibold bg-[#FFF8DB] text-[#555555] px-2.5 py-0.5 rounded-[8px] border border-[#EAEAEA]">
@@ -195,7 +195,7 @@ export default function TirthasPage() {
                   <h3 className="text-sm font-bold text-[#C62828]">How to Reach</h3>
                   <div className="space-y-2.5 text-[14px] text-[#555555] bg-[#FFF8DB] p-3.5 rounded-xl border border-[#EAEAEA]">
                     <div className="flex items-start gap-2">
-                      <Plane className="w-4 h-4 text-[#E65100] shrink-0 mt-0.5" />
+                      <Plane className="w-4 h-4 text-[#C62828] shrink-0 mt-0.5" />
                       <div>
                         <p className="font-bold text-[#111111]">By Air</p>
                         <p>{tirth.howToReach.air}</p>
@@ -216,9 +216,9 @@ export default function TirthasPage() {
               <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-[#EAEAEA]">
                 <Link
                   href={tirth.pujaHref}
-                  className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[#E65100] hover:bg-[#BF360C] text-white font-semibold text-[16px] inline-flex items-center gap-2 transition-colors"
+                  className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[16px] inline-flex items-center gap-2 transition-colors"
                 >
-                  <Flame className="w-4 h-4 text-white" />
+                  <Flame className="w-4 h-4 text-[#111111]" />
                   <span>Book Puja Sankalp</span>
                 </Link>
                 <Link
@@ -230,7 +230,7 @@ export default function TirthasPage() {
                 </Link>
                 <Link
                   href={`/tirthas/${tirth.id}`}
-                  className="min-h-[44px] px-2 py-2 text-[#111111] hover:text-[#E65100] font-semibold text-[14px] underline underline-offset-4 inline-flex items-center"
+                  className="min-h-[44px] px-2 py-2 text-[#111111] hover:text-[#C62828] font-semibold text-[14px] underline underline-offset-4 inline-flex items-center"
                 >
                   <span>Temple Details</span>
                 </Link>

@@ -59,12 +59,12 @@ export default function AccountHeaderPill({ className = "inline-flex", compact =
     <Link
       href="/account/login"
       title="Devotee Login & Register"
-      className={`group items-center gap-2 px-3 py-1.5 min-h-[42px] sm:min-h-[44px] rounded-[10px] border border-[#EAEAEA] bg-[#FFFFFF] hover:border-[#D9A441] hover:bg-[#FFF8DB] text-[#111111] transition-colors whitespace-nowrap text-[14px] font-semibold ${className}`}
+      className={`group items-center gap-2 px-3 py-1.5 min-h-[42px] sm:min-h-[44px] rounded-[10px] border border-[#E5E5E5] bg-[#FFFFFF] hover:border-[#D9A441] hover:bg-[#FFF8DB] text-[#111111] transition-colors whitespace-nowrap text-[14px] font-semibold ${className}`}
     >
       <span className="w-6 h-6 rounded-[6px] bg-[#FFD21F] flex items-center justify-center text-[#111111]">
         <User className="w-3.5 h-3.5" />
       </span>
-      <span className="whitespace-nowrap">{compact ? "Profile" : "Devotee Profile"}</span>
+      <span className="whitespace-nowrap">Login</span>
     </Link>
   );
 }

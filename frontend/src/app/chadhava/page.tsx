@@ -274,7 +274,7 @@ function ChadhavaContent() {
                         <button
                           type="button"
                           onClick={() => openCheckout(item)}
-                          className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 bg-[#E65100] hover:bg-[#BF360C] text-white font-semibold text-[16px] px-4 py-2.5 rounded-[10px] transition-colors cursor-pointer"
+                          className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[16px] px-4 py-2.5 rounded-[10px] transition-colors cursor-pointer"
                         >
                           <Flame className="w-4 h-4 text-white shrink-0" />
                           <span>Arpan Karein</span>
@@ -325,7 +325,7 @@ function ChadhavaContent() {
                     <p className="font-bold text-[#111111]">{activeOffering.templeName}</p>
                     <p className="text-[#555555]">{activeOffering.deityName}</p>
                   </div>
-                  <span className="text-lg font-black text-[#E65100]">
+                  <span className="text-lg font-black text-[#111111]">
                     ₹{activeOffering.price}
                   </span>
                 </div>
@@ -340,7 +340,7 @@ function ChadhavaContent() {
                     value={devoteeName}
                     onChange={(e) => setDevoteeName(e.target.value)}
                     placeholder="Enter name for Sankalp"
-                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#EAEAEA] bg-white text-sm focus:outline-none focus:border-[#E65100]"
+                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E5E5E5] bg-white text-sm focus:outline-none focus:border-[#111111]"
                   />
                 </div>
 
@@ -352,7 +352,7 @@ function ChadhavaContent() {
                     <button
                       type="button"
                       onClick={() => setGotra("Kashyap")}
-                      className="text-[14px] font-bold text-[#E65100] hover:underline cursor-pointer"
+                      className="text-[14px] font-bold text-[#111111] underline hover:text-[#C62828] cursor-pointer"
                     >
                       Don&apos;t know? Select Kashyap
                     </button>
@@ -362,7 +362,7 @@ function ChadhavaContent() {
                     value={gotra}
                     onChange={(e) => setGotra(e.target.value)}
                     placeholder="e.g. Bharadwaj, Kashyap"
-                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#EAEAEA] bg-white text-sm focus:outline-none focus:border-[#E65100]"
+                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E5E5E5] bg-white text-sm focus:outline-none focus:border-[#111111]"
                   />
                 </div>
 
@@ -375,13 +375,13 @@ function ChadhavaContent() {
                     value={whatsapp}
                     onChange={(e) => setWhatsapp(e.target.value)}
                     placeholder="10-digit mobile number"
-                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#EAEAEA] bg-white text-sm focus:outline-none focus:border-[#E65100]"
+                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E5E5E5] bg-white text-sm focus:outline-none focus:border-[#111111]"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#E65100] hover:bg-[#BF360C] text-white font-bold text-sm rounded-xl shadow-md cursor-pointer"
+                  className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-sm rounded-[10px] cursor-pointer"
                 >
                   <span>Proceed to Instant UPI (₹{activeOffering.price})</span>
                   <ArrowRight className="w-4 h-4" />
@@ -416,7 +416,7 @@ function ChadhavaContent() {
 
                   <p className="text-[14px] text-[#555555]">
                     Sankalp for <strong>{devoteeName}</strong> ({gotra || "Kashyap"} Gotra) •{" "}
-                    <strong className="text-[#E65100]">₹{activeOffering.price}</strong>
+                    <strong className="text-[#111111]">₹{activeOffering.price}</strong>
                   </p>
                 </div>
 

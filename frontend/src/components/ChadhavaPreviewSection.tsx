@@ -26,7 +26,7 @@ export default function ChadhavaPreviewSection() {
           </div>
           <Link
             href="/chadhava"
-            className="inline-flex items-center gap-1.5 text-[16px] font-semibold text-[#111111] hover:text-[#E65100] transition min-h-[44px]"
+            className="inline-flex items-center gap-1.5 text-[16px] font-semibold text-[#111111] hover:underline transition min-h-[44px]"
           >
             <span>Explore All Chadhava</span>
             <ArrowRight className="w-4 h-4" />
@@ -80,7 +80,7 @@ export default function ChadhavaPreviewSection() {
                 </div>
                 <Link
                   href={`/chadhava?offer=${item.id}`}
-                  className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-[10px] bg-[#E65100] hover:bg-[#BF360C] text-white text-[16px] font-semibold transition-colors"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] text-[16px] font-semibold transition-colors"
                 >
                   <Flame className="w-4 h-4 text-white shrink-0" />
                   <span>Arpan Karein</span>

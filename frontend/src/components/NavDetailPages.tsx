@@ -143,11 +143,11 @@ export function TirthDetailPage({ id }: { id: string }) {
       {/* 1. Clean Breadcrumb Navigation */}
       <div className="bg-[#FAF6F0] border-b border-[#EAEAEA] py-2.5 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto flex items-center gap-2 text-[14px] text-[#555555]">
-          <Link href="/" className="hover:text-[#E65100] transition">
+          <Link href="/" className="hover:text-[#C62828] transition">
             Home
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-[#555555]" />
-          <Link href="/tirthas" className="hover:text-[#E65100] transition">
+          <Link href="/tirthas" className="hover:text-[#C62828] transition">
             Holy Tirthas
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-[#555555]" />
@@ -212,7 +212,7 @@ export function TirthDetailPage({ id }: { id: string }) {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <a
                   href="#available-sevas"
-                  className="bg-[#E65100] hover:bg-[#BF360C] text-white text-white font-bold text-[14px] sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl flex items-center gap-1.5 shadow-lg"
+                  className="bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[14px] sm:text-sm px-4 sm:px-5 py-2.5 rounded-[10px] flex items-center gap-1.5"
                 >
                   <Flame className="w-4 h-4 text-[#111111]" />
                   <span>View Puja Sevas</span>
@@ -239,7 +239,7 @@ export function TirthDetailPage({ id }: { id: string }) {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                 <div className="absolute bottom-3 left-3 right-3 text-white">
                   <p className="text-[14px] font-bold text-[#111111] flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-[#E65100]" />
+                    <MapPin className="w-3.5 h-3.5 text-[#C62828]" />
                     {destination.name} Sanctum
                   </p>
                   <p className="text-[14px] text-[#EAEAEA] mt-0.5">
@@ -258,7 +258,7 @@ export function TirthDetailPage({ id }: { id: string }) {
           {/* Box 1: Daily Darshan Timings */}
           <div className="bg-white rounded-xl border border-[#EAEAEA] shadow-sm p-4 sm:p-5">
             <div className="flex items-center gap-2 text-[#111111] font-sans font-bold text-sm sm:text-base border-b border-[#EAEAEA] pb-2.5">
-              <Clock className="w-4 h-4 text-[#E65100]" />
+              <Clock className="w-4 h-4 text-[#C62828]" />
               <span>Sanctum Aarti & Darshan Timings</span>
             </div>
             <ul className="mt-3 space-y-2 text-[14px] sm:text-sm text-[#555555]">
@@ -274,7 +274,7 @@ export function TirthDetailPage({ id }: { id: string }) {
           {/* Box 2: Authentic Prasad Inclusions */}
           <div className="bg-white rounded-xl border border-[#EAEAEA] shadow-sm p-4 sm:p-5">
             <div className="flex items-center gap-2 text-[#111111] font-sans font-bold text-sm sm:text-base border-b border-[#EAEAEA] pb-2.5">
-              <Package className="w-4 h-4 text-[#E65100]" />
+              <Package className="w-4 h-4 text-[#C62828]" />
               <span>Consecrated Prasad Offering</span>
             </div>
             <ul className="mt-3 space-y-2 text-[14px] sm:text-sm text-[#555555]">
@@ -318,7 +318,7 @@ export function TirthDetailPage({ id }: { id: string }) {
         <div className="border-t border-[#EAEAEA] pt-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <p className="text-[14px] font-bold text-[#E65100] uppercase tracking-wider">
+              <p className="text-[14px] font-bold text-[#C62828] uppercase tracking-wider">
                 Vedic Rituals & Archana
               </p>
               <h2 className="font-sans text-xl sm:text-2xl font-bold text-[#111111]">
@@ -327,7 +327,7 @@ export function TirthDetailPage({ id }: { id: string }) {
             </div>
             <Link
               href="/all-pujas"
-              className="text-[14px] font-bold text-[#C62828] hover:text-[#E65100] flex items-center gap-1 transition"
+              className="text-[14px] font-bold text-[#C62828] hover:text-[#C62828] flex items-center gap-1 transition"
             >
               <span>View All Dhams</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -342,7 +342,7 @@ export function TirthDetailPage({ id }: { id: string }) {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 text-[14px]">
-                    <span className="font-semibold text-[#E65100] bg-[#FFF8DB] px-2 py-0.5 rounded border border-[#EAEAEA]">
+                    <span className="font-semibold text-[#C62828] bg-[#FFF8DB] px-2 py-0.5 rounded border border-[#E5E5E5]">
                       {puja.tag || "Vedic Seva"}
                     </span>
                     <span className="text-[#555555] font-medium flex items-center gap-1">
@@ -380,7 +380,7 @@ export function TirthDetailPage({ id }: { id: string }) {
                     <span className="text-[14px] text-[#555555] uppercase font-semibold block">
                       Seva Dakshina
                     </span>
-                    <span className="text-base sm:text-lg font-black text-[#E65100]">
+                    <span className="text-base sm:text-lg font-black text-[#111111]">
                       ₹{puja.onlinePrice.toLocaleString("en-IN")}
                     </span>
                   </div>
@@ -394,7 +394,7 @@ export function TirthDetailPage({ id }: { id: string }) {
                     </Link>
                     <Link
                       href={`/puja-booking?puja=${puja.id}`}
-                      className="bg-[#E65100] hover:bg-[#BF360C] text-white text-white font-bold text-[14px] px-3.5 py-2 rounded-lg flex items-center gap-1 shadow"
+                      className="bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[14px] px-3.5 py-2 rounded-[8px] flex items-center gap-1"
                     >
                       <span>Book Seva</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -410,7 +410,7 @@ export function TirthDetailPage({ id }: { id: string }) {
             <div className="mt-10 pt-8 border-t border-[#EAEAEA]">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <p className="text-[14px] font-bold text-[#E65100] uppercase tracking-wider">
+                  <p className="text-[14px] font-bold text-[#C62828] uppercase tracking-wider">
                     Sacred Offerings
                   </p>
                   <h2 className="font-sans text-xl sm:text-2xl font-bold text-[#111111]">
@@ -436,10 +436,10 @@ export function TirthDetailPage({ id }: { id: string }) {
                       </div>
                     </div>
                     <div className="flex items-center justify-between pt-2 border-t border-[#EAEAEA]">
-                      <span className="text-sm font-bold text-[#E65100]">₹{ch.price}</span>
+                      <span className="text-sm font-bold text-[#111111]">₹{ch.price}</span>
                       <Link
                         href={`/puja-booking?puja=${pujas[0]?.id || ""}&chadhava=${ch.id}`}
-                        className="text-[14px] font-semibold text-[#C62828] hover:text-[#E65100] underline underline-offset-2"
+                        className="text-[14px] font-semibold text-[#C62828] hover:text-[#C62828] underline underline-offset-2"
                       >
                         Offer with Puja →
                       </Link>
@@ -455,7 +455,7 @@ export function TirthDetailPage({ id }: { id: string }) {
             <div className="mt-10 pt-8 border-t border-[#EAEAEA]">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <p className="text-[14px] font-bold text-[#E65100] uppercase tracking-wider">
+                  <p className="text-[14px] font-bold text-[#C62828] uppercase tracking-wider">
                     Temple Prasad
                   </p>
                   <h2 className="font-sans text-xl sm:text-2xl font-bold text-[#111111]">
@@ -464,7 +464,7 @@ export function TirthDetailPage({ id }: { id: string }) {
                 </div>
                 <Link
                   href="/prasad"
-                  className="text-[14px] font-bold text-[#C62828] hover:text-[#E65100] flex items-center gap-1"
+                  className="text-[14px] font-bold text-[#C62828] hover:text-[#C62828] flex items-center gap-1"
                 >
                   <span>All Prasad</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -485,7 +485,7 @@ export function TirthDetailPage({ id }: { id: string }) {
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-bold text-[#111111] truncate">{prasad.name}</p>
                       <p className="text-[14px] text-[#555555] truncate">{prasad.templeName}</p>
-                      <p className="text-sm font-bold text-[#E65100] mt-1">₹{prasad.price}</p>
+                      <p className="text-sm font-bold text-[#111111] mt-1">₹{prasad.price}</p>
                     </div>
                   </Link>
                 ))}
@@ -531,7 +531,7 @@ export function TirthDetailPage({ id }: { id: string }) {
                     <span>{faq.q}</span>
                     <ChevronDown
                       className={`w-4 h-4 text-[#555555] transition-transform ${
-                        isOpen ? "rotate-180 text-[#E65100]" : ""
+                        isOpen ? "rotate-180 text-[#111111]" : ""
                       }`}
                     />
                   </button>
@@ -664,11 +664,11 @@ export function PujaDetailPage({ id }: { id: string }) {
       {/* 1. Breadcrumbs */}
       <div className="bg-[#FAF6F0] border-b border-[#EAEAEA] py-2.5 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto flex items-center gap-2 text-[14px] text-[#555555]">
-          <Link href="/" className="hover:text-[#E65100] transition">
+          <Link href="/" className="hover:text-[#C62828] transition">
             Home
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-[#555555]" />
-          <Link href="/all-pujas" className="hover:text-[#E65100] transition">
+          <Link href="/all-pujas" className="hover:text-[#C62828] transition">
             Online Puja
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-[#555555]" />
@@ -676,7 +676,7 @@ export function PujaDetailPage({ id }: { id: string }) {
             <>
               <Link
                 href={`/tirthas/${destination.id}`}
-                className="hover:text-[#E65100] transition"
+                className="hover:text-[#C62828] transition"
               >
                 {destination.name}
               </Link>
@@ -697,7 +697,7 @@ export function PujaDetailPage({ id }: { id: string }) {
             {/* Header Block */}
             <div className="space-y-2.5">
               <div className="flex flex-wrap items-center gap-2 text-[14px]">
-                <span className="font-bold text-[#E65100] bg-[#FFF8DB] px-2.5 py-1 rounded-md border border-[#EAEAEA] uppercase tracking-wider">
+                <span className="font-bold text-[#C62828] bg-[#FFF8DB] px-2.5 py-1 rounded-md border border-[#E5E5E5] uppercase tracking-wider">
                   {puja.temple}
                 </span>
                 <span className="text-[#555555]">•</span>
@@ -757,7 +757,7 @@ export function PujaDetailPage({ id }: { id: string }) {
 
             {/* Authentic Priest Authority */}
             <div className="flex items-start gap-3 p-3.5 rounded-xl bg-[#FFF8DB] border border-[#D9A441]/50 text-[14px] sm:text-sm text-[#111111]">
-              <Award className="w-5 h-5 text-[#E65100] flex-shrink-0 mt-0.5" />
+              <Award className="w-5 h-5 text-[#D9A441] flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold text-[#111111]">Vedic Archaka Authority</p>
                 <p className="text-[#555555] mt-0.5 leading-relaxed text-[14px]">
@@ -769,7 +769,7 @@ export function PujaDetailPage({ id }: { id: string }) {
             {/* Ritual Sequence Vidhi (Step-by-Step) */}
             <div className="space-y-3 pt-2">
               <h2 className="font-sans text-lg font-bold text-[#111111] flex items-center gap-2">
-                <Flame className="w-4 h-4 text-[#E65100]" />
+                <Flame className="w-4 h-4 text-[#C62828]" />
                 <span>Puja Vidhi & Ritual Sequence</span>
               </h2>
 
@@ -791,7 +791,7 @@ export function PujaDetailPage({ id }: { id: string }) {
             {/* Consecrated Prasad Inclusions */}
             <div className="space-y-3 pt-2">
               <h2 className="font-sans text-lg font-bold text-[#111111] flex items-center gap-2">
-                <Package className="w-4 h-4 text-[#E65100]" />
+                <Package className="w-4 h-4 text-[#C62828]" />
                 <span>What Devotees Receive in Prasad Box</span>
               </h2>
 
@@ -808,7 +808,7 @@ export function PujaDetailPage({ id }: { id: string }) {
             {/* FAQ Accordion */}
             <div className="space-y-3 pt-2">
               <h2 className="font-sans text-lg font-bold text-[#111111] flex items-center gap-2">
-                <HelpCircle className="w-4 h-4 text-[#E65100]" />
+                <HelpCircle className="w-4 h-4 text-[#C62828]" />
                 <span>Questions About This Seva</span>
               </h2>
 
@@ -828,7 +828,7 @@ export function PujaDetailPage({ id }: { id: string }) {
                         <span>{faq.q}</span>
                         <ChevronDown
                           className={`w-4 h-4 text-[#555555] transition-transform ${
-                            isOpen ? "rotate-180 text-[#E65100]" : ""
+                            isOpen ? "rotate-180 text-[#111111]" : ""
                           }`}
                         />
                       </button>
@@ -872,7 +872,7 @@ export function PujaDetailPage({ id }: { id: string }) {
                     <span className="text-[14px] text-[#555555] font-semibold uppercase tracking-wider block">
                       Total Seva Dakshina
                     </span>
-                    <span className="text-2xl sm:text-3xl font-black text-[#E65100]">
+                    <span className="text-2xl sm:text-3xl font-black text-[#111111]">
                       ₹{puja.onlinePrice.toLocaleString("en-IN")}
                     </span>
                   </div>
@@ -903,7 +903,7 @@ export function PujaDetailPage({ id }: { id: string }) {
                 {/* Primary Booking Button */}
                 <Link
                   href={`/puja-booking?puja=${puja.id}`}
-                  className="w-full bg-[#E65100] hover:bg-[#BF360C] text-white text-white font-extrabold text-sm sm:text-base py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md hover:scale-[1.01] transition cursor-pointer text-center"
+                  className="w-full bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-sm sm:text-base py-3.5 px-4 rounded-[10px] flex items-center justify-center gap-2 transition cursor-pointer text-center"
                 >
                   <Flame className="w-4 h-4 text-[#111111]" />
                   <span>Continue to Gotra Booking</span>
@@ -935,7 +935,7 @@ export function ReviewsPage() {
     <main className="min-h-screen bg-[#FFFFFF] text-[#111111]">
       <Navbar />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-4 text-center">
-        <p className="text-[14px] font-bold text-[#E65100] uppercase tracking-wider">
+        <p className="text-[14px] font-bold text-[#C62828] uppercase tracking-wider">
           Devotee Experiences & Blessings
         </p>
         <h1 className="font-sans text-2xl sm:text-3xl font-bold text-[#111111] mt-1">
@@ -966,7 +966,7 @@ function MissingPage() {
         </p>
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 bg-[#E65100] hover:bg-[#BF360C] text-white text-white font-bold text-[14px] px-4 py-2.5 rounded-xl shadow"
+          className="inline-flex items-center gap-1.5 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[14px] px-4 py-2.5 rounded-[10px]"
         >
           <span>Return to Home</span>
           <ArrowRight className="w-3.5 h-3.5" />

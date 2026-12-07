@@ -56,7 +56,7 @@ export default function TirthDestinationCards({
                 id={`tirth-${dest.id}`}
                 className={`group relative rounded-xl overflow-hidden bg-white border transition-all duration-200 shadow-xs hover:shadow-md flex flex-col justify-between ${
                   isSelected
-                    ? "border-[#E65100] ring-2 ring-orange-500/20"
+                    ? "border-[#111111] ring-2 ring-[#FFD21F]"
                     : "border-[#D9A441]/40 hover:border-[#D9A441]"
                 }`}
               >
@@ -84,7 +84,7 @@ export default function TirthDestinationCards({
                 <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-1.5 text-[14px] font-semibold text-[#C62828]">
-                      <MapPin className="w-3.5 h-3.5 text-[#E65100] shrink-0" />
+                      <MapPin className="w-3.5 h-3.5 text-[#C62828] shrink-0" />
                       <span className="truncate">{dest.mainDeity}</span>
                     </div>
 

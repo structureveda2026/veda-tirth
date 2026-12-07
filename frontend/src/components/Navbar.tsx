@@ -87,36 +87,8 @@ export default function Navbar() {
     pathname === prefix || (prefix !== "/" && pathname?.startsWith(prefix));
 
   return (
-    <header ref={navRef} className="sticky top-0 z-50 w-full bg-[#FFFFFF] border-b border-[#EAEAEA]">
-      {/* 1. Soft Yellow Announcement Strip */}
-      <div className="bg-[#FFF8DB] text-[#111111] text-[14px] py-1.5 px-3 sm:px-6 border-b border-[#EAEAEA]">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 min-w-0 truncate font-medium text-[#111111]">
-            <Sparkles className="w-4 h-4 text-[#111111] shrink-0" />
-            <span className="truncate">
-              Holy Gangajal &amp; Raksha Sutra included with every Prasad • 100% Mandir Sourced
-            </span>
-          </div>
-
-          <div className="flex items-center gap-3 text-[14px] text-[#111111] flex-shrink-0">
-            <Link
-              href="/track-order"
-              className="flex hover:text-[#E65100] transition items-center gap-1.5 font-semibold cursor-pointer"
-            >
-              <Clock className="w-4 h-4 text-[#111111]" /> Track Order
-            </Link>
-            <span className="hidden md:inline text-[#111111]/30">|</span>
-            <a
-              href={`tel:+${SITE_CONFIG.contact.phoneRaw}`}
-              className="hidden md:flex hover:text-[#E65100] transition items-center gap-1.5 font-semibold text-[#111111]"
-            >
-              <PhoneCall className="w-4 h-4 text-[#111111]" /> {SITE_CONFIG.contact.phoneShort}
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* 2. Main Navigation Bar */}
+    <header ref={navRef} className="sticky top-0 z-50 w-full bg-[#FFFFFF] border-b border-[#E5E5E5]">
+      {/* Main Navigation Bar */}
       <nav className="bg-[#FFFFFF] relative">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-14 sm:h-16">
@@ -141,10 +113,10 @@ export default function Navbar() {
               >
                 <button
                   onClick={() => setDesktopDropdown(desktopDropdown === "prasad" ? null : "prasad")}
-                  className={`inline-flex items-center gap-1 px-3 py-2 rounded-[8px] transition-colors cursor-pointer whitespace-nowrap uppercase ${
+                  className={`inline-flex items-center gap-1 px-3 py-2 transition-colors cursor-pointer whitespace-nowrap uppercase border-b-2 ${
                     desktopDropdown === "prasad" || isActive("/prasad")
-                      ? "bg-[#FFD21F] text-[#111111]"
-                      : "text-[#111111] hover:bg-[#FFF8DB]"
+                      ? "border-[#FFD21F] text-[#111111]"
+                      : "border-transparent text-[#111111] hover:border-[#FFD21F]"
                   }`}
                 >
                   <span>Tirth Prasad</span>
@@ -285,10 +257,10 @@ export default function Navbar() {
               >
                 <button
                   onClick={() => setDesktopDropdown(desktopDropdown === "puja" ? null : "puja")}
-                  className={`inline-flex items-center gap-1 px-3 py-2 rounded-[8px] transition-colors cursor-pointer whitespace-nowrap uppercase ${
+                  className={`inline-flex items-center gap-1 px-3 py-2 transition-colors cursor-pointer whitespace-nowrap uppercase border-b-2 ${
                     desktopDropdown === "puja" || isActive("/all-pujas") || isActive("/pujas")
-                      ? "bg-[#FFD21F] text-[#111111]"
-                      : "text-[#111111] hover:bg-[#FFF8DB]"
+                      ? "border-[#FFD21F] text-[#111111]"
+                      : "border-transparent text-[#111111] hover:border-[#FFD21F]"
                   }`}
                 >
                   <span>Online Puja Seva</span>
@@ -372,11 +344,11 @@ export default function Navbar() {
                       <Link
                         href="/all-pujas"
                         onClick={() => setDesktopDropdown(null)}
-                        className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-[10px] bg-[#E65100] hover:bg-[#BF360C] text-white text-[14px] font-semibold transition cursor-pointer"
+                        className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] text-[14px] font-semibold transition cursor-pointer"
                       >
-                        <Flame className="w-4 h-4 text-white" />
+                        <Flame className="w-4 h-4 text-[#111111]" />
                         <span>Explore All 21 Sacred Pujas</span>
-                        <ArrowRight className="w-4 h-4 text-white" />
+                        <ArrowRight className="w-4 h-4 text-[#111111]" />
                       </Link>
                     </div>
                   </div>
@@ -386,10 +358,10 @@ export default function Navbar() {
               {/* Menu 3: Holy Tirthas */}
               <Link
                 href="/tirthas"
-                className={`px-3 py-2 rounded-[8px] transition cursor-pointer whitespace-nowrap ${
+                className={`px-3 py-2 transition cursor-pointer whitespace-nowrap border-b-2 ${
                   isActive("/tirthas")
-                    ? "bg-[#FFD21F] text-[#111111]"
-                    : "text-[#111111] hover:bg-[#FFF8DB]"
+                    ? "border-[#FFD21F] text-[#111111]"
+                    : "border-transparent text-[#111111] hover:border-[#FFD21F]"
                 }`}
               >
                 Holy Tirthas
@@ -398,10 +370,10 @@ export default function Navbar() {
               {/* Menu 4: Sanctity Guarantee */}
               <Link
                 href="/sanctity"
-                className={`px-3 py-2 rounded-[8px] transition cursor-pointer whitespace-nowrap ${
+                className={`px-3 py-2 transition cursor-pointer whitespace-nowrap border-b-2 ${
                   isActive("/sanctity")
-                    ? "bg-[#FFD21F] text-[#111111]"
-                    : "text-[#111111] hover:bg-[#FFF8DB]"
+                    ? "border-[#FFD21F] text-[#111111]"
+                    : "border-transparent text-[#111111] hover:border-[#FFD21F]"
                 }`}
               >
                 Sanctity Guarantee
@@ -410,10 +382,10 @@ export default function Navbar() {
               {/* Menu 5: Devotee Support */}
               <Link
                 href="/support"
-                className={`px-3 py-2 rounded-[8px] transition cursor-pointer whitespace-nowrap ${
+                className={`px-3 py-2 transition cursor-pointer whitespace-nowrap border-b-2 ${
                   isActive("/support")
-                    ? "bg-[#FFD21F] text-[#111111]"
-                    : "text-[#111111] hover:bg-[#FFF8DB]"
+                    ? "border-[#FFD21F] text-[#111111]"
+                    : "border-transparent text-[#111111] hover:border-[#FFD21F]"
                 }`}
               >
                 Support
@@ -426,10 +398,17 @@ export default function Navbar() {
                 <AccountHeaderPill compact />
               </div>
 
-              {/* Cart / Thali Button — Solid #E65100 */}
+              <Link
+                href="/all-pujas"
+                className="hidden sm:inline-flex items-center justify-center bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] px-3.5 py-2 rounded-[10px] font-semibold text-[14px] transition-colors whitespace-nowrap min-h-[42px] sm:min-h-[44px]"
+              >
+                Book Puja
+              </Link>
+
+              {/* Cart / Thali Button — Approved #E65100 Exception */}
               <button
                 onClick={() => setIsCartOpen(true)}
-                className="relative inline-flex items-center gap-2 bg-[#E65100] hover:bg-[#BF360C] text-white px-3.5 py-2 rounded-[10px] font-semibold text-[15px] sm:text-[16px] transition-colors cursor-pointer whitespace-nowrap min-h-[42px] sm:min-h-[44px]"
+                className="relative inline-flex items-center gap-2 bg-[#E65100] hover:opacity-90 text-white px-3.5 py-2 rounded-[10px] font-semibold text-[15px] sm:text-[16px] transition-opacity cursor-pointer whitespace-nowrap min-h-[42px] sm:min-h-[44px]"
                 aria-label="View sacred cart thali"
               >
                 <ShoppingBag className="w-4 h-4 text-white" />
@@ -498,7 +477,7 @@ export default function Navbar() {
                       className="w-full flex items-center justify-between py-3 min-h-[44px] text-left text-[15px] font-semibold text-[#111111] cursor-pointer"
                     >
                       <span className="flex items-center gap-2">
-                        <DiyaIcon className="w-4 h-4 text-[#E65100]" />
+                        <DiyaIcon className="w-4 h-4 text-[#C62828]" />
                         Tirth Dhams & Prasad
                       </span>
                       <ChevronDown
@@ -670,7 +649,7 @@ export default function Navbar() {
                     <Link
                       href="/tirthas"
                       onClick={closeMobileMenu}
-                      className="flex items-center gap-2.5 py-3 min-h-[44px] text-[15px] font-semibold text-[#111111] hover:text-[#E65100] cursor-pointer"
+                      className="flex items-center gap-2.5 py-3 min-h-[44px] text-[15px] font-semibold text-[#111111] hover:text-[#C62828] cursor-pointer"
                     >
                       <KalashIcon className="w-4 h-4 text-[#111111]" />
                       <span>Sacred Tirth Dhaams</span>
@@ -681,7 +660,7 @@ export default function Navbar() {
                     <Link
                       href="/sanctity"
                       onClick={closeMobileMenu}
-                      className="flex items-center gap-2.5 py-3 min-h-[44px] text-[15px] font-semibold text-[#111111] hover:text-[#E65100] cursor-pointer"
+                      className="flex items-center gap-2.5 py-3 min-h-[44px] text-[15px] font-semibold text-[#111111] hover:text-[#C62828] cursor-pointer"
                     >
                       <ShieldCheck className="w-4 h-4 text-[#111111]" />
                       <span>Sanctity & Purity Guarantee</span>
@@ -692,7 +671,7 @@ export default function Navbar() {
                     <Link
                       href="/support"
                       onClick={closeMobileMenu}
-                      className="flex items-center gap-2.5 py-3 min-h-[44px] text-[15px] font-semibold text-[#111111] hover:text-[#E65100] cursor-pointer"
+                      className="flex items-center gap-2.5 py-3 min-h-[44px] text-[15px] font-semibold text-[#111111] hover:text-[#C62828] cursor-pointer"
                     >
                       <PhoneCall className="w-4 h-4 text-[#111111]" />
                       <span>Devotee Support & Seva</span>
@@ -703,7 +682,7 @@ export default function Navbar() {
                     <Link
                       href="/reviews"
                       onClick={closeMobileMenu}
-                      className="flex items-center gap-2.5 py-3 min-h-[44px] text-[15px] font-semibold text-[#111111] hover:text-[#E65100] cursor-pointer"
+                      className="flex items-center gap-2.5 py-3 min-h-[44px] text-[15px] font-semibold text-[#111111] hover:text-[#C62828] cursor-pointer"
                     >
                       <Star className="w-4 h-4 text-[#D9A441] fill-[#D9A441]" />
                       <span>Devotee Reviews</span>
@@ -734,16 +713,16 @@ export default function Navbar() {
                   <Link
                     href="/all-pujas"
                     onClick={closeMobileMenu}
-                    className="w-full py-3 px-4 min-h-[46px] rounded-[10px] bg-[#E65100] hover:bg-[#BF360C] text-white text-[16px] font-semibold transition flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-3 px-4 min-h-[46px] rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] text-[16px] font-semibold transition flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <Flame className="w-4 h-4 text-white" />
+                    <Flame className="w-4 h-4 text-[#111111]" />
                     <span>Explore All 21 Sacred Pujas</span>
                   </Link>
 
-                  <div className="pt-2 flex items-center justify-end text-[14px] text-[#555555] border-t border-[#EAEAEA]">
+                  <div className="pt-2 flex items-center justify-end text-[14px] text-[#555555] border-t border-[#E5E5E5]">
                     <a
                       href={`tel:+${SITE_CONFIG.contact.phoneRaw}`}
-                      className="flex items-center gap-1.5 font-semibold text-[#E65100] hover:underline"
+                      className="flex items-center gap-1.5 font-semibold text-[#111111] hover:underline"
                     >
                       <PhoneCall className="w-4 h-4" /> {SITE_CONFIG.contact.phoneDisplay}
                     </a>

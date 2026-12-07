@@ -297,7 +297,7 @@ export default function CartDrawer() {
           {step !== "confirmed" && (
             <div className="bg-[#FFF8DB] px-4 py-2 border-b border-[#EAEAEA] flex items-center justify-between text-[14px] flex-shrink-0">
               <div className="flex items-center gap-1.5 text-[#C62828] font-semibold text-[14px] sm:text-[14px]">
-                <Truck className="w-3.5 h-3.5 text-[#E65100]" />
+                <Truck className="w-3.5 h-3.5 text-[#C62828]" />
                 <span>
                   Delivering to: <strong>{pincode}</strong> ({pincodeCity || "India"})
                 </span>
@@ -316,7 +316,7 @@ export default function CartDrawer() {
               <div className="flex-1 overflow-y-auto p-4 space-y-4">
                 {items.length === 0 ? (
                   <div className="h-full flex flex-col items-center justify-center text-center p-6 space-y-3">
-                    <div className="w-16 h-16 rounded-[8px] bg-[#FFF8DB] flex items-center justify-center text-[#E65100]">
+                    <div className="w-16 h-16 rounded-[8px] bg-[#FFF8DB] flex items-center justify-center text-[#111111]">
                       <ShoppingBag className="w-8 h-8 opacity-60" />
                     </div>
                     <h4 className="font-sans text-lg font-bold text-[#111111]">
@@ -327,7 +327,7 @@ export default function CartDrawer() {
                     </p>
                     <button
                       onClick={handleClose}
-                      className="mt-2 bg-[#E65100] text-white text-[14px] font-bold px-5 py-2.5 rounded-xl shadow transition hover:bg-[#BF360C] cursor-pointer"
+                      className="mt-2 bg-[#FFD21F] text-[#111111] text-[14px] font-semibold px-5 py-2.5 rounded-[10px] transition hover:bg-[#D9A441] cursor-pointer"
                     >
                       Browse Prasad Store
                     </button>
@@ -352,7 +352,7 @@ export default function CartDrawer() {
                           {item.product.name}
                         </h5>
                         <div className="flex items-baseline gap-2">
-                          <span className="text-[14px] font-bold text-[#E65100]">
+                          <span className="text-[14px] font-bold text-[#111111]">
                             ₹{item.product.price}
                           </span>
                           <span className="text-[14px] text-[#555555] line-through">
@@ -444,7 +444,7 @@ export default function CartDrawer() {
                                 {addon.description}
                               </p>
                             </div>
-                            <span className="text-[14px] font-bold text-[#E65100] shrink-0 pt-0.5">
+                            <span className="text-[14px] font-bold text-[#111111] shrink-0 pt-0.5">
                               +₹{addon.price}
                             </span>
                           </button>
@@ -550,16 +550,16 @@ export default function CartDrawer() {
                         )}
                       </span>
                     </div>
-                    <div className="flex justify-between pt-2 border-t border-[#EAEAEA] text-sm font-bold text-[#111111]">
+                    <div className="flex justify-between pt-2 border-t border-[#E5E5E5] text-sm font-bold text-[#111111]">
                       <span>Total Payable:</span>
-                      <span className="text-xl font-black text-[#E65100]">₹{effectiveGrandTotal}</span>
+                      <span className="text-xl font-black text-[#111111]">₹{effectiveGrandTotal}</span>
                     </div>
                   </div>
 
                   <button
                     type="button"
                     onClick={handleProceedToSankalp}
-                    className="w-full inline-flex items-center justify-center gap-2 bg-[#E65100] hover:bg-[#BF360C] text-white font-bold text-sm py-3.5 px-4 rounded-xl shadow-lg shadow-orange-900/20 active:scale-95 transition cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-sm py-3.5 px-4 rounded-[10px] transition cursor-pointer"
                   >
                     <span>Proceed to Devotee Sankalp & Address</span>
                     <ArrowRight className="w-4 h-4" />
@@ -600,7 +600,7 @@ export default function CartDrawer() {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="e.g. Ramesh Chandra Sharma"
-                        className="w-full text-[14px] pl-9 pr-3 py-2.5 rounded-xl border border-[#EAEAEA] focus:ring-2 focus:ring-[#E65100] focus:outline-none bg-white font-medium"
+                        className="w-full text-[14px] pl-9 pr-3 py-2.5 rounded-xl border border-[#E5E5E5] focus:ring-2 focus:ring-[#FFD21F] focus:outline-none bg-white font-medium"
                       />
                     </div>
                   </div>
@@ -615,7 +615,7 @@ export default function CartDrawer() {
                       value={gotra}
                       onChange={(e) => setGotra(e.target.value)}
                       placeholder="e.g. Kashyap, Bhardwaj, Shiva"
-                      className="w-full text-[14px] p-2.5 rounded-xl border border-[#EAEAEA] focus:ring-2 focus:ring-[#E65100] focus:outline-none bg-white font-medium"
+                      className="w-full text-[14px] p-2.5 rounded-xl border border-[#E5E5E5] focus:ring-2 focus:ring-[#FFD21F] focus:outline-none bg-white font-medium"
                     />
                   </div>
 
@@ -634,7 +634,7 @@ export default function CartDrawer() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="10-digit mobile number"
-                        className="w-full text-[14px] pl-9 pr-3 py-2.5 rounded-xl border border-[#EAEAEA] focus:ring-2 focus:ring-[#E65100] focus:outline-none bg-white font-medium"
+                        className="w-full text-[14px] pl-9 pr-3 py-2.5 rounded-xl border border-[#E5E5E5] focus:ring-2 focus:ring-[#FFD21F] focus:outline-none bg-white font-medium"
                       />
                     </div>
                     <span className="text-[14px] text-[#555555] mt-0.5 block">
@@ -654,7 +654,7 @@ export default function CartDrawer() {
                         value={address}
                         onChange={(e) => setAddress(e.target.value)}
                         placeholder="Flat/House No., Society Name, Landmark, City"
-                        className="w-full text-[14px] pl-9 pr-3 py-2.5 rounded-xl border border-[#EAEAEA] focus:ring-2 focus:ring-[#E65100] focus:outline-none bg-white font-medium"
+                        className="w-full text-[14px] pl-9 pr-3 py-2.5 rounded-xl border border-[#E5E5E5] focus:ring-2 focus:ring-[#FFD21F] focus:outline-none bg-white font-medium"
                       />
                     </div>
                   </div>
@@ -662,10 +662,10 @@ export default function CartDrawer() {
               </div>
 
               {/* Step 2 Footer */}
-              <div className="p-4 bg-[#FFF8DB] border-t border-[#EAEAEA] space-y-2 flex-shrink-0">
+              <div className="p-4 bg-[#FFF8DB] border-t border-[#E5E5E5] space-y-2 flex-shrink-0">
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 bg-[#E65100] hover:bg-[#BF360C] text-white font-bold text-sm py-3 px-4 rounded-xl shadow-lg active:scale-95 transition cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-sm py-3 px-4 rounded-[10px] transition cursor-pointer"
                 >
                   <span>Continue to Auspicious Dakshina & Payment</span>
                   <ArrowRight className="w-4 h-4" />
@@ -715,8 +715,8 @@ export default function CartDrawer() {
                       onClick={() => setPaymentMethod("upi")}
                       className={`w-full p-3 rounded-xl border text-[14px] font-bold flex items-center justify-between transition cursor-pointer ${
                         paymentMethod === "upi"
-                          ? "border-[#E65100] bg-[#FFF8DB] text-[#BF360C] ring-1 ring-[#E65100]"
-                          : "border-[#EAEAEA] bg-white text-[#555555] hover:bg-[#FFFFFF]"
+                          ? "border-[#111111] bg-[#FFF8DB] text-[#111111] ring-1 ring-[#FFD21F]"
+                          : "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FFFFFF]"
                       }`}
                     >
                       <div className="flex items-center gap-2">
@@ -737,8 +737,8 @@ export default function CartDrawer() {
                       onClick={() => setPaymentMethod("card")}
                       className={`w-full p-3 rounded-xl border text-[14px] font-bold flex items-center justify-between transition cursor-pointer ${
                         paymentMethod === "card"
-                          ? "border-[#E65100] bg-[#FFF8DB] text-[#BF360C] ring-1 ring-[#E65100]"
-                          : "border-[#EAEAEA] bg-white text-[#555555] hover:bg-[#FFFFFF]"
+                          ? "border-[#111111] bg-[#FFF8DB] text-[#111111] ring-1 ring-[#FFD21F]"
+                          : "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FFFFFF]"
                       }`}
                     >
                       <div className="flex items-center gap-2">
@@ -756,8 +756,8 @@ export default function CartDrawer() {
                       onClick={() => setPaymentMethod("cod")}
                       className={`w-full p-3 rounded-xl border text-[14px] font-bold flex items-center justify-between transition cursor-pointer ${
                         paymentMethod === "cod"
-                          ? "border-[#E65100] bg-[#FFF8DB] text-[#BF360C] ring-1 ring-[#E65100]"
-                          : "border-[#EAEAEA] bg-white text-[#555555] hover:bg-[#FFFFFF]"
+                          ? "border-[#111111] bg-[#FFF8DB] text-[#111111] ring-1 ring-[#FFD21F]"
+                          : "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FFFFFF]"
                       }`}
                     >
                       <div className="flex items-center gap-2">
@@ -795,21 +795,21 @@ export default function CartDrawer() {
                       {shippingFee === 0 ? "FREE" : `₹${shippingFee}`}
                     </span>
                   </div>
-                  <div className="flex justify-between pt-1.5 border-t border-[#EAEAEA] font-bold text-sm text-[#111111]">
+                  <div className="flex justify-between pt-1.5 border-t border-[#E5E5E5] font-bold text-sm text-[#111111]">
                     <span>Total Dakshina:</span>
-                    <span className="text-lg text-[#E65100] font-black">₹{effectiveGrandTotal}</span>
+                    <span className="text-lg text-[#111111] font-black">₹{effectiveGrandTotal}</span>
                   </div>
                 </div>
               </div>
 
               {/* Step 3 Footer */}
-              <div className="p-4 bg-[#FFF8DB] border-t border-[#EAEAEA] space-y-2 flex-shrink-0">
+              <div className="p-4 bg-[#FFF8DB] border-t border-[#E5E5E5] space-y-2 flex-shrink-0">
                 <button
                   type="submit"
                   disabled={isProcessing}
-                  className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#E65100] hover:bg-[#BF360C] text-white font-semibold text-[16px] py-3 px-4 rounded-[10px] transition-colors cursor-pointer disabled:opacity-60"
+                  className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[16px] py-3 px-4 rounded-[10px] transition-colors cursor-pointer disabled:opacity-60"
                 >
-                  <Lock className="w-4 h-4 text-white" />
+                  <Lock className="w-4 h-4 text-[#111111]" />
                   <span>
                     {isProcessing ? "Consecrating Order & Confirming..." : `Confirm & Pay ₹${effectiveGrandTotal}`}
                   </span>
@@ -836,7 +836,7 @@ export default function CartDrawer() {
                 </div>
 
                 <div className="space-y-1">
-                  <span className="text-[14px] font-bold text-[#E65100] uppercase tracking-widest font-devanagari">
+                  <span className="text-[14px] font-bold text-[#C62828] uppercase tracking-widest font-devanagari">
                     ॥ शुभम् भवतु • संकल्प सिद्धः ॥
                   </span>
                   <h4 className="font-sans text-xl sm:text-2xl font-bold text-[#111111]">
@@ -871,7 +871,7 @@ export default function CartDrawer() {
                 <button
                   type="button"
                   onClick={handleViewTracking}
-                  className="w-full inline-flex items-center justify-center gap-2 bg-[#E65100] hover:bg-[#BF360C] text-white font-bold text-sm py-3 px-4 rounded-xl shadow-lg transition cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-sm py-3 px-4 rounded-[10px] transition cursor-pointer"
                 >
                   <span>Track Consecration & Courier Status</span>
                   <ArrowRight className="w-4 h-4" />

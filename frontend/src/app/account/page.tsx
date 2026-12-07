@@ -84,7 +84,7 @@ export default function AccountOverviewPage() {
         {/* Phone-Number OTP Login */}
         <div className="bg-white rounded-2xl border border-[#EAEAEA] p-6 space-y-4 shadow-xs">
           <div>
-            <span className="text-[14px] font-bold uppercase tracking-wider text-[#E65100]">
+            <span className="text-[14px] font-bold uppercase tracking-wider text-[#C62828]">
               Devotee Login
             </span>
             <h2 className="font-sans text-2xl font-bold text-[#111111] mt-1">
@@ -107,12 +107,12 @@ export default function AccountOverviewPage() {
                   value={phoneInput}
                   onChange={(e) => setPhoneInput(e.target.value)}
                   placeholder="10-digit mobile number"
-                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm focus:outline-none focus:border-[#E65100]"
+                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm focus:outline-none focus:border-[#111111]"
                 />
               </div>
               <button
                 type="submit"
-                className="w-full min-h-[46px] rounded-xl bg-[#E65100] hover:bg-[#BF360C] text-white font-bold text-sm cursor-pointer"
+                className="w-full min-h-[46px] rounded-xl bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-bold text-sm cursor-pointer"
               >
                 Send Verification OTP
               </button>
@@ -130,7 +130,7 @@ export default function AccountOverviewPage() {
                   value={otpInput}
                   onChange={(e) => setOtpInput(e.target.value.replace(/\D/g, ""))}
                   placeholder="e.g. 123456"
-                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm tracking-widest font-bold focus:outline-none focus:border-[#E65100]"
+                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm tracking-widest font-bold focus:outline-none focus:border-[#111111]"
                 />
               </div>
               <div className="flex gap-2">
@@ -173,7 +173,7 @@ export default function AccountOverviewPage() {
               value={lookupInput}
               onChange={(e) => setLookupInput(e.target.value)}
               placeholder="Enter Order ID (e.g. VT-...) or 10-digit Phone"
-              className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#EAEAEA] bg-white text-sm focus:outline-none focus:border-[#E65100]"
+              className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#EAEAEA] bg-white text-sm focus:outline-none focus:border-[#111111]"
             />
             <button
               type="submit"
@@ -192,7 +192,7 @@ export default function AccountOverviewPage() {
           <div className="pt-2 border-t border-[#EAEAEA]">
             <Link
               href="/track-order"
-              className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#E65100] hover:underline"
+              className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#111111] hover:underline"
             >
               <span>Open Full Live Order Tracker</span>
               <ArrowRight className="w-3.5 h-3.5" />

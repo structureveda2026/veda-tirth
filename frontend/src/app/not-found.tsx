@@ -16,7 +16,7 @@ export default function NotFound() {
           </div>
 
           <div className="space-y-2">
-            <span className="text-[14px] font-bold uppercase tracking-widest text-[#E65100]">
+            <span className="text-[14px] font-bold uppercase tracking-widest text-[#C62828]">
               ॥ ४०४ • पृष्ठ अनुपलब्ध ॥
             </span>
             <h1 className="font-sans text-2xl sm:text-3xl font-bold text-[#C62828]">

@@ -143,7 +143,7 @@ export default function SanctityClientView() {
   const currentTab = LAB_REPORTS.find((r) => r.id === activeLabTab) || LAB_REPORTS[0];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#111111] selection:bg-[#E65100]/20 selection:text-[#C62828]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#111111] selection:bg-[#FFD21F]/40 selection:text-[#111111]">
       {/* 1. Header & Navigation */}
       <Navbar />
 
@@ -196,7 +196,7 @@ export default function SanctityClientView() {
             <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
               <a
                 href="#sacred-pillars"
-                className="min-h-[44px] bg-[#E65100] hover:bg-[#BF360C] text-white font-semibold px-6 py-2.5 rounded-[10px] text-[16px] flex items-center gap-2 transition-colors"
+                className="min-h-[44px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold px-6 py-2.5 rounded-[10px] text-[16px] flex items-center gap-2 transition-colors"
               >
                 <span>Read 4 Pillars of Purity</span>
                 <ChevronDown className="w-4 h-4" />
@@ -213,7 +213,7 @@ export default function SanctityClientView() {
           
           <div className="text-center space-y-3 max-w-3xl mx-auto">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[8px] bg-[#FFF8DB] border border-[#D9A441]/40 text-[#C62828] text-[14px] font-bold">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#E65100]" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#C62828]" />
               <span>THE 4 SACRED PILLARS • चतुर्विध पवित्रता स्तम्भ</span>
             </div>
             <h2 className="font-sans text-2xl sm:text-3xl md:text-4xl font-bold text-[#111111]">
@@ -244,7 +244,7 @@ export default function SanctityClientView() {
                   <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111] leading-tight">
                     100% Mandir Sourced
                   </h3>
-                  <p className="font-devanagari text-[14px] font-semibold text-[#E65100] mt-0.5">
+                  <p className="font-devanagari text-[14px] font-semibold text-[#C62828] mt-0.5">
                     सीधे मंदिर गर्भगृह से मंगल आरती उपरांत अर्पण
                   </p>
                 </div>
@@ -264,7 +264,7 @@ export default function SanctityClientView() {
                       <span><strong>Kashi:</strong> Kashi Vishwanath Trust Sewa Bhandar</span>
                     </li>
                     <li className="flex items-center gap-1.5">
-                      <BowArrowIcon className="w-3 h-3 text-[#E65100] shrink-0" />
+                      <BowArrowIcon className="w-3 h-3 text-[#C62828] shrink-0" />
                       <span><strong>Ayodhya:</strong> Ram Janmabhoomi Teerth Kshetra</span>
                     </li>
                     <li className="flex items-center gap-1.5">
@@ -289,10 +289,10 @@ export default function SanctityClientView() {
 
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <div className="w-8 h-8 rounded-lg bg-[#FFD21F] to-[#BF360C] text-[#111111] flex items-center justify-center shadow-xs">
+                  <div className="w-8 h-8 rounded-lg bg-[#FFD21F] text-[#111111] flex items-center justify-center shadow-xs">
                     <Flame className="w-4 h-4" />
                   </div>
-                  <span className="text-[14px] font-extrabold text-[#E65100] bg-[#FFF8DB] border border-[#EAEAEA] px-2.5 py-0.5 rounded-[8px]">
+                  <span className="text-[14px] font-extrabold text-[#C62828] bg-[#FFF8DB] border border-[#E5E5E5] px-2.5 py-0.5 rounded-[8px]">
                     Pillar II • द्वितीय स्तम्भ
                   </span>
                 </div>
@@ -301,7 +301,7 @@ export default function SanctityClientView() {
                   <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111] leading-tight">
                     Pure Desi Cow Ghee (Bilona)
                   </h3>
-                  <p className="font-devanagari text-[14px] font-semibold text-[#E65100] mt-0.5">
+                  <p className="font-devanagari text-[14px] font-semibold text-[#C62828] mt-0.5">
                     पारम्परिक बिलोना विधि • शून्य मिलावट • शून्य पाम तेल
                   </p>
                 </div>
@@ -317,15 +317,15 @@ export default function SanctityClientView() {
                   </p>
                   <ul className="text-[14px] text-[#555555] space-y-0.5">
                     <li className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-[8px] bg-[#E65100] shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-[8px] bg-[#C62828] shrink-0" />
                       <span><strong>Bilona Churned:</strong> Cultured dahi, not industrial cream</span>
                     </li>
                     <li className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-[8px] bg-[#E65100] shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-[8px] bg-[#C62828] shrink-0" />
                       <span><strong>Strict Satvik:</strong> Zero onion, garlic, gelatin, alcohol</span>
                     </li>
                     <li className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-[8px] bg-[#E65100] shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-[8px] bg-[#C62828] shrink-0" />
                       <span><strong>Kashmiri Kesar:</strong> Pure saffron threads & green cardamom</span>
                     </li>
                   </ul>
@@ -358,7 +358,7 @@ export default function SanctityClientView() {
                   <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111] leading-tight">
                     Certified Vedic Brahmins
                   </h3>
-                  <p className="font-devanagari text-[14px] font-semibold text-[#E65100] mt-0.5">
+                  <p className="font-devanagari text-[14px] font-semibold text-[#C62828] mt-0.5">
                     दीक्षित वैदिक शास्त्री द्वारा शुद्ध गोत्र संकल्प
                   </p>
                 </div>
@@ -415,7 +415,7 @@ export default function SanctityClientView() {
                   <h3 className="font-sans text-base sm:text-lg font-bold text-[#111111] leading-tight">
                     Tamper-Proof Vacuum Packaging
                   </h3>
-                  <p className="font-devanagari text-[14px] font-semibold text-[#E65100] mt-0.5">
+                  <p className="font-devanagari text-[14px] font-semibold text-[#C62828] mt-0.5">
                     30 दिवसीय ताजगी गारंटी • खाद्य-ग्रेड स्वर्ण पात्र
                   </p>
                 </div>
@@ -491,7 +491,7 @@ export default function SanctityClientView() {
                 <h3 className="font-sans text-lg font-bold text-[#111111]">
                   Holy Gangajal Crystal Vial
                 </h3>
-                <p className="font-devanagari text-[14px] text-[#E65100] font-semibold">
+                <p className="font-devanagari text-[14px] text-[#C62828] font-semibold">
                   काशी ब्रह्मवर्त घाट का शुद्ध उत्तरवाहिनी जल
                 </p>
                 <p className="text-[14px] text-[#555555] leading-relaxed">
@@ -514,7 +514,7 @@ export default function SanctityClientView() {
                 <h3 className="font-sans text-lg font-bold text-[#111111]">
                   Energized Bhasma / Vibhuti
                 </h3>
-                <p className="font-devanagari text-[14px] text-[#E65100] font-semibold">
+                <p className="font-devanagari text-[14px] text-[#C62828] font-semibold">
                   दैनिक महायज्ञ व भस्म आरती से अभिमंत्रित
                 </p>
                 <p className="text-[14px] text-[#555555] leading-relaxed">
@@ -523,7 +523,7 @@ export default function SanctityClientView() {
               </div>
 
               <div className="pt-3 border-t border-[#EAEAEA] text-[14px] text-[#C62828] font-semibold flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-[#E65100]" />
+                <Check className="w-3.5 h-3.5 text-[#166534]" />
                 <span>Energized Shiva Bhasma Packet</span>
               </div>
             </div>
@@ -531,13 +531,13 @@ export default function SanctityClientView() {
             {/* Inclusion 3: Consecrated Raksha Sutra */}
             <div className="bg-[#FFFFFF] rounded-2xl border border-[#D9A441]/40 p-4 flex flex-col justify-between shadow-xs hover:shadow-md transition-all space-y-2.5 group">
               <div className="space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-[#FFF8DB] border border-[#EAEAEA] text-[#E65100] flex items-center justify-center group-hover:scale-105 transition">
-                  <KalashIcon className="w-6 h-6 text-[#E65100]" />
+                <div className="w-10 h-10 rounded-xl bg-[#FFF8DB] border border-[#E5E5E5] text-[#C62828] flex items-center justify-center group-hover:scale-105 transition">
+                  <KalashIcon className="w-6 h-6 text-[#C62828]" />
                 </div>
                 <h3 className="font-sans text-lg font-bold text-[#111111]">
                   Sanctified Raksha Sutra (Kalava)
                 </h3>
-                <p className="font-devanagari text-[14px] text-[#E65100] font-semibold">
+                <p className="font-devanagari text-[14px] text-[#C62828] font-semibold">
                   आरती में अभिमंत्रित रक्षा सूत्र • कलावा
                 </p>
                 <p className="text-[14px] text-[#555555] leading-relaxed">
@@ -545,8 +545,8 @@ export default function SanctityClientView() {
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-[#EAEAEA] text-[14px] text-[#E65100] font-semibold flex items-center gap-1.5">
-                <Check className="w-3.5 h-3.5 text-[#E65100]" />
+              <div className="pt-3 border-t border-[#E5E5E5] text-[14px] text-[#C62828] font-semibold flex items-center gap-1.5">
+                <Check className="w-3.5 h-3.5 text-[#166534]" />
                 <span>Consecrated with Gayatri Mantra</span>
               </div>
             </div>
@@ -560,7 +560,7 @@ export default function SanctityClientView() {
                 <h3 className="font-sans text-lg font-bold text-[#111111]">
                   Gotra Sankalp Certificate
                 </h3>
-                <p className="font-devanagari text-[14px] text-[#E65100] font-semibold">
+                <p className="font-devanagari text-[14px] text-[#C62828] font-semibold">
                   शास्त्री जी द्वारा हस्ताक्षरित संकल्प पत्र
                 </p>
                 <p className="text-[14px] text-[#555555] leading-relaxed">
@@ -731,7 +731,7 @@ export default function SanctityClientView() {
                           type="button"
                           onClick={() => setIsVideoPlaying(!isVideoPlaying)}
                           aria-label="Play video preview"
-                          className="absolute inset-0 m-auto w-12 h-12 rounded-[10px] bg-[#E65100] text-white flex items-center justify-center hover:bg-[#BF360C] transition cursor-pointer"
+                          className="absolute inset-0 m-auto w-12 h-12 rounded-[10px] bg-[#FFD21F] text-[#111111] flex items-center justify-center hover:bg-[#D9A441] transition cursor-pointer"
                         >
                           <Play className="w-5 h-5 ml-0.5 fill-white" />
                         </button>
@@ -792,7 +792,7 @@ export default function SanctityClientView() {
             </div>
 
             <div className="space-y-2">
-              <span className="text-[14px] font-bold text-[#E65100] tracking-widest uppercase">
+              <span className="text-[14px] font-bold text-[#C62828] tracking-widest uppercase">
                 THE VEDATIRTH SACRED PLEDGE • महा संकल्प
               </span>
               <h2 className="font-sans text-2xl sm:text-3xl md:text-4xl font-bold text-[#C62828]">
@@ -834,7 +834,7 @@ export default function SanctityClientView() {
             
             <div className="text-center space-y-2">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[8px] bg-[#FFF8DB] text-[#C62828] text-[14px] font-bold border border-[#EAEAEA]">
-                <Info className="w-3.5 h-3.5 text-[#E65100]" />
+                <Info className="w-3.5 h-3.5 text-[#C62828]" />
                 <span>DEVOTEE CLARIFICATIONS • शंका समाधान</span>
               </div>
               <h2 className="font-sans text-2xl sm:text-3xl font-bold text-[#111111]">
@@ -897,7 +897,7 @@ export default function SanctityClientView() {
                         </p>
                       </div>
                       <ChevronDown
-                        className={`w-5 h-5 text-[#E65100] flex-shrink-0 transition-transform ${
+                        className={`w-5 h-5 text-[#111111] flex-shrink-0 transition-transform ${
                           isOpen ? "rotate-180" : ""
                         }`}
                       />
@@ -951,7 +951,7 @@ export default function SanctityClientView() {
               <div className="flex items-center gap-2 shrink-0">
                 <Link
                   href="/#prasad-store"
-                  className="bg-[#E65100] hover:bg-[#BF360C] text-white text-white font-bold px-3 py-1.5 rounded-lg text-[14px] flex items-center gap-1.5 shadow-sm ring-1 ring-[#D9A441]/60 hover:scale-102 transition-all cursor-pointer whitespace-nowrap"
+                  className="bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold px-3 py-1.5 rounded-[8px] text-[14px] flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap"
                 >
                   <Sparkles className="w-3 h-3 text-[#111111]" />
                   <span>Explore Sacred Prasad</span>
@@ -962,7 +962,7 @@ export default function SanctityClientView() {
                   href="/all-pujas"
                   className="bg-white/10 hover:bg-white/20 text-[#111111] font-bold px-3 py-1.5 rounded-lg border border-[#D9A441]/50  transition-all text-[14px] flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                 >
-                  <Flame className="w-3 h-3 text-[#FF6F00]" />
+                  <Flame className="w-3 h-3 text-[#111111]" />
                   <span>Book Live Vedic Puja</span>
                 </Link>
               </div>
@@ -996,7 +996,7 @@ export default function SanctityClientView() {
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div>
-                <span className="text-[14px] font-bold uppercase tracking-wider text-[#E65100]">
+                <span className="text-[14px] font-bold uppercase tracking-wider text-[#C62828]">
                   Official NABL Laboratory Certificate Summary
                 </span>
                 <h3 className="font-sans text-lg sm:text-xl font-bold text-[#111111]">

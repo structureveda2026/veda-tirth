@@ -32,7 +32,7 @@ export default function CartPage() {
           <button
             type="button"
             onClick={() => setIsCartOpen(true)}
-            className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#E65100] hover:bg-[#BF360C] text-white font-bold text-sm cursor-pointer"
+            className="min-h-[44px] px-6 py-2.5 rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-sm cursor-pointer"
           >
             Open Sacred Thali Drawer
           </button>

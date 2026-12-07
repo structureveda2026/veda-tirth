@@ -3,28 +3,24 @@
 @theme {
   /* ===== Veda Tirth Design System Tokens ===== */
   --color-primary-yellow: #FFD21F;
-  --color-action-saffron: #E65100;
-  --color-action-saffron-hover: #BF360C;
   --color-premium-gold: #D9A441;
   --color-spiritual-red: #C62828;
   --color-white: #FFFFFF;
   --color-soft-yellow: #FFF8DB;
   --color-black: #111111;
   --color-text-secondary: #555555;
-  --color-border: #EAEAEA;
+  --color-border: #E5E5E5;
+  --color-cart-approved: #E65100;
 
   /* Semantic aliases */
-  --color-saffron: #E65100;
-  --color-saffron-600: #E65100;
-  --color-saffron-700: #BF360C;
   --color-gold: #D9A441;
   --color-ivory: #FFFFFF;
   --color-surface-alt: #FFF8DB;
   --color-card: #FFFFFF;
-  --color-card-border: #EAEAEA;
+  --color-card-border: #E5E5E5;
   --color-card-border-hover: #D9A441;
-  --color-cta: #E65100;
-  --color-cta-hover: #BF360C;
+  --color-cta: #FFD21F;
+  --color-cta-hover: #D9A441;
   --color-text-heading: #111111;
   --color-text-accent: #C62828;
   --color-text-body: #555555;
@@ -43,15 +39,14 @@
 
 :root {
   --color-primary-yellow: #FFD21F;
-  --color-action-saffron: #E65100;
-  --color-action-saffron-hover: #BF360C;
   --color-premium-gold: #D9A441;
   --color-spiritual-red: #C62828;
   --color-white: #FFFFFF;
   --color-soft-yellow: #FFF8DB;
   --color-black: #111111;
   --color-text-secondary: #555555;
-  --color-border: #EAEAEA;
+  --color-border: #E5E5E5;
+  --color-cart-approved: #E65100;
 
   --background: #FFFFFF;
   --foreground: #111111;

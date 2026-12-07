@@ -43,7 +43,7 @@ export default function PujaPreviewSection() {
           </div>
           <Link
             href="/all-pujas"
-            className="inline-flex items-center gap-1.5 text-[16px] font-semibold text-[#111111] hover:text-[#E65100] transition min-h-[44px]"
+            className="inline-flex items-center gap-1.5 text-[16px] font-semibold text-[#111111] hover:underline transition min-h-[44px]"
           >
             <span>Explore All Pujas</span>
             <ArrowRight className="w-4 h-4" />
@@ -78,7 +78,7 @@ export default function PujaPreviewSection() {
                   {/* Puja Body */}
                   <div className="p-4 space-y-2">
                     <Link href={`/pujas/${puja.slug}`} className="block">
-                      <h3 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111] group-hover:text-[#E65100] transition-colors line-clamp-2">
+                      <h3 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111] group-hover:text-[#C62828] transition-colors line-clamp-2">
                         {puja.title}
                       </h3>
                     </Link>
@@ -116,7 +116,7 @@ export default function PujaPreviewSection() {
                   <div className="grid grid-cols-2 gap-2">
                     <Link
                       href={`/puja-booking?puja=${puja.id}&mode=online`}
-                      className="inline-flex items-center justify-center gap-1.5 text-[16px] font-semibold min-h-[44px] px-2.5 rounded-[10px] bg-[#E65100] hover:bg-[#BF360C] text-white transition-colors text-center whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-1.5 text-[16px] font-semibold min-h-[44px] px-2.5 rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] transition-colors text-center whitespace-nowrap"
                     >
                       <Video className="w-4 h-4 shrink-0" />
                       <span>Online</span>

@@ -115,7 +115,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
           <div className="pt-2">
             <Link
               href="/all-pujas"
-              className="inline-flex items-center gap-1.5 bg-[#E65100] hover:bg-[#BF360C] text-white text-white font-bold text-[14px] px-4 py-2.5 rounded-xl shadow whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[14px] px-4 py-2.5 rounded-[10px] whitespace-nowrap"
             >
               <span>Explore All Puja Sevas</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -237,14 +237,14 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-0.5">
             <Link
               href="/"
-              className="hover:text-[#E65100] transition flex items-center gap-1 shrink-0"
+              className="hover:text-[#C62828] transition flex items-center gap-1 shrink-0"
             >
               <span>Home</span>
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-[#555555] shrink-0" />
             <Link
               href="/all-pujas"
-              className="hover:text-[#E65100] transition shrink-0"
+              className="hover:text-[#C62828] transition shrink-0"
             >
               <span>Online Puja Seva</span>
             </Link>
@@ -253,7 +253,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                 <ChevronRight className="w-3.5 h-3.5 text-[#555555] shrink-0" />
                 <Link
                   href={`/pujas/category/${category.slug}`}
-                  className="hover:text-[#E65100] transition shrink-0 max-w-[140px] sm:max-w-none truncate"
+                  className="hover:text-[#C62828] transition shrink-0 max-w-[140px] sm:max-w-none truncate"
                 >
                   <span>{category.title}</span>
                 </Link>
@@ -269,7 +269,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
             type="button"
             onClick={handleShare}
             aria-label="Share this sacred puja seva"
-            className="hidden sm:inline-flex items-center gap-1.5 text-[#555555] hover:text-[#E65100] transition text-[14px] shrink-0 cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1.5 text-[#555555] hover:text-[#C62828] transition text-[14px] shrink-0 cursor-pointer"
           >
             <Share2 className="w-3.5 h-3.5" />
             <span className="whitespace-nowrap">Share Seva</span>
@@ -288,8 +288,8 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
             <div className="space-y-3">
               {/* Badges Strip */}
               <div className="flex flex-wrap items-center gap-2 text-[14px]">
-                <span className="inline-flex items-center gap-1 font-bold text-[#E65100] bg-[#FFF8DB] px-2.5 py-1 rounded-md border border-[#EAEAEA]">
-                  <MandirIcon className="w-3.5 h-3.5 text-[#E65100]" />
+                <span className="inline-flex items-center gap-1 font-bold text-[#C62828] bg-[#FFF8DB] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
+                  <MandirIcon className="w-3.5 h-3.5 text-[#C62828]" />
                   <span className="truncate">{offering.temple}</span>
                 </span>
                 <Link
@@ -326,7 +326,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
               {/* C. Temple Heritage & Significance Description */}
               <div className="space-y-2 pt-1">
                 <h2 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111] flex items-center gap-2">
-                  <Flame className="w-4 h-4 text-[#E65100]" />
+                  <Flame className="w-4 h-4 text-[#C62828]" />
                   <span>Temple Heritage &amp; Ritual Significance</span>
                 </h2>
                 <p className="text-[16px] leading-[26px] text-[#555555]">
@@ -375,7 +375,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
             <div className="space-y-3 pt-1">
               <div className="flex items-center justify-between">
                 <h2 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111] flex items-center gap-2">
-                  <Flame className="w-4 h-4 text-[#E65100]" />
+                  <Flame className="w-4 h-4 text-[#C62828]" />
                   <span>Puja Vidhi &amp; Ritual Sequence</span>
                 </h2>
                 <span className="text-[14px] text-[#555555] font-semibold">4 Steps</span>
@@ -418,7 +418,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                   </h2>
                   <ChevronDown
                     className={`w-4 h-4 text-[#555555] transition-transform ${
-                      samagriOpen ? "rotate-180 text-[#E65100]" : ""
+                      samagriOpen ? "rotate-180 text-[#111111]" : ""
                     }`}
                   />
                 </button>
@@ -431,7 +431,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[14px] sm:text-sm">
                       {offering.samagri.map((item, idx) => (
                         <div key={idx} className="flex items-center gap-2 p-1.5 rounded-lg bg-[#FFF8DB]">
-                          <Check className="w-3.5 h-3.5 text-[#E65100] shrink-0" />
+                          <Check className="w-3.5 h-3.5 text-[#166534] shrink-0" />
                           <span className="text-[#111111] font-medium">{item}</span>
                         </div>
                       ))}
@@ -465,7 +465,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
               <div className="space-y-3 pt-1">
                 <div className="flex items-center justify-between">
                   <h2 className="font-sans text-lg font-bold text-[#111111] flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-[#E65100]" />
+                    <Sparkles className="w-4 h-4 text-[#D9A441]" />
                     <span>Temple Chadhava Offerings • चढ़ावा सेवा</span>
                   </h2>
                   <span className="text-[14px] text-[#555555]">
@@ -483,7 +483,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                         onClick={() => toggleChadhava(item.id)}
                         className={`text-left p-3 rounded-xl border transition flex items-start gap-3 ${
                           isChecked
-                            ? "bg-[#FFF8DB] border-[#E65100] ring-1 ring-[#E65100]/30"
+                            ? "bg-[#FFF8DB] border-[#111111] ring-1 ring-[#FFD21F]"
                             : "bg-white border-[#EAEAEA] hover:border-[#EAEAEA]"
                         }`}
                       >
@@ -497,7 +497,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                             <p className="text-[14px] font-bold text-[#111111] leading-snug">
                               {item.name}
                             </p>
-                            <span className="text-[14px] font-bold text-[#E65100] shrink-0">
+                            <span className="text-[14px] font-bold text-[#111111] shrink-0">
                               +₹{item.price}
                             </span>
                           </div>
@@ -507,7 +507,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                           <span
                             className={`inline-block mt-1.5 text-[14px] font-semibold px-2 py-0.5 rounded ${
                               isChecked
-                                ? "bg-[#E65100] text-white"
+                                ? "bg-[#FFD21F] text-[#111111]"
                                 : "bg-[#FFFFFF] text-[#555555]"
                             }`}
                           >
@@ -524,7 +524,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
             {/* I. Available Schedule & Next Available Date */}
             <div className="space-y-3 pt-1">
               <h2 className="font-sans text-base sm:text-lg font-bold text-[#111111] flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-[#E65100]" />
+                <Calendar className="w-4 h-4 text-[#C62828]" />
                 <span>
                   Schedule &amp; Muhurat<span className="hidden sm:inline"> • पूजा समय</span>
                 </span>
@@ -571,7 +571,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                 className="w-full p-4 flex items-center justify-between gap-2 text-left cursor-pointer hover:bg-[#FFF8DB] transition"
               >
                 <div className="flex items-center gap-2 flex-wrap">
-                  <Package className="w-4 h-4 text-[#E65100] shrink-0" />
+                  <Package className="w-4 h-4 text-[#C62828] shrink-0" />
                   <h2 className="font-sans text-base sm:text-lg font-bold text-[#111111]">
                     Prasad Info<span className="hidden sm:inline"> • मन्दिर महाप्रसाद</span>
                   </h2>
@@ -581,7 +581,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                 </div>
                 <ChevronDown
                   className={`w-4 h-4 text-[#555555] transition-transform ${
-                    prasadOpen ? "rotate-180 text-[#E65100]" : ""
+                    prasadOpen ? "rotate-180 text-[#111111]" : ""
                   }`}
                 />
               </button>
@@ -631,7 +631,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
             {expandedFaqs.length > 0 && (
               <div className="space-y-3 pt-1">
                 <h2 className="font-sans text-base sm:text-lg font-bold text-[#111111] flex items-center gap-2">
-                  <HelpCircle className="w-4 h-4 text-[#E65100]" />
+                  <HelpCircle className="w-4 h-4 text-[#C62828]" />
                   <span>
                     Devotee FAQs<span className="hidden sm:inline"> • शंका समाधान</span>
                   </span>
@@ -654,7 +654,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                           <span className="font-sans">{faq.q}</span>
                           <ChevronDown
                             className={`w-4 h-4 text-[#555555] transition-transform ${
-                              isOpen ? "rotate-180 text-[#E65100]" : ""
+                              isOpen ? "rotate-180 text-[#111111]" : ""
                             }`}
                           />
                         </button>
@@ -695,7 +695,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                     {offering.temple}
                   </p>
                   <p className="text-[14px] text-[#111111] flex items-center gap-1 mt-0.5">
-                    <MapPin className="w-3 h-3 text-[#E65100]" />
+                    <MapPin className="w-3 h-3 text-[#C62828]" />
                     <span>{destination.name}</span>
                     <span className="text-[#D9A441]/50">•</span>
                     <span>{destination.river}</span>
@@ -716,7 +716,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                       onClick={() => setSelectedMode("online")}
                       className={`py-2 px-2.5 rounded-lg text-center transition flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${
                         selectedMode === "online"
-                          ? "bg-white text-[#E65100] shadow-xs font-bold"
+                          ? "bg-white text-[#111111] shadow-xs font-bold"
                           : "text-[#555555] hover:text-[#111111]"
                       }`}
                     >
@@ -728,7 +728,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                       onClick={() => setSelectedMode("in-person")}
                       className={`py-2 px-2.5 rounded-lg text-center transition flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${
                         selectedMode === "in-person"
-                          ? "bg-white text-[#E65100] shadow-xs font-bold"
+                          ? "bg-white text-[#111111] shadow-xs font-bold"
                           : "text-[#555555] hover:text-[#111111]"
                       }`}
                     >
@@ -754,7 +754,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                             onClick={() => setSelectedPackageId(pkg.id)}
                             className={`w-full text-left p-3 rounded-xl border transition cursor-pointer relative ${
                               isSelected
-                                ? "bg-[#FFF8DB] border-[#E65100] ring-1 ring-[#E65100]/30 shadow-xs"
+                                ? "bg-[#FFF8DB] border-[#111111] ring-1 ring-[#FFD21F] shadow-xs"
                                 : "bg-white border-[#EAEAEA] hover:border-[#EAEAEA]"
                             }`}
                           >
@@ -765,7 +765,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                                     {pkg.name}
                                   </span>
                                   {pkg.recommended && (
-                                    <span className="text-[14px] font-bold text-white bg-[#E65100] px-1.5 py-0.2 rounded-[8px] uppercase tracking-wider">
+                                    <span className="text-[14px] font-bold text-[#111111] bg-[#FFD21F] px-1.5 py-0.2 rounded-[8px] uppercase tracking-wider">
                                       Popular
                                     </span>
                                   )}
@@ -785,7 +785,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                                 )}
                               </div>
                               <div className="text-right shrink-0">
-                                <span className="font-black text-sm sm:text-base text-[#E65100]">
+                                <span className="font-black text-sm sm:text-base text-[#111111]">
                                   ₹{getPackagePrice(pkg, selectedMode).toLocaleString("en-IN")}
                                 </span>
                               </div>
@@ -803,7 +803,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                     <span className="text-[14px] text-[#555555] font-semibold uppercase tracking-wider block">
                       Dakshina
                     </span>
-                    <span className="text-2xl sm:text-3xl font-black text-[#E65100]">
+                    <span className="text-2xl sm:text-3xl font-black text-[#111111]">
                       ₹{currentPrice.toLocaleString("en-IN")}
                     </span>
                   </div>
@@ -835,7 +835,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                 {/* 5. Single-Line CTA Button (Zero Modals / Direct Full-Page Routing) */}
                 <Link
                   href={bookingHref}
-                  className="w-full bg-[#E65100] hover:bg-[#BF360C] text-white text-white font-extrabold text-sm sm:text-base py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md hover:scale-[1.01] transition cursor-pointer text-center whitespace-nowrap"
+                  className="w-full bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-sm sm:text-base py-3.5 px-4 rounded-[10px] flex items-center justify-center gap-2 transition cursor-pointer text-center whitespace-nowrap"
                 >
                   <Flame className="w-4 h-4 text-[#111111]" />
                   <span>
@@ -847,11 +847,11 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                 {/* 6. Priest Helpline & Trust Badges */}
                 <div className="pt-2 space-y-2 text-center">
                   <p className="text-[14px] text-[#555555] flex items-center justify-center gap-1.5">
-                    <PhoneCall className="w-3.5 h-3.5 text-[#E65100]" />
+                    <PhoneCall className="w-3.5 h-3.5 text-[#C62828]" />
                     <span>Need priest assistance? Call </span>
                     <a
                       href="tel:+919621340116"
-                      className="font-bold text-[#111111] hover:text-[#E65100] transition"
+                      className="font-bold text-[#111111] hover:text-[#C62828] transition"
                     >
                       +91 96213 40116
                     </a>
@@ -884,7 +884,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
           <section className="mt-10 sm:mt-12 pt-8 border-t border-[#EAEAEA]">
             <div className="flex items-center justify-between mb-4 sm:mb-6">
               <div>
-                <p className="text-[14px] font-bold text-[#E65100] uppercase tracking-wider">
+                <p className="text-[14px] font-bold text-[#C62828] uppercase tracking-wider">
                   Devotees Also Participated In
                 </p>
                 <h2 className="font-sans text-xl sm:text-2xl font-bold text-[#111111] mt-0.5">
@@ -893,7 +893,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
               </div>
               <Link
                 href="/all-pujas"
-                className="text-[14px] font-bold text-[#E65100] hover:text-[#C62828] transition flex items-center gap-1 whitespace-nowrap"
+                className="text-[14px] font-bold text-[#111111] hover:text-[#C62828] transition flex items-center gap-1 whitespace-nowrap"
               >
                 <span>View All 21 Sevas</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -929,7 +929,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                   <div className="p-3.5 flex-1 flex flex-col justify-between space-y-2.5">
                     <div className="space-y-1">
                       <Link href={`/pujas/${rel.id}`}>
-                        <h3 className="font-sans text-sm font-bold text-[#111111] group-hover:text-[#E65100] transition line-clamp-1">
+                        <h3 className="font-sans text-sm font-bold text-[#111111] group-hover:text-[#C62828] transition line-clamp-1">
                           {rel.title}
                         </h3>
                       </Link>
@@ -941,14 +941,14 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                     <div className="pt-2 border-t border-[#EAEAEA] flex items-center justify-between gap-2">
                       <div>
                         <span className="text-[14px] text-[#555555] block uppercase font-medium">Dakshina</span>
-                        <span className="text-base font-black text-[#E65100]">
+                        <span className="text-base font-black text-[#111111]">
                           ₹{getPujaStartingDakshina(rel).toLocaleString("en-IN")}
                         </span>
                       </div>
 
                       <Link
                         href={`/pujas/${rel.id}`}
-                        className="bg-[#E65100] hover:bg-[#BF360C] text-white text-white text-[14px] font-bold px-3 py-1.5 rounded-lg shadow-2xs hover:shadow transition whitespace-nowrap"
+                        className="bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] text-[14px] font-semibold px-3 py-1.5 rounded-[8px] transition whitespace-nowrap"
                       >
                         View Seva
                       </Link>
@@ -975,7 +975,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
 
           <Link
             href={bookingHref}
-            className="bg-[#E65100] hover:bg-[#BF360C] text-white text-white text-[14px] font-extrabold py-2.5 px-4 rounded-xl shadow flex items-center gap-1.5 whitespace-nowrap min-h-[44px]"
+            className="bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] text-[14px] font-semibold py-2.5 px-4 rounded-[10px] flex items-center gap-1.5 whitespace-nowrap min-h-[44px]"
           >
             <Flame className="w-3.5 h-3.5 text-[#111111]" />
             <span>Book Sankalp Seva</span>
