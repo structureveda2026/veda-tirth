@@ -177,7 +177,7 @@ export default function DevoteeReviews() {
                         <Star key={i} className="w-4 h-4 fill-[#D9A441] text-[#D9A441]" />
                       ))}
                     </div>
-                    <span className="text-[12px] leading-[18px] font-semibold text-[#111111] bg-[#FFF8DB] px-2.5 py-0.5 rounded-[6px] border border-[#EAEAEA] flex items-center gap-1 shrink-0">
+                    <span className="text-[14px] leading-[20px] font-semibold text-[#111111] bg-[#FFF8DB] px-2.5 py-0.5 rounded-[6px] border border-[#EAEAEA] flex items-center gap-1 shrink-0">
                       <CheckCircle2 className="w-3.5 h-3.5 text-[#166534] shrink-0" /> {rev.proof}
                     </span>
                   </div>
@@ -198,7 +198,7 @@ export default function DevoteeReviews() {
                       {rev.tirth}
                     </span>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-[12px] leading-[18px] font-semibold text-[#111111] bg-[#FFD21F] px-2.5 py-0.5 rounded-[6px] shrink-0">
+                  <span className="inline-flex items-center gap-1 text-[14px] leading-[20px] font-semibold text-[#111111] bg-[#FFD21F] px-2.5 py-0.5 rounded-[6px] shrink-0">
                     <ShieldCheck className="w-3.5 h-3.5 text-[#111111]" /> {rev.tag}
                   </span>
                 </div>

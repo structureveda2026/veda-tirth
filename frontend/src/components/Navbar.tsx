@@ -98,7 +98,7 @@ export default function Navbar() {
                 <img
                   src="/veda-structure-logo.avif"
                   alt="Veda Structure Logo"
-                  className="h-9 sm:h-11 w-auto object-contain flex-shrink-0 group-hover:opacity-90 transition-opacity"
+                  className="h-9 sm:h-13 w-auto object-contain flex-shrink-0 group-hover:opacity-90 transition-opacity"
                 />
               </Link>
             </div>
@@ -398,23 +398,15 @@ export default function Navbar() {
                 <AccountHeaderPill compact />
               </div>
 
-              <Link
-                href="/all-pujas"
-                className="hidden sm:inline-flex items-center justify-center bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] px-3.5 py-2 rounded-[10px] font-semibold text-[14px] transition-colors whitespace-nowrap min-h-[42px] sm:min-h-[44px]"
-              >
-                Book Puja
-              </Link>
-
-              {/* Cart / Thali Button — Approved #E65100 Exception */}
+              {/* Cart Button — Approved #E65100 Exception (Icon Only) */}
               <button
                 onClick={() => setIsCartOpen(true)}
-                className="relative inline-flex items-center gap-2 bg-[#E65100] hover:opacity-90 text-white px-3.5 py-2 rounded-[10px] font-semibold text-[15px] sm:text-[16px] transition-opacity cursor-pointer whitespace-nowrap min-h-[42px] sm:min-h-[44px]"
+                className="relative inline-flex items-center justify-center gap-1.5 bg-[#E65100] hover:opacity-90 text-white min-w-10 h-10 px-2.5 rounded-[10px] font-semibold text-[14px] transition-opacity cursor-pointer"
                 aria-label="View sacred cart thali"
               >
-                <ShoppingBag className="w-4 h-4 text-white" />
-                <span className="hidden xs:inline">Prasad Cart</span>
+                <ShoppingBag className="w-5 h-5 text-white shrink-0" />
                 {totalItems > 0 && (
-                  <span className="bg-[#FFD21F] text-[#111111] font-bold text-[14px] min-w-[22px] h-[22px] px-1 rounded-[6px] flex items-center justify-center">
+                  <span className="bg-[#FFD21F] text-[#111111] font-bold text-[14px] min-w-[20px] h-[20px] px-1 rounded-[6px] flex items-center justify-center">
                     {totalItems}
                   </span>
                 )}
@@ -423,7 +415,7 @@ export default function Navbar() {
               {/* Mobile Menu Toggle Button */}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden inline-flex items-center justify-center p-2 rounded-[10px] text-[#111111] bg-[#FFFFFF] hover:bg-[#FFF8DB] border border-[#EAEAEA] transition focus:outline-none focus:ring-2 focus:ring-[#FFD21F] cursor-pointer min-h-[42px] min-w-[42px] sm:min-h-[44px] sm:min-w-[44px]"
+                className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-[10px] text-[#111111] bg-[#FFFFFF] hover:bg-[#FFF8DB] border border-[#E5E5E5] transition focus:outline-none focus:ring-2 focus:ring-[#FFD21F] cursor-pointer"
                 aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               >
                 {mobileMenuOpen ? <X className="w-5 h-5 text-[#111111]" /> : <Menu className="w-5 h-5 text-[#111111]" />}

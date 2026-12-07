@@ -84,8 +84,7 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
               ॥ ॐ श्री विष्णवे नमः • भक्तजन सेवा ॥
             </span>
             <span className="hidden sm:inline-flex items-center gap-1.5 text-[14px] text-[#555555] font-medium shrink-0">
-              <Sparkles className="w-4 h-4 text-[#D9A441]" />
-              100% Mandir Verified
+              Devotee Account
             </span>
           </div>
         </div>
@@ -99,7 +98,7 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
             </Link>
             <ChevronRight className="w-4 h-4 text-[#555555] shrink-0" />
             <Link href="/account" className="hover:text-[#C62828] transition-colors whitespace-nowrap">
-              Mera Account
+              My Account
             </Link>
             <ChevronRight className="w-4 h-4 text-[#555555] shrink-0" />
             <span className="text-[#111111] font-semibold truncate">
@@ -124,10 +123,10 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center flex-wrap gap-2">
                     <h1 className="text-[24px] leading-[32px] sm:text-[28px] sm:leading-[36px] font-bold font-sans text-[#111111] tracking-[-0.01em] truncate">
-                      {isAuthenticated && devotee ? `Mera Account` : "Mera Account"}
+                      {isAuthenticated && devotee ? devotee.fullName : "My Account"}
                     </h1>
                     {isAuthenticated && devotee?.isVerified && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[6px] text-[12px] leading-[18px] font-semibold bg-[#ECFDF5] text-[#166534] border border-[#166534]/20 whitespace-nowrap">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[6px] text-[14px] leading-[20px] font-semibold bg-[#ECFDF5] text-[#166534] border border-[#166534]/20 whitespace-nowrap">
                         <ShieldCheck className="w-3.5 h-3.5 text-[#166534]" />
                         Verified
                       </span>

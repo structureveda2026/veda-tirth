@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { SHOW_UNVERIFIED_CLAIMS } from "@/data/siteConfig";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import { DESTINATIONS, ACTIVE_PUJAS, PRASAD_PRODUCTS } from "@/data/tirthData";
@@ -155,94 +156,96 @@ export function TirthDetailPage({ id }: { id: string }) {
         </div>
       </div>
 
-      {/* 2. Compact, Dignified Hero Banner (No Giant Bloated Padding) */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#2E0F0A] to-[#1E0808] text-white py-5 sm:py-8 md:py-10 border-b-2 border-[#D9A441]/50">
+      {/* 2. White Spec Hero Banner for /tirthas/[dham] */}
+      <section className="bg-[#FFFFFF] text-[#111111] py-6 sm:py-8 md:py-10 border-b border-[#E5E5E5]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             {/* Left Column: Title & Key Details */}
-            <div className="lg:col-span-7 space-y-2 sm:space-y-4">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-black/40 border border-[#D9A441]/60 text-[#111111] text-[14px] font-semibold">
-                <DiyaIcon className="w-3.5 h-3.5 text-[#D9A441]" />
+            <div className="lg:col-span-7 space-y-3 sm:space-y-4">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-[#FFF8DB] border border-[#E5E5E5] text-[#111111] text-[14px] font-semibold">
+                <DiyaIcon className="w-3.5 h-3.5 text-[#C62828]" />
                 <span>{destination.hindiName}</span>
-                <span className="text-[#D9A441]/40">|</span>
+                <span className="text-[#555555]">|</span>
                 <span>{specifics.state}</span>
               </div>
 
-              <h1 className="font-sans text-xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white leading-tight">
+              <h1 className="font-sans text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[#111111] leading-tight">
                 {destination.name}
               </h1>
 
-              <p className="font-devanagari text-[14px] sm:text-sm text-[#111111] font-medium tracking-wide">
+              <p className="font-sacred text-[15px] text-[#555555] font-medium">
                 ॥ {destination.mantra} ॥ {destination.tagline}
               </p>
 
-              <p className="hidden sm:block text-[14px] sm:text-sm text-[#EAEAEA] leading-relaxed max-w-xl">
+              <p className="text-[16px] leading-[26px] text-[#555555] max-w-xl">
                 {destination.description}
               </p>
 
               {/* Quick Fact Badges */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1 text-[14px] text-[#EAEAEA]">
-                <div className="bg-black/30 border border-[#EAEAEA] rounded-lg p-2.5">
-                  <span className="block text-[14px] text-[#111111] uppercase tracking-wider font-semibold">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1 text-[14px] text-[#111111]">
+                <div className="bg-[#FFF8DB] border border-[#E5E5E5] rounded-[10px] p-3">
+                  <span className="block text-[14px] text-[#555555] font-medium">
                     Presiding Deity
                   </span>
-                  <span className="font-semibold text-white mt-0.5 block truncate">
+                  <span className="font-semibold text-[#111111] mt-0.5 block truncate">
                     {destination.mainDeity}
                   </span>
                 </div>
-                <div className="bg-black/30 border border-[#EAEAEA] rounded-lg p-2.5">
-                  <span className="block text-[14px] text-[#111111] uppercase tracking-wider font-semibold">
-                    Holy Waters
+                <div className="bg-[#FFF8DB] border border-[#E5E5E5] rounded-[10px] p-3">
+                  <span className="block text-[14px] text-[#555555] font-medium">
+                    River
                   </span>
-                  <span className="font-semibold text-white mt-0.5 block truncate">
+                  <span className="font-semibold text-[#111111] mt-0.5 block truncate">
                     {specifics.river.split("(")[0]}
                   </span>
                 </div>
-                <div className="bg-black/30 border border-[#EAEAEA] rounded-lg p-2.5 col-span-2 sm:col-span-1">
-                  <span className="block text-[14px] text-[#111111] uppercase tracking-wider font-semibold">
-                    Yearly Pilgrims
-                  </span>
-                  <span className="font-semibold text-white mt-0.5 block">
-                    {destination.pilgrimCountYearly} Devotees
-                  </span>
-                </div>
+                {SHOW_UNVERIFIED_CLAIMS && (
+                  <div className="bg-[#FFF8DB] border border-[#E5E5E5] rounded-[10px] p-3 col-span-2 sm:col-span-1">
+                    <span className="block text-[14px] text-[#555555] font-medium">
+                      Yearly Pilgrims
+                    </span>
+                    <span className="font-semibold text-[#111111] mt-0.5 block">
+                      {destination.pilgrimCountYearly}
+                    </span>
+                  </div>
+                )}
               </div>
 
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <a
                   href="#available-sevas"
-                  className="bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[14px] sm:text-sm px-4 sm:px-5 py-2.5 rounded-[10px] flex items-center gap-1.5"
+                  className="bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[15px] px-5 py-2.5 rounded-[10px] inline-flex items-center gap-1.5 min-h-[44px]"
                 >
                   <Flame className="w-4 h-4 text-[#111111]" />
-                  <span>View Puja Sevas</span>
+                  <span>View Pujas</span>
                 </a>
                 <Link
                   href="/prasad"
-                  className="bg-black/40 hover:bg-black/60 text-[#111111] font-semibold text-[14px] sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl border border-[#EAEAEA] transition flex items-center gap-1.5"
+                  className="bg-[#FFFFFF] hover:bg-[#FFF8DB] text-[#111111] font-semibold text-[15px] px-5 py-2.5 rounded-[10px] border border-[#111111] transition inline-flex items-center gap-1.5 min-h-[44px]"
                 >
                   <Package className="w-4 h-4 text-[#111111]" />
-                  <span>Consecrated Prasad</span>
+                  <span>View Prasad</span>
                 </Link>
               </div>
             </div>
 
             {/* Right Column: Clean Temple Image Card */}
             <div className="lg:col-span-5">
-              <div className="relative rounded-2xl overflow-hidden border-2 border-[#D9A441]/60 shadow-xl bg-black/30 aspect-[4/3]">
+              <div className="relative rounded-2xl overflow-hidden border border-[#E5E5E5] shadow-sm bg-[#FFFFFF] aspect-[4/3]">
                 <img
                   src={destination.heroImage}
                   alt={destination.name}
-                  className="w-full h-full object-cover brightness-105"
+                  className="w-full h-full object-cover"
                   loading="eager"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
                 <div className="absolute bottom-3 left-3 right-3 text-white">
-                  <p className="text-[14px] font-bold text-[#111111] flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-[#C62828]" />
-                    {destination.name} Sanctum
-                  </p>
-                  <p className="text-[14px] text-[#EAEAEA] mt-0.5">
+                  <span className="inline-flex items-center gap-1 text-[14px] font-semibold text-[#111111] bg-[#FFFFFF] px-2.5 py-0.5 rounded-[6px] border border-[#E5E5E5]">
+                    <MapPin className="w-3.5 h-3.5 text-[#111111]" />
+                    {destination.name}
+                  </span>
+                  <p className="text-[14px] text-white/95 mt-1">
                     {specifics.jyotirlingaInfo}
                   </p>
                 </div>
@@ -375,29 +378,29 @@ export function TirthDetailPage({ id }: { id: string }) {
                   </div>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-[#EAEAEA] flex items-center justify-between">
-                  <div>
-                    <span className="text-[14px] text-[#555555] uppercase font-semibold block">
+                <div className="mt-4 pt-3 border-t border-[#E5E5E5] flex flex-wrap items-center justify-between gap-3">
+                  <div className="shrink-0">
+                    <span className="text-[14px] text-[#555555] font-medium block leading-tight">
                       Seva Dakshina
                     </span>
-                    <span className="text-base sm:text-lg font-black text-[#111111]">
+                    <span className="text-[18px] font-bold text-[#111111] whitespace-nowrap">
                       ₹{puja.onlinePrice.toLocaleString("en-IN")}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 shrink-0">
                     <Link
                       href={`/pujas/${puja.id}`}
-                      className="px-3 py-2 rounded-lg border border-[#EAEAEA] hover:bg-[#FFFFFF] text-[14px] font-semibold text-[#555555] transition"
+                      className="min-h-[40px] px-3.5 py-2 rounded-[8px] border border-[#111111] bg-[#FFFFFF] hover:bg-[#FFF8DB] text-[14px] font-semibold text-[#111111] inline-flex items-center justify-center whitespace-nowrap transition"
                     >
                       Details
                     </Link>
                     <Link
                       href={`/puja-booking?puja=${puja.id}`}
-                      className="bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[14px] px-3.5 py-2 rounded-[8px] flex items-center gap-1"
+                      className="min-h-[40px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[14px] px-3.5 py-2 rounded-[8px] inline-flex items-center justify-center gap-1 whitespace-nowrap transition"
                     >
                       <span>Book Seva</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                     </Link>
                   </div>
                 </div>

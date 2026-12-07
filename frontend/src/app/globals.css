@@ -30,14 +30,15 @@
   --color-success-text: #166534;
   --color-success-bg: #ECFDF5;
 
-  /* Typography Tokens (Inter + Noto Sans Devanagari only) */
-  --font-primary: var(--font-inter), var(--font-devanagari), system-ui, sans-serif;
-  --font-sans: var(--font-inter), var(--font-devanagari), system-ui, sans-serif;
-  --font-serif: var(--font-inter), var(--font-devanagari), system-ui, sans-serif;
-  --font-sacred: var(--font-inter), var(--font-devanagari), system-ui, sans-serif;
+  /* Typography Tokens (Inter + Noto Sans Devanagari) */
+  --font-primary: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-sans: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-sacred: Georgia, serif;
 }
 
 :root {
+  --font-sans: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --color-primary-yellow: #FFD21F;
   --color-premium-gold: #D9A441;
   --color-spiritual-red: #C62828;
@@ -57,7 +58,7 @@
   body {
     background-color: var(--color-white);
     color: var(--color-black);
-    font-family: var(--font-inter), var(--font-devanagari), system-ui, sans-serif;
+    font-family: var(--font-sans);
     font-size: 16px;
     line-height: 26px;
     overflow-x: clip;
@@ -66,14 +67,14 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-inter), var(--font-devanagari), system-ui, sans-serif;
+    font-family: var(--font-sans);
     letter-spacing: -0.01em;
     color: var(--color-black);
   }
 }
 
 .font-sacred {
-  font-family: var(--font-lora), Georgia, serif;
+  font-family: Georgia, serif;
 }
 
 .font-devanagari {

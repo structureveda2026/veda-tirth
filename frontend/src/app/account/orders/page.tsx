@@ -83,7 +83,7 @@ export default function AccountOrdersPage() {
   const getStatusBadge = (status: string, stepIndex: number) => {
     if (stepIndex === 4 || status.toLowerCase().includes("delivered")) {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[8px] text-[14px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 whitespace-nowrap">
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[6px] text-[14px] font-semibold bg-[#FFF8DB] text-[#111111] border border-[#E5E5E5] whitespace-nowrap">
           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
           Delivered to Home Altar • पावन आगमन
         </span>
@@ -125,7 +125,7 @@ export default function AccountOrdersPage() {
               onClick={() => setFilter("all")}
               className={`px-3 py-1.5 rounded-lg text-[14px] font-bold transition-all whitespace-nowrap ${
                 filter === "all"
-                  ? "bg-[#C62828] text-[#111111] shadow-sm"
+                  ? "bg-[#FFD21F] text-[#111111]"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -135,7 +135,7 @@ export default function AccountOrdersPage() {
               onClick={() => setFilter("puja")}
               className={`px-3 py-1.5 rounded-lg text-[14px] font-bold transition-all whitespace-nowrap ${
                 filter === "puja"
-                  ? "bg-[#C62828] text-[#111111] shadow-sm"
+                  ? "bg-[#FFD21F] text-[#111111]"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -145,7 +145,7 @@ export default function AccountOrdersPage() {
               onClick={() => setFilter("prasad")}
               className={`px-3 py-1.5 rounded-lg text-[14px] font-bold transition-all whitespace-nowrap ${
                 filter === "prasad"
-                  ? "bg-[#C62828] text-[#111111] shadow-sm"
+                  ? "bg-[#FFD21F] text-[#111111]"
                   : "text-[#555555] hover:text-[#111111]"
               }`}
             >
@@ -301,7 +301,7 @@ export default function AccountOrdersPage() {
                         href={order.pujaVideo.whatsappMessageUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[14px] font-bold transition-all shadow whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[8px] bg-[#111111] hover:bg-[#262626] text-white text-[14px] font-semibold transition-all whitespace-nowrap"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                         <span>Request Video Proof on WhatsApp (HD)</span>

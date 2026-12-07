@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Lora, Noto_Sans_Devanagari } from "next/font/google";
+import { Inter, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import { AccountProvider } from "@/context/AccountContext";
@@ -10,13 +10,6 @@ const inter = Inter({
   weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
   variable: "--font-inter",
-  display: "swap",
-});
-
-const lora = Lora({
-  weight: ["500", "600"],
-  subsets: ["latin"],
-  variable: "--font-lora",
   display: "swap",
 });
 
@@ -99,7 +92,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${lora.variable} ${notoDevanagari.variable}`}
+      className={`${inter.variable} ${inter.className} ${notoDevanagari.variable}`}
     >
       <head>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -144,8 +137,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        style={{ fontFamily: "var(--font-inter), var(--font-devanagari), system-ui, sans-serif" }}
-        className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#111111] antialiased font-sans selection:bg-[#FFD21F]/40 selection:text-[#111111]"
+        className={`${inter.className} min-h-screen flex flex-col bg-[#FFFFFF] text-[#111111] antialiased font-sans selection:bg-[#FFD21F]/40 selection:text-[#111111]`}
       >
         <AccountProvider>
           <CartProvider>

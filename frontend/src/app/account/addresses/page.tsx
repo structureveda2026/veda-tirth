@@ -198,7 +198,7 @@ export default function AddressesPage() {
                     onClick={() => setLabel(tag)}
                     className={`px-3 py-1.5 rounded-xl text-[14px] font-semibold border transition-all whitespace-nowrap flex items-center gap-1.5 ${
                       label === tag
-                        ? "bg-[#C62828] text-[#111111] border-[#C62828] shadow-sm"
+                        ? "bg-[#FFD21F] text-[#111111] border-[#111111]"
                         : "bg-white text-[#555555] border-[#EAEAEA] hover:bg-[#FFFFFF]"
                     }`}
                   >
@@ -311,10 +311,10 @@ export default function AddressesPage() {
 
             {/* Serviceability Banner */}
             {pincode.length === 6 && (
-              <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[14px] text-emerald-900 flex items-center gap-2">
+              <div className="p-2.5 rounded-xl bg-[#FFF8DB] border border-[#E5E5E5] text-[14px] text-[#111111] flex items-center gap-2">
                 <Truck className="w-4 h-4 text-emerald-700 shrink-0" />
                 <span>
-                  <strong>⚡ Blue Dart & DTDC Air Priority Serviceable:</strong> Express delivery to {city || "your region"} within {PINCODE_MAP[pincode]?.days || 3} business days.
+                  Delivery available for {city || "your region"}.
                 </span>
               </div>
             )}
@@ -401,7 +401,7 @@ export default function AddressesPage() {
                 </span>
 
                 {addr.isDefault && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[8px] text-[14px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[6px] text-[14px] font-semibold bg-[#FFF8DB] text-[#111111] border border-[#E5E5E5] whitespace-nowrap">
                     <CheckCircle2 className="w-3 h-3 text-emerald-700" />
                     Default / मुख्य पता
                   </span>

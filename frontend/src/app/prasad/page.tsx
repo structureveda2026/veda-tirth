@@ -7,6 +7,7 @@ import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
 import { useCart } from "@/context/CartContext";
 import { PRASAD_PRODUCTS, PrasadItem } from "@/data/tirthData";
+import { SHOW_UNVERIFIED_CLAIMS } from "@/data/siteConfig";
 import { toast } from "sonner";
 import {
   Sparkles,
@@ -332,6 +333,7 @@ export default function PrasadPage() {
   const [selectedSweetType, setSelectedSweetType] = useState<string>("all");
   const [selectedPriceRange, setSelectedPriceRange] = useState<string>("all");
   const [sortBy, setSortBy] = useState<string>("featured");
+  const [showAllProducts, setShowAllProducts] = useState<boolean>(false);
 
   // Visual Animation & Feedback States
   const [addedProductId, setAddedProductId] = useState<string | null>(null);
@@ -418,21 +420,21 @@ export default function PrasadPage() {
 
   const getDhamPill = (dest: string, id: string) => {
     if (id === "ayodhya-hanuman-garhi-sindoor-laddoo") {
-      return { label: "Hanuman Garhi • अयोध्या", color: "bg-[#FFF8DB] text-[#111111] border-[#E5E5E5]" };
+      return { label: "Hanuman Garhi", color: "bg-[#FFFFFF] text-[#111111] border-[#E5E5E5]" };
     }
     if (id === "kashi-annapurna-akshat-seva") {
-      return { label: "Maa Annapurna • काशी", color: "bg-amber-950/80 text-[#111111] border-[#EAEAEA]" };
+      return { label: "Maa Annapurna", color: "bg-[#FFFFFF] text-[#111111] border-[#E5E5E5]" };
     }
     if (id === "vrindavan-radha-vallabh-peda") {
-      return { label: "Radha Vallabh • वृन्दावन", color: "bg-[#FFFFFF] text-[#555555] border-[#EAEAEA]" };
+      return { label: "Radha Vallabh", color: "bg-[#FFFFFF] text-[#111111] border-[#E5E5E5]" };
     }
     if (dest === "kashi") {
-      return { label: "Kashi Vishwanath • काशी", color: "bg-amber-950/80 text-[#111111] border-[#D9A441]/50" };
+      return { label: "Kashi Vishwanath", color: "bg-[#FFFFFF] text-[#111111] border-[#E5E5E5]" };
     }
     if (dest === "ayodhya") {
-      return { label: "Ram Janmabhoomi • अयोध्या", color: "bg-yellow-950/80 text-yellow-300 border-yellow-500/50" };
+      return { label: "Ram Janmabhoomi", color: "bg-[#FFFFFF] text-[#111111] border-[#E5E5E5]" };
     }
-    return { label: "Banke Bihari • वृन्दावन", color: "bg-emerald-950/80 text-emerald-300 border-emerald-500/50" };
+    return { label: "Banke Bihari", color: "bg-[#FFFFFF] text-[#111111] border-[#E5E5E5]" };
   };
 
   return (
@@ -536,7 +538,7 @@ export default function PrasadPage() {
         <div className="max-w-7xl mx-auto space-y-6 sm:space-y-8">
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[6px] bg-[#FFD21F] text-[#111111] text-[12px] leading-[18px] font-semibold">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[6px] bg-[#FFD21F] text-[#111111] text-[14px] leading-[20px] font-semibold">
               <Gift className="w-3.5 h-3.5 text-[#111111]" />
               <span>Unboxing Breakdown</span>
             </div>
@@ -871,8 +873,9 @@ export default function PrasadPage() {
             </button>
           </div>
         ) : (
+          <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {filteredProducts.map((product) => {
+            {(showAllProducts ? filteredProducts : filteredProducts.slice(0, 6)).map((product) => {
               const dhamPill = getDhamPill(product.destination, product.id);
               const discountPercent = Math.round(
                 ((product.originalPrice - product.price) / product.originalPrice) * 100
@@ -907,9 +910,9 @@ export default function PrasadPage() {
                     </div>
 
                     {/* Weight Badge */}
-                    <div className="absolute bottom-2 left-2.5 text-white text-[14px]">
-                      <div className="flex items-center gap-1 bg-black/65  px-2 py-0.5 rounded border border-white/20">
-                        <Scale className="w-3 h-3 text-[#D9A441]" />
+                    <div className="absolute bottom-2 left-2.5 text-[#111111] text-[14px]">
+                      <div className="flex items-center gap-1 bg-[#FFFFFF] px-2 py-0.5 rounded-[6px] border border-[#E5E5E5]">
+                        <Scale className="w-3.5 h-3.5 text-[#111111]" />
                         <span className="font-semibold">{product.packageWeight}</span>
                       </div>
                     </div>
@@ -951,7 +954,7 @@ export default function PrasadPage() {
                             ₹{product.originalPrice}
                           </span>
                         </div>
-                        <span className="text-[14px] font-bold text-emerald-800 bg-emerald-100/90 px-2 py-0.5 rounded border border-emerald-300 whitespace-nowrap">
+                        <span className="text-[14px] font-semibold text-[#C62828] whitespace-nowrap">
                           Save ₹{product.originalPrice - product.price} ({discountPercent}%)
                         </span>
                       </div>
@@ -998,6 +1001,18 @@ export default function PrasadPage() {
               );
             })}
           </div>
+          {!showAllProducts && filteredProducts.length > 6 && (
+            <div className="text-center">
+              <button
+                type="button"
+                onClick={() => setShowAllProducts(true)}
+                className="min-h-[44px] px-6 py-2.5 rounded-[10px] bg-[#FFFFFF] hover:bg-[#FFF8DB] border border-[#111111] text-[#111111] font-semibold text-[15px] transition cursor-pointer"
+              >
+                Show more ({filteredProducts.length - 6} more)
+              </button>
+            </div>
+          )}
+          </div>
         )}
       </section>
 
@@ -1009,7 +1024,7 @@ export default function PrasadPage() {
               <PhoneCall className="w-6 h-6 text-[#111111]" />
             </div>
             <div className="space-y-1">
-              <span className="inline-block px-2.5 py-0.5 rounded-[6px] bg-[#FFD21F] text-[#111111] text-[12px] leading-[18px] font-semibold">
+              <span className="inline-block px-2.5 py-0.5 rounded-[6px] bg-[#FFD21F] text-[#111111] text-[14px] leading-[20px] font-semibold">
                 Elder-Friendly Support
               </span>
               <h3 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111]">
@@ -1033,10 +1048,12 @@ export default function PrasadPage() {
               href="https://wa.me/919621340116?text=Pranam%2C%20I%20would%20like%20assistance%20ordering%20temple%20prasad."
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[44px] bg-[#FFFFFF] hover:bg-[#FFFFFF] border border-[#111111] text-[#111111] font-semibold text-[16px] px-5 py-2.5 rounded-[10px] flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
+              className="min-h-[44px] bg-[#111111] hover:bg-[#262626] text-white font-semibold text-[16px] px-5 py-2.5 rounded-[10px] flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
             >
-              <MessageSquare className="w-4 h-4 text-[#166534]" />
-              <span>WhatsApp Helpline</span>
+              <svg className="w-4 h-4 text-white" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                <path d="M16.002 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.352.616 4.648 1.787 6.672L2.667 29.333l6.832-1.792A13.28 13.28 0 0 0 16.002 29.333C23.36 29.333 29.333 23.36 29.333 16c0-7.36-5.973-13.333-13.331-13.333zm0 24.448a11.07 11.07 0 0 1-5.643-1.544l-.405-.24-4.053 1.064 1.083-3.952-.264-.421A11.065 11.065 0 0 1 4.907 16c0-6.117 4.976-11.093 11.095-11.093S27.093 9.883 27.093 16s-4.976 11.115-11.091 11.115zm6.085-8.304c-.333-.168-1.973-.973-2.277-1.085-.304-.112-.528-.168-.752.168-.224.336-.864 1.085-1.059 1.309-.195.224-.389.253-.723.085-.333-.168-1.408-.517-2.683-1.653-.992-.885-1.661-1.979-1.856-2.312-.195-.336-.021-.517.147-.685.152-.149.333-.389.501-.584.168-.195.224-.336.336-.56.112-.224.056-.419-.027-.584-.083-.168-.752-1.811-1.032-2.48-.272-.651-.549-.563-.752-.573-.195-.011-.419-.011-.643-.011-.224 0-.587.083-.893.419-.307.336-1.173 1.147-1.173 2.795s1.203 3.24 1.371 3.464c.168.224 2.368 3.616 5.736 5.069.803.347 1.429.555 1.917.709.805.256 1.539.219 2.117.133.645-.096 1.973-.805 2.253-1.584.28-.779.28-1.445.195-1.584-.083-.141-.307-.224-.64-.392z" />
+              </svg>
+              <span>WhatsApp</span>
             </a>
           </div>
         </div>
@@ -1049,7 +1066,7 @@ export default function PrasadPage() {
             Purity &amp; Packaging Promise
           </h2>
           <p className="text-[16px] leading-[26px] text-[#555555]">
-            Prepared strictly in pure A2 Desi Cow Ghee with zero artificial preservatives, offered at daily temple aartis, and vacuum-sealed for 30-day freshness with a tamper-evident seal.
+            Prepared in A2 Desi Cow Ghee, offered at daily temple aartis, and sealed before dispatch.
           </p>
           <div className="pt-1">
             <Link
@@ -1063,7 +1080,8 @@ export default function PrasadPage() {
         </div>
       </section>
 
-      {/* 9. Dedicated Devotee Reviews Section */}
+      {/* 9. Dedicated Devotee Reviews Section (gated by SHOW_UNVERIFIED_CLAIMS) */}
+      {SHOW_UNVERIFIED_CLAIMS && (
       <section className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#EAEAEA] pb-6">
           <div className="space-y-2">
@@ -1120,6 +1138,7 @@ export default function PrasadPage() {
           ))}
         </div>
       </section>
+      )}
 
       {/* 10. Prasad FAQs Accordion Section */}
       <section className="bg-[#FFF8DB] py-8 sm:py-12 px-4 sm:px-6 lg:px-8 border-t border-[#D9A441]/40">

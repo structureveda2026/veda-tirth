@@ -143,7 +143,7 @@ export default function AccountOverviewPage() {
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 min-h-[46px] rounded-xl bg-[#C62828] text-white font-bold text-sm cursor-pointer"
+                  className="flex-1 min-h-[46px] rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-sm cursor-pointer"
                 >
                   Verify &amp; Sign In
                 </button>
@@ -155,8 +155,8 @@ export default function AccountOverviewPage() {
         {/* Clean Guest Order Tracking Lookup */}
         <div className="bg-[#FFF8DB] rounded-2xl border border-[#D9A441]/60 p-6 space-y-4">
           <div>
-            <span className="text-[14px] font-bold uppercase tracking-wider text-[#C62828]">
-              No Login Needed
+            <span className="text-[14px] font-medium text-[#555555]">
+              No login needed
             </span>
             <h2 className="font-sans text-2xl font-bold text-[#111111] mt-1">
               Guest Order &amp; Sankalp Lookup
@@ -177,7 +177,7 @@ export default function AccountOverviewPage() {
             />
             <button
               type="submit"
-              className="w-full min-h-[44px] rounded-xl bg-[#C62828] hover:bg-[#FFFFFF] text-[#111111] font-bold text-sm cursor-pointer"
+              className="w-full min-h-[44px] rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-sm cursor-pointer"
             >
               Track Booking Status
             </button>
@@ -570,25 +570,27 @@ export default function AccountOverviewPage() {
           </Link>
 
           <a
-            href="https://wa.me/919621340116?text=Namaste%2C+I+need+assistance+with+my+VedaTirth+Devotee+Account"
+            href="https://wa.me/919621340116?text=Namaste%2C+I+need+assistance+with+my+VedaTirth+Account"
             target="_blank"
             rel="noopener noreferrer"
-            className="group p-3.5 rounded-2xl bg-white border border-[#EAEAEA] hover:border-emerald-300 hover:shadow-md transition-all flex items-center justify-between"
+            className="group p-3.5 rounded-2xl bg-[#111111] hover:bg-[#262626] text-white border border-[#111111] transition-all flex items-center justify-between"
           >
             <div className="flex items-center gap-3">
-              <span className="w-10 h-10 rounded-xl bg-emerald-50 group-hover:bg-emerald-100 text-emerald-700 flex items-center justify-center transition-colors">
-                <PhoneCall className="w-5 h-5 text-emerald-600" />
+              <span className="w-10 h-10 rounded-xl bg-white/10 text-white flex items-center justify-center">
+                <svg className="w-5 h-5" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                  <path d="M16.002 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.352.616 4.648 1.787 6.672L2.667 29.333l6.832-1.792A13.28 13.28 0 0 0 16.002 29.333C23.36 29.333 29.333 23.36 29.333 16c0-7.36-5.973-13.333-13.331-13.333zm0 24.448a11.07 11.07 0 0 1-5.643-1.544l-.405-.24-4.053 1.064 1.083-3.952-.264-.421A11.065 11.065 0 0 1 4.907 16c0-6.117 4.976-11.093 11.095-11.093S27.093 9.883 27.093 16s-4.976 11.115-11.091 11.115zm6.085-8.304c-.333-.168-1.973-.973-2.277-1.085-.304-.112-.528-.168-.752.168-.224.336-.864 1.085-1.059 1.309-.195.224-.389.253-.723.085-.333-.168-1.408-.517-2.683-1.653-.992-.885-1.661-1.979-1.856-2.312-.195-.336-.021-.517.147-.685.152-.149.333-.389.501-.584.168-.195.224-.336.336-.56.112-.224.056-.419-.027-.584-.083-.168-.752-1.811-1.032-2.48-.272-.651-.549-.563-.752-.573-.195-.011-.419-.011-.643-.011-.224 0-.587.083-.893.419-.307.336-1.173 1.147-1.173 2.795s1.203 3.24 1.371 3.464c.168.224 2.368 3.616 5.736 5.069.803.347 1.429.555 1.917.709.805.256 1.539.219 2.117.133.645-.096 1.973-.805 2.253-1.584.28-.779.28-1.445.195-1.584-.083-.141-.307-.224-.64-.392z" />
+                </svg>
               </span>
               <div>
-                <h4 className="text-[14px] sm:text-sm font-bold text-[#111111] group-hover:text-emerald-700 transition-colors whitespace-nowrap">
-                  24x7 Devotee WhatsApp Helpdesk
+                <h4 className="text-[14px] sm:text-sm font-bold text-white whitespace-nowrap">
+                  WhatsApp Support
                 </h4>
-                <p className="text-[14px] text-[#555555]">
-                  Instant guidance from Mandir Sevadars
+                <p className="text-[14px] text-white/80">
+                  Chat with our team
                 </p>
               </div>
             </div>
-            <ExternalLink className="w-4 h-4 text-[#555555] group-hover:text-emerald-600 transition-colors shrink-0" />
+            <ExternalLink className="w-4 h-4 text-white/80 shrink-0" />
           </a>
         </div>
       </div>

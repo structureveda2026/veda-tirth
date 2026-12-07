@@ -37,7 +37,7 @@ export default function TirthDestinationCards({
         {/* Section Header - Compact Spacing */}
         <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-7 space-y-1.5">
           <h2 className="font-sans text-xl sm:text-2xl lg:text-3xl font-bold text-[#111111]">
-            Shop Prasad by <span className="text-[#D9A441] font-black">Sacred Tirth</span>
+            Shop Prasad by Temple
           </h2>
           <p className="text-[#555555] text-[14px] sm:text-sm max-w-lg mx-auto leading-relaxed">
             Select your revered destination to receive consecrated temple prasad blessed at the deity’s lotus feet.
@@ -97,7 +97,7 @@ export default function TirthDestinationCards({
                   <div className="pt-2 border-t border-[#EAEAEA] flex items-center gap-1.5 flex-nowrap">
                     <Link
                       href={`/tirthas#dham-${dest.id}`}
-                      className="flex-1 min-h-[38px] px-2.5 py-1.5 rounded-lg text-[14px] font-bold bg-[#C62828] hover:bg-[#8F2222] text-[#111111] flex items-center justify-center gap-1 transition shadow-xs whitespace-nowrap text-center cursor-pointer"
+                      className="flex-1 min-h-[38px] px-2.5 py-1.5 rounded-[8px] text-[14px] font-semibold bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] flex items-center justify-center gap-1 transition whitespace-nowrap text-center cursor-pointer"
                     >
                       <span className="whitespace-nowrap">Explore Dham</span>
                       <ArrowRight className="w-3.5 h-3.5 text-[#111111] shrink-0" />

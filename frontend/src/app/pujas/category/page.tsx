@@ -172,23 +172,27 @@ export default function PujaCategoriesIndexPage() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
 
-                      {/* Floating Badge */}
-                      <div className="absolute top-2.5 left-2.5 flex items-center gap-1 bg-black/60  px-2.5 py-0.5 rounded-[8px] border border-white/20 text-[14px] font-semibold text-[#111111]">
-                        {getCategoryIcon(category.icon, "w-3 h-3 text-[#D9A441]")}
-                        <span>{category.badge}</span>
-                      </div>
+                      {/* Image Chips — White bg + #111111 text */}
+                      {category.badge?.trim() && (
+                        <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 bg-[#FFFFFF] px-2.5 py-0.5 rounded-[6px] border border-[#E5E5E5] text-[14px] font-semibold text-[#111111]">
+                          {getCategoryIcon(category.icon, "w-3.5 h-3.5 text-[#111111]")}
+                          <span>{category.badge}</span>
+                        </div>
+                      )}
 
-                      {/* Offering count badge */}
-                      <div className="absolute top-2.5 right-2.5 bg-[#C62828]/80  px-2 py-0.5 rounded-[8px] border border-[#EAEAEA] text-[14px] font-medium text-[#111111]">
-                        {category.offeringsCount} Holy Sevas
-                      </div>
+                      {category.offeringsCount > 0 && (
+                        <div className="absolute top-2.5 right-2.5 bg-[#FFFFFF] px-2.5 py-0.5 rounded-[6px] border border-[#E5E5E5] text-[14px] font-semibold text-[#111111]">
+                          {category.offeringsCount} Pujas
+                        </div>
+                      )}
 
-                      {/* Devanagari bottom banner on image */}
-                      <div className="absolute bottom-2 left-2.5 right-2.5 text-white">
-                        <p className="font-devanagari text-[14px] text-[#111111] font-medium truncate">
-                          {category.hindiTitle}
-                        </p>
-                      </div>
+                      {category.hindiTitle?.trim() && (
+                        <div className="absolute bottom-2 left-2.5 right-2.5">
+                          <p className="font-devanagari text-[14px] text-white font-medium truncate drop-shadow">
+                            {category.hindiTitle}
+                          </p>
+                        </div>
+                      )}
                     </div>
 
                     {/* Card Content */}
@@ -206,18 +210,23 @@ export default function PujaCategoriesIndexPage() {
                         {category.description}
                       </p>
 
-                      {/* Offerings previews */}
-                      <div className="bg-[#FFF8DB] rounded-lg p-2 border border-[#EAEAEA] space-y-1">
-                        <span className="text-[14px] font-bold text-[#C62828] uppercase tracking-wider block">
-                          Included Offerings:
+                      {/* Offerings previews — wrap cleanly without horizontal clipping */}
+                      <div className="bg-[#FFF8DB] rounded-lg p-2.5 border border-[#E5E5E5] space-y-1.5">
+                        <span className="text-[14px] font-semibold text-[#555555] block">
+                          Included offerings
                         </span>
-                        <ul className="text-[14px] text-[#555555] space-y-0.5">
-                          {categoryOfferings.map((offering) => (
-                            <li key={offering.id} className="truncate flex items-center gap-1">
-                              <span className="w-1 h-1 rounded-[8px] bg-[#C62828]" />
+                        <ul className="text-[14px] text-[#111111] space-y-1">
+                          {categoryOfferings.slice(0, 2).map((offering) => (
+                            <li key={offering.id} className="flex items-start gap-1.5 leading-snug">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#111111] mt-2 shrink-0" />
                               <span>{offering.title}</span>
                             </li>
                           ))}
+                          {categoryOfferings.length > 2 && (
+                            <li className="text-[14px] font-semibold text-[#555555]">
+                              +{categoryOfferings.length - 2} more
+                            </li>
+                          )}
                         </ul>
                       </div>
                     </div>
@@ -272,9 +281,9 @@ export default function PujaCategoriesIndexPage() {
             </div>
             <a
               href="tel:+919621340116"
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#C62828] hover:bg-[#5C1414] text-white text-[14px] font-bold rounded-lg transition-colors whitespace-nowrap shadow-xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] text-[14px] font-semibold rounded-[10px] transition-colors whitespace-nowrap"
             >
-              <span>Call Toll-Free: +91 96213 40116</span>
+              <span>Call us: +91 96213 40116</span>
             </a>
           </div>
         </section>

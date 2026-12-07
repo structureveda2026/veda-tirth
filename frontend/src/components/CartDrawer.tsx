@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import { useAccount, DevoteeOrder } from "@/context/AccountContext";
@@ -11,28 +11,24 @@ import {
   Trash2,
   Plus,
   Minus,
-  Sparkles,
-  ShieldCheck,
-  Truck,
   Heart,
   ArrowRight,
   ChevronLeft,
+  ChevronDown,
   MapPin,
   Lock,
   Zap,
   CreditCard,
+  Check,
   CheckCircle2,
   Phone,
   User,
-  Scroll,
 } from "lucide-react";
-import { triggerMarigoldShower } from "@/lib/vedicConfetti";
 import { toast } from "sonner";
 
 interface AuspiciousAddOn {
   id: string;
   name: string;
-  hindiName: string;
   price: number;
   description: string;
 }
@@ -40,17 +36,15 @@ interface AuspiciousAddOn {
 const AUSPICIOUS_ADDONS: AuspiciousAddOn[] = [
   {
     id: "gangotri_gangajal",
-    name: "Holy Gangotri Gangajal Brass Sealed Vial",
-    hindiName: "पवित्र गंगोत्री गंगाजल ब्रास संपुट",
+    name: "Gangotri Gangajal Brass Vial",
     price: 101,
-    description: "Sealed airtight brass urn filled with pure Gangotri water, consecrated during Har Ki Pauri morning aarti. Lifetime sanctum preservation.",
+    description: "Sealed brass urn filled with Gangotri water.",
   },
   {
     id: "kashi_deepdan",
-    name: "Kashi Nitya Deepdan Seva (Dashashwamedh Ghat)",
-    hindiName: "काशी नित्य दीपदान सेवा (दशाश्वमेध घाट)",
+    name: "Kashi Nitya Deepdan Seva",
     price: 151,
-    description: "Akhand Ghee Diya lit on the sacred ghats of Kashi Vishwanath in devotee's Gotra name during evening Maha Aarti.",
+    description: "Ghee diya lit on Dashashwamedh Ghat in your Gotra name.",
   },
 ];
 
@@ -86,6 +80,11 @@ export default function CartDrawer() {
   const [paymentMethod, setPaymentMethod] = useState<"upi" | "card" | "cod">("upi");
   const [isProcessing, setIsProcessing] = useState(false);
   const [confirmedOrderId, setConfirmedOrderId] = useState<string | null>(null);
+  const [showBreakdown, setShowBreakdown] = useState(false);
+
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   // Auto-prefill devotee profile from AccountContext
   useEffect(() => {
@@ -101,6 +100,69 @@ export default function CartDrawer() {
       }
     }
   }, [devotee, addresses]);
+
+  const restoreFocus = useCallback(() => {
+    const prev = previousFocusRef.current;
+    if (prev && typeof prev.focus === "function" && document.contains(prev)) {
+      prev.focus();
+      return;
+    }
+    const cartTrigger = document.querySelector<HTMLElement>('button[aria-label="View sacred cart thali"]');
+    cartTrigger?.focus();
+  }, []);
+
+  const handleClose = useCallback(() => {
+    setIsCartOpen(false);
+    setShowBreakdown(false);
+    if (step === "confirmed") {
+      setStep("thali");
+    }
+    setTimeout(restoreFocus, 0);
+  }, [setIsCartOpen, step, restoreFocus]);
+
+  // Focus management, Escape key, and Tab focus trap
+  useEffect(() => {
+    if (!isCartOpen) return;
+
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const focusTimer = window.setTimeout(() => {
+      closeButtonRef.current?.focus();
+    }, 10);
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        handleClose();
+        return;
+      }
+
+      if (e.key === "Tab" && dialogRef.current) {
+        const focusables = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        ).filter((el) => el.offsetParent !== null);
+
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isCartOpen, handleClose]);
 
   const handleToggleAddOn = (id: string) => {
     if (typeof window !== "undefined") {
@@ -118,13 +180,6 @@ export default function CartDrawer() {
   const effectiveGrandTotal = grandTotal + addOnsTotal;
 
   if (!isCartOpen) return null;
-
-  const handleClose = () => {
-    setIsCartOpen(false);
-    if (step === "confirmed") {
-      setStep("thali");
-    }
-  };
 
   const handleProceedToSankalp = () => {
     setStep("sankalp");
@@ -154,9 +209,9 @@ export default function CartDrawer() {
       const fullOrder: DevoteeOrder = {
         orderId: generatedOrderId,
         orderType: "prasad",
-        templeName: items[0]?.product.templeName || "Shri Kashi Vishwanath Jyotirlinga Dham",
-        templeHindi: items[0]?.product.hindiTempleName || "श्री काशी विश्वनाथ ज्योतिर्लिंग धाम, वाराणसी",
-        deityName: items[0]?.product.spiritualSignificance?.split("•")[0]?.trim() || "Sacred Deities",
+        templeName: items[0]?.product.templeName || "Shri Kashi Vishwanath Dham",
+        templeHindi: items[0]?.product.hindiTempleName || "श्री काशी विश्वनाथ धाम, वाराणसी",
+        deityName: items[0]?.product.spiritualSignificance?.split("•")[0]?.trim() || "Temple Deities",
         templeImage: items[0]?.product.images?.[0] || "/hero_kashi_temple.jpg",
         orderDate: new Date().toLocaleDateString("en-IN", {
           day: "numeric",
@@ -168,17 +223,17 @@ export default function CartDrawer() {
         devoteeName: fullName + (sankalp.familyMembers ? ` & ${sankalp.familyMembers}` : ""),
         devoteePhone: phone,
         gotra,
-        occasion: sankalp.occasion || "Family Blessing & Wellbeing (पारिवारिक सुख-शांति एवं आरोग्य)",
-        destinationCity: pincodeCity ? `${pincodeCity}, India` : "Mumbai, Maharashtra",
+        occasion: sankalp.occasion || "Family Blessing & Wellbeing",
+        destinationCity: pincodeCity ? `${pincodeCity}, India` : "India",
         destinationPincode: pincode,
         address,
-        currentStatus: "Order Placed • Sanctum Blessing Scheduled",
-        currentStatusHindi: "आदेश स्वीकृत • गर्भगृह पूजन व संकल्प निर्धारित",
+        currentStatus: "Order Placed • Temple Sankalp Scheduled",
+        currentStatusHindi: "आदेश स्वीकृत • मंदिर संकल्प निर्धारित",
         currentStepIndex: 1,
-        courierName: "Blue Dart Apex Air Priority (Food-Safe Express)",
-        awbNumber: `BD-${Math.floor(100000000 + Math.random() * 900000000)}IN`,
-        courierTrackingUrl: "https://www.bluedart.com/tracking",
-        estimatedDelivery: `${deliveryDays || 3} Days Express`,
+        courierName: "Courier Partner",
+        awbNumber: `VT-${Math.floor(100000000 + Math.random() * 900000000)}IN`,
+        courierTrackingUrl: "/track-order",
+        estimatedDelivery: deliveryDays ? `${deliveryDays} days` : "Standard shipping",
         tamperSealId: sealId,
         amount: effectiveGrandTotal,
         items: [
@@ -186,27 +241,26 @@ export default function CartDrawer() {
             name: it.product.name,
             hindiName: it.product.hindiName || it.product.name,
             quantity: it.quantity,
-            weight: it.product.packageWeight || "400g Pavitra Prasad Box",
+            weight: it.product.packageWeight || "400g Prasad Box",
             image: it.product.images?.[0],
-            shelfLife: it.product.shelfLifeDays ? `${it.product.shelfLifeDays} Days (Vacuum Sealed)` : "14 Days (Vacuum Sealed)",
+            shelfLife: it.product.shelfLifeDays ? `${it.product.shelfLifeDays} Days` : "14 Days",
           })),
           ...chosenAddOns.map((a) => ({
             name: a.name,
-            hindiName: a.hindiName,
+            hindiName: a.name,
             quantity: 1,
-            weight: "100g Consecrated Relic",
-            shelfLife: "Pavitra Lifetime Sanctorum",
+            weight: "Add-on Offering",
+            shelfLife: "Standard",
           })),
         ],
         addOns: chosenAddOns.map((a) => ({
           id: a.id,
           name: a.name,
-          hindiName: a.hindiName,
+          hindiName: a.name,
           price: a.price,
         })),
       };
 
-      // Persist directly into AccountContext & localStorage
       addOrder(fullOrder);
 
       const completedOrder = {
@@ -222,7 +276,7 @@ export default function CartDrawer() {
         address,
         city: pincodeCity || "",
         pincode,
-        statusStep: 1, // Order placed & sanctum blessing scheduled
+        statusStep: 1,
       };
 
       setActiveOrder(completedOrder);
@@ -231,251 +285,243 @@ export default function CartDrawer() {
       setConfirmedOrderId(generatedOrderId);
       setStep("confirmed");
 
-      // Auspicious celebration
       if (typeof window !== "undefined") {
         const soundPref = localStorage.getItem("vedatirth_sound");
         if (soundPref !== "false") {
           playShankhChime();
         }
-        triggerMarigoldShower();
       }
 
-      toast.success(`🙏 Har Har Mahadev! Sacred order ${generatedOrderId} placed successfully`);
+      toast.success(`Order ${generatedOrderId} placed successfully`);
     }, 900);
   };
 
   const handleViewTracking = () => {
-    const targetUrl = `/track-order?id=${confirmedOrderId || "TS-894120"}`;
+    const targetUrl = `/track-order?id=${confirmedOrderId || ""}`;
     setIsCartOpen(false);
     setStep("thali");
     router.push(targetUrl);
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-black/60  animate-in fade-in duration-200">
+    <div
+      className="fixed inset-0 z-50 overflow-hidden bg-black/50"
+      onClick={handleClose}
+    >
       <div className="absolute inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10">
-        <div className="w-screen max-w-full sm:max-w-md bg-[#FFFFFF] shadow-2xl border-l-2 border-[#D9A441] flex flex-col h-full">
-          {/* Drawer Header */}
-          <div className="p-4 sm:p-5 bg-[#FFF8DB] text-[#111111] flex items-center justify-between border-b border-[#D9A441]/50 flex-shrink-0">
-            <div className="flex items-center gap-2">
+        <div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cart-drawer-title"
+          onClick={(e) => e.stopPropagation()}
+          className="w-screen max-w-full sm:max-w-md bg-[#FFFFFF] shadow-2xl border-l border-[#E5E5E5] flex flex-col h-full"
+        >
+          {/* Drawer Header — White bg, 1px #E5E5E5 border */}
+          <div className="px-4 py-3.5 bg-[#FFFFFF] text-[#111111] flex items-center justify-between border-b border-[#E5E5E5] flex-shrink-0">
+            <div className="flex items-center gap-2 min-w-0">
               {step !== "thali" && step !== "confirmed" ? (
                 <button
                   type="button"
                   onClick={() => setStep(step === "payment" ? "sankalp" : "thali")}
-                  className="p-1 rounded-[8px] hover:bg-white/10 text-[#111111] transition mr-1 cursor-pointer"
-                  title="Back"
+                  className="p-1.5 rounded-[8px] hover:bg-[#F5F5F5] text-[#111111] transition cursor-pointer"
+                  aria-label="Back"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
               ) : (
-                <ShoppingBag className="w-5 h-5 text-[#111111]" />
+                <ShoppingBag className="w-5 h-5 text-[#111111] shrink-0" />
               )}
-              <div>
-                <h3 className="font-sans text-[18px] font-semibold text-[#111111]">
-                  {step === "thali" && "Sacred Prasad Thali (प्रसाद थाली)"}
-                  {step === "sankalp" && "Devotee Sankalp & Address"}
-                  {step === "payment" && "Auspicious Dakshina & Payment"}
-                  {step === "confirmed" && "Order Blessed & Confirmed"}
-                </h3>
-                {step !== "confirmed" && (
-                  <p className="text-[14px] text-[#111111]">
-                    Step {step === "thali" ? "1 of 3" : step === "sankalp" ? "2 of 3" : "3 of 3"} • Pavitra Thali Seva
-                  </p>
-                )}
-              </div>
+              <h2
+                id="cart-drawer-title"
+                className="font-sans text-[18px] font-semibold text-[#111111] truncate"
+              >
+                {step === "thali" && "Your cart · आपकी थाली"}
+                {step === "sankalp" && "Sankalp & Address"}
+                {step === "payment" && "Dakshina & Payment"}
+                {step === "confirmed" && "Booking Confirmed"}
+              </h2>
             </div>
             <button
+              ref={closeButtonRef}
+              type="button"
               onClick={handleClose}
-              className="p-1 rounded-[8px] hover:bg-white/10 text-[#111111] hover:text-white transition cursor-pointer"
+              className="p-2 rounded-[8px] hover:bg-[#F5F5F5] text-[#111111] transition cursor-pointer"
               aria-label="Close cart"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          {/* Delivery & Pincode Strip (Active during thali & sankalp steps) */}
-          {step !== "confirmed" && (
-            <div className="bg-[#FFF8DB] px-4 py-2 border-b border-[#EAEAEA] flex items-center justify-between text-[14px] flex-shrink-0">
-              <div className="flex items-center gap-1.5 text-[#C62828] font-semibold text-[14px] sm:text-[14px]">
-                <Truck className="w-3.5 h-3.5 text-[#C62828]" />
-                <span>
-                  Delivering to: <strong>{pincode}</strong> ({pincodeCity || "India"})
-                </span>
-              </div>
-              <span className="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 text-[14px] sm:text-[14px]">
-                ⚡ {deliveryDays || 3} Days Express
-              </span>
-            </div>
-          )}
-
           {/* ======================================================== */}
-          {/* STEP 1: THALI REVIEW                                     */}
+          {/* STEP 1: CART ITEMS                                       */}
           {/* ======================================================== */}
           {step === "thali" && (
             <>
-              <div className="flex-1 overflow-y-auto p-4 space-y-4">
+              <div className="flex-1 overflow-y-auto p-4 space-y-3">
                 {items.length === 0 ? (
-                  <div className="h-full flex flex-col items-center justify-center text-center p-6 space-y-3">
-                    <div className="w-16 h-16 rounded-[8px] bg-[#FFF8DB] flex items-center justify-center text-[#111111]">
-                      <ShoppingBag className="w-8 h-8 opacity-60" />
+                  <div className="h-full flex flex-col items-center justify-center text-center p-6 space-y-4">
+                    <div className="w-14 h-14 rounded-[12px] bg-[#FFF8DB] border border-[#E5E5E5] flex items-center justify-center text-[#111111]">
+                      <ShoppingBag className="w-7 h-7" />
                     </div>
-                    <h4 className="font-sans text-lg font-bold text-[#111111]">
-                      Your Thali is Empty
-                    </h4>
-                    <p className="text-[14px] text-[#555555] max-w-xs">
-                      Choose sacred prasad offerings from Kashi, Ayodhya, or Vrindavan to seek divine blessings.
-                    </p>
-                    <button
-                      onClick={handleClose}
-                      className="mt-2 bg-[#FFD21F] text-[#111111] text-[14px] font-semibold px-5 py-2.5 rounded-[10px] transition hover:bg-[#D9A441] cursor-pointer"
-                    >
-                      Browse Prasad Store
-                    </button>
+                    <div className="space-y-1">
+                      <h3 className="font-sans text-[18px] font-semibold text-[#111111]">
+                        Your cart is empty.
+                      </h3>
+                      <p className="text-[14px] text-[#555555]">
+                        Select prasad or book a temple puja to get started.
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          handleClose();
+                          router.push("/prasad");
+                        }}
+                        className="min-h-[44px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] text-[15px] font-semibold px-5 py-2.5 rounded-[10px] transition cursor-pointer"
+                      >
+                        Browse Prasad
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          handleClose();
+                          router.push("/all-pujas");
+                        }}
+                        className="min-h-[44px] bg-[#FFFFFF] hover:bg-[#FFF8DB] text-[#111111] border border-[#111111] text-[15px] font-semibold px-5 py-2.5 rounded-[10px] transition cursor-pointer"
+                      >
+                        Book a Puja
+                      </button>
+                    </div>
                   </div>
                 ) : (
-                  items.map((item) => (
-                    <div
-                      key={item.product.id}
-                      className="bg-white p-3.5 rounded-2xl border border-[#EAEAEA] shadow-sm flex items-start gap-3 relative group"
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={item.product.images[0]}
-                        alt={item.product.name}
-                        className="w-16 h-16 rounded-xl object-cover border border-[#EAEAEA] flex-shrink-0"
-                      />
-                      <div className="flex-1 min-w-0 space-y-1">
-                        <p className="text-[14px] font-bold uppercase text-[#C62828] truncate">
-                          {item.product.templeName}
-                        </p>
-                        <h5 className="font-sans text-[14px] font-bold text-[#111111] truncate">
-                          {item.product.name}
-                        </h5>
-                        <div className="flex items-baseline gap-2">
-                          <span className="text-[14px] font-bold text-[#111111]">
-                            ₹{item.product.price}
-                          </span>
-                          <span className="text-[14px] text-[#555555] line-through">
-                            ₹{item.product.originalPrice}
-                          </span>
-                        </div>
+                  items.map((item) => {
+                    const lineTotal = item.product.price * item.quantity;
+                    return (
+                      <div
+                        key={item.product.id}
+                        className="bg-[#FFFFFF] p-3 rounded-[12px] border border-[#E5E5E5] flex items-start gap-3"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={item.product.images[0]}
+                          alt={item.product.name}
+                          className="w-16 h-16 rounded-[10px] object-cover border border-[#E5E5E5] flex-shrink-0"
+                        />
+                        <div className="flex-1 min-w-0 space-y-1">
+                          <h3 className="font-sans text-[15px] font-semibold text-[#111111] truncate">
+                            {item.product.name}
+                          </h3>
+                          <p className="text-[14px] text-[#555555] truncate">
+                            {item.product.templeName}
+                          </p>
+                          <p className="text-[14px] font-semibold text-[#111111]">
+                            ₹{item.product.price.toLocaleString("en-IN")} × {item.quantity} = ₹{lineTotal.toLocaleString("en-IN")}
+                          </p>
 
-                        {/* Quantity controls */}
-                        <div className="pt-1 flex items-center justify-between">
-                          <div className="flex items-center border border-[#EAEAEA] rounded-lg bg-[#FFFFFF]">
+                          {/* Quantity controls & remove */}
+                          <div className="pt-1 flex items-center justify-between">
+                            <div className="inline-flex items-center border border-[#E5E5E5] rounded-[8px] bg-[#FFFFFF]">
+                              <button
+                                type="button"
+                                onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
+                                className="px-2.5 py-1 text-[#111111] hover:bg-[#F5F5F5] font-semibold text-[14px] cursor-pointer"
+                                aria-label={`Decrease quantity of ${item.product.name}`}
+                              >
+                                <Minus className="w-3.5 h-3.5" />
+                              </button>
+                              <span className="px-2.5 py-1 text-[14px] font-semibold text-[#111111]">
+                                {item.quantity}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
+                                className="px-2.5 py-1 text-[#111111] hover:bg-[#F5F5F5] font-semibold text-[14px] cursor-pointer"
+                                aria-label={`Increase quantity of ${item.product.name}`}
+                              >
+                                <Plus className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+
                             <button
-                              onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
-                              className="px-2 py-0.5 text-[#555555] hover:text-black font-bold text-[14px] cursor-pointer"
+                              type="button"
+                              onClick={() => removeFromCart(item.product.id)}
+                              className="text-[#555555] hover:text-[#C62828] p-1.5 transition cursor-pointer"
+                              aria-label={`Remove ${item.product.name}`}
                             >
-                              <Minus className="w-3 h-3" />
-                            </button>
-                            <span className="px-2 py-0.5 text-[14px] font-bold text-[#111111]">
-                              {item.quantity}
-                            </span>
-                            <button
-                              onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
-                              className="px-2 py-0.5 text-[#555555] hover:text-black font-bold text-[14px] cursor-pointer"
-                            >
-                              <Plus className="w-3 h-3" />
+                              <Trash2 className="w-4 h-4" />
                             </button>
                           </div>
-
-                          <button
-                            onClick={() => removeFromCart(item.product.id)}
-                            className="text-[#555555] hover:text-red-600 p-1 transition cursor-pointer"
-                            title="Remove item"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
                         </div>
                       </div>
-                    </div>
-                  ))
+                    );
+                  })
                 )}
 
-                {/* Auspicious Seva Add-on (पावन अर्पण) */}
+                {/* Add-ons (optional) · ऐच्छिक अर्पण (max 3 rows) */}
                 {items.length > 0 && (
-                  <div className="p-3.5 bg-[#FFF8DB] rounded-2xl border border-[#C62828]/40 space-y-2.5 shadow-xs">
-                    <div className="flex items-center justify-between pb-1 border-b border-[#EAEAEA]">
-                      <div className="flex items-center gap-1.5">
-                        <Sparkles className="w-4 h-4 text-[#D9A441]" />
-                        <h4 className="text-[14px] font-bold text-[#C62828] font-sans uppercase tracking-wider">
-                          ॥ पावन अर्पण • Auspicious Temple Add-ons ॥
-                        </h4>
-                      </div>
-                      <span className="text-[14px] text-[#111111] font-medium bg-[#FFF8DB] px-2 py-0.5 rounded-[8px] border border-[#EAEAEA]">
-                        अभिमंत्रित
-                      </span>
-                    </div>
+                  <div className="p-3 bg-[#FFFFFF] rounded-[12px] border border-[#E5E5E5] space-y-2">
+                    <h4 className="text-[14px] font-semibold text-[#111111]">
+                      Add-ons (optional) · ऐच्छिक अर्पण
+                    </h4>
 
-                    <div className="space-y-2">
-                      {AUSPICIOUS_ADDONS.map((addon) => {
+                    <div className="space-y-1.5">
+                      {AUSPICIOUS_ADDONS.slice(0, 3).map((addon) => {
                         const isSelected = selectedAddOnIds.includes(addon.id);
                         return (
-                          <button
+                          <label
                             key={addon.id}
-                            type="button"
-                            onClick={() => handleToggleAddOn(addon.id)}
-                            className={`w-full p-2.5 rounded-xl border text-left transition cursor-pointer flex items-start justify-between gap-3 min-h-11 ${
+                            className={`w-full p-2.5 rounded-[10px] border text-left transition cursor-pointer flex items-start justify-between gap-2.5 ${
                               isSelected
-                                ? "bg-[#FFF8DB] border-[#D9A441] ring-1 ring-[#D9A441] shadow-sm"
-                                : "bg-white border-[#EAEAEA] hover:border-[#EAEAEA] hover:bg-[#FFFFFF]"
+                                ? "bg-[#FFF8DB] border-[#111111]"
+                                : "bg-[#FFFFFF] border-[#E5E5E5] hover:border-[#D9A441]"
                             }`}
                           >
-                            <div className="space-y-0.5 flex-1 min-w-0">
-                              <div className="flex items-center gap-2">
-                                <span
-                                  className={`w-4 h-4 rounded flex items-center justify-center border text-[14px] font-bold ${
-                                    isSelected
-                                      ? "bg-[#C62828] border-[#C62828] text-[#111111]"
-                                      : "border-[#EAEAEA] bg-white"
-                                  }`}
-                                >
-                                  {isSelected && "✓"}
-                                </span>
-                                <span className="text-[14px] font-bold text-[#111111] leading-snug">
+                            <div className="flex items-start gap-2.5 flex-1 min-w-0">
+                              <input
+                                type="checkbox"
+                                checked={isSelected}
+                                onChange={() => handleToggleAddOn(addon.id)}
+                                className="mt-0.5 w-4 h-4 accent-[#111111] shrink-0 cursor-pointer"
+                              />
+                              <div className="min-w-0">
+                                <span className="text-[14px] font-semibold text-[#111111] block truncate">
                                   {addon.name}
                                 </span>
+                                <span className="text-[14px] text-[#555555] block truncate">
+                                  {addon.description}
+                                </span>
                               </div>
-                              <span className="text-[14px] font-devanagari text-[#111111] block pl-6">
-                                {addon.hindiName}
-                              </span>
-                              <p className="text-[14px] text-[#555555] pl-6 leading-tight">
-                                {addon.description}
-                              </p>
                             </div>
-                            <span className="text-[14px] font-bold text-[#111111] shrink-0 pt-0.5">
+                            <span className="text-[14px] font-semibold text-[#111111] shrink-0">
                               +₹{addon.price}
                             </span>
-                          </button>
+                          </label>
                         );
                       })}
                     </div>
                   </div>
                 )}
 
-                {/* Gau Seva Contribution */}
+                {/* Gau Seva Contribution (Default: None) */}
                 {items.length > 0 && (
-                  <div className="p-3.5 bg-[#FFF8DB] rounded-2xl border border-[#EAEAEA] space-y-2">
+                  <div className="p-3 bg-[#FFFFFF] rounded-[12px] border border-[#E5E5E5] space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[14px] font-bold text-[#C62828] flex items-center gap-1.5">
-                        <Heart className="w-3.5 h-3.5 text-red-600" /> Sacred Gau Seva Daan (गौ सेवा)
+                      <span className="text-[14px] font-semibold text-[#111111] flex items-center gap-1.5">
+                        <Heart className="w-4 h-4 text-[#C62828]" /> Gau Seva (Optional)
                       </span>
-                      <span className="text-[14px] text-[#555555] font-medium">Optional Seva</span>
                     </div>
-                    <p className="text-[14px] text-[#555555] leading-normal">
-                      Contribute towards green fodder and shelter for sacred Indian desi cows at Vrindavan & Kashi gaushalas.
-                    </p>
-                    <div className="flex items-center gap-2 pt-1 flex-wrap">
+                    <div className="flex items-center gap-1.5 flex-wrap">
                       {[0, 21, 51, 101, 251].map((amt) => (
                         <button
                           key={amt}
                           type="button"
                           onClick={() => setGauSevaAmount(amt)}
-                          className={`text-[14px] font-bold py-1 px-2.5 rounded-lg border transition cursor-pointer ${
+                          className={`text-[14px] font-semibold py-1.5 px-3 rounded-[8px] border transition cursor-pointer ${
                             gauSevaAmount === amt
-                              ? "bg-[#C62828] text-[#111111] border-[#C62828]"
-                              : "bg-white text-[#555555] border-[#EAEAEA] hover:border-[#EAEAEA]"
+                              ? "bg-[#FFD21F] text-[#111111] border-[#111111]"
+                              : "bg-[#FFFFFF] text-[#555555] border-[#E5E5E5] hover:border-[#111111]"
                           }`}
                         >
                           {amt === 0 ? "None" : `₹${amt}`}
@@ -484,91 +530,73 @@ export default function CartDrawer() {
                     </div>
                   </div>
                 )}
-
-                {/* Sanctum Freshness & Holographic Tamper Seal Preview Badge */}
-                {items.length > 0 && (
-                  <div className="rounded-[14px] p-3.5 bg-[#FFF8DB] border border-[#EAEAEA] text-[#111111] space-y-2">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-[8px] bg-[#FFD21F] flex items-center justify-center text-[#111111]">
-                          <ShieldCheck className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <span className="text-[14px] font-semibold text-[#C62828] block font-sacred">
-                            ॥ गर्भगृह भोग सुरक्षा प्रतिज्ञा ॥
-                          </span>
-                          <span className="text-[14px] font-bold text-[#111111]">
-                            Sanctum Freshness & Tamper-Proof Seal
-                          </span>
-                        </div>
-                      </div>
-                      <div className="bg-black/60 px-2 py-0.5 rounded-md border border-[#EAEAEA] text-[14px] font-mono text-[#111111] shadow-inner flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-[8px] bg-emerald-400 animate-pulse" />
-                        <span>VT-SEAL-88941-KASHI</span>
-                      </div>
-                    </div>
-                    <p className="text-[14px] text-[#111111] leading-relaxed font-devanagari">
-                      मन्दिर से आपके पूजा घर तक महाप्रसाद की अक्षुण्ण पवित्रता एवं ताजगी सुनिश्चित करने हेतु अभिमंत्रित सुरक्षा मुहर।
-                    </p>
-                    <div className="flex flex-wrap gap-2 pt-1 border-t border-[#EAEAEA] text-[14px] text-[#111111] font-medium">
-                      <span>✓ 100% Satvik</span>
-                      <span>• Consecrated during Aarti</span>
-                      <span>• Food-Grade Nitrogen Flush</span>
-                      <span>• Untouched by Hand</span>
-                    </div>
-                  </div>
-                )}
               </div>
 
-              {/* Step 1 Footer */}
+              {/* Sticky Footer — max ~150px */}
               {items.length > 0 && (
-                <div className="p-4 sm:p-5 bg-[#FFF8DB] border-t border-[#EAEAEA] space-y-3 flex-shrink-0">
-                  <div className="space-y-1.5 text-[14px] text-[#555555]">
-                    <div className="flex justify-between">
-                      <span>Prasad Offerings Subtotal:</span>
-                      <span className="font-semibold text-[#111111]">₹{subtotal}</span>
-                    </div>
-                    {addOnsTotal > 0 && (
-                      <div className="flex justify-between text-[#111111] font-semibold">
-                        <span>Auspicious Add-ons (पावन अर्पण):</span>
-                        <span>+₹{addOnsTotal}</span>
+                <div className="p-4 bg-[#FFFFFF] border-t border-[#E5E5E5] space-y-2.5 flex-shrink-0">
+                  {showBreakdown && (
+                    <div className="space-y-1 text-[14px] text-[#555555] pb-2 border-b border-[#E5E5E5]">
+                      <div className="flex justify-between">
+                        <span>Subtotal</span>
+                        <span className="font-semibold text-[#111111]">₹{subtotal.toLocaleString("en-IN")}</span>
                       </div>
-                    )}
-                    {gauSevaAmount > 0 && (
-                      <div className="flex justify-between text-[#111111] font-medium">
-                        <span>Gau Seva Contribution:</span>
-                        <span>₹{gauSevaAmount}</span>
-                      </div>
-                    )}
-                    <div className="flex justify-between">
-                      <span>Express Tamper-Safe Courier:</span>
-                      <span>
+                      {addOnsTotal > 0 && (
+                        <div className="flex justify-between">
+                          <span>Add-ons</span>
+                          <span className="font-semibold text-[#111111]">+₹{addOnsTotal.toLocaleString("en-IN")}</span>
+                        </div>
+                      )}
+                      {gauSevaAmount > 0 && (
+                        <div className="flex justify-between">
+                          <span>Gau Seva</span>
+                          <span className="font-semibold text-[#111111]">₹{gauSevaAmount.toLocaleString("en-IN")}</span>
+                        </div>
+                      )}
+                      <div className="flex justify-between items-center">
+                        <span>Delivery</span>
                         {shippingFee === 0 ? (
-                          <span className="text-emerald-700 font-bold">FREE (Above ₹999)</span>
+                          <span className="inline-flex items-center gap-1 text-[#111111] font-semibold">
+                            <Check className="w-4 h-4 text-[#111111]" />
+                            Free delivery
+                          </span>
                         ) : (
-                          `₹${shippingFee}`
+                          <span className="font-semibold text-[#111111]">₹{shippingFee}</span>
                         )}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <span className="text-[16px] font-bold text-[#111111]">
+                        Total ₹{effectiveGrandTotal.toLocaleString("en-IN")}
                       </span>
+                      {shippingFee === 0 && !showBreakdown && (
+                        <span className="ml-2 inline-flex items-center gap-1 text-[14px] text-[#111111]">
+                          <Check className="w-3.5 h-3.5 text-[#111111]" /> Free delivery
+                        </span>
+                      )}
                     </div>
-                    <div className="flex justify-between pt-2 border-t border-[#E5E5E5] text-sm font-bold text-[#111111]">
-                      <span>Total Payable:</span>
-                      <span className="text-xl font-black text-[#111111]">₹{effectiveGrandTotal}</span>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowBreakdown((v) => !v)}
+                      aria-expanded={showBreakdown}
+                      className="inline-flex items-center gap-1 text-[14px] font-semibold text-[#555555] hover:text-[#111111] underline underline-offset-2 cursor-pointer"
+                    >
+                      <span>{showBreakdown ? "Hide breakdown" : "View breakdown"}</span>
+                      <ChevronDown className={`w-4 h-4 transition-transform ${showBreakdown ? "rotate-180" : ""}`} />
+                    </button>
                   </div>
 
                   <button
                     type="button"
                     onClick={handleProceedToSankalp}
-                    className="w-full inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-sm py-3.5 px-4 rounded-[10px] transition cursor-pointer"
+                    className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[16px] py-2.5 px-4 rounded-[10px] transition cursor-pointer"
                   >
-                    <span>Proceed to Devotee Sankalp & Address</span>
+                    <span>Continue · आगे बढ़ें</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
-
-                  <div className="flex items-center justify-center gap-2 text-[14px] text-[#555555] font-medium">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
-                    <span>100% Secure Checkout • FSSAI Food Safe</span>
-                  </div>
                 </div>
               )}
             </>
@@ -580,51 +608,44 @@ export default function CartDrawer() {
           {step === "sankalp" && (
             <form onSubmit={handleProceedToPayment} className="flex-1 flex flex-col overflow-hidden">
               <div className="flex-1 overflow-y-auto p-4 space-y-4">
-                <div className="bg-[#FFF8DB] p-3 rounded-xl border border-[#EAEAEA] text-[14px] text-[#111111] flex items-start gap-2">
-                  <Scroll className="w-4 h-4 text-[#C62828] flex-shrink-0 mt-0.5" />
-                  <p className="leading-relaxed">
-                    Your name and gotra are consecrated during daily morning aarti at the sanctum sanctorum before packaging.
-                  </p>
-                </div>
-
                 <div className="space-y-3">
                   <div>
-                    <label className="text-[14px] font-bold text-[#111111] block mb-1">
-                      Devotee / Yajman Full Name (यजमान का नाम) *
+                    <label className="text-[14px] font-semibold text-[#111111] block mb-1">
+                      Devotee Full Name *
                     </label>
                     <div className="relative">
-                      <User className="w-3.5 h-3.5 text-[#555555] absolute left-3 top-3 pointer-events-none" />
+                      <User className="w-4 h-4 text-[#555555] absolute left-3 top-3 pointer-events-none" />
                       <input
                         type="text"
                         required
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
-                        placeholder="e.g. Ramesh Chandra Sharma"
-                        className="w-full text-[14px] pl-9 pr-3 py-2.5 rounded-xl border border-[#E5E5E5] focus:ring-2 focus:ring-[#FFD21F] focus:outline-none bg-white font-medium"
+                        placeholder="Enter full name"
+                        className="w-full text-[14px] pl-9 pr-3 py-2.5 rounded-[10px] border border-[#E5E5E5] focus:ring-2 focus:ring-[#FFD21F] focus:outline-none bg-white font-medium text-[#111111]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-[14px] font-bold text-[#111111] block mb-1">
-                      Devotee Gotra (गोत्र) *
+                    <label className="text-[14px] font-semibold text-[#111111] block mb-1">
+                      Gotra *
                     </label>
                     <input
                       type="text"
                       required
                       value={gotra}
                       onChange={(e) => setGotra(e.target.value)}
-                      placeholder="e.g. Kashyap, Bhardwaj, Shiva"
-                      className="w-full text-[14px] p-2.5 rounded-xl border border-[#E5E5E5] focus:ring-2 focus:ring-[#FFD21F] focus:outline-none bg-white font-medium"
+                      placeholder="e.g. Kashyap, Bhardwaj"
+                      className="w-full text-[14px] p-2.5 rounded-[10px] border border-[#E5E5E5] focus:ring-2 focus:ring-[#FFD21F] focus:outline-none bg-white font-medium text-[#111111]"
                     />
                   </div>
 
                   <div>
-                    <label className="text-[14px] font-bold text-[#111111] block mb-1">
-                      WhatsApp Mobile Number (व्हाट्सएप नंबर) *
+                    <label className="text-[14px] font-semibold text-[#111111] block mb-1">
+                      WhatsApp Mobile Number *
                     </label>
                     <div className="relative">
-                      <Phone className="w-3.5 h-3.5 text-[#555555] absolute left-3 top-3 pointer-events-none" />
+                      <Phone className="w-4 h-4 text-[#555555] absolute left-3 top-3 pointer-events-none" />
                       <input
                         type="tel"
                         required
@@ -634,27 +655,24 @@ export default function CartDrawer() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="10-digit mobile number"
-                        className="w-full text-[14px] pl-9 pr-3 py-2.5 rounded-xl border border-[#E5E5E5] focus:ring-2 focus:ring-[#FFD21F] focus:outline-none bg-white font-medium"
+                        className="w-full text-[14px] pl-9 pr-3 py-2.5 rounded-[10px] border border-[#E5E5E5] focus:ring-2 focus:ring-[#FFD21F] focus:outline-none bg-white font-medium text-[#111111]"
                       />
                     </div>
-                    <span className="text-[14px] text-[#555555] mt-0.5 block">
-                      Video proof of sanctum consecration & courier dispatch sent here.
-                    </span>
                   </div>
 
                   <div>
-                    <label className="text-[14px] font-bold text-[#111111] block mb-1">
-                      Delivery Address (घर का पता) *
+                    <label className="text-[14px] font-semibold text-[#111111] block mb-1">
+                      Delivery Address *
                     </label>
                     <div className="relative">
-                      <MapPin className="w-3.5 h-3.5 text-[#555555] absolute left-3 top-3 pointer-events-none" />
+                      <MapPin className="w-4 h-4 text-[#555555] absolute left-3 top-3 pointer-events-none" />
                       <textarea
                         rows={2}
                         required
                         value={address}
                         onChange={(e) => setAddress(e.target.value)}
-                        placeholder="Flat/House No., Society Name, Landmark, City"
-                        className="w-full text-[14px] pl-9 pr-3 py-2.5 rounded-xl border border-[#E5E5E5] focus:ring-2 focus:ring-[#FFD21F] focus:outline-none bg-white font-medium"
+                        placeholder="House/Flat No., Street, Landmark, City, PIN"
+                        className="w-full text-[14px] pl-9 pr-3 py-2.5 rounded-[10px] border border-[#E5E5E5] focus:ring-2 focus:ring-[#FFD21F] focus:outline-none bg-white font-medium text-[#111111]"
                       />
                     </div>
                   </div>
@@ -662,12 +680,12 @@ export default function CartDrawer() {
               </div>
 
               {/* Step 2 Footer */}
-              <div className="p-4 bg-[#FFF8DB] border-t border-[#E5E5E5] space-y-2 flex-shrink-0">
+              <div className="p-4 bg-[#FFFFFF] border-t border-[#E5E5E5] space-y-2 flex-shrink-0">
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-sm py-3 px-4 rounded-[10px] transition cursor-pointer"
+                  className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[16px] py-2.5 px-4 rounded-[10px] transition cursor-pointer"
                 >
-                  <span>Continue to Auspicious Dakshina & Payment</span>
+                  <span>Continue to Payment</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <button
@@ -675,7 +693,7 @@ export default function CartDrawer() {
                   onClick={() => setStep("thali")}
                   className="w-full text-center text-[14px] font-semibold text-[#555555] hover:text-[#111111] py-1 cursor-pointer"
                 >
-                  ← Back to Prasad Thali Review
+                  Back to cart
                 </button>
               </div>
             </form>
@@ -687,65 +705,61 @@ export default function CartDrawer() {
           {step === "payment" && (
             <form onSubmit={handleCompleteOrder} className="flex-1 flex flex-col overflow-hidden">
               <div className="flex-1 overflow-y-auto p-4 space-y-4">
-                {/* Devotee Summary Pill */}
-                <div className="bg-white p-3.5 rounded-2xl border border-[#EAEAEA] shadow-xs space-y-1">
+                <div className="bg-white p-3.5 rounded-[12px] border border-[#E5E5E5] space-y-1">
                   <div className="flex justify-between text-[14px]">
-                    <span className="text-[#555555] font-medium">Yajman Devotee:</span>
-                    <span className="font-bold text-[#C62828]">{fullName} ({gotra} Gotra)</span>
+                    <span className="text-[#555555] font-medium">Name & Gotra:</span>
+                    <span className="font-semibold text-[#111111]">{fullName} ({gotra})</span>
                   </div>
                   <div className="flex justify-between text-[14px]">
-                    <span className="text-[#555555] font-medium">Dispatch WhatsApp:</span>
-                    <span className="font-bold text-[#111111]">{phone}</span>
+                    <span className="text-[#555555] font-medium">WhatsApp:</span>
+                    <span className="font-semibold text-[#111111]">{phone}</span>
                   </div>
                   <div className="flex justify-between text-[14px] truncate">
-                    <span className="text-[#555555] font-medium">Destination:</span>
+                    <span className="text-[#555555] font-medium">Address:</span>
                     <span className="font-medium text-[#555555] truncate max-w-[200px]">{address}</span>
                   </div>
                 </div>
 
                 {/* Payment Methods */}
                 <div className="space-y-2">
-                  <label className="text-[14px] font-bold text-[#111111] block">
-                    Select Dakshina / Payment Method *
+                  <label className="text-[14px] font-semibold text-[#111111] block">
+                    Payment Method *
                   </label>
                   <div className="space-y-2">
                     <button
                       type="button"
                       aria-pressed={paymentMethod === "upi"}
                       onClick={() => setPaymentMethod("upi")}
-                      className={`w-full p-3 rounded-xl border text-[14px] font-bold flex items-center justify-between transition cursor-pointer ${
+                      className={`w-full p-3 rounded-[12px] border text-[14px] font-semibold flex items-center justify-between transition cursor-pointer ${
                         paymentMethod === "upi"
-                          ? "border-[#111111] bg-[#FFF8DB] text-[#111111] ring-1 ring-[#FFD21F]"
-                          : "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FFFFFF]"
+                          ? "border-[#111111] bg-[#FFF8DB] text-[#111111]"
+                          : "border-[#E5E5E5] bg-white text-[#555555]"
                       }`}
                     >
                       <div className="flex items-center gap-2">
-                        <Zap className="w-4 h-4 text-[#D9A441] fill-amber-500" />
+                        <Zap className="w-4 h-4 text-[#111111]" />
                         <div className="text-left">
-                          <span className="block">Instant UPI (Google Pay / PhonePe / Paytm)</span>
-                          <span className="text-[14px] font-normal text-[#555555]">Zero surcharge • Instant temple receipt</span>
+                          <span className="block text-[#111111]">Instant UPI (GPay / PhonePe / Paytm)</span>
+                          <span className="text-[14px] font-normal text-[#555555]">Zero surcharge</span>
                         </div>
                       </div>
-                      <span className="text-[14px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
-                        Fastest
-                      </span>
                     </button>
 
                     <button
                       type="button"
                       aria-pressed={paymentMethod === "card"}
                       onClick={() => setPaymentMethod("card")}
-                      className={`w-full p-3 rounded-xl border text-[14px] font-bold flex items-center justify-between transition cursor-pointer ${
+                      className={`w-full p-3 rounded-[12px] border text-[14px] font-semibold flex items-center justify-between transition cursor-pointer ${
                         paymentMethod === "card"
-                          ? "border-[#111111] bg-[#FFF8DB] text-[#111111] ring-1 ring-[#FFD21F]"
-                          : "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FFFFFF]"
+                          ? "border-[#111111] bg-[#FFF8DB] text-[#111111]"
+                          : "border-[#E5E5E5] bg-white text-[#555555]"
                       }`}
                     >
                       <div className="flex items-center gap-2">
-                        <CreditCard className="w-4 h-4 text-[#C62828]" />
+                        <CreditCard className="w-4 h-4 text-[#111111]" />
                         <div className="text-left">
-                          <span className="block">Debit / Credit Card / NetBanking</span>
-                          <span className="text-[14px] font-normal text-[#555555]">All major Indian banks supported</span>
+                          <span className="block text-[#111111]">Card / NetBanking</span>
+                          <span className="text-[14px] font-normal text-[#555555]">All major Indian banks</span>
                         </div>
                       </div>
                     </button>
@@ -754,17 +768,17 @@ export default function CartDrawer() {
                       type="button"
                       aria-pressed={paymentMethod === "cod"}
                       onClick={() => setPaymentMethod("cod")}
-                      className={`w-full p-3 rounded-xl border text-[14px] font-bold flex items-center justify-between transition cursor-pointer ${
+                      className={`w-full p-3 rounded-[12px] border text-[14px] font-semibold flex items-center justify-between transition cursor-pointer ${
                         paymentMethod === "cod"
-                          ? "border-[#111111] bg-[#FFF8DB] text-[#111111] ring-1 ring-[#FFD21F]"
-                          : "border-[#E5E5E5] bg-white text-[#555555] hover:bg-[#FFFFFF]"
+                          ? "border-[#111111] bg-[#FFF8DB] text-[#111111]"
+                          : "border-[#E5E5E5] bg-white text-[#555555]"
                       }`}
                     >
                       <div className="flex items-center gap-2">
-                        <ShoppingBag className="w-4 h-4 text-[#555555]" />
+                        <ShoppingBag className="w-4 h-4 text-[#111111]" />
                         <div className="text-left">
-                          <span className="block">Cash on Sanctified Delivery (COD)</span>
-                          <span className="text-[14px] font-normal text-[#555555]">Pay at doorstep upon receiving consecrated box</span>
+                          <span className="block text-[#111111]">Cash on Delivery (COD)</span>
+                          <span className="text-[14px] font-normal text-[#555555]">Pay at doorstep</span>
                         </div>
                       </div>
                     </button>
@@ -772,46 +786,52 @@ export default function CartDrawer() {
                 </div>
 
                 {/* Price Breakdown */}
-                <div className="p-3 bg-[#FFF8DB] rounded-xl border border-[#EAEAEA] text-[14px] space-y-1.5">
+                <div className="p-3 bg-[#FFF8DB] rounded-[12px] border border-[#E5E5E5] text-[14px] space-y-1.5">
                   <div className="flex justify-between text-[#555555]">
-                    <span>Prasad Items Subtotal:</span>
-                    <span>₹{subtotal}</span>
+                    <span>Subtotal:</span>
+                    <span className="text-[#111111] font-medium">₹{subtotal.toLocaleString("en-IN")}</span>
                   </div>
                   {addOnsTotal > 0 && (
-                    <div className="flex justify-between text-[#111111] font-semibold">
-                      <span>Auspicious Add-ons (पावन अर्पण):</span>
-                      <span>+₹{addOnsTotal}</span>
+                    <div className="flex justify-between text-[#111111] font-medium">
+                      <span>Add-ons:</span>
+                      <span>+₹{addOnsTotal.toLocaleString("en-IN")}</span>
                     </div>
                   )}
                   {gauSevaAmount > 0 && (
                     <div className="flex justify-between text-[#111111] font-medium">
-                      <span>Sacred Gau Seva Daan:</span>
-                      <span>₹{gauSevaAmount}</span>
+                      <span>Gau Seva:</span>
+                      <span>₹{gauSevaAmount.toLocaleString("en-IN")}</span>
                     </div>
                   )}
                   <div className="flex justify-between text-[#555555]">
-                    <span>Express Tamper-Safe Courier:</span>
-                    <span className="text-emerald-700 font-bold">
-                      {shippingFee === 0 ? "FREE" : `₹${shippingFee}`}
+                    <span>Delivery:</span>
+                    <span className="text-[#111111] font-semibold inline-flex items-center gap-1">
+                      {shippingFee === 0 ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-[#111111]" /> Free delivery
+                        </>
+                      ) : (
+                        `₹${shippingFee}`
+                      )}
                     </span>
                   </div>
-                  <div className="flex justify-between pt-1.5 border-t border-[#E5E5E5] font-bold text-sm text-[#111111]">
-                    <span>Total Dakshina:</span>
-                    <span className="text-lg text-[#111111] font-black">₹{effectiveGrandTotal}</span>
+                  <div className="flex justify-between pt-1.5 border-t border-[#E5E5E5] font-bold text-[#111111]">
+                    <span>Total:</span>
+                    <span className="text-[18px] text-[#111111]">₹{effectiveGrandTotal.toLocaleString("en-IN")}</span>
                   </div>
                 </div>
               </div>
 
               {/* Step 3 Footer */}
-              <div className="p-4 bg-[#FFF8DB] border-t border-[#E5E5E5] space-y-2 flex-shrink-0">
+              <div className="p-4 bg-[#FFFFFF] border-t border-[#E5E5E5] space-y-2 flex-shrink-0">
                 <button
                   type="submit"
                   disabled={isProcessing}
-                  className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[16px] py-3 px-4 rounded-[10px] transition-colors cursor-pointer disabled:opacity-60"
+                  className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[16px] py-2.5 px-4 rounded-[10px] transition-colors cursor-pointer disabled:opacity-60"
                 >
                   <Lock className="w-4 h-4 text-[#111111]" />
                   <span>
-                    {isProcessing ? "Consecrating Order & Confirming..." : `Confirm & Pay ₹${effectiveGrandTotal}`}
+                    {isProcessing ? "Confirming..." : `Confirm & Pay ₹${effectiveGrandTotal.toLocaleString("en-IN")}`}
                   </span>
                 </button>
                 <button
@@ -819,50 +839,47 @@ export default function CartDrawer() {
                   onClick={() => setStep("sankalp")}
                   className="w-full text-center text-[14px] font-semibold text-[#555555] hover:text-[#111111] py-1 cursor-pointer"
                 >
-                  ← Back to Devotee Details
+                  Back to details
                 </button>
               </div>
             </form>
           )}
 
           {/* ======================================================== */}
-          {/* STEP 4: ORDER CONFIRMED & AUSPICIOUS CELEBRATION          */}
+          {/* STEP 4: ORDER CONFIRMED                                  */}
           {/* ======================================================== */}
           {step === "confirmed" && (
             <div className="flex-1 flex flex-col justify-between p-6 text-center space-y-6 overflow-y-auto">
               <div className="space-y-4 pt-4">
-                <div className="w-16 h-16 rounded-[8px] bg-emerald-100 text-emerald-800 mx-auto flex items-center justify-center border-2 border-emerald-400 shadow-md">
-                  <CheckCircle2 className="w-10 h-10 text-emerald-600" />
+                <div className="w-14 h-14 rounded-[12px] bg-[#FFF8DB] border border-[#E5E5E5] text-[#111111] mx-auto flex items-center justify-center">
+                  <CheckCircle2 className="w-8 h-8 text-[#111111]" />
                 </div>
 
                 <div className="space-y-1">
-                  <span className="text-[14px] font-bold text-[#C62828] uppercase tracking-widest font-devanagari">
-                    ॥ शुभम् भवतु • संकल्प सिद्धः ॥
-                  </span>
-                  <h4 className="font-sans text-xl sm:text-2xl font-bold text-[#111111]">
-                    Sacred Booking Confirmed!
-                  </h4>
+                  <h3 className="font-sans text-xl font-bold text-[#111111]">
+                    Order Confirmed
+                  </h3>
                   <p className="text-[14px] text-[#555555] max-w-xs mx-auto">
-                    Your sanctified offering has been scheduled for morning mangala aarti consecration.
+                    Your booking has been scheduled for temple sankalp.
                   </p>
                 </div>
 
-                <div className="bg-[#FFF8DB] p-4 rounded-2xl border-2 border-[#D9A441]/60 text-[14px] space-y-2 text-left">
-                  <div className="flex justify-between pb-1.5 border-b border-[#EAEAEA]">
-                    <span className="text-[#555555] font-medium">Tracking Order ID:</span>
-                    <span className="font-mono font-bold text-[#C62828] text-sm">{confirmedOrderId}</span>
+                <div className="bg-[#FFF8DB] p-4 rounded-[12px] border border-[#E5E5E5] text-[14px] space-y-2 text-left">
+                  <div className="flex justify-between pb-1.5 border-b border-[#E5E5E5]">
+                    <span className="text-[#555555] font-medium">Order ID:</span>
+                    <span className="font-mono font-bold text-[#111111]">{confirmedOrderId}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#555555]">Devotee Yajman:</span>
+                    <span className="text-[#555555]">Name:</span>
                     <span className="font-semibold text-[#111111]">{fullName}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#555555]">Family Gotra:</span>
+                    <span className="text-[#555555]">Gotra:</span>
                     <span className="font-semibold text-[#111111]">{gotra}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#555555]">Live Video Proof:</span>
-                    <span className="font-bold text-emerald-700">WhatsApp (+91 {phone})</span>
+                    <span className="text-[#555555]">WhatsApp:</span>
+                    <span className="font-semibold text-[#111111]">+91 {phone}</span>
                   </div>
                 </div>
               </div>
@@ -871,9 +888,9 @@ export default function CartDrawer() {
                 <button
                   type="button"
                   onClick={handleViewTracking}
-                  className="w-full inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-sm py-3 px-4 rounded-[10px] transition cursor-pointer"
+                  className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[16px] py-2.5 px-4 rounded-[10px] transition cursor-pointer"
                 >
-                  <span>Track Consecration & Courier Status</span>
+                  <span>Track Order</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
@@ -882,7 +899,7 @@ export default function CartDrawer() {
                   onClick={handleClose}
                   className="w-full text-center text-[14px] font-semibold text-[#555555] hover:text-[#111111] py-2 cursor-pointer"
                 >
-                  Close & Continue Pilgrimage
+                  Close
                 </button>
               </div>
             </div>

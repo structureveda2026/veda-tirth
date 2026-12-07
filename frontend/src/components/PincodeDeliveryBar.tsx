@@ -6,7 +6,7 @@ import { MapPin, ShieldCheck, CheckCircle2, Truck } from "lucide-react";
 
 export default function PincodeDeliveryBar() {
   const { pincode, pincodeCity, deliveryDays, isServiceable, checkPincode } = useCart();
-  const [pinInput, setPinInput] = useState(pincode || "221001");
+  const [pinInput, setPinInput] = useState(pincode || "");
 
   const handlePincodeSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,34 +23,23 @@ export default function PincodeDeliveryBar() {
   return (
     <section className="py-5 sm:py-7 bg-[#FFF8DB] relative z-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Royal Velvet Maroon Card - Symmetrical, Balanced Alignment */}
-        <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#380A0A] via-[#4D0D0D] to-[#2E0707] border-2 border-[#D9A441] p-4 sm:p-6 lg:p-7 shadow-2xl overflow-hidden">
-          {/* Subtle Golden Mandala Watermark */}
-          <div className="absolute inset-0 opacity-[0.04] pointer-events-none bg-[radial-gradient(#D9A441_1.5px,transparent_1.5px)] [background-size:24px_24px]" />
-          <div className="absolute top-0 right-1/4 w-72 h-72 bg-[#FFD21F] rounded-[8px] blur-3xl pointer-events-none" />
-
+        <div className="relative rounded-2xl sm:rounded-3xl bg-[#FFFFFF] border border-[#E5E5E5] p-4 sm:p-6 lg:p-7 shadow-[0_2px_8px_rgba(17,17,17,0.04)] overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-center relative z-10">
             
-            {/* 1. Left Column (lg:col-span-4): Title, Icon & Sanctum Assurance */}
+            {/* 1. Left Column (lg:col-span-4): Title & Icon */}
             <div className="lg:col-span-4 flex items-center gap-3 sm:gap-3.5">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[#FFF8DB] text-[#111111] border border-[#D9A441] flex items-center justify-center flex-shrink-0">
-                <MapPin className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[#FFF8DB] text-[#111111] border border-[#E5E5E5] flex items-center justify-center flex-shrink-0">
+                <MapPin className="w-5 h-5 sm:w-6 sm:h-6 text-[#111111]" />
               </div>
               <div className="space-y-1">
                 <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-                  <h3 className="font-sans font-bold text-white text-sm sm:text-base lg:text-lg tracking-tight drop-shadow-md">
+                  <h3 className="font-sans font-bold text-[#111111] text-base sm:text-lg tracking-tight">
                     Check Delivery to Your City
                   </h3>
-                  <span className="font-devanagari text-[14px] sm:text-[14px] font-bold text-[#111111]">
-                    ॥ पवित्र प्रेषण जाँच ॥
-                  </span>
                 </div>
-                <div className="flex items-center gap-2 text-[14px] sm:text-[14px] text-[#111111] font-medium">
-                  <span className="inline-flex items-center gap-1 bg-emerald-500/20 text-emerald-300 text-[14px] font-extrabold px-2 py-0.5 rounded-[8px] border border-emerald-400/60">
-                    <ShieldCheck className="w-3 h-3 text-emerald-400" /> Tamper-Proof
-                  </span>
-                  <span>•</span>
-                  <span>19,000+ PIN Codes</span>
+                <div className="flex items-center gap-2 text-[14px] text-[#555555] font-medium">
+                  <CheckCircle2 className="w-4 h-4 text-[#111111]" />
+                  <span>Sealed Temple Dispatch</span>
                 </div>
               </div>
             </div>
@@ -64,13 +53,13 @@ export default function PincodeDeliveryBar() {
                     maxLength={6}
                     value={pinInput}
                     onChange={(e) => setPinInput(e.target.value)}
-                    placeholder="Enter 6-digit PIN (e.g. 221001)"
-                    className="w-full h-11 px-3.5 sm:px-4 rounded-xl border-2 border-[#D9A441] focus:outline-none focus:border-[#EAEAEA] focus:ring-2 focus:ring-amber-400 text-[14px] sm:text-sm font-black text-[#111111] bg-white placeholder-[#555555] shadow-inner"
+                    placeholder="Enter 6-digit PIN"
+                    className="w-full h-11 px-3.5 sm:px-4 rounded-xl border border-[#E5E5E5] focus:outline-none focus:border-[#111111] focus:ring-2 focus:ring-[#FFD21F] text-[14px] font-semibold text-[#111111] bg-white placeholder-[#555555]"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="h-11 px-4 sm:px-6 rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[14px] sm:text-sm transition-colors active:scale-95 cursor-pointer whitespace-nowrap flex items-center justify-center flex-shrink-0"
+                  className="h-11 px-4 sm:px-6 rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[14px] transition-colors active:scale-95 cursor-pointer whitespace-nowrap flex items-center justify-center flex-shrink-0"
                 >
                   Verify PIN
                 </button>
@@ -78,12 +67,12 @@ export default function PincodeDeliveryBar() {
 
               {/* Quick Test Chips - Balanced 4-Col Grid Under the Input */}
               <div className="flex items-center gap-2 w-full text-[14px]">
-                <span className="text-[14px] font-bold uppercase tracking-wider text-[#111111] shrink-0">
-                  Quick Test:
+                <span className="text-[14px] font-medium text-[#555555] shrink-0">
+                  Quick test:
                 </span>
                 <div className="grid grid-cols-4 gap-1.5 flex-1">
                   {[
-                    { label: "Kashi", pin: "221001" },
+                    { label: "Varanasi", pin: "221001" },
                     { label: "Ayodhya", pin: "224123" },
                     { label: "Delhi", pin: "110001" },
                     { label: "Mumbai", pin: "400001" },
@@ -92,10 +81,10 @@ export default function PincodeDeliveryBar() {
                       key={sample.pin}
                       type="button"
                       onClick={() => setPresetPincode(sample.pin)}
-                      className={`py-1 px-1 rounded-lg border text-[14px] sm:text-[14px] transition cursor-pointer font-bold text-center truncate ${
+                      className={`py-1 px-1 rounded-lg border text-[14px] transition cursor-pointer font-semibold text-center truncate ${
                         pinInput === sample.pin
-                          ? "bg-[#D9A441] text-[#111111] border-[#D9A441] shadow-xs font-black"
-                          : "bg-black/40 hover:bg-black/60 text-[#111111] border-[#D9A441]/40"
+                          ? "bg-[#FFD21F] text-[#111111] border-[#111111]"
+                          : "bg-[#FFFFFF] hover:bg-[#FFF8DB] text-[#111111] border-[#E5E5E5]"
                       }`}
                     >
                       {sample.label} <span className="hidden xs:inline">{sample.pin}</span>
@@ -108,21 +97,18 @@ export default function PincodeDeliveryBar() {
             {/* 3. Right Column (lg:col-span-3): Delivery Serviceability Result Badge */}
             <div className="lg:col-span-3 flex justify-start lg:justify-end w-full">
               {isServiceable ? (
-                <div className="flex items-center gap-2.5 text-[14px] font-bold bg-emerald-950/90 text-emerald-100 px-3.5 py-2.5 rounded-2xl border-2 border-emerald-400 shadow-lg w-full lg:w-auto min-h-[46px]">
-                  <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400 flex-shrink-0" />
+                <div className="flex items-center gap-2.5 text-[14px] font-medium bg-[#FFF8DB] text-[#111111] px-3.5 py-2.5 rounded-[12px] border border-[#E5E5E5] w-full lg:w-auto min-h-[46px]">
+                  <CheckCircle2 className="w-4 h-4 text-[#111111] flex-shrink-0" />
                   <div className="text-left leading-tight">
-                    <p className="text-white text-[14px] sm:text-sm">
-                      Serviceable for <strong className="text-[#111111] font-black">{pincodeCity}</strong>
-                    </p>
-                    <p className="text-[14px] sm:text-[14px] text-emerald-300 font-semibold mt-0.5">
-                      Guaranteed Dispatch in <span className="underline text-white font-extrabold">{deliveryDays} Days</span>!
+                    <p className="text-[#111111] text-[14px]">
+                      Serviceable for <strong className="font-semibold">{pincodeCity}</strong>
                     </p>
                   </div>
                 </div>
               ) : (
-                <div className="flex items-center gap-2 text-[14px] font-bold text-[#111111] bg-black/50 px-3.5 py-2.5 rounded-2xl border border-[#D9A441]/60 w-full lg:w-auto justify-center min-h-[46px]">
-                  <Truck className="w-4 h-4 text-[#C62828]" />
-                  <span>Pan-India Express Speed Post</span>
+                <div className="flex items-center gap-2 text-[14px] font-medium text-[#111111] bg-[#FFFFFF] px-3.5 py-2.5 rounded-[12px] border border-[#E5E5E5] w-full lg:w-auto justify-center min-h-[46px]">
+                  <Truck className="w-4 h-4 text-[#111111]" />
+                  <span>Enter PIN to check availability</span>
                 </div>
               )}
             </div>

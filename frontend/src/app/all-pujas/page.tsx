@@ -47,7 +47,7 @@ function PujaCard({ puja }: { puja: PujaOffering }) {
         />
 
         {tagText && (
-          <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-[6px] bg-[#FFD21F] text-[#111111] text-[12px] leading-[18px] font-semibold">
+          <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-[6px] bg-[#FFFFFF] text-[#111111] border border-[#E5E5E5] text-[14px] leading-[20px] font-semibold">
             {tagText}
           </span>
         )}
@@ -105,6 +105,7 @@ function AllPujasContent() {
   const [activeDham, setActiveDham] = useState<string>("all");
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [showAll, setShowAll] = useState<boolean>(false);
 
   const isFiltering =
     activeDham !== "all" || activeCategory !== "all" || searchQuery.trim().length > 0;
@@ -298,10 +299,23 @@ function AllPujasContent() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredPujas.map((puja) => (
-                <PujaCard key={puja.id} puja={puja} />
-              ))}
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {(showAll ? filteredPujas : filteredPujas.slice(0, 6)).map((puja) => (
+                  <PujaCard key={puja.id} puja={puja} />
+                ))}
+              </div>
+              {!showAll && filteredPujas.length > 6 && (
+                <div className="text-center">
+                  <button
+                    type="button"
+                    onClick={() => setShowAll(true)}
+                    className="min-h-[44px] px-6 py-2.5 rounded-[10px] bg-[#FFFFFF] hover:bg-[#FFF8DB] border border-[#111111] text-[#111111] font-semibold text-[15px] transition cursor-pointer"
+                  >
+                    Show more ({filteredPujas.length - 6} more)
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </section>

@@ -57,7 +57,7 @@ export default function VedicFooter() {
               Facilitating consecrated temple Prasad and online Vedic Pujas from Kashi, Ayodhya, Vrindavan, and Haridwar.
             </p>
 
-            <div className="flex items-start gap-2 text-[13px] text-[#555555]">
+            <div className="flex items-start gap-2 text-[14px] text-[#555555]">
               <MapPin className="w-4 h-4 text-[#555555] shrink-0 mt-0.5" />
               <span>Kashi (Varanasi), Uttar Pradesh, India</span>
             </div>
@@ -255,7 +255,7 @@ export default function VedicFooter() {
         </div>
 
         {/* Bottom Bar: Copyright & Legal Policies */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-[13px] text-[#555555]">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-[14px] text-[#555555]">
           <div className="flex items-center gap-2">
             <KalashIcon className="w-4 h-4 text-[#555555] shrink-0" />
             <p>© 2026 Veda Structure. All rights reserved.</p>

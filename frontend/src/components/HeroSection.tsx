@@ -175,7 +175,7 @@ export default function HeroSection() {
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           {/* Left: Platform Identity & Headline */}
           <div className="lg:col-span-7 space-y-3.5 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[6px] bg-[#C62828] text-white text-[12px] leading-[18px] font-semibold">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[6px] bg-[#C62828] text-white text-[14px] leading-[20px] font-semibold">
               <span className="w-2 h-2 rounded-[4px] bg-[#FFD21F]" />
               <span>Upcoming Auspicious Pujas &amp; Festivals</span>
             </div>
@@ -219,7 +219,7 @@ export default function HeroSection() {
                   <Calendar className="w-4 h-4 text-[#C62828]" />
                   <span>{currentSlide.tithi}</span>
                 </div>
-                <span className="text-[12px] leading-[18px] font-semibold bg-[#FFD21F] text-[#111111] px-2.5 py-0.5 rounded-[6px] whitespace-nowrap shrink-0">
+                <span className="text-[14px] leading-[20px] font-semibold bg-[#FFD21F] text-[#111111] px-2.5 py-0.5 rounded-[6px] whitespace-nowrap shrink-0">
                   Sankalp Open
                 </span>
               </div>

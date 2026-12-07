@@ -59,7 +59,7 @@ export default function VedicTrustAndFaqSection() {
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-6 space-y-2">
           <h2 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111111]">
-            Frequently Asked <span className="text-[#D9A441] font-black">Devotee Questions</span>
+            Frequently Asked Questions
           </h2>
           <p className="text-[#555555] text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
             Everything you need to know about our sacred sourcing, Vedic Pandit authentication, vacuum packaging, and express doorstep delivery.

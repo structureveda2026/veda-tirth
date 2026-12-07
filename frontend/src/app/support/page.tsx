@@ -497,7 +497,7 @@ export default function DevoteeSupportPage() {
                       <path d="M16.002 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.352.616 4.648 1.787 6.672L2.667 29.333l6.832-1.792A13.28 13.28 0 0 0 16.002 29.333C23.36 29.333 29.333 23.36 29.333 16c0-7.36-5.973-13.333-13.331-13.333zm0 24.448a11.07 11.07 0 0 1-5.643-1.544l-.405-.24-4.053 1.064 1.083-3.952-.264-.421A11.065 11.065 0 0 1 4.907 16c0-6.117 4.976-11.093 11.095-11.093S27.093 9.883 27.093 16s-4.976 11.115-11.091 11.115zm6.085-8.304c-.333-.168-1.973-.973-2.277-1.085-.304-.112-.528-.168-.752.168-.224.336-.864 1.085-1.059 1.309-.195.224-.389.253-.723.085-.333-.168-1.408-.517-2.683-1.653-.992-.885-1.661-1.979-1.856-2.312-.195-.336-.021-.517.147-.685.152-.149.333-.389.501-.584.168-.195.224-.336.336-.56.112-.224.056-.419-.027-.584-.083-.168-.752-1.811-1.032-2.48-.272-.651-.549-.563-.752-.573-.195-.011-.419-.011-.643-.011-.224 0-.587.083-.893.419-.307.336-1.173 1.147-1.173 2.795s1.203 3.24 1.371 3.464c.168.224 2.368 3.616 5.736 5.069.803.347 1.429.555 1.917.709.805.256 1.539.219 2.117.133.645-.096 1.973-.805 2.253-1.584.28-.779.28-1.445.195-1.584-.083-.141-.307-.224-.64-.392z" />
                     </svg>
                   </div>
-                  <span className="text-[12px] leading-[18px] font-semibold px-2.5 py-0.5 rounded-[6px] bg-[#ECFDF5] text-[#166534] border border-[#166534]/20">
+                  <span className="text-[14px] leading-[20px] font-semibold px-2.5 py-0.5 rounded-[6px] bg-[#ECFDF5] text-[#166534] border border-[#166534]/20">
                     Instant Chat
                   </span>
                 </div>
@@ -520,7 +520,7 @@ export default function DevoteeSupportPage() {
                 href="https://wa.me/919621340116?text=Pranam%20VedaTirth%2C%20I%20am%20seeking%20assistance%20with%20my%20puja%20or%20prasad%20order."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full min-h-[44px] bg-[#25D366] hover:bg-[#1EBE5D] text-white font-semibold py-2.5 px-4 rounded-[10px] transition-colors flex items-center justify-center gap-2 text-[16px] cursor-pointer"
+                className="w-full min-h-[44px] bg-[#111111] hover:bg-[#262626] text-white font-semibold py-2.5 px-4 rounded-[10px] transition-colors flex items-center justify-center gap-2 text-[16px] cursor-pointer"
               >
                 <svg className="w-4 h-4" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
                   <path d="M16.002 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.352.616 4.648 1.787 6.672L2.667 29.333l6.832-1.792A13.28 13.28 0 0 0 16.002 29.333C23.36 29.333 29.333 23.36 29.333 16c0-7.36-5.973-13.333-13.331-13.333zm0 24.448a11.07 11.07 0 0 1-5.643-1.544l-.405-.24-4.053 1.064 1.083-3.952-.264-.421A11.065 11.065 0 0 1 4.907 16c0-6.117 4.976-11.093 11.095-11.093S27.093 9.883 27.093 16s-4.976 11.115-11.091 11.115zm6.085-8.304c-.333-.168-1.973-.973-2.277-1.085-.304-.112-.528-.168-.752.168-.224.336-.864 1.085-1.059 1.309-.195.224-.389.253-.723.085-.333-.168-1.408-.517-2.683-1.653-.992-.885-1.661-1.979-1.856-2.312-.195-.336-.021-.517.147-.685.152-.149.333-.389.501-.584.168-.195.224-.336.336-.56.112-.224.056-.419-.027-.584-.083-.168-.752-1.811-1.032-2.48-.272-.651-.549-.563-.752-.573-.195-.011-.419-.011-.643-.011-.224 0-.587.083-.893.419-.307.336-1.173 1.147-1.173 2.795s1.203 3.24 1.371 3.464c.168.224 2.368 3.616 5.736 5.069.803.347 1.429.555 1.917.709.805.256 1.539.219 2.117.133.645-.096 1.973-.805 2.253-1.584.28-.779.28-1.445.195-1.584-.083-.141-.307-.224-.64-.392z" />
@@ -536,7 +536,7 @@ export default function DevoteeSupportPage() {
                   <div className="w-11 h-11 rounded-[10px] bg-[#FFF8DB] border border-[#EAEAEA] text-[#C62828] flex items-center justify-center">
                     <Phone className="w-5 h-5 text-[#C62828]" />
                   </div>
-                  <span className="text-[12px] leading-[18px] font-semibold px-2.5 py-0.5 rounded-[6px] bg-[#FFD21F] text-[#111111]">
+                  <span className="text-[14px] leading-[20px] font-semibold px-2.5 py-0.5 rounded-[6px] bg-[#FFD21F] text-[#111111]">
                     Call Support
                   </span>
                 </div>
@@ -572,7 +572,7 @@ export default function DevoteeSupportPage() {
                   <div className="w-11 h-11 rounded-[10px] bg-[#FFF8DB] border border-[#EAEAEA] text-[#111111] flex items-center justify-center">
                     <Mail className="w-5 h-5 text-[#111111]" />
                   </div>
-                  <span className="text-[12px] leading-[18px] font-semibold px-2.5 py-0.5 rounded-[6px] bg-[#FFF8DB] text-[#111111] border border-[#EAEAEA]">
+                  <span className="text-[14px] leading-[20px] font-semibold px-2.5 py-0.5 rounded-[6px] bg-[#FFF8DB] text-[#111111] border border-[#EAEAEA]">
                     Email
                   </span>
                 </div>
@@ -613,14 +613,14 @@ export default function DevoteeSupportPage() {
                   Are you an elder devotee or booking on behalf of elderly parents?
                 </h4>
                 <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
-                  Call our toll-free number or tap the WhatsApp button. Our sevaks will personally note down
+                  Call us or tap the WhatsApp button. Our sevaks will personally note down
                   gotra names, recite the sankalp over the phone, and track the delivery to your doorstep.
                 </p>
               </div>
             </div>
             <a
               href="tel:+919621340116"
-              className="px-4 py-2 rounded-xl bg-[#C62828] text-amber-200 font-bold text-[14px] sm:text-sm whitespace-nowrap shadow hover:bg-[#5C1414] transition border border-[#D9A441]/60 flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2 rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[14px] sm:text-sm whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer"
             >
               <Phone className="w-3.5 h-3.5" />
               <span>Elder Care Priority Line</span>
@@ -641,12 +641,12 @@ export default function DevoteeSupportPage() {
           
           {/* Section Header */}
           <div className="text-center space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[8px] bg-[#FFF8DB] border border-[#D9A441] text-[#C62828] text-[14px] font-bold uppercase tracking-wider">
-              <HelpCircle className="w-3.5 h-3.5 text-[#C62828]" />
-              Devotee Questions & Doubts Resolved • शंका समाधान
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[8px] bg-[#FFF8DB] border border-[#E5E5E5] text-[#555555] text-[14px] font-semibold">
+              <HelpCircle className="w-3.5 h-3.5 text-[#555555]" />
+              Devotee Questions &amp; Doubts Resolved
             </div>
             <h2 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111111]">
-              Frequently Asked <span className="text-[#D9A441] font-black">Devotee Questions</span>
+              Frequently Asked Devotee Questions
             </h2>
             <p className="text-[#555555] text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
               Transparent answers regarding sacred shelf-life, A2 Desi Cow Ghee authenticity,
@@ -688,8 +688,8 @@ export default function DevoteeSupportPage() {
                 onClick={() => setActiveFaqCategory(cat.id)}
                 className={`px-3.5 py-1.5 rounded-xl text-[14px] sm:text-sm font-semibold transition-all cursor-pointer ${
                   activeFaqCategory === cat.id
-                    ? "bg-[#C62828] text-amber-200 border border-[#D9A441] shadow-sm font-bold"
-                    : "bg-white text-[#555555] border border-[#EAEAEA] hover:bg-[#FFF8DB]"
+                    ? "bg-[#FFD21F] text-[#111111] border border-[#111111] font-semibold"
+                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FFF8DB]"
                 }`}
               >
                 {cat.label}
@@ -785,7 +785,7 @@ export default function DevoteeSupportPage() {
               >
                 WhatsApp Devotee Helpline
               </a>{" "}
-              or call Toll-Free{" "}
+              or call us{" "}
               <a href="tel:+919621340116" className="text-[#C62828] font-bold underline">
                 +91 96213 40116
               </a>

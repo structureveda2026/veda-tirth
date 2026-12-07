@@ -806,7 +806,7 @@ export default function TrackOrderClient() {
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-[12px] leading-[18px] uppercase tracking-wider font-semibold text-[#C62828]">
+                    <span className="text-[14px] leading-[20px] uppercase tracking-wider font-semibold text-[#C62828]">
                       VedaTirth Consignment
                     </span>
                     <span className="text-[#555555]">•</span>

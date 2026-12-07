@@ -150,7 +150,7 @@ export default function PujaCategoryPage({
                     {getCategoryIcon(category.icon, "w-3.5 h-3.5 text-[#D9A441]")}
                     <span>{category.badge}</span>
                   </span>
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[8px] text-[14px] font-medium bg-emerald-950/80 border border-emerald-500/50 text-emerald-300">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[6px] text-[14px] font-medium bg-[#FFFFFF] border border-[#E5E5E5] text-[#111111]">
                     <span className="w-1.5 h-1.5 rounded-[8px] bg-emerald-400 animate-pulse" />
                     <span>3 Verified Offerings</span>
                   </span>
@@ -301,7 +301,7 @@ export default function PujaCategoryPage({
                           <MapPin className="w-3 h-3 text-[#D9A441]" />
                           <span>{destinationName}</span>
                         </span>
-                        <span className="font-medium text-[#111111] bg-[#C62828]/80  px-2 py-0.5 rounded-[8px] border border-[#EAEAEA] flex items-center gap-1">
+                        <span className="font-semibold text-[#111111] bg-[#FFFFFF] px-2.5 py-0.5 rounded-[6px] border border-[#E5E5E5] flex items-center gap-1">
                           <Clock className="w-3 h-3 text-[#111111]" />
                           <span>{offering.duration}</span>
                         </span>
@@ -390,7 +390,7 @@ export default function PujaCategoryPage({
                           </span>
                         </div>
                       </div>
-                      <span className="text-[14px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                      <span className="text-[14px] font-semibold text-[#111111]">
                         Sanctum Seva
                       </span>
                     </div>
@@ -438,7 +438,7 @@ export default function PujaCategoryPage({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {/* Step 1 */}
               <div className="bg-white rounded-xl border border-[#EAEAEA] p-4 shadow-xs relative">
-                <span className="w-7 h-7 rounded-[8px] bg-[#C62828] text-[#111111] text-[14px] font-bold flex items-center justify-center mb-3">
+                <span className="w-7 h-7 rounded-[8px] bg-[#FFD21F] text-[#111111] text-[14px] font-bold flex items-center justify-center mb-3">
                   1
                 </span>
                 <h3 className="font-sans font-bold text-[#111111] text-sm">
@@ -464,7 +464,7 @@ export default function PujaCategoryPage({
 
               {/* Step 3 */}
               <div className="bg-white rounded-xl border border-[#EAEAEA] p-4 shadow-xs relative">
-                <span className="w-7 h-7 rounded-[8px] bg-emerald-800 text-emerald-200 text-[14px] font-bold flex items-center justify-center mb-3">
+                <span className="w-7 h-7 rounded-[8px] bg-[#FFD21F] text-[#111111] text-[14px] font-bold flex items-center justify-center mb-3">
                   3
                 </span>
                 <h3 className="font-sans font-bold text-[#111111] text-sm">

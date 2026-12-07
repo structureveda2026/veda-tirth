@@ -3,7 +3,7 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { PrasadItem, ACTIVE_PUJAS } from "@/data/tirthData";
 import { playTempleBell } from "@/lib/vedicAudio";
-import { triggerMiniSparks } from "@/lib/vedicConfetti";
+import { toast } from "sonner";
 
 export interface CartItem {
   product: PrasadItem;
@@ -79,11 +79,11 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
-  const [gauSevaAmount, setGauSevaAmount] = useState<number>(51);
-  const [pincode, setPincode] = useState<string>("221001");
-  const [pincodeCity, setPincodeCity] = useState<string | null>("Varanasi");
-  const [deliveryDays, setDeliveryDays] = useState<number | null>(2);
-  const [isServiceable, setIsServiceable] = useState<boolean | null>(true);
+  const [gauSevaAmount, setGauSevaAmount] = useState<number>(0);
+  const [pincode, setPincode] = useState<string>("");
+  const [pincodeCity, setPincodeCity] = useState<string | null>(null);
+  const [deliveryDays, setDeliveryDays] = useState<number | null>(null);
+  const [isServiceable, setIsServiceable] = useState<boolean | null>(null);
 
   const [sankalp, setSankalp] = useState<SankalpInfo>({
     devoteeName: "",
@@ -176,13 +176,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [items]);
 
   const addToCart = (product: PrasadItem, quantity = 1) => {
-    // Auspicious feedback: Bell sound & mini sparks
     if (typeof window !== "undefined") {
       const soundPref = localStorage.getItem("vedatirth_sound");
       if (soundPref !== "false") {
         playTempleBell();
       }
-      triggerMiniSparks();
     }
 
     setItems((prev) => {
@@ -196,7 +194,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       }
       return [...prev, { product, quantity }];
     });
-    setIsCartOpen(true);
+    toast.success(`Added "${product.name}" to your cart`, { id: "cart-added" });
   };
 
   const removeFromCart = (productId: string) => {

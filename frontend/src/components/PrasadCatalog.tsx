@@ -140,7 +140,7 @@ export default function PrasadCatalog({
 
                   {product.badge && (
                     <div className="absolute top-3 left-3 z-10">
-                      <span className="inline-flex items-center text-[12px] leading-[18px] font-semibold bg-[#FFD21F] text-[#111111] px-2.5 py-0.5 rounded-[6px]">
+                      <span className="inline-flex items-center text-[14px] leading-[20px] font-semibold bg-[#FFFFFF] text-[#111111] border border-[#E5E5E5] px-2.5 py-0.5 rounded-[6px]">
                         {product.badge}
                       </span>
                     </div>

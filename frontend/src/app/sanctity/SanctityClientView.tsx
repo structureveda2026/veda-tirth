@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { SHOW_UNVERIFIED_CLAIMS } from "@/data/siteConfig";
 import { useCart } from "@/context/CartContext";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
@@ -578,14 +579,13 @@ export default function SanctityClientView() {
 
         </section>
 
-        {/* ==================================================================
-            5. VIDEO PROOF PROTOCOL & INTERACTIVE WHATSAPP SIMULATOR
-            ================================================================== */}
+        {/* 5. VIDEO PROOF PROTOCOL & INTERACTIVE WHATSAPP SIMULATOR (gated) */}
+        {SHOW_UNVERIFIED_CLAIMS && (
         <section className="py-10 bg-[#FFF8DB] text-[#111111] border-y border-[#EAEAEA]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             
             <div className="text-center space-y-3 max-w-3xl mx-auto">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[6px] bg-[#FFD21F] text-[#111111] text-[12px] leading-[18px] font-semibold">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[6px] bg-[#FFD21F] text-[#111111] text-[14px] leading-[20px] font-semibold">
                 <Video className="w-3.5 h-3.5 text-[#111111]" />
                 <span>100% Transparency • Video Darshan Proof</span>
               </div>
@@ -612,7 +612,7 @@ export default function SanctityClientView() {
                       <h3 className="font-sans font-semibold text-[18px] text-[#111111]">
                         Personalized Gotra &amp; Family Name Chanting
                       </h3>
-                      <span className="text-[12px] leading-[18px] bg-[#FFF8DB] text-[#111111] px-2 py-0.5 rounded-[6px] border border-[#EAEAEA] font-semibold">
+                      <span className="text-[14px] leading-[20px] bg-[#FFF8DB] text-[#111111] px-2 py-0.5 rounded-[6px] border border-[#EAEAEA] font-semibold">
                         06:15 AM
                       </span>
                     </div>
@@ -632,7 +632,7 @@ export default function SanctityClientView() {
                       <h3 className="font-sans font-semibold text-[18px] text-[#111111]">
                         Live Sanctum Arpanam &amp; Aarti Touch
                       </h3>
-                      <span className="text-[12px] leading-[18px] bg-[#FFF8DB] text-[#111111] px-2 py-0.5 rounded-[6px] border border-[#EAEAEA] font-semibold">
+                      <span className="text-[14px] leading-[20px] bg-[#FFF8DB] text-[#111111] px-2 py-0.5 rounded-[6px] border border-[#EAEAEA] font-semibold">
                         1080p HD
                       </span>
                     </div>
@@ -652,7 +652,7 @@ export default function SanctityClientView() {
                       <h3 className="font-sans font-semibold text-[18px] text-[#111111]">
                         Automated WhatsApp Video Dispatch Within 2 Hours
                       </h3>
-                      <span className="text-[12px] leading-[18px] bg-[#FFF8DB] text-[#166534] px-2 py-0.5 rounded-[6px] border border-[#166534]/20 font-semibold">
+                      <span className="text-[14px] leading-[20px] bg-[#FFF8DB] text-[#166534] px-2 py-0.5 rounded-[6px] border border-[#166534]/20 font-semibold">
                         Instant
                       </span>
                     </div>
@@ -684,11 +684,11 @@ export default function SanctityClientView() {
                       <div>
                         <div className="flex items-center gap-1.5">
                           <p className="text-[14px] font-bold text-white">VedaTirth Seva Official</p>
-                          <span className="w-4 h-4 rounded-[4px] bg-[#166534] text-white flex items-center justify-center text-[12px] font-bold">
+                          <span className="w-4 h-4 rounded-[4px] bg-[#166534] text-white flex items-center justify-center text-[14px] font-bold">
                             ✓
                           </span>
                         </div>
-                        <p className="text-[12px] text-[#FFD21F]">Verified Mandir Sanctum Dispatch</p>
+                        <p className="text-[14px] text-[#FFD21F]">Verified Mandir Sanctum Dispatch</p>
                       </div>
                     </div>
                     <PhoneCall className="w-4 h-4 text-white/80" />
@@ -698,7 +698,7 @@ export default function SanctityClientView() {
                   <div className="p-3.5 space-y-3 bg-[#0B141A] text-[14px] font-sans min-h-[360px] flex flex-col justify-end">
                     
                     <div className="text-center">
-                      <span className="bg-[#182229] text-[12px] text-white/85 px-3 py-1 rounded-[6px] border border-white/10">
+                      <span className="bg-[#182229] text-[14px] text-white/85 px-3 py-1 rounded-[6px] border border-white/10">
                         Today • Morning Mangala Aarti
                       </span>
                     </div>
@@ -722,7 +722,7 @@ export default function SanctityClientView() {
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/35" />
                         
-                        <div className="absolute top-2 left-2 flex items-center gap-1.5 bg-black/75 px-2 py-0.5 rounded-[6px] text-[12px] text-[#FFD21F] font-mono">
+                        <div className="absolute top-2 left-2 flex items-center gap-1.5 bg-black/75 px-2 py-0.5 rounded-[6px] text-[14px] text-[#FFD21F] font-mono">
                           <span className="w-1.5 h-1.5 rounded-[4px] bg-[#FFD21F]" />
                           <span>02:18 • 1080p HD</span>
                         </div>
@@ -736,7 +736,7 @@ export default function SanctityClientView() {
                           <Play className="w-5 h-5 ml-0.5 fill-white" />
                         </button>
 
-                        <div className="absolute bottom-2 left-2.5 right-2.5 text-[12px] text-white truncate flex items-center justify-between gap-2">
+                        <div className="absolute bottom-2 left-2.5 right-2.5 text-[14px] text-white truncate flex items-center justify-between gap-2">
                           <span className="font-semibold text-white truncate">Gotra: Kashyap</span>
                           <span className="text-white/90 truncate">Pt. Ramesh Shastri</span>
                         </div>
@@ -748,13 +748,13 @@ export default function SanctityClientView() {
                           <FileText className="w-4 h-4 text-[#FFD21F]" />
                           <div>
                             <p className="text-[14px] font-semibold text-white">Sankalp_Seal_2026.pdf</p>
-                            <p className="text-[12px] text-white/75">142 KB • Digital Mandir Seal</p>
+                            <p className="text-[14px] text-white/75">142 KB • Digital Mandir Seal</p>
                           </div>
                         </div>
                         <Download className="w-4 h-4 text-white/80" />
                       </div>
 
-                      <div className="flex items-center justify-end gap-1.5 text-[12px] text-white/75">
+                      <div className="flex items-center justify-end gap-1.5 text-[14px] text-white/75">
                         <span>08:12 AM</span>
                         <span className="text-[#FFD21F] font-bold">✓✓</span>
                       </div>
@@ -763,7 +763,7 @@ export default function SanctityClientView() {
                   </div>
 
                   {/* Simulator Footer Note */}
-                  <div className="bg-[#202C33] px-3 py-2.5 text-center text-[12px] text-white/85 border-t border-white/10">
+                  <div className="bg-[#202C33] px-3 py-2.5 text-center text-[14px] text-white/85 border-t border-white/10">
                     Live Video sent automatically to your registered WhatsApp
                   </div>
 
@@ -774,10 +774,7 @@ export default function SanctityClientView() {
 
           </div>
         </section>
-
-        {/* ==================================================================
-            6. DEVOTEE SANCTITY PLEDGE (ROYAL VEDIC MAHA SANKALP)
-            ================================================================== */}
+        )}
         <section className="py-5 sm:py-7 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-[#FFFFFF] rounded-2xl border-2 border-[#D9A441] p-4 sm:p-6 shadow-lg relative overflow-hidden text-center space-y-3.5">
             
@@ -937,7 +934,7 @@ export default function SanctityClientView() {
                 <p className="text-[14px] text-[#111111] mt-0.5 flex flex-wrap items-center justify-center md:justify-start gap-x-2 gap-y-0.5">
                   <span className="flex items-center gap-1">
                     <PhoneCall className="w-2.5 h-2.5 text-[#D9A441]" />
-                    <span>Helpline: <strong>+91 96213 40116</strong> (Toll Free)</span>
+                    <span>Helpline: <strong>+91 96213 40116</strong></span>
                   </span>
                   <span>•</span>
                   <span className="flex items-center gap-1">

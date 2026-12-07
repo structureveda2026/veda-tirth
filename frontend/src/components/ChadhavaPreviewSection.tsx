@@ -48,7 +48,7 @@ export default function ChadhavaPreviewSection() {
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute top-3 left-3">
-                    <span className="inline-block bg-[#FFD21F] text-[#111111] text-[12px] leading-[18px] font-semibold px-2.5 py-0.5 rounded-[6px]">
+                    <span className="inline-block bg-[#FFFFFF] text-[#111111] border border-[#E5E5E5] text-[14px] leading-[20px] font-semibold px-2.5 py-0.5 rounded-[6px]">
                       {item.deityName || "Deity"}
                     </span>
                   </div>

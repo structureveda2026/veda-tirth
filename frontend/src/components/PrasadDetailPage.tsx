@@ -7,6 +7,7 @@ import VedicFooter from "@/components/VedicFooter";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import CartDrawer from "@/components/CartDrawer";
 import { useCart } from "@/context/CartContext";
+import { SHOW_UNVERIFIED_CLAIMS } from "@/data/siteConfig";
 import { PrasadItem, PRASAD_PRODUCTS, DESTINATIONS } from "@/data/tirthData";
 import { toast } from "sonner";
 import {
@@ -128,7 +129,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
 
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
-  const [pincodeInput, setPincodeInput] = useState(pincode || "221001");
+  const [pincodeInput, setPincodeInput] = useState(pincode || "");
   const [isAdded, setIsAdded] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -143,7 +144,6 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
   const handleAddToCart = () => {
     addToCart(product, quantity);
     setIsAdded(true);
-    toast.success(`🙏 Added ${quantity} × ${product.name} to Sacred Thali`);
     setTimeout(() => setIsAdded(false), 1800);
   };
 
@@ -357,25 +357,29 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                     </div>
 
                     {/* Rating Pill */}
-                    <div className="bg-black/70  text-[#111111] text-[14px] font-bold px-2.5 py-1 rounded-[8px] flex items-center gap-1 border border-[#EAEAEA] shadow">
-                      <Star className="w-3.5 h-3.5 fill-amber-300 text-[#111111]" />
+                  {SHOW_UNVERIFIED_CLAIMS && (
+                    <div className="bg-[#FFFFFF] text-[#111111] text-[14px] font-semibold px-2.5 py-1 rounded-[8px] flex items-center gap-1 border border-[#E5E5E5] shadow">
+                      <Star className="w-3.5 h-3.5 fill-[#FFD21F] text-[#111111]" />
                       <span>{product.rating}</span>
-                      <span className="text-[#EAEAEA] font-normal text-[14px]">
-                        ({product.reviewCount} Devotees)
+                      <span className="text-[#555555] font-normal text-[14px]">
+                        ({product.reviewCount})
                       </span>
                     </div>
+                  )}
                   </div>
 
                   {/* Bottom Image Spec Badges */}
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-[14px]">
-                    <span className="bg-black/65  px-2.5 py-1 rounded-md font-semibold border border-white/20 flex items-center gap-1.5">
-                      <Scale className="w-3.5 h-3.5 text-[#D9A441]" />
+                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[#111111] text-[14px]">
+                    <span className="bg-[#FFFFFF] px-2.5 py-1 rounded-[8px] font-semibold border border-[#E5E5E5] flex items-center gap-1.5">
+                      <Scale className="w-3.5 h-3.5 text-[#111111]" />
                       <span>Net Weight: {product.packageWeight}</span>
                     </span>
-                    <span className="bg-black/65  px-2.5 py-1 rounded-md font-semibold border border-white/20 flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-[#111111]" />
-                      <span>{product.shelfLifeDays} Days Sealed Freshness</span>
-                    </span>
+                    {SHOW_UNVERIFIED_CLAIMS && (
+                      <span className="bg-[#FFFFFF] px-2.5 py-1 rounded-[8px] font-semibold border border-[#E5E5E5] flex items-center gap-1.5">
+                        <Clock className="w-3.5 h-3.5 text-[#111111]" />
+                        <span>{product.shelfLifeDays} Days Freshness</span>
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -412,10 +416,12 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                     {getDestinationIcon(product.destination)}
                     <span className="capitalize">{destinationName}</span>
                   </span>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[8px] bg-emerald-100 text-emerald-800 text-[14px] font-bold border border-emerald-300">
-                    <ShieldCheck className="w-3 h-3 text-emerald-600" />
-                    <span>FSSAI Certified Satvik</span>
-                  </span>
+                  {SHOW_UNVERIFIED_CLAIMS && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[8px] bg-[#FFFFFF] text-[#111111] text-[14px] font-semibold border border-[#E5E5E5]">
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#111111]" />
+                      <span>FSSAI Certified</span>
+                    </span>
+                  )}
                 </div>
 
                 <div>
@@ -443,9 +449,9 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
 
               {/* Sanctum Heritage & Detailed Description */}
               <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#D9A441]/50 shadow-xs space-y-2.5">
-                <h2 className="font-sans text-base sm:text-lg font-bold text-[#C62828] flex items-center gap-2">
+                <h2 className="font-sans text-base sm:text-lg font-bold text-[#111111] flex items-center gap-2">
                   <Flame className="w-4 h-4 text-[#C62828]" />
-                  <span>Sanctum Heritage & Devotional Essence • मन्दिर महिमा</span>
+                  <span>About this Prasad</span>
                 </h2>
                 <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
                   {product.longDesc}
@@ -608,7 +614,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                           ₹{product.originalPrice}
                         </span>
                       </div>
-                      <span className="text-[14px] font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-[8px] border border-emerald-300 whitespace-nowrap">
+                      <span className="text-[14px] font-semibold text-[#C62828] whitespace-nowrap">
                         Save ₹{savingsAmount} ({discountPercent}% OFF)
                       </span>
                     </div>
@@ -651,7 +657,9 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                       </div>
 
                       <div className="flex-1 text-right text-[14px] text-[#555555]">
-                        <span className="text-emerald-700 font-bold">In Stock</span> • Shipped Fresh
+                        <span className="inline-flex items-center gap-1 text-[#111111] font-semibold">
+                          <CheckCircle2 className="w-4 h-4 text-[#111111]" /> In stock
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -685,104 +693,106 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                     </form>
 
                     {/* Delivery Status Output */}
-                    <div className="text-[14px] text-[#555555] space-y-0.5 pt-1 border-t border-[#EAEAEA]">
-                      <div className="flex items-center gap-1.5">
-                        <MapPin className="w-3 h-3 text-[#C62828] shrink-0" />
-                        <span>
-                          Delivering to:{" "}
-                          <strong className="text-[#111111]">
-                            {pincodeCity || "All India"} ({pincodeInput || pincode})
-                          </strong>
-                        </span>
+                    {(pincodeCity || SHOW_UNVERIFIED_CLAIMS) && (
+                      <div className="text-[14px] text-[#555555] space-y-0.5 pt-1 border-t border-[#EAEAEA]">
+                        {pincodeCity && (
+                          <div className="flex items-center gap-1.5">
+                            <MapPin className="w-3.5 h-3.5 text-[#111111] shrink-0" />
+                            <span>
+                              Delivering to:{" "}
+                              <strong className="text-[#111111]">
+                                {pincodeCity} ({pincodeInput || pincode})
+                              </strong>
+                            </span>
+                          </div>
+                        )}
+                        {SHOW_UNVERIFIED_CLAIMS && (
+                          <p className="text-[#111111] font-medium pl-5">
+                            Dispatch within {deliveryDays || 2} Days
+                          </p>
+                        )}
                       </div>
-                      <p className="text-emerald-700 font-bold pl-4">
-                        Dispatch within {deliveryDays || 2} Days • Blue Dart Air Express
-                      </p>
-                    </div>
+                    )}
                   </div>
 
                   {/* Primary Single-Line CTA Buttons */}
                   <div className="space-y-2 pt-1">
-                    <Button
+                    <button
                       type="button"
-                      variant={isAdded ? "default" : "luxury"}
-                      size="lg"
                       onClick={handleAddToCart}
-                      className={cn(
-                        "w-full font-bold text-[14px] sm:text-sm whitespace-nowrap min-h-[46px] h-11 shadow-md",
-                        isAdded && "bg-emerald-700 text-white hover:bg-emerald-800"
-                      )}
+                      className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[16px] px-5 py-2.5 rounded-[10px] transition-colors cursor-pointer"
                     >
                       {isAdded ? (
                         <>
                           <Check className="w-4 h-4 shrink-0" />
-                          <span className="whitespace-nowrap">Added to Sacred Thali!</span>
+                          <span>Added to cart</span>
                         </>
                       ) : (
                         <>
                           <ShoppingBag className="w-4 h-4 shrink-0" />
-                          <span className="whitespace-nowrap">Add to Sacred Thali • थाली में जोड़ें</span>
+                          <span>Add to cart</span>
                         </>
                       )}
-                    </Button>
+                    </button>
 
-                    <Button
+                    <button
                       type="button"
-                      variant="maroon"
-                      size="lg"
                       onClick={handleExpressOrder}
-                      className="w-full font-bold text-[14px] sm:text-sm whitespace-nowrap min-h-[44px] h-11"
+                      className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#111111] hover:bg-[#262626] text-[#FFD21F] font-semibold text-[16px] px-5 py-2.5 rounded-[10px] transition-colors cursor-pointer"
                     >
-                      <span className="whitespace-nowrap">Order Now (Express Checkout) • सीधा ऑर्डर</span>
-                      <ArrowRight className="w-4 h-4 ml-1 shrink-0" />
-                    </Button>
+                      <span>Buy now</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" />
+                    </button>
                   </div>
 
                   {/* Trust Guarantees List */}
-                  <div className="space-y-2 pt-2 border-t border-[#EAEAEA] text-[14px] text-[#555555]">
+                  <div className="space-y-2 pt-2 border-t border-[#E5E5E5] text-[14px] text-[#555555]">
                     <div className="flex items-center gap-2">
-                      <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                      <span>100% Sanctified Mahaprasad from {product.templeName}</span>
+                      <CheckCircle2 className="w-4 h-4 text-[#111111] shrink-0" />
+                      <span>Sourced from {product.templeName}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Truck className="w-4 h-4 text-[#C62828] shrink-0" />
-                      <span>FREE Delivery across India on orders over ₹999</span>
+                      <Truck className="w-4 h-4 text-[#111111] shrink-0" />
+                      <span>Free delivery on orders over ₹999</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Package className="w-4 h-4 text-[#555555] shrink-0" />
-                      <span>Vacuum-Sealed Tamper-Evident Box with Gangajal</span>
+                      <Package className="w-4 h-4 text-[#111111] shrink-0" />
+                      <span>Sealed box with Gangajal</span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <MessageSquare className="w-4 h-4 text-[#111111] shrink-0" />
-                      <span>Live WhatsApp Dispatch Updates with Blue Dart AWB</span>
-                    </div>
+                    {SHOW_UNVERIFIED_CLAIMS && (
+                      <div className="flex items-center gap-2">
+                        <MessageSquare className="w-4 h-4 text-[#111111] shrink-0" />
+                        <span>Live WhatsApp Dispatch Updates</span>
+                      </div>
+                    )}
                   </div>
 
                   {/* Devotee Assistance Callout */}
-                  <div className="p-3 rounded-xl bg-[#FFF8DB] border border-[#EAEAEA] text-center space-y-1">
-                    <p className="text-[14px] font-bold text-[#C62828] uppercase tracking-wider">
-                      Need Elder or WhatsApp Assistance?
+                  <div className="p-3 rounded-xl bg-[#FFF8DB] border border-[#E5E5E5] text-center space-y-2">
+                    <p className="text-[14px] font-semibold text-[#555555]">
+                      Need help with your order?
                     </p>
                     <p className="text-[14px] text-[#555555]">
-                      Our sevadars are available 8 AM – 9 PM daily to guide your sankalp.
+                      Available daily 6 AM – 10 PM.
                     </p>
-                    <div className="flex items-center justify-center gap-3 pt-1">
+                    <div className="flex items-center justify-center gap-2.5 pt-1 flex-wrap">
                       <a
                         href="tel:+919621340116"
-                        className="inline-flex items-center gap-1 text-[14px] font-bold text-[#C62828] hover:text-[#C62828] transition whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#111111] bg-[#FFFFFF] border border-[#E5E5E5] px-3 py-1.5 rounded-[8px] hover:border-[#111111] transition whitespace-nowrap"
                       >
                         <PhoneCall className="w-3.5 h-3.5" />
-                        <span>+91 96213 40116</span>
+                        <span>Call us: +91 96213 40116</span>
                       </a>
-                      <span className="text-[#EAEAEA]">•</span>
                       <a
                         href="https://wa.me/919621340116?text=Pranam,%20I%20would%20like%20assistance%20ordering%20the%20Prasad%20Box"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[14px] font-bold text-emerald-700 hover:text-emerald-800 transition whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 text-[14px] font-semibold bg-[#111111] hover:bg-[#262626] text-white px-3 py-1.5 rounded-[8px] transition whitespace-nowrap"
                       >
-                        <MessageSquare className="w-3.5 h-3.5" />
-                        <span>WhatsApp Seva</span>
+                        <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 text-white shrink-0" aria-hidden="true">
+                          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2.016 1.438-.531.078-1.203.141-3.234-.703-2.5-1.031-4.109-3.578-4.234-3.75-.125-.156-1.016-1.344-1.016-2.563s.641-1.813.875-2.063c.234-.25.516-.313.688-.313.172 0 .344.016.484.016.156 0 .359-.063.563.422.219.516.734 1.781.797 1.906.063.125.109.281.016.453-.094.172-.141.281-.281.438-.141.156-.297.359-.422.484-.141.141-.281.297-.125.563.156.266.703 1.156 1.516 1.875 1.047.922 1.922 1.219 2.203 1.359.266.125.438.109.594-.078.172-.188.703-.813.891-1.094.188-.281.375-.234.625-.141.266.094 1.656.781 1.938.922.281.141.469.203.531.328.078.125.078.719-.172 1.422z" />
+                        </svg>
+                        <span>WhatsApp</span>
                       </a>
                     </div>
                   </div>
@@ -842,15 +852,21 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                           {rel.badge || "Sanctified"}
                         </span>
                       </div>
-                      <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-white text-[14px]">
-                        <span>{rel.packageWeight}</span>
-                        <span>{rel.shelfLifeDays}d Freshness</span>
+                      <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[14px]">
+                        <span className="bg-[#FFFFFF] text-[#111111] px-2 py-0.5 rounded-[6px] border border-[#E5E5E5] font-medium">
+                          {rel.packageWeight}
+                        </span>
+                        {SHOW_UNVERIFIED_CLAIMS && (
+                          <span className="bg-[#FFFFFF] text-[#111111] px-2 py-0.5 rounded-[6px] border border-[#E5E5E5] font-medium">
+                            {rel.shelfLifeDays}d Freshness
+                          </span>
+                        )}
                       </div>
                     </Link>
 
                     <div className="p-3.5 flex-1 flex flex-col justify-between space-y-2.5">
                       <div className="space-y-1">
-                        <p className="text-[14px] font-bold text-[#C62828] uppercase tracking-wider truncate">
+                        <p className="text-[14px] font-medium text-[#555555] truncate">
                           {rel.templeName}
                         </p>
                         <Link href={`/prasad/${rel.slug}`}>

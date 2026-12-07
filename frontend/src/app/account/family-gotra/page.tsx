@@ -153,7 +153,7 @@ export default function FamilyGotraPage() {
       {/* 1. Header Card with Shastric Quote */}
       <div className="rounded-2xl bg-white border border-[#D9A441]/40 shadow-sm p-4 sm:p-5">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#C62828] to-[#B33925] text-[#111111] flex items-center justify-center shrink-0 shadow">
+          <div className="w-10 h-10 rounded-xl bg-[#FFD21F] text-[#111111] flex items-center justify-center shrink-0">
             <Flame className="w-5 h-5 text-[#111111]" />
           </div>
           <div>

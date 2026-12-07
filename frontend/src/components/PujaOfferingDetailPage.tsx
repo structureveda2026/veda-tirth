@@ -337,7 +337,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
               {/* Quick Facts Strip (4-cell Compact Grid) */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 text-[14px] text-[#111111]">
                 <div className="p-3 bg-[#FFF8DB] rounded-[10px] border border-[#EAEAEA]">
-                  <span className="text-[12px] leading-[18px] text-[#555555] uppercase font-semibold block">
+                  <span className="text-[14px] leading-[20px] text-[#555555] uppercase font-semibold block">
                     Duration
                   </span>
                   <span className="font-semibold text-[#111111] mt-0.5 block truncate">
@@ -345,7 +345,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                   </span>
                 </div>
                 <div className="p-3 bg-[#FFF8DB] rounded-[10px] border border-[#EAEAEA]">
-                  <span className="text-[12px] leading-[18px] text-[#555555] uppercase font-semibold block">
+                  <span className="text-[14px] leading-[20px] text-[#555555] uppercase font-semibold block">
                     Sankalp
                   </span>
                   <span className="font-semibold text-[#111111] mt-0.5 block truncate">
@@ -353,7 +353,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                   </span>
                 </div>
                 <div className="p-3 bg-[#FFF8DB] rounded-[10px] border border-[#EAEAEA]">
-                  <span className="text-[12px] leading-[18px] text-[#555555] uppercase font-semibold block">
+                  <span className="text-[14px] leading-[20px] text-[#555555] uppercase font-semibold block">
                     Video Proof
                   </span>
                   <span className="font-semibold text-[#111111] mt-0.5 block truncate">
@@ -361,7 +361,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                   </span>
                 </div>
                 <div className="p-3 bg-[#FFF8DB] rounded-[10px] border border-[#EAEAEA]">
-                  <span className="text-[12px] leading-[18px] text-[#555555] uppercase font-semibold block">
+                  <span className="text-[14px] leading-[20px] text-[#555555] uppercase font-semibold block">
                     Prasad Box
                   </span>
                   <span className="font-semibold text-[#111111] mt-0.5 block truncate">
@@ -685,21 +685,26 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
                 <div className="absolute top-3 left-3">
-                  <span className="text-[14px] font-bold uppercase tracking-wider text-[#111111] bg-black/60  px-2.5 py-1 rounded border border-[#EAEAEA] inline-flex items-center gap-1">
-                    <MandirIcon className="w-3 h-3 text-[#D9A441]" />
-                    <span>Authentic Temple Seva</span>
+                  <span className="text-[14px] font-semibold text-[#111111] bg-[#FFFFFF] px-2.5 py-1 rounded-[8px] border border-[#E5E5E5] inline-flex items-center gap-1.5">
+                    <MandirIcon className="w-3.5 h-3.5 text-[#111111]" />
+                    <span>Temple Seva</span>
                   </span>
                 </div>
                 <div className="absolute bottom-3 left-3 right-3 text-white">
                   <p className="font-sans font-bold text-sm sm:text-base text-white">
                     {offering.temple}
                   </p>
-                  <p className="text-[14px] text-[#111111] flex items-center gap-1 mt-0.5">
-                    <MapPin className="w-3 h-3 text-[#C62828]" />
-                    <span>{destination.name}</span>
-                    <span className="text-[#D9A441]/50">•</span>
-                    <span>{destination.river}</span>
-                  </p>
+                  {destination?.name && (
+                    <p className="text-[14px] text-white/90 flex items-center gap-1 mt-0.5">
+                      <span>{destination.name}</span>
+                      {destination.river && (
+                        <>
+                          <span>•</span>
+                          <span>{destination.river}</span>
+                        </>
+                      )}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -807,8 +812,9 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                       ₹{currentPrice.toLocaleString("en-IN")}
                     </span>
                   </div>
-                  <span className="text-[14px] text-emerald-800 font-bold bg-emerald-50 px-2.5 py-1 rounded-[8px] border border-emerald-200">
-                    All Inclusive
+                  <span className="inline-flex items-center gap-1 text-[14px] text-[#111111] font-semibold">
+                    <Check className="w-4 h-4 text-[#111111]" />
+                    <span>All Inclusive</span>
                   </span>
                 </div>
 
@@ -961,24 +967,24 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
         )}
       </main>
 
-      {/* 4. Mobile Quick-Booking Floating Bar (Bottom-0, no overlapping bottom nav) */}
-      <div className="block md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#1E0808]/95  border-t border-[#EAEAEA] p-3 px-4 shadow-2xl">
+      {/* 4. Mobile Quick-Booking Floating Bar */}
+      <div className="block md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FFFFFF] border-t border-[#E5E5E5] p-3 px-4 shadow-[0_-4px_12px_rgba(17,17,17,0.06)]">
         <div className="flex items-center justify-between gap-3 max-w-md mx-auto">
           <div>
-            <span className="text-[14px] text-[#111111] uppercase font-semibold block">
+            <span className="text-[14px] text-[#555555] font-medium block">
               Dakshina
             </span>
-            <span className="text-lg font-black text-[#111111]">
+            <span className="text-lg font-bold text-[#111111]">
               ₹{currentPrice.toLocaleString("en-IN")}
             </span>
           </div>
 
           <Link
             href={bookingHref}
-            className="bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] text-[14px] font-semibold py-2.5 px-4 rounded-[10px] flex items-center gap-1.5 whitespace-nowrap min-h-[44px]"
+            className="bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] text-[15px] font-semibold py-2.5 px-4 rounded-[10px] flex items-center gap-1.5 whitespace-nowrap min-h-[44px]"
           >
-            <Flame className="w-3.5 h-3.5 text-[#111111]" />
-            <span>Book Sankalp Seva</span>
+            <Flame className="w-4 h-4 text-[#111111]" />
+            <span>Book Puja</span>
           </Link>
         </div>
       </div>
