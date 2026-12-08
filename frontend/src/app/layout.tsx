@@ -1,24 +1,12 @@
 import type { Metadata } from "next";
-import { Inter, Noto_Sans_Devanagari } from "next/font/google";
+import { inter, devanagari } from "@/lib/fonts";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import { AccountProvider } from "@/context/AccountContext";
 import SmoothScroll from "@/components/SmoothScroll";
 import { Toaster } from "sonner";
 
-const inter = Inter({
-  weight: ["400", "500", "600", "700"],
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
 
-const notoDevanagari = Noto_Sans_Devanagari({
-  weight: ["400", "500", "600", "700"],
-  subsets: ["devanagari"],
-  variable: "--font-devanagari",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vedatirth.com"),
@@ -92,7 +80,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${inter.className} ${notoDevanagari.variable}`}
+      className={`${inter.variable} ${devanagari.variable}`}
     >
       <head>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -137,7 +125,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${inter.className} min-h-screen flex flex-col bg-[#FFFFFF] text-[#111111] antialiased font-sans selection:bg-[#FFD21F]/40 selection:text-[#111111]`}
+        className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#111111] antialiased font-sans selection:bg-[#FFD21F]/40 selection:text-[#111111]"
       >
         <AccountProvider>
           <CartProvider>

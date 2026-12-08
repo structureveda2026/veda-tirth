@@ -35,6 +35,7 @@ import {
   AlertCircle,
   Package,
   Video,
+  Info,
 } from "lucide-react";
 
 const DRAFT_STORAGE_KEY = "vedatirth_puja_booking_draft_v1";
@@ -46,12 +47,25 @@ const TIME_SLOTS = [
 ];
 
 const SANKALP_WISHES = [
+  "Sarva Kalyan / General",
   "Health & Longevity",
   "Prosperity & Career",
   "Marriage & Relationships",
   "Peace & Spiritual Growth",
   "Pitru Shanti",
 ];
+
+function formatBookingDate(dateStr: string): string {
+  if (!dateStr) return "";
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr.trim());
+  if (!match) return dateStr;
+  const [, y, m, d] = match;
+  const dateObj = new Date(Number(y), Number(m) - 1, Number(d));
+  if (Number.isNaN(dateObj.getTime())) return dateStr;
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  return `${dateObj.getDate()} ${months[dateObj.getMonth()]} ${dateObj.getFullYear()}, ${days[dateObj.getDay()]}`;
+}
 
 function getTodayIso(): string {
   const now = new Date();
@@ -353,6 +367,14 @@ function PujaBookingContent() {
     if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
       nextErrors.devoteePhone = "Enter valid 10-digit Indian mobile / 10 अंकों का मान्य मोबाइल नंबर लिखें";
     }
+    const trimmedGotra = gotra.trim();
+    if (trimmedGotra) {
+      if (!/^[A-Za-z\s]+$/.test(trimmedGotra)) {
+        nextErrors.gotra = "Gotra must contain letters and spaces only";
+      } else if (trimmedGotra.length > 30) {
+        nextErrors.gotra = "Gotra must be 30 characters or fewer";
+      }
+    }
     if (ritualType === "pitru") {
       if (!ancestorName.trim()) {
         nextErrors.ancestorName = "Enter ancestor name / पूर्वज का नाम लिखें";
@@ -624,16 +646,30 @@ function PujaBookingContent() {
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <div>
-              <h2 className="font-sans text-2xl font-bold text-[#111111]">
+              <h2 className="font-sans text-2xl font-semibold text-[#111111]">
                 Puja Request Received
               </h2>
               <p className="text-sm text-[#555555] mt-1">
                 Reference ID: <strong className="text-[#C62828]">{confirmedOrderId}</strong>
               </p>
+              {(pujaDate || selectedPuja.fixedFestivalDate) && (
+                <p className="text-sm text-[#555555] mt-1">
+                  Date:{" "}
+                  <strong className="text-[#111111]">
+                    {ritualType === "festival"
+                      ? selectedPuja.fixedFestivalDate || "Fixed Panchang Tithi"
+                      : formatBookingDate(pujaDate)}
+                  </strong>
+                  {pujaSlot ? ` · ${pujaSlot}` : ""}
+                </p>
+              )}
             </div>
 
-            <div className="p-4 rounded-xl bg-[#FFF9EE] border border-[#D9A441] text-sm font-semibold text-[#C62828]">
-              Online payment coming soon, our team will contact you on WhatsApp ({devoteePhone}) to complete your Dakshina and confirm your Muhurat.
+            <div className="p-4 rounded-xl bg-[#FFF8DB] border border-[#EAEAEA] text-[14px] font-medium text-[#111111] flex items-start gap-2.5 text-left">
+              <Info className="w-4 h-4 text-[#111111] shrink-0 mt-0.5" />
+              <span>
+                Online payment coming soon, our team will contact you on WhatsApp ({devoteePhone}) to complete your Dakshina and confirm your Muhurat.
+              </span>
             </div>
 
             <div className="flex flex-col sm:flex-row justify-center gap-3 pt-2">
@@ -908,13 +944,20 @@ function PujaBookingContent() {
 
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <label htmlFor="field-gotra" className="text-[14px] font-bold">
+                        <label htmlFor="field-gotra" className="text-[14px] font-medium text-[#555555]">
                           Family Gotra
                         </label>
                         <button
                           type="button"
-                          onClick={() => setGotra("Kashyap")}
-                          className="text-[14px] font-bold text-[#111111] underline hover:text-[#C62828] cursor-pointer"
+                          onClick={() => {
+                            setGotra("Kashyap");
+                            setErrors((prev) => {
+                              const next = { ...prev };
+                              delete next.gotra;
+                              return next;
+                            });
+                          }}
+                          className="text-[14px] font-medium text-[#111111] underline hover:text-[#C62828] cursor-pointer"
                         >
                           Don&apos;t know? Select Kashyap
                         </button>
@@ -923,10 +966,31 @@ function PujaBookingContent() {
                         id="field-gotra"
                         type="text"
                         value={gotra}
-                        onChange={(e) => setGotra(e.target.value)}
+                        maxLength={31}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setGotra(val);
+                          const trimmed = val.trim();
+                          setErrors((prev) => {
+                            const next = { ...prev };
+                            if (trimmed && !/^[A-Za-z\s]+$/.test(trimmed)) {
+                              next.gotra = "Gotra must contain letters and spaces only";
+                            } else if (trimmed.length > 30) {
+                              next.gotra = "Gotra must be 30 characters or fewer";
+                            } else {
+                              delete next.gotra;
+                            }
+                            return next;
+                          });
+                        }}
                         placeholder="e.g. Kashyap, Bharadwaj"
-                        className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#EAEAEA] text-sm focus:outline-none focus:border-[#111111]"
+                        className={`w-full min-h-[44px] px-3.5 py-2 rounded-xl border text-sm focus:outline-none ${
+                          errors.gotra ? "border-[#C62828]" : "border-[#EAEAEA] focus:border-[#111111]"
+                        }`}
                       />
+                      {errors.gotra && (
+                        <p className="text-[14px] text-[#C62828] mt-1">{errors.gotra}</p>
+                      )}
                     </div>
                   </div>
 
@@ -1391,7 +1455,7 @@ function PujaBookingContent() {
                         <strong>Date:</strong>{" "}
                         {ritualType === "festival"
                           ? selectedPuja.fixedFestivalDate || "Fixed Panchang Tithi"
-                          : pujaDate}
+                          : formatBookingDate(pujaDate)}
                       </p>
                       <p><strong>Slot:</strong> {pujaSlot}</p>
                     </div>
@@ -1428,8 +1492,11 @@ function PujaBookingContent() {
                     </div>
                   )}
 
-                  <div className="p-4 rounded-xl bg-[#FFF9EE] border border-[#D9A441] text-[14px] sm:text-sm text-[#C62828] font-semibold">
-                    Online payment coming soon, our team will contact you on WhatsApp to confirm your Sankalp and share payment details.
+                  <div className="p-4 rounded-xl bg-[#FFF8DB] border border-[#EAEAEA] text-[14px] text-[#111111] font-medium flex items-start gap-2.5">
+                    <Info className="w-4 h-4 text-[#111111] shrink-0 mt-0.5" />
+                    <span>
+                      Online payment coming soon, our team will contact you on WhatsApp to confirm your Sankalp and share payment details.
+                    </span>
                   </div>
                 </div>
               )}
@@ -1453,7 +1520,7 @@ function PujaBookingContent() {
                   <button
                     type="button"
                     onClick={handleContinue}
-                    className="min-h-[46px] px-7 py-2.5 rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[16px] inline-flex items-center gap-2 transition cursor-pointer"
+                    className="min-h-[46px] px-7 py-2.5 rounded-[10px] bg-[#FFD21F] hover:bg-[#f2c40e] text-[#111111] font-semibold text-[16px] inline-flex items-center gap-2 transition cursor-pointer"
                   >
                     <span>Continue</span>
                     <ArrowRight className="w-4 h-4" />
@@ -1462,9 +1529,9 @@ function PujaBookingContent() {
                   <button
                     type="button"
                     onClick={handleConfirmBooking}
-                    className="min-h-[46px] px-7 py-2.5 rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[16px] inline-flex items-center gap-2 transition cursor-pointer"
+                    className="min-h-[46px] px-7 py-2.5 rounded-[10px] bg-[#FFD21F] hover:bg-[#f2c40e] text-[#111111] font-semibold text-[16px] inline-flex items-center gap-2 transition cursor-pointer"
                   >
-                    <Flame className="w-4 h-4 text-white" />
+                    <Flame className="w-4 h-4 text-[#111111]" />
                     <span>Confirm Booking Request (₹{totalDakshina.toLocaleString("en-IN")})</span>
                   </button>
                 )}
@@ -1479,26 +1546,36 @@ function PujaBookingContent() {
               </h3>
 
               <div className="bg-white rounded-xl p-3.5 border border-[#EAEAEA] text-[14px] space-y-1.5">
-                <p className="font-bold text-[#C62828]">{selectedPuja.title}</p>
+                <p className="font-semibold text-[#C62828]">{selectedPuja.title}</p>
                 <p className="text-[#555555]">{selectedPackage?.name}</p>
                 <p className="text-[#555555]">
                   Mode: {mode === "online" ? "Online Sankalp" : "In-Person Mandir"}
                 </p>
+                {(pujaDate || (ritualType === "festival" && selectedPuja.fixedFestivalDate)) && (
+                  <p className="text-[#555555]">
+                    Date:{" "}
+                    {ritualType === "festival"
+                      ? selectedPuja.fixedFestivalDate
+                      : formatBookingDate(pujaDate)}
+                  </p>
+                )}
               </div>
 
-              <div className="space-y-1.5 text-sm border-t border-[#EAEAEA] pt-3">
-                <div className="flex justify-between text-[#555555]">
-                  <span>Package Dakshina</span>
-                  <span>₹{packageDakshina.toLocaleString("en-IN")}</span>
-                </div>
+              <div className="space-y-1.5 text-[14px] border-t border-[#EAEAEA] pt-3">
                 {chadhavaTotal > 0 && (
-                  <div className="flex justify-between text-[#555555]">
-                    <span>Chadhava Add-ons</span>
-                    <span>₹{chadhavaTotal.toLocaleString("en-IN")}</span>
-                  </div>
+                  <>
+                    <div className="flex justify-between text-[#555555]">
+                      <span>Package Dakshina</span>
+                      <span>₹{packageDakshina.toLocaleString("en-IN")}</span>
+                    </div>
+                    <div className="flex justify-between text-[#555555]">
+                      <span>Chadhava Add-ons</span>
+                      <span>₹{chadhavaTotal.toLocaleString("en-IN")}</span>
+                    </div>
+                  </>
                 )}
-                <div className="flex justify-between font-black text-lg text-[#111111] pt-2 border-t border-[#EAEAEA]">
-                  <span>Dakshina</span>
+                <div className={`flex justify-between font-bold text-[18px] text-[#111111] ${chadhavaTotal > 0 ? "pt-2 border-t border-[#EAEAEA]" : ""}`}>
+                  <span>Total Dakshina</span>
                   <span className="text-[#111111]">₹{totalDakshina.toLocaleString("en-IN")}</span>
                 </div>
               </div>
@@ -1512,13 +1589,32 @@ function PujaBookingContent() {
         )}
       </main>
 
+      {/* Sticky Chadhava Selection Bar (Desktop + Mobile when 1+ Chadhava selected on Step 3) */}
+      {!bookingConfirmed && step === 3 && selectedChadhavaIds.length > 0 && (
+        <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#FFFFFF] border-t border-[#EAEAEA] px-4 py-3 shadow-[0_-4px_16px_rgba(17,17,17,0.08)]">
+          <div className="flex items-center justify-between gap-3 max-w-5xl mx-auto">
+            <span className="text-[14px] sm:text-[15px] font-semibold text-[#111111]">
+              {selectedChadhavaIds.length} selected · Total ₹{chadhavaTotal.toLocaleString("en-IN")}
+            </span>
+            <button
+              type="button"
+              onClick={handleContinue}
+              className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[#FFD21F] hover:bg-[#f2c40e] text-[#111111] text-[16px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <span>Continue</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Mobile Sticky Bottom Bar (Total + Continue/Confirm) */}
-      {!bookingConfirmed && (
+      {!bookingConfirmed && !(step === 3 && selectedChadhavaIds.length > 0) && (
         <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FFFFFF] border-t border-[#EAEAEA] px-4 py-2.5 shadow-[0_-4px_16px_rgba(17,17,17,0.08)]">
           <div className="flex items-center justify-between gap-3 max-w-md mx-auto">
             <div>
               <span className="text-[14px] text-[#555555] font-medium block">
-                Dakshina
+                Total Dakshina
               </span>
               <span className="text-[18px] font-bold text-[#111111]">
                 ₹{totalDakshina.toLocaleString("en-IN")}
@@ -1538,7 +1634,7 @@ function PujaBookingContent() {
               <button
                 type="button"
                 onClick={step < 4 ? handleContinue : handleConfirmBooking}
-                className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] text-[16px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[#FFD21F] hover:bg-[#f2c40e] text-[#111111] text-[16px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <span>{step < 4 ? "Continue" : "Confirm"}</span>
                 <ArrowRight className="w-4 h-4" />

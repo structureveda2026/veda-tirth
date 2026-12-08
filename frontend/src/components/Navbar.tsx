@@ -394,6 +394,7 @@ export default function Navbar() {
 
             {/* Right Action Buttons */}
             <div className="flex items-center gap-2 flex-shrink-0 flex-nowrap">
+              
               <div className="inline-flex items-center">
                 <AccountHeaderPill compact />
               </div>
