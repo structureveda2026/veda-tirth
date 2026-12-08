@@ -80,7 +80,7 @@ export default function PujaCategoryPage({
   const CATEGORY_FAQS = [
     {
       q: "Do I need to be physically present at the temple for these Sevas?",
-      a: "No physical presence is required. Initiated temple priests perform the rituals live at the sanctum sanctorum in your family Gotra, reciting all names provided during booking. You receive a personalized 1080p video recording on WhatsApp, and consecrated temple prasad is delivered to your doorstep.",
+      a: "No physical presence is required. Initiated temple priests perform the rituals live at the sanctum sanctorum in your family Gotra, reciting all names provided during booking. You receive a personalized HD video recording on WhatsApp, and consecrated temple prasad is delivered to your doorstep.",
     },
     {
       q: "How are my family Gotra, names, and prayers chanted?",
@@ -161,7 +161,7 @@ export default function PujaCategoryPage({
                   <p className="font-devanagari text-base sm:text-lg text-[#111111] font-medium">
                     {category.hindiTitle}
                   </p>
-                  <h1 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight leading-tight mt-0.5">
+                  <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold text-white tracking-[-0.02em] mt-0.5">
                     {category.title}
                   </h1>
                 </div>
@@ -186,7 +186,7 @@ export default function PujaCategoryPage({
                   </div>
                   <div className="flex items-center gap-1">
                     <Video className="w-4 h-4 text-[#111111] flex-shrink-0" />
-                    <span>1080p Live WhatsApp Proof</span>
+                    <span>HD video Live WhatsApp Proof</span>
                   </div>
                   <div className="flex items-center gap-1">
                     <Package className="w-4 h-4 text-[#111111] flex-shrink-0" />
@@ -364,7 +364,7 @@ export default function PujaCategoryPage({
                       <div className="flex items-center justify-between text-[14px] text-[#555555] border-t border-[#EAEAEA] pt-2 font-medium">
                         <span className="flex items-center gap-1 text-[#111111]">
                           <Video className="w-3.5 h-3.5" />
-                          <span>1080p Video Proof</span>
+                          <span>HD video proof</span>
                         </span>
                         <span className="flex items-center gap-1 text-[#C62828]">
                           <Package className="w-3.5 h-3.5" />
@@ -468,7 +468,7 @@ export default function PujaCategoryPage({
                   3
                 </span>
                 <h3 className="font-sans font-bold text-[#111111] text-sm">
-                  1080p Video Proof
+                  HD video proof
                 </h3>
                 <p className="text-[14px] text-[#555555] mt-1.5 leading-relaxed">
                   Personalized video recording of your Sankalp and aarti sent directly to your WhatsApp within hours.

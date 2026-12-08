@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import SanctityClientView from "./SanctityClientView";
 
 export const metadata: Metadata = {
   title: "Sanctity Guarantee & Vedic Purity Protocol - VedaTirth",
   description:
-    "Discover VedaTirth's uncompromised Vedic purity protocol: 100% Mandir Sourced from Kashi, Ayodhya & Vrindavan sanctum trusts, pure Bilona Desi cow ghee, certified Vedic Brahmin Gotra Sankalp, tamper-proof vacuum packaging, FSSAI certification & WhatsApp 1080p video darshan proof.",
+    "Discover VedaTirth's uncompromised Vedic purity protocol: 100% Mandir Sourced from Kashi, Ayodhya & Vrindavan sanctum trusts, pure Bilona Desi cow ghee, certified Vedic Brahmin Gotra Sankalp, tamper-proof vacuum packaging, FSSAI certification & WhatsApp HD video video darshan proof.",
   keywords: [
     "Sanctity Guarantee",
     "Vedic Purity Protocol",

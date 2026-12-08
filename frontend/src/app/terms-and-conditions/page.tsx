@@ -24,7 +24,7 @@ export default function TermsAndConditionsPage() {
               <span>Back to Home</span>
             </Link>
 
-            <h1 className="font-sans text-[30px] leading-[38px] sm:text-[40px] sm:leading-[48px] font-bold tracking-[-0.01em] text-[#111111]">
+            <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#111111]">
               Terms &amp; Conditions
             </h1>
             <p className="text-[16px] leading-[26px] text-[#555555] max-w-xl mx-auto">
@@ -165,7 +165,7 @@ export default function TermsAndConditionsPage() {
                 <span>5. Video Proof Handover & Personal Devotion Rights</span>
               </h3>
               <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
-                A 1080p high-definition video recording capturing your personalized Gotra Sankalp and sanctum aarti is shared via WhatsApp within 24 to 36 hours of ceremony completion, provided exclusively for your family's personal devotion and worship.
+                A HD video high-definition video recording capturing your personalized Gotra Sankalp and sanctum aarti is shared via WhatsApp within 24 to 36 hours of ceremony completion, provided exclusively for your family's personal devotion and worship.
               </p>
             </div>
 

@@ -350,10 +350,12 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                           <span>{product.badge}</span>
                         </span>
                       )}
-                      <span className="inline-flex items-center gap-1 text-[14px] font-bold bg-emerald-950/90 text-emerald-200 px-2.5 py-0.5 rounded-[8px]  border border-emerald-500/40 shadow">
-                        <ShieldCheck className="w-3 h-3 text-emerald-300" />
-                        <span>100% Mandir Sourced</span>
-                      </span>
+                      {SHOW_UNVERIFIED_CLAIMS && (
+                        <span className="inline-flex items-center gap-1 text-[14px] font-semibold bg-emerald-950/90 text-emerald-200 px-2.5 py-0.5 rounded-[8px] border border-emerald-500/40 shadow">
+                          <ShieldCheck className="w-3 h-3 text-emerald-300" />
+                          <span>100% Mandir Sourced</span>
+                        </span>
+                      )}
                     </div>
 
                     {/* Rating Pill */}
@@ -425,19 +427,19 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                 </div>
 
                 <div>
-                  <h1 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111111] leading-tight">
+                  <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#111111]">
                     {product.name}
                   </h1>
-                  <p className="font-devanagari text-lg sm:text-xl font-bold text-[#C62828] mt-1">
+                  <p className="font-devanagari text-[16px] font-medium text-[#555555] mt-1">
                     {product.hindiName}
                   </p>
                 </div>
 
                 <div className="flex items-center gap-1.5 text-[14px] text-[#555555]">
-                  <MandirIcon className="w-4 h-4 text-[#C62828] shrink-0" />
-                  <span className="font-semibold text-[#111111]">{product.templeName}</span>
+                  <MapPin className="w-4 h-4 text-[#555555] shrink-0" />
+                  <span className="font-medium text-[#111111]">{product.templeName}</span>
                   <span className="text-[#555555]">•</span>
-                  <span className="font-devanagari text-[#C62828] font-medium">
+                  <span className="font-devanagari text-[#555555] font-medium">
                     {product.hindiTempleName}
                   </span>
                 </div>
@@ -448,25 +450,25 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
               </div>
 
               {/* Sanctum Heritage & Detailed Description */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#D9A441]/50 shadow-xs space-y-2.5">
-                <h2 className="font-sans text-base sm:text-lg font-bold text-[#111111] flex items-center gap-2">
-                  <Flame className="w-4 h-4 text-[#C62828]" />
+              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#EAEAEA] space-y-2.5">
+                <h2 className="font-sans text-[22px] sm:text-[28px] leading-[1.25] font-semibold tracking-[-0.01em] text-[#111111] flex items-center gap-2">
+                  <Flame className="w-5 h-5 text-[#111111]" />
                   <span>About this Prasad</span>
                 </h2>
-                <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
+                <p className="text-[16px] leading-[1.6] text-[#555555]">
                   {product.longDesc}
                 </p>
               </div>
 
-              {/* "What's in the Holy Box" Icon Grid */}
+              {/* "What's in the Box" Icon Grid */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between border-b border-[#EAEAEA] pb-2">
-                  <h2 className="font-sans text-base sm:text-lg font-bold text-[#111111] flex items-center gap-2">
-                    <Package className="w-4 h-4 text-[#D9A441]" />
-                    <span>What&apos;s in the Holy Box • पवित्र प्रसाद सामग्री</span>
+                  <h2 className="font-sans text-[22px] sm:text-[28px] leading-[1.25] font-semibold tracking-[-0.01em] text-[#111111] flex items-center gap-2">
+                    <Package className="w-5 h-5 text-[#D9A441]" />
+                    <span>What&apos;s in the Box</span>
                   </h2>
-                  <span className="text-[14px] font-bold bg-[#FFF8DB] text-[#C62828] px-2.5 py-0.5 rounded-[8px] border border-[#EAEAEA]">
-                    {product.inclusions.length} Consecrated Relics
+                  <span className="text-[14px] font-medium bg-[#FFF8DB] text-[#555555] px-2.5 py-0.5 rounded-[8px] border border-[#EAEAEA]">
+                    {product.inclusions.length} items included
                   </span>
                 </div>
 

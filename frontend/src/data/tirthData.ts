@@ -3,7 +3,7 @@ export interface PrasadItem {
   name: string;
   hindiName: string;
   slug: string;
-  destination: "kashi" | "ayodhya" | "vrindavan" | "haridwar";
+  destination: "kashi" | "ayodhya" | "vrindavan" | "haridwar" | "shani-shingnapur";
   templeName: string;
   hindiTempleName: string;
   shortDesc: string;
@@ -24,6 +24,7 @@ export interface PrasadItem {
   }[];
   spiritualSignificance: string;
   sourcingDetails: string;
+  itemType?: "prasad" | "chadhava";
 }
 
 export interface DestinationInfo {
@@ -45,7 +46,7 @@ export interface PujaPreviewItem {
   id: string;
   title: string;
   hindiTitle: string;
-  destination: "kashi" | "ayodhya" | "vrindavan" | "haridwar";
+  destination: "kashi" | "ayodhya" | "vrindavan" | "haridwar" | "shani-shingnapur";
   temple: string;
   duration: string;
   description: string;

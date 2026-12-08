@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -115,7 +115,7 @@ export default function AccountOrdersPage() {
               Past Orders & Sanctum Video Proofs • आदेश एवं वीडियो ({orders.length})
             </h2>
             <p className="text-[14px] text-[#555555] mt-0.5">
-              Review your consecrated Puja bookings, track temple Prasad parcels, watch personalized 1080p ritual chanting videos, and download Gold-Foil certificates.
+              Review your consecrated Puja bookings, track temple Prasad parcels, watch personalized HD video ritual chanting videos, and download Gold-Foil certificates.
             </p>
           </div>
 
@@ -278,7 +278,7 @@ export default function AccountOrdersPage() {
                       <div className="flex items-center gap-2">
                         <Video className="w-4 h-4 text-[#111111]" />
                         <h4 className="text-[14px] sm:text-sm font-bold font-sans text-[#111111]">
-                          1080p Sanctum Puja Video Darshan • गर्भगृह दर्शन प्रमाण
+                          HD video Sanctum Puja Video Darshan • गर्भगृह दर्शन प्रमाण
                         </h4>
                       </div>
                       <span className="text-[14px] font-mono bg-amber-950 px-2 py-0.5 rounded text-[#111111] border border-[#EAEAEA]">

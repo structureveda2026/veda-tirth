@@ -22,7 +22,7 @@ export default function CheckoutPage() {
         <div className="w-16 h-16 mx-auto rounded-[8px] bg-[#ECFDF5] border border-emerald-300 flex items-center justify-center text-[#166534]">
           <ShieldCheck className="w-8 h-8" />
         </div>
-        <h1 className="font-sans text-3xl font-bold text-[#111111]">
+        <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#111111]">
           Sacred Thali Checkout
         </h1>
         <p className="text-sm text-[#555555]">

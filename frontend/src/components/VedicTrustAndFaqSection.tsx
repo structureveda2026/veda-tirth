@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import {
@@ -31,7 +31,7 @@ const FAQS: FAQItem[] = [
   {
     q: "How does the Remote Online Puja & Gotra Sankalp process work?",
     hindiQ: "ऑनलाइन पूजा में गोत्र संकल्प और वीडियो दर्शन कैसे होता है?",
-    a: "Upon booking, our Acharya records your full family Gotra, Nakshatra, and specific Sankalp prayer. During the ritual at the holy shrine, your name is audibly chanted in the Vedic Sankalp. You receive a personalized live WhatsApp video call or full 1080p HD video proof, followed by express dispatch of the consecrated prasad box.",
+    a: "Upon booking, our Acharya records your full family Gotra, Nakshatra, and specific Sankalp prayer. During the ritual at the holy shrine, your name is audibly chanted in the Vedic Sankalp. You receive a personalized live WhatsApp video call or full HD video proof, followed by express dispatch of the consecrated prasad box.",
   },
   {
     q: "Can I track my delivery and what happens if the outer seal is damaged?",

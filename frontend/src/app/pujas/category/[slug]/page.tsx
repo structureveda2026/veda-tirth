@@ -29,7 +29,7 @@ export async function generateMetadata({
   }
 
   const title = `${category.title} (${category.hindiTitle}) | VedaTirth Vedic Sevas`;
-  const description = `${category.description} Book authentic temple rituals conducted live in your family Gotra across Kashi, Ayodhya, Vrindavan, and Haridwar with 1080p video proof and doorstep prasad.`;
+  const description = `${category.description} Book authentic temple rituals conducted live in your family Gotra across Kashi, Ayodhya, Vrindavan, and Haridwar with HD video proof and doorstep prasad.`;
 
   return {
     title,

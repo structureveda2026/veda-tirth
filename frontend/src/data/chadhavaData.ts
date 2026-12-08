@@ -299,3 +299,22 @@ export function getChadhavaByDestination(destination: TirthDestination): Chadhav
 export function getChadhavaById(id: string): ChadhavaOffering | undefined {
   return CHADHAVA_OFFERINGS.find((item) => item.id === id);
 }
+
+const DESTINATION_HINDI_TEMPLE: Record<string, string> = {
+  kashi: "श्री काशी विश्वनाथ मंदिर",
+  ayodhya: "श्री अयोध्या धाम मंदिर",
+  vrindavan: "श्री वृन्दावन धाम मंदिर",
+  haridwar: "हर की पौड़ी, हरिद्वार",
+  "shani-shingnapur": "शनि शिंगणापुर मंदिर",
+};
+
+export function getChadhavaTempleHindiName(offering: ChadhavaOffering): string {
+  const t = offering.templeName.toLowerCase();
+  if (t.includes("hanuman garhi")) return "श्री हनुमान गढ़ी मंदिर, अयोध्या";
+  if (t.includes("ram janmabhoomi") || t.includes("ram lalla")) return "श्री राम जन्मभूमि मंदिर, अयोध्या";
+  if (t.includes("banke bihari")) return "श्री बांके बिहारी मंदिर, वृन्दावन";
+  if (t.includes("radha vallabh")) return "श्री राधावल्लभ मंदिर, वृन्दावन";
+  if (t.includes("chandi devi")) return "माँ चंडी देवी मंदिर, हरिद्वार";
+  if (t.includes("annapurna")) return "माँ अन्नपूर्णा मंदिर, काशी";
+  return DESTINATION_HINDI_TEMPLE[offering.destination] || "मंदिर धाम";
+}

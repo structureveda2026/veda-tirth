@@ -1,4 +1,4 @@
-/**
+﻿/**
  * VedaTirth Centralized Puja Data Store
  * Canonical definitions for all 7 Puja Categories and 21 Holy Puja Offerings
  * Across Kashi, Ayodhya, Vrindavan, and Haridwar.
@@ -316,7 +316,7 @@ export const ALL_PUJAS: PujaOffering[] = [
       },
       {
         title: "4. Video Proof & Prasad Dispatch",
-        desc: "1080p live video recording sent via WhatsApp; authentic prasad dispatched same day.",
+        desc: "HD video live video recording sent via WhatsApp; authentic prasad dispatched same day.",
       },
     ],
     ritualSteps: [
@@ -334,7 +334,7 @@ export const ALL_PUJAS: PujaOffering[] = [
       },
       {
         title: "4. Video Proof & Prasad Dispatch",
-        desc: "1080p live video recording sent via WhatsApp; authentic prasad dispatched same day.",
+        desc: "HD video live video recording sent via WhatsApp; authentic prasad dispatched same day.",
       },
     ],
     packages: [
@@ -344,7 +344,7 @@ export const ALL_PUJAS: PujaOffering[] = [
         hindiName: "व्यक्तिगत सेवा",
         price: 1501,
         description: "Personal Sankalp for 1 devotee with doorstep prasad and video proof.",
-        features: ["1 Name & Gotra Sankalp", "Ayodhya Besan Laddoo (250g)", "1080p Video Recording", "Sarayu Jal crystal flask"],
+        features: ["1 Name & Gotra Sankalp", "Ayodhya Besan Laddoo (250g)", "HD video recording", "Sarayu Jal crystal flask"],
       },
       {
         id: "family",
@@ -477,7 +477,7 @@ export const ALL_PUJAS: PujaOffering[] = [
         name: "Single Devotee Seva",
         price: 1201,
         description: "Gotra Sankalp for 1 individual with video proof and prasad box.",
-        features: ["1 Devotee Gotra Sankalp", "Banarasi Lal Peda (200g)", "Dashashwamedh Gangajal flask", "1080p Video Recording"],
+        features: ["1 Devotee Gotra Sankalp", "Banarasi Lal Peda (200g)", "Dashashwamedh Gangajal flask", "HD video recording"],
       },
       {
         id: "family",
@@ -708,7 +708,7 @@ export const ALL_PUJAS: PujaOffering[] = [
       },
       {
         title: "4. Maha Aarti & Prasad Dispatch",
-        desc: "Camphor deepam aarti performed; 1080p video recorded; prasad packed for doorstep delivery.",
+        desc: "Camphor deepam aarti performed; HD video video recorded; prasad packed for doorstep delivery.",
       },
     ],
     ritualSteps: [
@@ -726,7 +726,7 @@ export const ALL_PUJAS: PujaOffering[] = [
       },
       {
         title: "4. Maha Aarti & Prasad Dispatch",
-        desc: "Camphor deepam aarti performed; 1080p video recorded; prasad packed for doorstep delivery.",
+        desc: "Camphor deepam aarti performed; HD video video recorded; prasad packed for doorstep delivery.",
       },
     ],
     packages: [
@@ -736,7 +736,7 @@ export const ALL_PUJAS: PujaOffering[] = [
         price: 2100,
         inPersonPrice: 2900,
         description: "1 Devotee Sankalp with 11 Anuvakas recitation, video proof, and prasad.",
-        features: ["1 Devotee Gotra Sankalp", "Kashi Lal Peda (250g)", "Dashashwamedh Gangajal vial", "1080p Video Recording"],
+        features: ["1 Devotee Gotra Sankalp", "Kashi Lal Peda (250g)", "Dashashwamedh Gangajal vial", "HD video recording"],
       },
       {
         id: "family",
@@ -773,7 +773,7 @@ export const ALL_PUJAS: PujaOffering[] = [
     faqs: [
       {
         q: "Do I need to be physically present in Varanasi?",
-        a: "No. You can participate remotely from home. The Archaka recites your Gotra and family names live during the Sankalp. You receive a personalized 1080p video recording on WhatsApp as proof.",
+        a: "No. You can participate remotely from home. The Archaka recites your Gotra and family names live during the Sankalp. You receive a personalized HD video recording on WhatsApp as proof.",
       },
       {
         q: "How many family members can be included in the Gotra Sankalp?",
@@ -842,7 +842,7 @@ export const ALL_PUJAS: PujaOffering[] = [
       },
       {
         title: "4. Aarti & Sanctified Delivery",
-        desc: "Camphor aarti; 1080p video dispatch; sealed Brahma Kund Gangajal parcel mailed.",
+        desc: "Camphor aarti; HD video video dispatch; sealed Brahma Kund Gangajal parcel mailed.",
       },
     ],
     ritualSteps: [
@@ -860,7 +860,7 @@ export const ALL_PUJAS: PujaOffering[] = [
       },
       {
         title: "4. Aarti & Sanctified Delivery",
-        desc: "Camphor aarti; 1080p video dispatch; sealed Brahma Kund Gangajal parcel mailed.",
+        desc: "Camphor aarti; HD video video dispatch; sealed Brahma Kund Gangajal parcel mailed.",
       },
     ],
     packages: [
@@ -869,7 +869,7 @@ export const ALL_PUJAS: PujaOffering[] = [
         name: "Single Devotee Abhishek",
         price: 1800,
         description: "Individual healing sankalp with mountain Gangajal and dry prasad.",
-        features: ["1 Devotee Sankalp", "Chandi Devi Khoya Peda (200g)", "Brahma Kund Gangajal flask", "1080p Video Proof"],
+        features: ["1 Devotee Sankalp", "Chandi Devi Khoya Peda (200g)", "Brahma Kund Gangajal flask", "HD video proof"],
       },
       {
         id: "family",
@@ -969,7 +969,7 @@ export const ALL_PUJAS: PujaOffering[] = [
       },
       {
         title: "4. Maha Mangala Aarti & Grand Hamper",
-        desc: "Comprehensive 1080p video recording; energized Rudraksha and hamper dispatched.",
+        desc: "Comprehensive HD video recording; energized Rudraksha and hamper dispatched.",
       },
     ],
     ritualSteps: [
@@ -987,7 +987,7 @@ export const ALL_PUJAS: PujaOffering[] = [
       },
       {
         title: "4. Maha Mangala Aarti & Grand Hamper",
-        desc: "Comprehensive 1080p video recording; energized Rudraksha and hamper dispatched.",
+        desc: "Comprehensive HD video recording; energized Rudraksha and hamper dispatched.",
       },
     ],
     packages: [
@@ -996,7 +996,7 @@ export const ALL_PUJAS: PujaOffering[] = [
         name: "Parivar Laghu Rudra",
         price: 5100,
         description: "Complete family Gotra sankalp by 11 priests with prasad hamper.",
-        features: ["11 Rigvedic Priests Chanting", "Kashi Lal Peda (400g)", "Copper Shiva Yantra", "1080p Full Video Recording"],
+        features: ["11 Rigvedic Priests Chanting", "Kashi Lal Peda (400g)", "Copper Shiva Yantra", "HD video Recording"],
         recommended: true,
       },
       {
@@ -1120,7 +1120,7 @@ export const ALL_PUJAS: PujaOffering[] = [
         name: "Single Devotee Deepdaan",
         price: 1800,
         description: "Personal Sankalp during evening aarti with video proof and Gangajal.",
-        features: ["1 Devotee Gotra Recitation", "Har Ki Pauri Prasad (200g)", "Brahma Kund Gangajal vial", "1080p Video Recording"],
+        features: ["1 Devotee Gotra Recitation", "Har Ki Pauri Prasad (200g)", "Brahma Kund Gangajal vial", "HD video recording"],
       },
       {
         id: "family",
@@ -1247,7 +1247,7 @@ export const ALL_PUJAS: PujaOffering[] = [
         name: "Parivar Navagraha Havan",
         price: 3100,
         description: "Family Gotra sankalp with 108 ahutis per planet, video proof, and kavach.",
-        features: ["All family members chanted", "Consecrated Navagraha Yantra", "Kashi Lal Peda (250g)", "1080p Video Recording"],
+        features: ["All family members chanted", "Consecrated Navagraha Yantra", "Kashi Lal Peda (250g)", "HD video recording"],
         recommended: true,
       },
       {
@@ -1367,7 +1367,7 @@ export const ALL_PUJAS: PujaOffering[] = [
         name: "Parivar Chandi Havan",
         price: 3500,
         description: "Family Gotra sankalp with 108 ahutis, video proof, and sindoor.",
-        features: ["Family lineage chanted", "Chandi Devi Khoya Peda (250g)", "Consecrated Mata Sindoor", "1080p Video Recording"],
+        features: ["Family lineage chanted", "Chandi Devi Khoya Peda (250g)", "Consecrated Mata Sindoor", "HD video recording"],
         recommended: true,
       },
       {
@@ -1491,7 +1491,7 @@ export const ALL_PUJAS: PujaOffering[] = [
         name: "Dampati Sankalp",
         price: 2100,
         description: "Husband and wife Sankalp with video proof and consecrated prasad.",
-        features: ["Couple Names & Gotras Chanted", "Mathura Peda (250g)", "Radha Rani Sindoor", "1080p Video Recording"],
+        features: ["Couple Names & Gotras Chanted", "Mathura Peda (250g)", "Radha Rani Sindoor", "HD video recording"],
         recommended: true,
       },
       {
@@ -1584,7 +1584,7 @@ export const ALL_PUJAS: PujaOffering[] = [
       },
       {
         title: "4. Video Proof & Family Hamper",
-        desc: "1080p recording shared on WhatsApp; customized family prasad box dispatched.",
+        desc: "HD video recording shared on WhatsApp; customized family prasad box dispatched.",
       },
     ],
     ritualSteps: [
@@ -1602,7 +1602,7 @@ export const ALL_PUJAS: PujaOffering[] = [
       },
       {
         title: "4. Video Proof & Family Hamper",
-        desc: "1080p recording shared on WhatsApp; customized family prasad box dispatched.",
+        desc: "HD video recording shared on WhatsApp; customized family prasad box dispatched.",
       },
     ],
     packages: [
@@ -1731,7 +1731,7 @@ export const ALL_PUJAS: PujaOffering[] = [
         name: "Birthday Celebrant Seva",
         price: 1800,
         description: "Special birthday or anniversary blessing with video recording and prasad.",
-        features: ["Celebrant Gotra & Birth Star Chanted", "Kashi Lal Peda (200g)", "Dashashwamedh Gangajal vial", "1080p Video Recording"],
+        features: ["Celebrant Gotra & Birth Star Chanted", "Kashi Lal Peda (200g)", "Dashashwamedh Gangajal vial", "HD video recording"],
         recommended: true,
       },
       {
@@ -1828,7 +1828,7 @@ export const ALL_PUJAS: PujaOffering[] = [
       },
       {
         title: "4. Video Proof & Blessed Delivery",
-        desc: "1080p recording sent to WhatsApp; sanctified sindoor parcel dispatched.",
+        desc: "HD video recording sent to WhatsApp; sanctified sindoor parcel dispatched.",
       },
     ],
     ritualSteps: [
@@ -1846,7 +1846,7 @@ export const ALL_PUJAS: PujaOffering[] = [
       },
       {
         title: "4. Video Proof & Blessed Delivery",
-        desc: "1080p recording sent to WhatsApp; sanctified sindoor parcel dispatched.",
+        desc: "HD video recording sent to WhatsApp; sanctified sindoor parcel dispatched.",
       },
     ],
     packages: [
@@ -1855,7 +1855,7 @@ export const ALL_PUJAS: PujaOffering[] = [
         name: "Single Devotee Chola Seva",
         price: 1601,
         description: "Personal Sankalp with Sindoor tilak and boondi laddoo prasad.",
-        features: ["1 Devotee Gotra Sankalp", "Hanuman Garhi Laddoo (250g)", "Sanctified Sindoor Tilak", "1080p Video Recording"],
+        features: ["1 Devotee Gotra Sankalp", "Hanuman Garhi Laddoo (250g)", "Sanctified Sindoor Tilak", "HD video recording"],
       },
       {
         id: "family",
@@ -1982,7 +1982,7 @@ export const ALL_PUJAS: PujaOffering[] = [
         name: "Single Devotee Dosh Shanti",
         price: 3100,
         description: "Gotra Sankalp with silver Nag-Nagin visarjan and Nag Yantra.",
-        features: ["1 Devotee Horoscope Sankalp", "Silver Nag-Nagin Pair Offered", "Copper Nag Yantra", "1080p Video Recording"],
+        features: ["1 Devotee Horoscope Sankalp", "Silver Nag-Nagin Pair Offered", "Copper Nag Yantra", "HD video recording"],
         recommended: true,
       },
       {
@@ -2075,7 +2075,7 @@ export const ALL_PUJAS: PujaOffering[] = [
       },
       {
         title: "4. Yantra Blessing & Prasad Parcel",
-        desc: "1080p video recording shared on WhatsApp; yantra kit dispatched.",
+        desc: "HD video recording shared on WhatsApp; yantra kit dispatched.",
       },
     ],
     ritualSteps: [
@@ -2093,7 +2093,7 @@ export const ALL_PUJAS: PujaOffering[] = [
       },
       {
         title: "4. Yantra Blessing & Prasad Parcel",
-        desc: "1080p video recording shared on WhatsApp; yantra kit dispatched.",
+        desc: "HD video recording shared on WhatsApp; yantra kit dispatched.",
       },
     ],
     packages: [
@@ -2102,7 +2102,7 @@ export const ALL_PUJAS: PujaOffering[] = [
         name: "Single Devotee Mangal Shanti",
         price: 2100,
         description: "Individual Manglik dosh remedy with video proof and copper yantra.",
-        features: ["1 Devotee Gotra Sankalp", "Hanuman Garhi Laddoo (200g)", "Copper Mangal Yantra", "1080p Video Recording"],
+        features: ["1 Devotee Gotra Sankalp", "Hanuman Garhi Laddoo (200g)", "Copper Mangal Yantra", "HD video recording"],
         recommended: true,
       },
       {
@@ -2226,7 +2226,7 @@ export const ALL_PUJAS: PujaOffering[] = [
         name: "Parivar Pind Daan Seva",
         price: 2500,
         description: "Ancestral liberation for up to 3 generations with video proof and Gangajal.",
-        features: ["Names of Departed Ancestors Recited", "Manikarnika Gangajal Flask (100ml)", "Dry Fruit Panchamrit Prasad", "1080p Video Recording"],
+        features: ["Names of Departed Ancestors Recited", "Manikarnika Gangajal Flask (100ml)", "Dry Fruit Panchamrit Prasad", "HD video recording"],
         recommended: true,
       },
       {
@@ -2346,7 +2346,7 @@ export const ALL_PUJAS: PujaOffering[] = [
         name: "Parivar Ganga Tarpan",
         price: 2100,
         description: "Ancestral water oblations at Brahma Kund with video proof.",
-        features: ["Names of Pitrus Chanted", "Brahma Kund Gangajal Flask (100ml)", "Chandi Devi Peda (200g)", "1080p Video Recording"],
+        features: ["Names of Pitrus Chanted", "Brahma Kund Gangajal Flask (100ml)", "Chandi Devi Peda (200g)", "HD video recording"],
         recommended: true,
       },
       {
@@ -2439,7 +2439,7 @@ export const ALL_PUJAS: PujaOffering[] = [
       },
       {
         title: "4. Video Proof & Blessed Delivery",
-        desc: "1080p recording sent to WhatsApp; sanctified prasad kit dispatched.",
+        desc: "HD video recording sent to WhatsApp; sanctified prasad kit dispatched.",
       },
     ],
     ritualSteps: [
@@ -2457,7 +2457,7 @@ export const ALL_PUJAS: PujaOffering[] = [
       },
       {
         title: "4. Video Proof & Blessed Delivery",
-        desc: "1080p recording sent to WhatsApp; sanctified prasad kit dispatched.",
+        desc: "HD video recording sent to WhatsApp; sanctified prasad kit dispatched.",
       },
     ],
     packages: [
@@ -2466,7 +2466,7 @@ export const ALL_PUJAS: PujaOffering[] = [
         name: "Vishnupad Pind Daan",
         price: 3100,
         description: "Full ancestral liberation at Gaya Vishnupad with video recording.",
-        features: ["Complete Lineage Names Chanted", "Gaya Vishnupad Consecrated Tilak", "Dry Fruit Prasad Box", "1080p Video Recording"],
+        features: ["Complete Lineage Names Chanted", "Gaya Vishnupad Consecrated Tilak", "Dry Fruit Prasad Box", "HD video recording"],
         recommended: true,
       },
       {
@@ -2590,7 +2590,7 @@ export const ALL_PUJAS: PujaOffering[] = [
         name: "Parivar Chhappan Bhog Seva",
         price: 3100,
         description: "Family Gotra dedication during Rajbhog with rich sweet box.",
-        features: ["Family Gotra & Names Chanted", "Mathura Peda & Bhog Sweets (400g)", "Natural Gulab Itra (3ml)", "1080p Video Recording"],
+        features: ["Family Gotra & Names Chanted", "Mathura Peda & Bhog Sweets (400g)", "Natural Gulab Itra (3ml)", "HD video recording"],
         recommended: true,
       },
       {
@@ -2710,7 +2710,7 @@ export const ALL_PUJAS: PujaOffering[] = [
         name: "Parivar Maha Shivratri Seva",
         price: 4500,
         description: "Four prahar Gotra sankalp with full prasad box and video highlights.",
-        features: ["All family members chanted across 4 Prahars", "Grand Kashi Lal Peda (500g)", "Silver Shiva Coin", "1080p Video Highlights"],
+        features: ["All family members chanted across 4 Prahars", "Grand Kashi Lal Peda (500g)", "Silver Shiva Coin", "HD video highlights"],
         recommended: true,
       },
       {
@@ -2803,7 +2803,7 @@ export const ALL_PUJAS: PujaOffering[] = [
       },
       {
         title: "4. Video Proof & Festive Hamper",
-        desc: "1080p recording sent to WhatsApp; special festive prasad box dispatched.",
+        desc: "HD video recording sent to WhatsApp; special festive prasad box dispatched.",
       },
     ],
     ritualSteps: [
@@ -2821,7 +2821,7 @@ export const ALL_PUJAS: PujaOffering[] = [
       },
       {
         title: "4. Video Proof & Festive Hamper",
-        desc: "1080p recording sent to WhatsApp; special festive prasad box dispatched.",
+        desc: "HD video recording sent to WhatsApp; special festive prasad box dispatched.",
       },
     ],
     packages: [
@@ -2830,7 +2830,7 @@ export const ALL_PUJAS: PujaOffering[] = [
         name: "Parivar Janmotsav Seva",
         price: 2500,
         description: "Family Gotra sankalp during Abhijeet Muhurat with festive prasad.",
-        features: ["All family members chanted", "Ayodhya Besan Laddoo (300g)", "Consecrated Ram Darbar Coin", "1080p Video Recording"],
+        features: ["All family members chanted", "Ayodhya Besan Laddoo (300g)", "Consecrated Ram Darbar Coin", "HD video recording"],
         recommended: true,
       },
       {

@@ -1,8 +1,9 @@
-import React from "react";
+﻿import React from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
+import { SHOW_UNVERIFIED_CLAIMS } from "@/data/siteConfig";
 import { ShieldCheck, Flame, Video, Package, ArrowRight } from "lucide-react";
 
 export const metadata = {
@@ -18,14 +19,14 @@ export default function AboutPage() {
 
       <section className="bg-[#FFFFFF] text-[#111111] py-12 border-b border-[#D9A441]/50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-3">
-          <p className="text-[14px] font-bold uppercase tracking-wider text-[#111111]">
-            Our Sacred Mission
+          <p className="text-[14px] font-medium text-[#555555]">
+            Our mission
           </p>
-          <h1 className="font-sans text-3xl sm:text-4xl font-bold">
+          <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#111111]">
             Bringing India&apos;s Revered Mandirs to Your Home Altar
           </h1>
-          <p className="text-sm sm:text-base text-[#111111] max-w-2xl mx-auto">
-            Veda Tirth enables devotees everywhere to participate in authentic Vedic Pujas, offer Chadhava, and receive consecrated temple Prasad with complete transparency.
+          <p className="text-[16px] leading-[1.6] text-[#555555] max-w-2xl mx-auto">
+            Veda Tirth enables devotees everywhere to participate in authentic Vedic Pujas, offer Chadhava, and receive temple Prasad with complete transparency.
           </p>
         </div>
       </section>
@@ -35,18 +36,18 @@ export default function AboutPage() {
           {[
             {
               icon: Flame,
-              title: "Verified Mandir Pandits",
-              desc: "Every Sankalp is performed by registered temple Acharyas following traditional Vedic Agamas.",
+              title: SHOW_UNVERIFIED_CLAIMS ? "Verified Mandir Pandits" : "Traditional Mandir Archakas",
+              desc: "Every Sankalp is performed by temple Archakas following traditional Vedic Agamas.",
             },
             {
               icon: Video,
-              title: "1080p Video Proof",
+              title: "HD video proof",
               desc: "Devotees receive personalized Sankalp and Aarti darshan video clips directly on WhatsApp.",
             },
             {
               icon: Package,
-              title: "FSSAI & Vacuum Sealed",
-              desc: "Prasad is prepared in pure Desi Cow Ghee, consecrated at the sanctum, and tamper-proof sealed.",
+              title: SHOW_UNVERIFIED_CLAIMS ? "FSSAI & Vacuum Sealed" : "Hygienically Vacuum Sealed",
+              desc: "Prasad is prepared in pure Desi Cow Ghee and tamper-proof sealed for delivery.",
             },
           ].map((item) => {
             const Icon = item.icon;
@@ -58,8 +59,8 @@ export default function AboutPage() {
                 <div className="w-10 h-10 rounded-xl bg-[#FFF8DB] text-[#C62828] flex items-center justify-center border border-[#D9A441]/50">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h2 className="font-sans text-lg font-bold text-[#111111]">{item.title}</h2>
-                <p className="text-sm text-[#555555] leading-relaxed">{item.desc}</p>
+                <h2 className="font-sans text-[18px] leading-[1.35] font-semibold text-[#111111]">{item.title}</h2>
+                <p className="text-[14px] leading-[1.5] text-[#555555]">{item.desc}</p>
               </div>
             );
           })}

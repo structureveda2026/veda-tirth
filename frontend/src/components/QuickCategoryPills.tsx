@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -7,7 +7,7 @@ import { Flame, Sparkles, Package, ArrowRight } from "lucide-react";
 const SERVICE_DOORS = [
   {
     label: "Puja",
-    desc: "Gotra Sankalp & 1080p video proof",
+    desc: "Gotra Sankalp & HD video proof",
     icon: Flame,
     iconColor: "text-[#C62828]",
     href: "/all-pujas",

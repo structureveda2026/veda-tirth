@@ -138,8 +138,8 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
       id: "individual",
       name: "Single Devotee Seva",
       price: offering.startingPrice || offering.onlinePrice,
-      description: "Individual Sankalp with doorstep prasad and video proof.",
-      features: ["1 Devotee Gotra Sankalp", "Consecrated Prasad", "WhatsApp Video Recording"],
+      description: "A puja booking for one devotee.",
+      features: [],
     };
 
   const [selectedPackageId, setSelectedPackageId] = useState<string>(defaultPackage.id);
@@ -155,29 +155,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
   const [prasadOpen, setPrasadOpen] = useState<boolean>(false);
 
   const ritualType = getPujaRitualType(offering);
-  const expandedFaqs = [
-    ...(offering.faqs || []),
-    {
-      q: "When will I receive the Puja video on WhatsApp?",
-      a: "[Editable Placeholder: Specify exact WhatsApp video delivery timeline after Sankalp completion.]",
-    },
-    {
-      q: "How long does Prasad delivery take?",
-      a: "[Editable Placeholder: Specify dispatch & delivery timeline for consecrated Prasad.]",
-    },
-    {
-      q: "What is the cancellation or rescheduling policy?",
-      a: "[Editable Placeholder: Specify cancellation window and rescheduling rules before Muhurat.]",
-    },
-    {
-      q: "What if I do not know my family Gotra?",
-      a: "[Editable Placeholder: Guidance on selecting Kashyap Gotra when ancestral Gotra is unknown.]",
-    },
-    {
-      q: "Can NRI devotees book this Puja from outside India?",
-      a: "[Editable Placeholder: Specify NRI booking support, WhatsApp video delivery, and international/India Prasad options.]",
-    },
-  ];
+  const offeringFaqs = offering.faqs || [];
 
   // Relevant Chadhava offerings for this temple
   const templeChadhava = getChadhavaByDestination(offering.destination);
@@ -283,9 +261,9 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
           {/* ================================================================
               LEFT COLUMN (lg:col-span-7): Sanctum Details, Vidhi & Significance
               ================================================================ */}
-          <div className="lg:col-span-7 space-y-5 sm:space-y-6">
+          <div className="lg:col-span-7 flex flex-col gap-5 sm:gap-6">
             {/* A. Hero Sanctum Header Block */}
-            <div className="space-y-3">
+            <div className="order-1 space-y-3">
               {/* Badges Strip */}
               <div className="flex flex-wrap items-center gap-2 text-[14px]">
                 <span className="inline-flex items-center gap-1 font-bold text-[#C62828] bg-[#FFF8DB] px-2.5 py-1 rounded-md border border-[#E5E5E5]">
@@ -315,21 +293,21 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
 
               {/* Main Puja Title */}
               <div>
-                <h1 className="font-sans text-2xl sm:text-3xl lg:text-3.5xl font-bold text-[#111111] leading-tight">
+                <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#111111]">
                   {offering.title}
                 </h1>
-                <p className="font-devanagari text-base sm:text-lg font-bold text-[#C62828] mt-1">
+                <p className="font-devanagari text-[16px] font-medium text-[#555555] mt-1">
                   {offering.hindiTitle}
                 </p>
               </div>
 
               {/* C. Temple Heritage & Significance Description */}
               <div className="space-y-2 pt-1">
-                <h2 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111] flex items-center gap-2">
-                  <Flame className="w-4 h-4 text-[#C62828]" />
+                <h2 className="font-sans text-[22px] sm:text-[28px] leading-[1.25] font-semibold tracking-[-0.01em] text-[#111111] flex items-center gap-2">
+                  <Flame className="w-5 h-5 text-[#111111]" />
                   <span>Temple Heritage &amp; Ritual Significance</span>
                 </h2>
-                <p className="text-[16px] leading-[26px] text-[#555555]">
+                <p className="text-[16px] leading-[1.6] text-[#555555]">
                   {offering.description}
                 </p>
               </div>
@@ -337,7 +315,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
               {/* Quick Facts Strip (4-cell Compact Grid) */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 text-[14px] text-[#111111]">
                 <div className="p-3 bg-[#FFF8DB] rounded-[10px] border border-[#EAEAEA]">
-                  <span className="text-[14px] leading-[20px] text-[#555555] uppercase font-semibold block">
+                  <span className="text-[14px] leading-[20px] text-[#555555] font-medium block">
                     Duration
                   </span>
                   <span className="font-semibold text-[#111111] mt-0.5 block truncate">
@@ -345,40 +323,44 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                   </span>
                 </div>
                 <div className="p-3 bg-[#FFF8DB] rounded-[10px] border border-[#EAEAEA]">
-                  <span className="text-[14px] leading-[20px] text-[#555555] uppercase font-semibold block">
+                  <span className="text-[14px] leading-[20px] text-[#555555] font-medium block">
                     Sankalp
                   </span>
                   <span className="font-semibold text-[#111111] mt-0.5 block truncate">
                     Family Gotra
                   </span>
                 </div>
+                {offering.whatsappProofTime && (
+                  <div className="p-3 bg-[#FFF8DB] rounded-[10px] border border-[#EAEAEA]">
+                    <span className="text-[14px] leading-[20px] text-[#555555] font-medium block">
+                      Video proof
+                    </span>
+                    <span className="font-semibold text-[#111111] mt-0.5 block truncate">
+                      {offering.whatsappProofTime}
+                    </span>
+                  </div>
+                )}
                 <div className="p-3 bg-[#FFF8DB] rounded-[10px] border border-[#EAEAEA]">
-                  <span className="text-[14px] leading-[20px] text-[#555555] uppercase font-semibold block">
-                    Video Proof
+                  <span className="text-[14px] leading-[20px] text-[#555555] font-medium block">
+                    Prasad box
                   </span>
                   <span className="font-semibold text-[#111111] mt-0.5 block truncate">
-                    WhatsApp Video
-                  </span>
-                </div>
-                <div className="p-3 bg-[#FFF8DB] rounded-[10px] border border-[#EAEAEA]">
-                  <span className="text-[14px] leading-[20px] text-[#555555] uppercase font-semibold block">
-                    Prasad Box
-                  </span>
-                  <span className="font-semibold text-[#111111] mt-0.5 block truncate">
-                    Shipped Home
+                    {offering.includesPrasad ? "Included" : "Not included"}
                   </span>
                 </div>
               </div>
             </div>
 
             {/* E. 4-Step Vidhi / Ritual Progression Timeline */}
-            <div className="space-y-3 pt-1">
+            <div className="order-3 space-y-3 pt-1">
               <div className="flex items-center justify-between">
                 <h2 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111] flex items-center gap-2">
                   <Flame className="w-4 h-4 text-[#C62828]" />
                   <span>Puja Vidhi &amp; Ritual Sequence</span>
                 </h2>
-                <span className="text-[14px] text-[#555555] font-semibold">4 Steps</span>
+                <span className="text-[14px] text-[#555555] font-semibold">
+                  {offering.rituals?.length || 0} Steps
+                </span>
               </div>
 
               <div className="space-y-2.5">
@@ -403,7 +385,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
 
             {/* F. Consecrated Puja Samagri List (Collapsible Accordion) */}
             {offering.samagri && offering.samagri.length > 0 && (
-              <div className="bg-white rounded-xl border border-[#EAEAEA] shadow-2xs overflow-hidden">
+              <div className="order-4 bg-white rounded-xl border border-[#EAEAEA] shadow-2xs overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setSamagriOpen(!samagriOpen)}
@@ -443,7 +425,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
 
             {/* G. Divine Spiritual & Material Benefits */}
             {offering.benefits && offering.benefits.length > 0 && (
-              <div className="space-y-3 pt-1">
+              <div className="order-5 space-y-3 pt-1">
                 <h2 className="font-sans text-lg font-bold text-[#111111] flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-[#111111]" />
                   <span>Divine Benefits & Spiritual Fruits • पूजा फल एवं कृपा</span>
@@ -462,7 +444,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
 
             {/* H. Relevant Temple Chadhava Offerings */}
             {templeChadhava.length > 0 && (
-              <div className="space-y-3 pt-1">
+              <div className="order-6 space-y-3 pt-1">
                 <div className="flex items-center justify-between">
                   <h2 className="font-sans text-lg font-bold text-[#111111] flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-[#111111]" />
@@ -522,7 +504,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
             )}
 
             {/* I. Available Schedule & Next Available Date */}
-            <div className="space-y-3 pt-1">
+            <div className="order-2 space-y-3 pt-1">
               <h2 className="font-sans text-base sm:text-lg font-bold text-[#111111] flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-[#C62828]" />
                 <span>
@@ -563,7 +545,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
             </div>
 
             {/* J. Prasad Information (Collapsible Accordion) */}
-            <div className="bg-white rounded-xl border border-[#EAEAEA] shadow-2xs overflow-hidden">
+            <div className="order-7 bg-white rounded-xl border border-[#EAEAEA] shadow-2xs overflow-hidden">
               <button
                 type="button"
                 onClick={() => setPrasadOpen(!prasadOpen)}
@@ -628,8 +610,8 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
             </div>
 
             {/* I. Devotee FAQ Accordion */}
-            {expandedFaqs.length > 0 && (
-              <div className="space-y-3 pt-1">
+            {offeringFaqs.length > 0 && (
+              <div className="order-8 space-y-3 pt-1">
                 <h2 className="font-sans text-base sm:text-lg font-bold text-[#111111] flex items-center gap-2">
                   <HelpCircle className="w-4 h-4 text-[#C62828]" />
                   <span>
@@ -638,7 +620,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                 </h2>
 
                 <div className="space-y-2">
-                  {expandedFaqs.map((faq, idx) => {
+                  {offeringFaqs.map((faq, idx) => {
                     const isOpen = openFaq === idx;
                     return (
                       <div
@@ -712,8 +694,8 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
               <div className="p-4 sm:p-5 space-y-4">
                 {/* 1. Mode Selector: Online Sankalp vs In-Person */}
                 <div className="space-y-1.5">
-                  <label className="text-[14px] text-[#555555] font-bold uppercase tracking-wider block">
-                    Choose Seva Mode
+                  <label className="text-[14px] text-[#555555] font-medium block">
+                    Choose seva mode
                   </label>
                   <div className="grid grid-cols-2 gap-2 bg-[#FFFFFF] p-1 rounded-xl text-[14px] font-semibold">
                     <button
@@ -746,8 +728,8 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                 {/* 2. Package Tier Selector */}
                 {offering.packages && offering.packages.length > 0 && (
                   <div className="space-y-2">
-                    <label className="text-[14px] text-[#555555] font-bold uppercase tracking-wider block">
-                      Select Package Tier
+                    <label className="text-[14px] text-[#555555] font-medium block">
+                      Select package tier
                     </label>
                     <div className="space-y-2">
                       {offering.packages.map((pkg) => {
@@ -812,30 +794,6 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                       ₹{currentPrice.toLocaleString("en-IN")}
                     </span>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-[14px] text-[#111111] font-semibold">
-                    <Check className="w-4 h-4 text-[#111111]" />
-                    <span>All Inclusive</span>
-                  </span>
-                </div>
-
-                {/* 4. Inclusions Checklist */}
-                <div className="space-y-2 text-[14px] text-[#555555]">
-                  <p className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#111111] shrink-0" />
-                    <span>Personalized Gotra & Family Sankalp recitation</span>
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#111111] shrink-0" />
-                    <span>Sankalp video proof shared on WhatsApp</span>
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#111111] shrink-0" />
-                    <span>Consecrated Prasad box delivered to doorstep</span>
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#111111] shrink-0" />
-                    <span>Includes complete Puja Samagri & Purohit Dakshina</span>
-                  </p>
                 </div>
 
                 {/* 5. Single-Line CTA Button (Zero Modals / Direct Full-Page Routing) */}
@@ -993,7 +951,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
       <CartDrawer />
 
       {/* Vedic Footer with mobile clearance */}
-      <div className="pb-16 md:pb-0">
+      <div className="pb-24 md:pb-0">
         <VedicFooter />
       </div>
     </div>

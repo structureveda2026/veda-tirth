@@ -180,7 +180,7 @@ export default function HeroSection() {
               <span>Upcoming Auspicious Pujas &amp; Festivals</span>
             </div>
 
-            <h1 className="font-sans text-[30px] leading-[38px] sm:text-[40px] sm:leading-[48px] font-bold tracking-[-0.01em] text-white">
+            <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-white">
               Perform{" "}
               <span className="text-[#D9A441]">Vedic Pujas</span> &amp;{" "}
               Chadhava at India&apos;s Revered Mandirs

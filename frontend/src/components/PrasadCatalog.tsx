@@ -5,6 +5,7 @@ import Link from "next/link";
 import { PRASAD_PRODUCTS, PrasadItem } from "@/data/tirthData";
 import { useCart } from "@/context/CartContext";
 import {
+  MapPin,
   ShoppingBag,
   Check,
   ArrowRight,
@@ -72,7 +73,7 @@ export default function PrasadCatalog({
         {/* Header & Filter Controls */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-7 gap-4 border-b border-[#EAEAEA] pb-5">
           <div className="space-y-1.5">
-            <h2 className="font-sans text-[24px] leading-[32px] sm:text-[28px] sm:leading-[36px] font-bold text-[#111111] tracking-[-0.01em]">
+            <h2 className="font-sans text-[22px] sm:text-[28px] leading-[1.25] font-semibold text-[#111111] tracking-[-0.01em]">
               Tirth Prasad
             </h2>
             <p className="text-[#555555] text-[16px] leading-[26px] max-w-lg">
@@ -150,12 +151,13 @@ export default function PrasadCatalog({
                 {/* Card Body */}
                 <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                   <div className="space-y-1.5">
-                    <p className="text-[14px] leading-[22px] font-semibold text-[#C62828] truncate">
-                      {product.templeName}
+                    <p className="text-[14px] leading-[1.5] font-normal text-[#555555] truncate flex items-center gap-1">
+                      <MapPin className="w-3.5 h-3.5 text-[#555555] shrink-0" />
+                      <span className="truncate">{product.templeName}</span>
                     </p>
 
                     <Link href={`/prasad/${product.slug}`} className="block group/title">
-                      <h3 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111] group-hover/title:text-[#C62828] transition-colors">
+                      <h3 className="font-sans text-[17px] sm:text-[18px] leading-[1.35] font-semibold text-[#111111] group-hover/title:text-[#C62828] transition-colors line-clamp-2">
                         {product.name}
                       </h3>
                     </Link>

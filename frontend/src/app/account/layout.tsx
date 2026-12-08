@@ -122,7 +122,7 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center flex-wrap gap-2">
-                    <h1 className="text-[24px] leading-[32px] sm:text-[28px] sm:leading-[36px] font-bold font-sans text-[#111111] tracking-[-0.01em] truncate">
+                    <h1 className="text-[30px] sm:text-[40px] leading-[1.2] font-semibold font-sans text-[#111111] tracking-[-0.02em] truncate">
                       {isAuthenticated && devotee ? devotee.fullName : "My Account"}
                     </h1>
                     {isAuthenticated && devotee?.isVerified && (

@@ -17,7 +17,7 @@ export default function PavitraProcessTimeline() {
     },
     {
       title: "Video",
-      desc: "Receive your 1080p Puja Sankalp video on WhatsApp within 24–48 hours.",
+      desc: "Receive your HD video of the Puja Sankalp on WhatsApp within 24–48 hours.",
       icon: Video,
     },
     {
@@ -34,7 +34,7 @@ export default function PavitraProcessTimeline() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
-          <h2 className="font-sans text-[24px] leading-[32px] sm:text-[28px] sm:leading-[36px] font-bold tracking-[-0.01em] text-[#111111]">
+          <h2 className="font-sans text-[22px] sm:text-[28px] leading-[1.25] font-semibold tracking-[-0.01em] text-[#111111]">
             How It Works
           </h2>
           <p className="text-[#555555] text-[16px] leading-[26px]">
@@ -53,7 +53,7 @@ export default function PavitraProcessTimeline() {
                 <div className="w-10 h-10 rounded-[10px] bg-[#FFD21F] text-[#111111] flex items-center justify-center">
                   <Icon className="w-5 h-5 text-[#111111]" />
                 </div>
-                <h3 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111]">
+                <h3 className="font-sans text-[17px] sm:text-[18px] leading-[1.35] font-semibold text-[#111111] line-clamp-2">
                   {item.title}
                 </h3>
                 <p className="text-[14px] leading-[22px] text-[#555555]">

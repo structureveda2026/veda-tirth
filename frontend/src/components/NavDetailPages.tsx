@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -74,8 +74,9 @@ export function TirthDetailPage({ id }: { id: string }) {
         "Sanctified Jyotirlinga Bhasma & Chandan",
         "Energized Raksha Sutra & Shiva Yantra card",
       ],
-      archakaTrust:
-        "Sevas conducted by verified initiated priests affiliated with Kashi Vidwat Parishad.",
+      archakaTrust: SHOW_UNVERIFIED_CLAIMS
+        ? "Sevas conducted by verified initiated priests affiliated with Kashi Vidwat Parishad."
+        : "Sevas conducted by traditional temple Archakas.",
     },
     ayodhya: {
       state: "Ayodhya, Uttar Pradesh",
@@ -169,7 +170,7 @@ export function TirthDetailPage({ id }: { id: string }) {
                 <span>{specifics.state}</span>
               </div>
 
-              <h1 className="font-sans text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[#111111] leading-tight">
+              <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#111111]">
                 {destination.name}
               </h1>
 
@@ -321,10 +322,10 @@ export function TirthDetailPage({ id }: { id: string }) {
         <div className="border-t border-[#EAEAEA] pt-6">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <p className="text-[14px] font-bold text-[#C62828] uppercase tracking-wider">
-                Vedic Rituals & Archana
+              <p className="text-[14px] font-medium text-[#555555]">
+                Vedic rituals &amp; archana
               </p>
-              <h2 className="font-sans text-xl sm:text-2xl font-bold text-[#111111]">
+              <h2 className="font-sans text-[22px] sm:text-[28px] leading-[1.25] font-semibold tracking-[-0.01em] text-[#111111]">
                 Puja Seva at {destination.name}
               </h2>
             </div>
@@ -413,10 +414,10 @@ export function TirthDetailPage({ id }: { id: string }) {
             <div className="mt-10 pt-8 border-t border-[#EAEAEA]">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <p className="text-[14px] font-bold text-[#C62828] uppercase tracking-wider">
-                    Sacred Offerings
+                  <p className="text-[14px] font-medium text-[#555555]">
+                    Temple offerings
                   </p>
-                  <h2 className="font-sans text-xl sm:text-2xl font-bold text-[#111111]">
+                  <h2 className="font-sans text-[22px] sm:text-[28px] leading-[1.25] font-semibold tracking-[-0.01em] text-[#111111]">
                     Chadhava Offerings for {destination.name}
                   </h2>
                 </div>
@@ -458,11 +459,11 @@ export function TirthDetailPage({ id }: { id: string }) {
             <div className="mt-10 pt-8 border-t border-[#EAEAEA]">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <p className="text-[14px] font-bold text-[#C62828] uppercase tracking-wider">
+                  <p className="text-[14px] font-medium text-[#555555]">
                     Temple Prasad
                   </p>
-                  <h2 className="font-sans text-xl sm:text-2xl font-bold text-[#111111]">
-                    Consecrated Prasad from {destination.name}
+                  <h2 className="font-sans text-[22px] sm:text-[28px] leading-[1.25] font-semibold tracking-[-0.01em] text-[#111111]">
+                    Prasad from {destination.name}
                   </h2>
                 </div>
                 <Link
@@ -509,7 +510,7 @@ export function TirthDetailPage({ id }: { id: string }) {
             {[
               {
                 q: "Can I participate in the puja seva remotely from my home?",
-                a: "Yes. Vedic priests chant your personal Gotra and family names during the Sankalp at the sanctum. You receive the complete 1080p recorded video proof via WhatsApp, and sanctified Mahaprasad is dispatched directly to your address.",
+                a: "Yes. Vedic priests chant your personal Gotra and family names during the Sankalp at the sanctum. You receive the complete HD video recorded video proof via WhatsApp, and sanctified Mahaprasad is dispatched directly to your address.",
               },
               {
                 q: "How is the temple prasad kept fresh during delivery?",
@@ -517,7 +518,9 @@ export function TirthDetailPage({ id }: { id: string }) {
               },
               {
                 q: "Are the archakas qualified according to Vedic traditions?",
-                a: "Yes, all rituals are conducted strictly by initiated Vedic archakas affiliated with recognized temple sabhas (such as Kashi Vidwat Parishad) adhering to ancient shastric vidhis.",
+                a: SHOW_UNVERIFIED_CLAIMS
+          ? "Yes, all rituals are conducted strictly by initiated Vedic archakas affiliated with recognized temple sabhas (such as Kashi Vidwat Parishad) adhering to ancient shastric vidhis."
+          : "Yes, all rituals are conducted by traditional temple Archakas adhering to shastric vidhis.",
               },
             ].map((faq, idx) => {
               const isOpen = openFaq === idx;
@@ -578,7 +581,9 @@ export function PujaDetailPage({ id }: { id: string }) {
   > = {
     "rudrabhishek-kashi": {
       mantraText: "॥ ॐ नमः शिवाय ॥ हर हर महादेव ॥",
-      authority: "Conducted by Rigvedic Matha Shastris (Kashi Vidwat Parishad)",
+      authority: SHOW_UNVERIFIED_CLAIMS
+        ? "Conducted by Rigvedic Matha Shastris (Kashi Vidwat Parishad)"
+        : "Conducted by traditional temple Shastris",
       steps: [
         {
           title: "1. Pavitrikaran & Gotra Sankalp",
@@ -607,7 +612,7 @@ export function PujaDetailPage({ id }: { id: string }) {
       faqs: [
         {
           q: "Do I need to be physically present in Varanasi?",
-          a: "No. You can participate remotely from home. The Archaka recites your Gotra and family names live during the Sankalp. You receive a personalized 1080p video recording on WhatsApp as proof.",
+          a: "No. You can participate remotely from home. The Archaka recites your Gotra and family names live during the Sankalp. You receive a personalized HD video recording on WhatsApp as proof.",
         },
         {
           q: "How many family members can be included in the Gotra Sankalp?",
@@ -709,7 +714,7 @@ export function PujaDetailPage({ id }: { id: string }) {
                 </span>
               </div>
 
-              <h1 className="font-sans text-2xl sm:text-3xl font-bold text-[#111111] leading-tight">
+              <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#111111]">
                 {puja.title}
               </h1>
 
@@ -725,34 +730,34 @@ export function PujaDetailPage({ id }: { id: string }) {
             {/* Key Quick Facts Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 py-3 border-y border-[#EAEAEA] text-[14px] text-[#111111]">
               <div className="p-2.5 bg-[#FFF8DB] rounded-lg">
-                <span className="text-[14px] text-[#555555] uppercase font-semibold block">
+                <span className="text-[14px] text-[#555555] font-medium block">
                   Duration
                 </span>
-                <span className="font-bold text-[#111111] mt-0.5 block">
+                <span className="font-semibold text-[#111111] mt-0.5 block">
                   {puja.duration}
                 </span>
               </div>
               <div className="p-2.5 bg-[#FFF8DB] rounded-lg">
-                <span className="text-[14px] text-[#555555] uppercase font-semibold block">
+                <span className="text-[14px] text-[#555555] font-medium block">
                   Sankalp
                 </span>
-                <span className="font-bold text-[#111111] mt-0.5 block">
+                <span className="font-semibold text-[#111111] mt-0.5 block">
                   Family Gotra
                 </span>
               </div>
               <div className="p-2.5 bg-[#FFF8DB] rounded-lg">
-                <span className="text-[14px] text-[#555555] uppercase font-semibold block">
-                  Video Proof
+                <span className="text-[14px] text-[#555555] font-medium block">
+                  Video proof
                 </span>
-                <span className="font-bold text-[#111111] mt-0.5 block">
-                  WhatsApp 1080p
+                <span className="font-semibold text-[#111111] mt-0.5 block">
+                  WhatsApp HD video
                 </span>
               </div>
               <div className="p-2.5 bg-[#FFF8DB] rounded-lg">
-                <span className="text-[14px] text-[#555555] uppercase font-semibold block">
-                  Prasad
+                <span className="text-[14px] text-[#555555] font-medium block">
+                  Prasad box
                 </span>
-                <span className="font-bold text-[#111111] mt-0.5 block">
+                <span className="font-semibold text-[#111111] mt-0.5 block">
                   Shipped Home
                 </span>
               </div>
@@ -891,7 +896,7 @@ export function PujaDetailPage({ id }: { id: string }) {
                   </p>
                   <p className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#111111] flex-shrink-0" />
-                    <span>1080p Sankalp video proof shared on WhatsApp</span>
+                    <span>HD video Sankalp video proof shared on WhatsApp</span>
                   </p>
                   <p className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#111111] flex-shrink-0" />
@@ -938,10 +943,10 @@ export function ReviewsPage() {
     <main className="min-h-screen bg-[#FFFFFF] text-[#111111]">
       <Navbar />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-4 text-center">
-        <p className="text-[14px] font-bold text-[#C62828] uppercase tracking-wider">
-          Devotee Experiences & Blessings
+        <p className="text-[14px] font-medium text-[#555555]">
+          Devotee experiences
         </p>
-        <h1 className="font-sans text-2xl sm:text-3xl font-bold text-[#111111] mt-1">
+        <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#111111] mt-1">
           Reviews from Devotee Families
         </h1>
         <p className="text-[14px] sm:text-sm text-[#555555] max-w-xl mx-auto mt-2">
@@ -961,7 +966,7 @@ function MissingPage() {
     <main className="min-h-screen bg-[#FFFFFF] text-[#111111]">
       <Navbar />
       <section className="max-w-2xl mx-auto px-4 py-8 sm:py-12 text-center space-y-4">
-        <h1 className="font-sans text-2xl font-bold text-[#111111]">
+        <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#111111]">
           Page Not Found
         </h1>
         <p className="text-[14px] sm:text-sm text-[#555555]">

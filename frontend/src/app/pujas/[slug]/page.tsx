@@ -51,7 +51,7 @@ export async function generateMetadata({
   }
 
   const title = `${offering.title} (${offering.hindiTitle}) | VedaTirth Online Puja`;
-  const description = `${offering.description} Book live Vedic puja in your Gotra with 1080p video proof and doorstep prasad delivery from ${offering.temple}.`;
+  const description = `${offering.description} Book live Vedic puja in your Gotra with HD video proof and doorstep prasad delivery from ${offering.temple}.`;
 
   return {
     title,

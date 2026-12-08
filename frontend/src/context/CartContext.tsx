@@ -12,6 +12,7 @@ export interface CartItem {
 
 export interface SankalpInfo {
   devoteeName: string;
+  phone?: string;
   gotra: string;
   occasion: string;
   familyMembers: string;
@@ -27,6 +28,7 @@ interface CartContextType {
   totalItems: number;
   subtotal: number;
   shippingFee: number;
+  hasPhysicalPrasad: boolean;
   gauSevaAmount: number;
   setGauSevaAmount: (amount: number) => void;
   grandTotal: number;
@@ -87,7 +89,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const [sankalp, setSankalp] = useState<SankalpInfo>({
     devoteeName: "",
-    gotra: "Kashyap",
+    phone: "",
+    gotra: "",
     occasion: "Family Blessing & Wellbeing (पारिवारिक कल्याण)",
     familyMembers: "",
     specialPrayer: "",
@@ -154,19 +157,23 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     statusStep: number;
   } | null>(null);
 
-  // Load cart from localStorage on client
+  // Load cart and sankalp from localStorage on client
   useEffect(() => {
     try {
       const saved = localStorage.getItem("tirth_cart");
       if (saved) {
         setItems(JSON.parse(saved));
       }
+      const savedSankalp = localStorage.getItem("tirth_sankalp");
+      if (savedSankalp) {
+        setSankalp((prev) => ({ ...prev, ...JSON.parse(savedSankalp) }));
+      }
     } catch {
       // ignore
     }
   }, []);
 
-  // Save cart to localStorage
+  // Save cart and sankalp to localStorage
   useEffect(() => {
     try {
       localStorage.setItem("tirth_cart", JSON.stringify(items));
@@ -174,6 +181,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       // ignore
     }
   }, [items]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("tirth_sankalp", JSON.stringify(sankalp));
+    } catch {
+      // ignore
+    }
+  }, [sankalp]);
 
   const addToCart = (product: PrasadItem, quantity = 1) => {
     if (typeof window !== "undefined") {
@@ -222,8 +237,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     (sum, item) => sum + item.product.price * item.quantity,
     0
   );
-  // Free delivery over ₹999, else ₹49
-  const shippingFee = subtotal >= 999 || subtotal === 0 ? 0 : 49;
+  const hasPhysicalPrasad = items.some(
+    (item) => item.product.itemType !== "chadhava" && !item.product.id.startsWith("chadhava-")
+  );
+  // Free delivery over ₹999 or for virtual temple offerings (chadhava), else ₹49
+  const shippingFee = !hasPhysicalPrasad || subtotal >= 999 || subtotal === 0 ? 0 : 49;
   const grandTotal = subtotal + (subtotal > 0 ? shippingFee : 0) + (subtotal > 0 ? gauSevaAmount : 0);
 
   const checkPincode = (pin: string) => {
@@ -270,6 +288,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         totalItems,
         subtotal,
         shippingFee,
+        hasPhysicalPrasad,
         gauSevaAmount,
         setGauSevaAmount,
         grandTotal,

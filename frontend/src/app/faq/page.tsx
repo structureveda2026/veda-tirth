@@ -17,7 +17,7 @@ const DEVOTEE_FAQS = [
   },
   {
     q: "When will I receive my Puja Sankalp video on WhatsApp?",
-    a: "Your 1080p HD Sankalp & Aarti video clip is shared on your registered WhatsApp number within 24 to 48 hours of the scheduled Puja Muhurat.",
+    a: "Your HD Sankalp & Aarti video clip is shared on your registered WhatsApp number within 24 to 48 hours of the scheduled Puja Muhurat.",
   },
   {
     q: "How is Chadhava offered at the temple sanctum?",
@@ -41,7 +41,7 @@ export default function FaqPage() {
           <p className="text-[14px] font-bold uppercase tracking-wider text-[#111111]">
             Devotee Help Center
           </p>
-          <h1 className="font-sans text-3xl sm:text-4xl font-bold">
+          <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em]">
             Frequently Asked Questions
           </h1>
           <p className="text-sm text-[#111111]">

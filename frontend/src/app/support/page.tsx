@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useId } from "react";
 import Link from "next/link";
@@ -47,6 +47,7 @@ import {
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
+import { SHOW_UNVERIFIED_CLAIMS } from "@/data/siteConfig";
 
 // ============================================================================
 // DATA STRUCTURES & DEFINITIONS
@@ -150,7 +151,9 @@ const FAQS: FAQItem[] = [
     hindiQuestion: "महाप्रसाद की शेल्फ-लाइफ कितनी है और यह बिना किसी रसायन के कैसे ताजा रहता है?",
     answer:
       "Our temple prasad sweets are prepared strictly with 100% pure satvik A2 Gir Cow Desi Ghee and traditional sulfur-free khand. Sweets are immediately packaged inside food-grade multi-layer hermetic pouches with pharmaceutical-grade oxygen absorbers. This natural preservation maintains sanctum freshness, aroma, and crisp texture for up to 30 days without a single artificial preservative or chemical additive. An auspicious date seal confirms the exact morning Aarti of consecration.",
-    highlight: "30-Day Freshness Guarantee • Hermetically Vacuum-Sealed with Zero Chemicals",
+    highlight: SHOW_UNVERIFIED_CLAIMS
+      ? "30-Day Freshness Guarantee • Hermetically Vacuum-Sealed with Zero Chemicals"
+      : "Hermetically Vacuum-Sealed Packaging",
     tag: "Shelf Life & Packaging",
   },
   {
@@ -191,8 +194,8 @@ const FAQS: FAQItem[] = [
     question: "How do I receive the puja video darshan, and can our family participate live?",
     hindiQuestion: "पूजा का वीडियो दर्शन कैसे प्राप्त होगा, क्या हम लाइव जुड़ सकते हैं?",
     answer:
-      "Devotees can choose between two modes: (1) Live Video Call via WhatsApp / Google Meet during the ritual, where the pandit connects directly to your home altar, or (2) Full HD 1080p Recorded Darshan delivered to your registered WhatsApp and email within 3 to 6 hours of ritual completion. The video clearly captures the temple altar, the burning sacrificial fire (Havan), the deity's Shringaar, and your personalized sankalp recitation.",
-    highlight: "Live WhatsApp Video Darshan or Private 1080p HD Recording Dispatched Within 6 Hours",
+      "Devotees can choose between two modes: (1) Live Video Call via WhatsApp / Google Meet during the ritual, where the pandit connects directly to your home altar, or (2) HD video Recorded Darshan delivered to your registered WhatsApp and email within 3 to 6 hours of ritual completion. The video clearly captures the temple altar, the burning sacrificial fire (Havan), the deity's Shringaar, and your personalized sankalp recitation.",
+    highlight: "Live WhatsApp Video Darshan or Private HD Recording Dispatched Within 6 Hours",
     tag: "Live Video Darshan",
   },
   {
@@ -471,7 +474,7 @@ export default function DevoteeSupportPage() {
 
           {/* Headline */}
           <div className="space-y-2 max-w-3xl mx-auto">
-            <h1 className="font-sans text-[30px] leading-[38px] sm:text-[40px] sm:leading-[48px] font-bold tracking-[-0.01em] text-white">
+            <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-white">
               Devotee Support &amp; Helpdesk
             </h1>
             <p className="text-[16px] leading-[26px] text-white/90 font-sans max-w-2xl mx-auto">
@@ -645,7 +648,7 @@ export default function DevoteeSupportPage() {
               <HelpCircle className="w-3.5 h-3.5 text-[#555555]" />
               Devotee Questions &amp; Doubts Resolved
             </div>
-            <h2 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111111]">
+            <h2 className="font-sans text-[22px] sm:text-[28px] leading-[1.25] font-semibold tracking-[-0.01em] text-[#111111]">
               Frequently Asked Devotee Questions
             </h2>
             <p className="text-[#555555] text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
@@ -807,7 +810,7 @@ export default function DevoteeSupportPage() {
             <p className="text-[14px] font-medium text-[#555555]">
               Inquiry form
             </p>
-            <h2 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111111]">
+            <h2 className="font-sans text-[22px] sm:text-[28px] leading-[1.25] font-semibold tracking-[-0.01em] text-[#111111]">
               Submit Inquiry &amp; Seva Request
             </h2>
             <p className="text-[#555555] text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
@@ -833,7 +836,7 @@ export default function DevoteeSupportPage() {
                   <p className="font-devanagari text-base font-bold text-[#C62828]">
                     ॥ ॐ श्री गणेशाय नमः • निवेदनम् स्वीकृतम् ॥
                   </p>
-                  <h3 className="font-sans text-2xl sm:text-3xl font-bold text-[#111111]">
+                  <h3 className="font-sans text-[18px] leading-[1.35] font-semibold text-[#111111]">
                     Devotee Seva Request Registered
                   </h3>
                   <p className="text-[#555555] text-[14px] sm:text-sm max-w-md mx-auto leading-relaxed">
@@ -844,11 +847,11 @@ export default function DevoteeSupportPage() {
 
                 {/* Generated Reference ID Box */}
                 <div className="max-w-md mx-auto bg-[#FFF8DB] border-2 border-[#D9A441] rounded-2xl p-4 sm:p-6 space-y-2 shadow-inner">
-                  <span className="text-[14px] font-bold text-[#555555] uppercase tracking-widest block">
-                    Your Official Seva Tracking ID
+                  <span className="text-[14px] font-medium text-[#555555] block">
+                    Your seva tracking ID
                   </span>
                   <div className="flex items-center justify-center gap-3">
-                    <span className="font-mono text-2xl sm:text-3xl font-black text-[#C62828] tracking-wider">
+                    <span className="font-sans text-[20px] font-bold text-[#111111]">
                       {referenceId}
                     </span>
                     <button

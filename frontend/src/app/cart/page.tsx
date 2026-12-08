@@ -22,7 +22,7 @@ export default function CartPage() {
         <div className="w-16 h-16 mx-auto rounded-[12px] bg-[#FFF8DB] border border-[#E5E5E5] flex items-center justify-center text-[#111111]">
           <ShoppingBag className="w-7 h-7" />
         </div>
-        <h1 className="font-sans text-3xl font-bold text-[#111111]">
+        <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#111111]">
           Your cart ({totalItems} items)
         </h1>
         <p className="text-sm text-[#555555]">

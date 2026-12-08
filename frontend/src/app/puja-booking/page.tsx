@@ -519,7 +519,7 @@ function PujaBookingContent() {
               <p className="text-[14px] font-semibold text-[#C62828] uppercase tracking-wider">
                 {mode === "online" ? "Online Sankalp" : "In-Person Mandir Seva"}
               </p>
-              <h1 className="font-sans text-[22px] sm:text-[26px] font-bold leading-snug text-[#111111]">
+              <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#111111]">
                 {selectedPuja.title}
               </h1>
               <p className="text-[14px] text-[#555555] flex items-center gap-1.5">

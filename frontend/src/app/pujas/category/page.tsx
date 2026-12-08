@@ -1,4 +1,4 @@
-import { Metadata } from "next";
+﻿import { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
@@ -29,7 +29,7 @@ import {
 export const metadata: Metadata = {
   title: "Online Puja Categories (पूजा श्रेणियां) | VedaTirth Vedic Sevas",
   description:
-    "Explore all 7 sacred Vedic Puja categories across Kashi, Ayodhya, Vrindavan, and Haridwar. Sanctum sanctorum rituals performed in your family Gotra with 1080p video proof and consecrated prasad.",
+    "Explore all 7 sacred Vedic Puja categories across Kashi, Ayodhya, Vrindavan, and Haridwar. Sanctum sanctorum rituals performed in your family Gotra with HD video proof and consecrated prasad.",
   alternates: {
     canonical: "https://vedatirth.com/pujas/category",
   },

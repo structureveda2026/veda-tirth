@@ -121,7 +121,7 @@ export default function TirthasPage() {
           <p className="text-[14px] font-semibold uppercase tracking-wider text-[#FFD21F]">
             Temple Travel &amp; Darshan Directory
           </p>
-          <h1 className="font-sans text-[30px] leading-[38px] sm:text-[40px] sm:leading-[48px] font-bold text-white tracking-[-0.01em]">
+          <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold text-white tracking-[-0.02em]">
             Tirth Guide &amp; Aarti Timings
           </h1>
           <p className="text-[16px] leading-[26px] text-white/90 max-w-2xl mx-auto">

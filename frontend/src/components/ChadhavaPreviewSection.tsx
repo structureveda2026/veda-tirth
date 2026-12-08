@@ -17,10 +17,10 @@ export default function ChadhavaPreviewSection() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
           <div>
-            <p className="text-[14px] font-semibold text-[#C62828] mb-1">
+            <p className="text-[14px] font-medium text-[#555555] mb-1">
               Micro-Offerings (₹101 – ₹501)
             </p>
-            <h2 className="font-sans text-[24px] leading-[32px] sm:text-[28px] sm:leading-[36px] font-bold tracking-[-0.01em] text-[#111111]">
+            <h2 className="font-sans text-[22px] sm:text-[28px] leading-[1.25] font-semibold tracking-[-0.01em] text-[#111111]">
               Mandir mein Chadhava chadhayein
             </h2>
           </div>
@@ -55,12 +55,12 @@ export default function ChadhavaPreviewSection() {
                 </div>
 
                 <div className="p-4 space-y-2">
-                  <h3 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111]">
+                  <h3 className="font-sans text-[17px] sm:text-[18px] leading-[1.35] font-semibold text-[#111111] line-clamp-2">
                     {item.name}
                   </h3>
-                  <div className="flex items-start gap-1.5 text-[14px] leading-[22px] text-[#C62828] font-semibold">
-                    <MapPin className="w-4 h-4 text-[#C62828] shrink-0 mt-1" />
-                    <span>
+                  <div className="flex items-start gap-1.5 text-[14px] leading-[1.5] text-[#555555] font-normal">
+                    <MapPin className="w-4 h-4 text-[#555555] shrink-0 mt-0.5" />
+                    <span className="line-clamp-1">
                       {item.templeName}
                       {item.templeLocation ? ` • ${item.templeLocation}` : ""}
                     </span>
@@ -79,7 +79,7 @@ export default function ChadhavaPreviewSection() {
                   <span className="text-[20px] font-bold text-[#111111]">₹{item.price}</span>
                 </div>
                 <Link
-                  href={`/chadhava?offer=${item.id}`}
+                  href={`/chadhava/${item.id}`}
                   className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] text-[16px] font-semibold transition-colors"
                 >
                   <Flame className="w-4 h-4 text-white shrink-0" />

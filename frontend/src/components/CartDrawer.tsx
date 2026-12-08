@@ -59,6 +59,7 @@ export default function CartDrawer() {
     removeFromCart,
     subtotal,
     shippingFee,
+    hasPhysicalPrasad,
     gauSevaAmount,
     setGauSevaAmount,
     grandTotal,
@@ -73,8 +74,8 @@ export default function CartDrawer() {
 
   const [step, setStep] = useState<"thali" | "sankalp" | "payment" | "confirmed">("thali");
   const [fullName, setFullName] = useState(sankalp.devoteeName || "");
-  const [gotra, setGotra] = useState(sankalp.gotra || "Kashyap");
-  const [phone, setPhone] = useState("");
+  const [gotra, setGotra] = useState(sankalp.gotra || "");
+  const [phone, setPhone] = useState(sankalp.phone || "");
   const [address, setAddress] = useState("");
   const [selectedAddOnIds, setSelectedAddOnIds] = useState<string[]>([]);
   const [paymentMethod, setPaymentMethod] = useState<"upi" | "card" | "cod">("upi");
@@ -86,20 +87,28 @@ export default function CartDrawer() {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
+  // Sync sankalp values into drawer fields whenever drawer opens
+  useEffect(() => {
+    if (!isCartOpen) return;
+    if (sankalp.devoteeName) setFullName(sankalp.devoteeName);
+    if (sankalp.phone) setPhone(sankalp.phone);
+    if (sankalp.gotra !== undefined) setGotra(sankalp.gotra);
+  }, [isCartOpen, sankalp.devoteeName, sankalp.phone, sankalp.gotra]);
+
   // Auto-prefill devotee profile from AccountContext
   useEffect(() => {
     if (devotee) {
       if (!fullName && devotee.fullName) setFullName(devotee.fullName);
-      if ((!gotra || gotra === "Kashyap") && devotee.primaryGotra) setGotra(devotee.primaryGotra);
+      if (!gotra && devotee.primaryGotra) setGotra(devotee.primaryGotra);
       if (!phone && devotee.phone) setPhone(devotee.phone);
     }
-    if (addresses && addresses.length > 0 && !address) {
+    if (hasPhysicalPrasad && addresses && addresses.length > 0 && !address) {
       const def = addresses.find((a) => a.isDefault) || addresses[0];
       if (def) {
         setAddress(`${def.streetAddress}, ${def.city} - ${def.pincode}`);
       }
     }
-  }, [devotee, addresses]);
+  }, [devotee, addresses, hasPhysicalPrasad]);
 
   const restoreFocus = useCallback(() => {
     const prev = previousFocusRef.current;
@@ -187,12 +196,18 @@ export default function CartDrawer() {
 
   const handleProceedToPayment = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!fullName.trim() || !phone.trim() || !address.trim()) {
-      toast.error("Please fill in devotee name, WhatsApp number and address");
+    const digits = phone.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
+    if (!fullName.trim() || !/^[6-9]\d{9}$/.test(digits)) {
+      toast.error("Please fill in devotee name and a valid 10-digit Indian mobile number");
       return;
     }
-    updateSankalp("devoteeName", fullName);
-    updateSankalp("gotra", gotra);
+    if (hasPhysicalPrasad && !address.trim()) {
+      toast.error("Please enter delivery address for your Prasad order");
+      return;
+    }
+    updateSankalp("devoteeName", fullName.trim());
+    updateSankalp("phone", digits);
+    updateSankalp("gotra", gotra.trim());
     setStep("payment");
   };
 
@@ -203,12 +218,14 @@ export default function CartDrawer() {
     setTimeout(() => {
       const chosenAddOns = AUSPICIOUS_ADDONS.filter((a) => selectedAddOnIds.includes(a.id));
       const destination = items[0]?.product.destination || items[0]?.product.templeName?.split(" ")[1] || "KASHI";
-      const generatedOrderId = `TS-PR-${Math.floor(100000 + Math.random() * 900000)}`;
+      const orderPrefix = hasPhysicalPrasad ? "TS-PR" : "TS-CH";
+      const generatedOrderId = `${orderPrefix}-${Math.floor(100000 + Math.random() * 900000)}`;
       const sealId = `VT-SEAL-${Math.floor(10000 + Math.random() * 90000)}-${destination.toUpperCase()}`;
 
       const fullOrder: DevoteeOrder = {
         orderId: generatedOrderId,
-        orderType: "prasad",
+        orderType: hasPhysicalPrasad ? "prasad" : "chadhava",
+        paymentStatus: "pending",
         templeName: items[0]?.product.templeName || "Shri Kashi Vishwanath Dham",
         templeHindi: items[0]?.product.hindiTempleName || "श्री काशी विश्वनाथ धाम, वाराणसी",
         deityName: items[0]?.product.spiritualSignificance?.split("•")[0]?.trim() || "Temple Deities",
@@ -222,18 +239,20 @@ export default function CartDrawer() {
         }),
         devoteeName: fullName + (sankalp.familyMembers ? ` & ${sankalp.familyMembers}` : ""),
         devoteePhone: phone,
-        gotra,
+        gotra: gotra.trim() || "Not specified",
         occasion: sankalp.occasion || "Family Blessing & Wellbeing",
-        destinationCity: pincodeCity ? `${pincodeCity}, India` : "India",
-        destinationPincode: pincode,
-        address,
-        currentStatus: "Order Placed • Temple Sankalp Scheduled",
-        currentStatusHindi: "आदेश स्वीकृत • मंदिर संकल्प निर्धारित",
+        destinationCity: hasPhysicalPrasad ? (pincodeCity ? `${pincodeCity}, India` : "India") : "Temple Offering",
+        destinationPincode: hasPhysicalPrasad ? pincode : "",
+        address: hasPhysicalPrasad ? address : "Temple Offering (No physical delivery)",
+        currentStatus: hasPhysicalPrasad
+          ? "Booking Recorded • Payment Pending"
+          : "Chadhava Booking Recorded • Payment Pending",
+        currentStatusHindi: "बुकिंग दर्ज • भुगतान लंबित",
         currentStepIndex: 1,
-        courierName: "Courier Partner",
-        awbNumber: `VT-${Math.floor(100000000 + Math.random() * 900000000)}IN`,
+        courierName: hasPhysicalPrasad ? "Courier Partner" : "Temple Offering (No Courier)",
+        awbNumber: hasPhysicalPrasad ? `VT-${Math.floor(100000000 + Math.random() * 900000000)}IN` : generatedOrderId,
         courierTrackingUrl: "/track-order",
-        estimatedDelivery: deliveryDays ? `${deliveryDays} days` : "Standard shipping",
+        estimatedDelivery: hasPhysicalPrasad ? (deliveryDays ? `${deliveryDays} days` : "Standard shipping") : "No physical delivery",
         tamperSealId: sealId,
         amount: effectiveGrandTotal,
         items: [
@@ -243,14 +262,13 @@ export default function CartDrawer() {
             quantity: it.quantity,
             weight: it.product.packageWeight || "400g Prasad Box",
             image: it.product.images?.[0],
-            shelfLife: it.product.shelfLifeDays ? `${it.product.shelfLifeDays} Days` : "14 Days",
+            shelfLife: it.product.shelfLifeDays ? `${it.product.shelfLifeDays} Days` : undefined,
           })),
           ...chosenAddOns.map((a) => ({
             name: a.name,
             hindiName: a.name,
             quantity: 1,
             weight: "Add-on Offering",
-            shelfLife: "Standard",
           })),
         ],
         addOns: chosenAddOns.map((a) => ({
@@ -271,11 +289,11 @@ export default function CartDrawer() {
         sankalp: {
           ...sankalp,
           devoteeName: fullName,
-          gotra,
+          gotra: gotra.trim() || "Not specified",
         },
-        address,
-        city: pincodeCity || "",
-        pincode,
+        address: fullOrder.address,
+        city: fullOrder.destinationCity,
+        pincode: fullOrder.destinationPincode,
         statusStep: 1,
       };
 
@@ -292,7 +310,7 @@ export default function CartDrawer() {
         }
       }
 
-      toast.success(`Order ${generatedOrderId} placed successfully`);
+      toast.success(`Booking ${generatedOrderId} recorded (Payment pending)`);
     }, 900);
   };
 
@@ -554,8 +572,12 @@ export default function CartDrawer() {
                         </div>
                       )}
                       <div className="flex justify-between items-center">
-                        <span>Delivery</span>
-                        {shippingFee === 0 ? (
+                        <span>{hasPhysicalPrasad ? "Delivery" : "Shipping"}</span>
+                        {!hasPhysicalPrasad ? (
+                          <span className="text-[#166534] font-semibold">
+                            Not applicable (₹0)
+                          </span>
+                        ) : shippingFee === 0 ? (
                           <span className="inline-flex items-center gap-1 text-[#111111] font-semibold">
                             <Check className="w-4 h-4 text-[#111111]" />
                             Free delivery
@@ -572,7 +594,12 @@ export default function CartDrawer() {
                       <span className="text-[16px] font-bold text-[#111111]">
                         Total ₹{effectiveGrandTotal.toLocaleString("en-IN")}
                       </span>
-                      {shippingFee === 0 && !showBreakdown && (
+                      {!hasPhysicalPrasad && !showBreakdown && (
+                        <span className="ml-2 inline-flex items-center gap-1 text-[14px] text-[#555555]">
+                          No shipping fee
+                        </span>
+                      )}
+                      {hasPhysicalPrasad && shippingFee === 0 && !showBreakdown && (
                         <span className="ml-2 inline-flex items-center gap-1 text-[14px] text-[#111111]">
                           <Check className="w-3.5 h-3.5 text-[#111111]" /> Free delivery
                         </span>
@@ -628,14 +655,13 @@ export default function CartDrawer() {
 
                   <div>
                     <label className="text-[14px] font-semibold text-[#111111] block mb-1">
-                      Gotra *
+                      Gotra (Optional)
                     </label>
                     <input
                       type="text"
-                      required
                       value={gotra}
                       onChange={(e) => setGotra(e.target.value)}
-                      placeholder="e.g. Kashyap, Bhardwaj"
+                      placeholder="e.g. Kashyap, Bhardwaj, or leave blank"
                       className="w-full text-[14px] p-2.5 rounded-[10px] border border-[#E5E5E5] focus:ring-2 focus:ring-[#FFD21F] focus:outline-none bg-white font-medium text-[#111111]"
                     />
                   </div>
@@ -650,32 +676,38 @@ export default function CartDrawer() {
                         type="tel"
                         required
                         inputMode="numeric"
-                        pattern="[0-9]{10}"
+                        pattern="[6-9][0-9]{9}"
                         maxLength={10}
                         value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="10-digit mobile number"
+                        onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
+                        placeholder="10-digit Indian mobile number"
                         className="w-full text-[14px] pl-9 pr-3 py-2.5 rounded-[10px] border border-[#E5E5E5] focus:ring-2 focus:ring-[#FFD21F] focus:outline-none bg-white font-medium text-[#111111]"
                       />
                     </div>
                   </div>
 
-                  <div>
-                    <label className="text-[14px] font-semibold text-[#111111] block mb-1">
-                      Delivery Address *
-                    </label>
-                    <div className="relative">
-                      <MapPin className="w-4 h-4 text-[#555555] absolute left-3 top-3 pointer-events-none" />
-                      <textarea
-                        rows={2}
-                        required
-                        value={address}
-                        onChange={(e) => setAddress(e.target.value)}
-                        placeholder="House/Flat No., Street, Landmark, City, PIN"
-                        className="w-full text-[14px] pl-9 pr-3 py-2.5 rounded-[10px] border border-[#E5E5E5] focus:ring-2 focus:ring-[#FFD21F] focus:outline-none bg-white font-medium text-[#111111]"
-                      />
+                  {hasPhysicalPrasad ? (
+                    <div>
+                      <label className="text-[14px] font-semibold text-[#111111] block mb-1">
+                        Delivery Address *
+                      </label>
+                      <div className="relative">
+                        <MapPin className="w-4 h-4 text-[#555555] absolute left-3 top-3 pointer-events-none" />
+                        <textarea
+                          rows={2}
+                          required
+                          value={address}
+                          onChange={(e) => setAddress(e.target.value)}
+                          placeholder="House/Flat No., Street, Landmark, City, PIN"
+                          className="w-full text-[14px] pl-9 pr-3 py-2.5 rounded-[10px] border border-[#E5E5E5] focus:ring-2 focus:ring-[#FFD21F] focus:outline-none bg-white font-medium text-[#111111]"
+                        />
+                      </div>
                     </div>
-                  </div>
+                  ) : (
+                    <div className="p-3 rounded-[10px] bg-[#FFF8DB] border border-[#EAEAEA] text-[14px] text-[#555555]">
+                      Temple offering — no physical courier or delivery address required.
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -804,9 +836,11 @@ export default function CartDrawer() {
                     </div>
                   )}
                   <div className="flex justify-between text-[#555555]">
-                    <span>Delivery:</span>
+                    <span>{hasPhysicalPrasad ? "Delivery:" : "Courier / shipping:"}</span>
                     <span className="text-[#111111] font-semibold inline-flex items-center gap-1">
-                      {shippingFee === 0 ? (
+                      {!hasPhysicalPrasad ? (
+                        "Not applicable (₹0)"
+                      ) : shippingFee === 0 ? (
                         <>
                           <Check className="w-3.5 h-3.5 text-[#111111]" /> Free delivery
                         </>
@@ -820,6 +854,10 @@ export default function CartDrawer() {
                     <span className="text-[18px] text-[#111111]">₹{effectiveGrandTotal.toLocaleString("en-IN")}</span>
                   </div>
                 </div>
+
+                <p className="text-[13px] text-[#555555] bg-[#FFFFFF] border border-[#EAEAEA] rounded-[10px] p-2.5">
+                  Demo checkout: No real payment gateway is connected yet. Submitting records your booking with status <strong>Payment Pending</strong>.
+                </p>
               </div>
 
               {/* Step 3 Footer */}
@@ -831,7 +869,7 @@ export default function CartDrawer() {
                 >
                   <Lock className="w-4 h-4 text-[#111111]" />
                   <span>
-                    {isProcessing ? "Confirming..." : `Confirm & Pay ₹${effectiveGrandTotal.toLocaleString("en-IN")}`}
+                    {isProcessing ? "Recording booking..." : `Record Booking (Demo) • ₹${effectiveGrandTotal.toLocaleString("en-IN")}`}
                   </span>
                 </button>
                 <button
@@ -857,17 +895,21 @@ export default function CartDrawer() {
 
                 <div className="space-y-1">
                   <h3 className="font-sans text-xl font-bold text-[#111111]">
-                    Order Confirmed
+                    Booking Recorded (Payment Pending)
                   </h3>
                   <p className="text-[14px] text-[#555555] max-w-xs mx-auto">
-                    Your booking has been scheduled for temple sankalp.
+                    Your booking has been saved locally in demo mode. No payment has been charged.
                   </p>
                 </div>
 
                 <div className="bg-[#FFF8DB] p-4 rounded-[12px] border border-[#E5E5E5] text-[14px] space-y-2 text-left">
                   <div className="flex justify-between pb-1.5 border-b border-[#E5E5E5]">
                     <span className="text-[#555555] font-medium">Order ID:</span>
-                    <span className="font-mono font-bold text-[#111111]">{confirmedOrderId}</span>
+                    <span className="font-semibold text-[#111111]">{confirmedOrderId}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-[#555555]">Payment status:</span>
+                    <span className="font-semibold text-[#C62828]">Pending (Demo)</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[#555555]">Name:</span>
@@ -875,7 +917,7 @@ export default function CartDrawer() {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[#555555]">Gotra:</span>
-                    <span className="font-semibold text-[#111111]">{gotra}</span>
+                    <span className="font-semibold text-[#111111]">{gotra.trim() || "Gotra nahi pata"}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[#555555]">WhatsApp:</span>

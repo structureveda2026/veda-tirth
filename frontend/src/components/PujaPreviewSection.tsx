@@ -34,10 +34,10 @@ export default function PujaPreviewSection() {
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
           <div>
-            <p className="text-[14px] font-semibold text-[#C62828] mb-1">
+            <p className="text-[14px] font-medium text-[#555555] mb-1">
               Kashi • Ayodhya • Vrindavan • Haridwar
             </p>
-            <h2 className="font-sans text-[24px] leading-[32px] sm:text-[28px] sm:leading-[36px] font-bold tracking-[-0.01em] text-[#111111]">
+            <h2 className="font-sans text-[22px] sm:text-[28px] leading-[1.25] font-semibold tracking-[-0.01em] text-[#111111]">
               Vedic Puja with Gotra Sankalp
             </h2>
           </div>
@@ -78,12 +78,12 @@ export default function PujaPreviewSection() {
                   {/* Puja Body */}
                   <div className="p-4 space-y-2">
                     <Link href={`/pujas/${puja.slug}`} className="block">
-                      <h3 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111] group-hover:text-[#C62828] transition-colors line-clamp-2">
+                      <h3 className="font-sans text-[17px] sm:text-[18px] leading-[1.35] font-semibold text-[#111111] group-hover:text-[#C62828] transition-colors line-clamp-2">
                         {puja.title}
                       </h3>
                     </Link>
-                    <div className="flex items-start gap-1.5 text-[14px] leading-[22px] font-semibold text-[#C62828]">
-                      <MapPin className="w-4 h-4 text-[#C62828] shrink-0 mt-1" />
+                    <div className="flex items-start gap-1.5 text-[14px] leading-[1.5] font-normal text-[#555555]">
+                      <MapPin className="w-4 h-4 text-[#555555] shrink-0 mt-0.5" />
                       <span className="line-clamp-1">{puja.temple}</span>
                     </div>
                     <p className="text-[14px] leading-[22px] text-[#555555] line-clamp-2">

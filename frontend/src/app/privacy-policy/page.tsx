@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
               <span>Back to Home</span>
             </Link>
 
-            <h1 className="font-sans text-[30px] leading-[38px] sm:text-[40px] sm:leading-[48px] font-bold tracking-[-0.01em] text-[#111111]">
+            <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#111111]">
               Privacy &amp; Devotee Confidentiality Policy
             </h1>
             <p className="text-[16px] leading-[26px] text-[#555555] max-w-xl mx-auto">
@@ -115,7 +115,7 @@ export default function PrivacyPolicyPage() {
                     <span>Communication & Proof Delivery:</span>
                   </p>
                   <p className="text-[#555555] leading-relaxed">
-                    Primary mobile phone number, WhatsApp number, and email address used exclusively for sending 1080p ritual video proof, live muhurat updates, and real-time Blue Dart AWB tracking.
+                    Primary mobile phone number, WhatsApp number, and email address used exclusively for sending HD video ritual video proof, live muhurat updates, and real-time Blue Dart AWB tracking.
                   </p>
                 </div>
               </div>
@@ -172,7 +172,7 @@ export default function PrivacyPolicyPage() {
                 <span>4. Sankalp Video Proof & Digital Media Sanctity</span>
               </h3>
               <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
-                The 1080p high-definition recording documenting your personalized Gotra Sankalp and sanctum aarti is delivered privately via direct WhatsApp or secure cloud link:
+                The HD video high-definition recording documenting your personalized Gotra Sankalp and sanctum aarti is delivered privately via direct WhatsApp or secure cloud link:
               </p>
               <ul className="space-y-2 text-[14px] sm:text-sm text-[#555555]">
                 <li className="flex items-start gap-2 p-2.5 rounded-xl bg-[#FFFFFF] border border-[#EAEAEA]">

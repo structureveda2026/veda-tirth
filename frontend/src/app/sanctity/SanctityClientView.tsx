@@ -88,7 +88,7 @@ export default function SanctityClientView() {
               <span className="text-white font-semibold">Sanctity Guarantee</span>
             </nav>
 
-            <h1 className="font-sans text-[30px] leading-[38px] sm:text-[40px] sm:leading-[48px] font-bold text-white tracking-[-0.01em]">
+            <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold text-white tracking-[-0.02em]">
               Sanctity &amp; Purity Standards
             </h1>
 

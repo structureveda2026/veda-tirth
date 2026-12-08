@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
 
@@ -52,7 +52,8 @@ export interface DevoteeOrderItem {
 
 export interface DevoteeOrder {
   orderId: string;
-  orderType: "prasad" | "puja";
+  orderType: "prasad" | "puja" | "chadhava";
+  paymentStatus?: "pending" | "paid";
   templeName: string;
   templeHindi: string;
   deityName: string;
@@ -239,7 +240,7 @@ const DEFAULT_ORDERS: DevoteeOrder[] = [
       available: true,
       duration: "4 mins 32 secs",
       acharyaName: "Acharya Vidyadhar Shukla (Sankalp Acharya)",
-      resolution: "Full HD 1080p 60fps",
+      resolution: "HD video",
       whatsappMessageUrl:
         "https://wa.me/919621340116?text=Namaste%2C+I+am+devotee+Rameshwar+Sharma.+Please+share+my+Ayodhya+Ram+Lalla+Puja+Video+Proof+for+Order+AY-PJ-540192",
       thumbnail: "/prasad_ayodhya_ram_lalla.jpg",
