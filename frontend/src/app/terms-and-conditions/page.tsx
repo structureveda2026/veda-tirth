@@ -12,22 +12,29 @@ export default function TermsAndConditionsPage() {
     <div className="min-h-screen bg-[#FFFFFF] text-[#111111] flex flex-col font-sans">
       <Navbar />
 
-      <main className="flex-1 pb-10 sm:pb-14">
+      <main className="flex-1">
         {/* Header Banner */}
-        <section className="bg-[#FFFFFF] text-[#111111] py-8 px-4 sm:px-6 border-b border-[#EAEAEA]">
-          <div className="max-w-4xl mx-auto text-center space-y-3">
+        <section className="relative bg-[#111111] text-white py-8 sm:py-10 px-4 sm:px-6 lg:px-8 border-b border-[#E5E5E5] overflow-hidden">
+          <img
+            src="/hero_vedic_altar_banner.jpg"
+            alt="VedaTirth Terms and Conditions Banner"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-[#111111]/45 pointer-events-none" />
+
+          <div className="max-w-4xl mx-auto relative z-10 text-center space-y-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#111111] hover:text-[#C62828] transition bg-[#FFF8DB] px-3 py-1.5 rounded-[8px] border border-[#EAEAEA]"
+              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-white hover:text-[#FFD21F] transition bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-[8px] border border-white/25"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Home</span>
             </Link>
 
-            <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#111111]">
+            <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-white">
               Terms &amp; Conditions
             </h1>
-            <p className="text-[16px] leading-[26px] text-[#555555] max-w-xl mx-auto">
+            <p className="text-[16px] leading-[26px] text-white/90 max-w-xl mx-auto">
               Terms governing our puja facilitation and temple prasad delivery services.
             </p>
 
@@ -35,16 +42,16 @@ export default function TermsAndConditionsPage() {
             <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
               <Link
                 href="/privacy-policy"
-                className="px-3.5 py-1.5 rounded-[8px] text-[14px] font-semibold bg-[#FFFFFF] text-[#111111] border border-[#EAEAEA] hover:bg-[#FFF8DB] transition"
+                className="px-3.5 py-1.5 rounded-[8px] text-[14px] font-medium bg-white/15 text-white border border-white/25 hover:bg-white/25 transition"
               >
                 Privacy Policy
               </Link>
-              <span className="px-3.5 py-1.5 rounded-[8px] text-[14px] font-bold bg-[#D9A441] text-[#1E0808] border border-[#D9A441] shadow-sm">
+              <span className="px-3.5 py-1.5 rounded-[8px] text-[14px] font-semibold bg-[#FFD21F] text-[#111111] border border-[#FFD21F]">
                 Terms & Conditions
               </span>
               <Link
                 href="/refund-policy"
-                className="px-3.5 py-1.5 rounded-[8px] text-[14px] font-bold bg-black/30 text-[#111111] border border-[#D9A441]/30 hover:bg-black/50 hover:text-white transition"
+                className="px-3.5 py-1.5 rounded-[8px] text-[14px] font-medium bg-white/15 text-white border border-white/25 hover:bg-white/25 transition"
               >
                 Refund & Cancellation
               </Link>
@@ -53,8 +60,8 @@ export default function TermsAndConditionsPage() {
         </section>
 
         {/* Content Container */}
-        <section className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 sm:pt-8">
-          <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-[#D9A441]/40 shadow-xl space-y-7">
+        <section className="py-10 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <div className="bg-white rounded-[12px] sm:rounded-2xl p-5 sm:p-8 border border-[#E5E5E5] shadow-[0_2px_8px_rgba(17,17,17,0.04)] space-y-6">
             {/* Introduction */}
             <div className="space-y-3 border-b border-[#EAEAEA] pb-6">
               <h2 className="font-sans text-xl sm:text-2xl font-bold text-[#C62828] flex items-center gap-2">
@@ -180,17 +187,17 @@ export default function TermsAndConditionsPage() {
               </p>
 
               {/* Contact Box */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#FFF8DB] border border-[#D9A441]/50 text-[14px] text-[#555555] flex flex-col sm:flex-row items-center justify-between gap-4 mt-4">
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#FFF8DB] border border-[#EAEAEA] text-[14px] text-[#555555] flex flex-col sm:flex-row items-center justify-between gap-4 mt-4">
                 <div>
-                  <p className="font-bold text-[#C62828]">Legal & Compliance Cell</p>
-                  <p className="text-[#555555]">For legal inquiries or temple trust documentation: legal@vedatirth.com</p>
+                  <p className="font-semibold text-[#C62828]">Legal &amp; Compliance Cell</p>
+                  <p className="text-[#555555]">For legal inquiries or temple trust documentation, please reach out through our Devotee Support desk.</p>
                 </div>
-                <a
-                  href="mailto:legal@vedatirth.com"
-                  className="px-4 py-2 rounded-xl bg-[#C62828] text-white font-bold hover:bg-[#111111] transition shrink-0 shadow-md text-center"
+                <Link
+                  href="/support"
+                  className="px-4 py-2 rounded-[10px] bg-[#FFD21F] text-[#111111] font-semibold hover:bg-[#f2c40e] transition shrink-0 text-center"
                 >
-                  Contact Legal Cell
-                </a>
+                  Contact Support
+                </Link>
               </div>
             </div>
           </div>

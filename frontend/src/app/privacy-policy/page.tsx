@@ -12,39 +12,46 @@ export default function PrivacyPolicyPage() {
     <div className="min-h-screen bg-[#FFFFFF] text-[#111111] flex flex-col font-sans">
       <Navbar />
 
-      <main className="flex-1 pb-10 sm:pb-14">
+      <main className="flex-1">
         {/* Header Banner */}
-        <section className="bg-[#FFFFFF] text-[#111111] py-8 px-4 sm:px-6 border-b border-[#EAEAEA]">
-          <div className="max-w-4xl mx-auto text-center space-y-3">
+        <section className="relative bg-[#111111] text-white py-8 sm:py-10 px-4 sm:px-6 lg:px-8 border-b border-[#E5E5E5] overflow-hidden">
+          <img
+            src="/hero_vedic_altar_banner.jpg"
+            alt="VedaTirth Devotee Privacy Banner"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-[#111111]/45 pointer-events-none" />
+
+          <div className="max-w-4xl mx-auto relative z-10 text-center space-y-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#111111] hover:text-[#C62828] transition bg-[#FFF8DB] px-3 py-1.5 rounded-[8px] border border-[#EAEAEA]"
+              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-white hover:text-[#FFD21F] transition bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-[8px] border border-white/25"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Home</span>
             </Link>
 
-            <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#111111]">
+            <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-white">
               Privacy &amp; Devotee Confidentiality Policy
             </h1>
-            <p className="text-[16px] leading-[26px] text-[#555555] max-w-xl mx-auto">
+            <p className="text-[16px] leading-[26px] text-white/90 max-w-xl mx-auto">
               Respecting your family lineage and personal data with complete confidentiality.
             </p>
 
             {/* Policy Interlinking Navigation Switcher */}
             <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
-              <span className="px-3.5 py-1.5 rounded-[8px] text-[14px] font-semibold bg-[#FFD21F] text-[#111111] border border-[#D9A441]">
+              <span className="px-3.5 py-1.5 rounded-[8px] text-[14px] font-semibold bg-[#FFD21F] text-[#111111] border border-[#FFD21F]">
                 Privacy Policy
               </span>
               <Link
                 href="/terms-and-conditions"
-                className="px-3.5 py-1.5 rounded-[8px] text-[14px] font-bold bg-black/30 text-[#111111] border border-[#D9A441]/30 hover:bg-black/50 hover:text-white transition"
+                className="px-3.5 py-1.5 rounded-[8px] text-[14px] font-medium bg-white/15 text-white border border-white/25 hover:bg-white/25 transition"
               >
                 Terms & Conditions
               </Link>
               <Link
                 href="/refund-policy"
-                className="px-3.5 py-1.5 rounded-[8px] text-[14px] font-bold bg-black/30 text-[#111111] border border-[#D9A441]/30 hover:bg-black/50 hover:text-white transition"
+                className="px-3.5 py-1.5 rounded-[8px] text-[14px] font-medium bg-white/15 text-white border border-white/25 hover:bg-white/25 transition"
               >
                 Refund & Cancellation
               </Link>
@@ -53,8 +60,8 @@ export default function PrivacyPolicyPage() {
         </section>
 
         {/* Content Container */}
-        <section className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 sm:pt-8">
-          <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-[#D9A441]/40 shadow-xl space-y-7">
+        <section className="py-10 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <div className="bg-white rounded-[12px] sm:rounded-2xl p-5 sm:p-8 border border-[#E5E5E5] shadow-[0_2px_8px_rgba(17,17,17,0.04)] space-y-6">
             {/* Introduction */}
             <div className="space-y-3 border-b border-[#EAEAEA] pb-6">
               <h2 className="font-sans text-xl sm:text-2xl font-bold text-[#C62828] flex items-center gap-2">
