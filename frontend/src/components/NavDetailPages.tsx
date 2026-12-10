@@ -5,7 +5,8 @@ import Link from "next/link";
 import { SHOW_UNVERIFIED_CLAIMS } from "@/data/siteConfig";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import { DESTINATIONS, ACTIVE_PUJAS, PRASAD_PRODUCTS } from "@/data/tirthData";
+import { DESTINATIONS, ACTIVE_PUJAS } from "@/data/tirthData";
+import { usePrasadProducts } from "@/services/prasadApi";
 import { ALL_PUJAS, TirthDestination } from "@/data/pujaData";
 import { getChadhavaByDestination } from "@/data/chadhavaData";
 import {
@@ -41,9 +42,10 @@ export function TirthDetailPage({ id }: { id: string }) {
   const destination = DESTINATIONS.find((item) => item.id === id);
   if (!destination) return <MissingPage />;
 
+  const { products: allPrasadProducts } = usePrasadProducts();
   const pujas = ALL_PUJAS.filter((item) => item.destination === id);
   const chadhavaList = getChadhavaByDestination(id as TirthDestination);
-  const prasadList = PRASAD_PRODUCTS.filter((item) => item.destination === id);
+  const prasadList = allPrasadProducts.filter((item) => item.destination === id);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   // Authentic Dham-specific factual data

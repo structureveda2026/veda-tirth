@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { PRASAD_PRODUCTS, PrasadItem } from "@/data/tirthData";
+import { PrasadItem } from "@/data/tirthData";
+import { usePrasadProducts } from "@/services/prasadApi";
 import { useCart } from "@/context/CartContext";
 import {
   MapPin,
@@ -35,6 +36,7 @@ export default function PrasadCatalog({
   limit,
 }: PrasadCatalogProps) {
   const { addToCart } = useCart();
+  const { products } = usePrasadProducts();
   const [activeTab, setActiveTab] = useState<string>(selectedDestination);
   const [addedAnimationId, setAddedAnimationId] = useState<string | null>(null);
 
@@ -47,8 +49,8 @@ export default function PrasadCatalog({
 
   const filteredProducts =
     activeTab === "all"
-      ? PRASAD_PRODUCTS
-      : PRASAD_PRODUCTS.filter((p) => p.destination === activeTab);
+      ? products
+      : products.filter((p) => p.destination === activeTab);
 
   const displayedProducts = limit ? filteredProducts.slice(0, limit) : filteredProducts;
 
@@ -97,11 +99,11 @@ export default function PrasadCatalog({
             onSelect={handleTabChange}
             allLabel="All"
             counts={{
-              all: PRASAD_PRODUCTS.length,
-              kashi: PRASAD_PRODUCTS.filter((p) => p.destination === "kashi").length,
-              ayodhya: PRASAD_PRODUCTS.filter((p) => p.destination === "ayodhya").length,
-              vrindavan: PRASAD_PRODUCTS.filter((p) => p.destination === "vrindavan").length,
-              haridwar: PRASAD_PRODUCTS.filter((p) => p.destination === "haridwar").length,
+              all: products.length,
+              kashi: products.filter((p) => p.destination === "kashi").length,
+              ayodhya: products.filter((p) => p.destination === "ayodhya").length,
+              vrindavan: products.filter((p) => p.destination === "vrindavan").length,
+              haridwar: products.filter((p) => p.destination === "haridwar").length,
             }}
           />
         </div>

@@ -8,7 +8,8 @@ import MobileStickyBar from "@/components/MobileStickyBar";
 import CartDrawer from "@/components/CartDrawer";
 import { useCart } from "@/context/CartContext";
 import { SHOW_UNVERIFIED_CLAIMS } from "@/data/siteConfig";
-import { PrasadItem, PRASAD_PRODUCTS, DESTINATIONS } from "@/data/tirthData";
+import { PrasadItem, DESTINATIONS } from "@/data/tirthData";
+import { usePrasadProducts } from "@/services/prasadApi";
 import { toast } from "sonner";
 import {
   Sparkles,
@@ -162,8 +163,9 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
     }
   };
 
+  const { products: allPrasadProducts } = usePrasadProducts();
   // Related products (same destination first, then others)
-  const relatedProducts = PRASAD_PRODUCTS.filter((p) => p.slug !== product.slug).slice(0, 3);
+  const relatedProducts = allPrasadProducts.filter((p) => p.slug !== product.slug).slice(0, 3);
 
   // Dynamic FAQs for the product
   const productFaqs = [

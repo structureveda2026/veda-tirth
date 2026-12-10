@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PRASAD_PRODUCTS } from "@/data/tirthData";
+import { fetchPrasadBySlug } from "@/services/prasadApi";
 import PrasadDetailPage from "@/components/PrasadDetailPage";
 
 export async function generateStaticParams() {
@@ -15,7 +16,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = PRASAD_PRODUCTS.find((p) => p.slug === slug);
+  const product = await fetchPrasadBySlug(slug);
   if (!product) {
     return {
       title: "Prasad Not Found | VedaTirth",
@@ -53,7 +54,7 @@ export default async function Page({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = PRASAD_PRODUCTS.find((p) => p.slug === slug);
+  const product = await fetchPrasadBySlug(slug);
 
   if (!product) {
     notFound();

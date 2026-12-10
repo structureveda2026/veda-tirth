@@ -7,6 +7,7 @@ import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
 import { useCart } from "@/context/CartContext";
 import { PRASAD_PRODUCTS, PrasadItem } from "@/data/tirthData";
+import { usePrasadProducts } from "@/services/prasadApi";
 import { SHOW_UNVERIFIED_CLAIMS } from "@/data/siteConfig";
 import { toast } from "sonner";
 import {
@@ -326,6 +327,50 @@ const PRASAD_REVIEWS = [
 
 export default function PrasadPage() {
   const { addToCart, pincode, pincodeCity, deliveryDays } = useCart();
+  const { products: prasadProducts } = usePrasadProducts();
+
+  const matchesDhamTab = (product: PrasadItem, tabId: string) => {
+    if (tabId === "all") return true;
+    if (tabId === "kashi") return product.destination === "kashi";
+    if (tabId === "ayodhya-ram") {
+      return (
+        product.id === "ayodhya-ram-lalla-prasad" ||
+        product.slug === "ayodhya-ram-lalla-prasad" ||
+        (product.destination === "ayodhya" && !product.templeName.toLowerCase().includes("hanuman"))
+      );
+    }
+    if (tabId === "vrindavan-bihari") {
+      return (
+        product.id === "vrindavan-banke-bihari-chhappan-bhog" ||
+        product.slug === "vrindavan-banke-bihari-chhappan-bhog" ||
+        (product.destination === "vrindavan" && !product.templeName.toLowerCase().includes("radha"))
+      );
+    }
+    if (tabId === "hanuman-garhi") {
+      return (
+        product.id === "ayodhya-hanuman-garhi-sindoor-laddoo" ||
+        product.slug === "ayodhya-hanuman-garhi-sindoor-laddoo" ||
+        product.templeName.toLowerCase().includes("hanuman")
+      );
+    }
+    if (tabId === "radha-vallabh") {
+      return (
+        product.id === "vrindavan-radha-vallabh-peda" ||
+        product.slug === "vrindavan-radha-vallabh-peda" ||
+        product.templeName.toLowerCase().includes("radha")
+      );
+    }
+    return true;
+  };
+
+  const dhamTabs = useMemo(
+    () =>
+      DHAM_TABS.map((tab) => ({
+        ...tab,
+        count: prasadProducts.filter((p) => matchesDhamTab(p, tab.id)).length,
+      })),
+    [prasadProducts]
+  );
 
   // Filter States
   const [activeDhamTab, setActiveDhamTab] = useState<string>("all");
@@ -343,15 +388,9 @@ export default function PrasadPage() {
 
   // Filter & Search Logic
   const filteredProducts = useMemo(() => {
-    return PRASAD_PRODUCTS.filter((product) => {
+    return prasadProducts.filter((product) => {
       // 1. Dham Switcher Filter
-      if (activeDhamTab !== "all") {
-        if (activeDhamTab === "kashi" && product.destination !== "kashi") return false;
-        if (activeDhamTab === "ayodhya-ram" && product.id !== "ayodhya-ram-lalla-prasad") return false;
-        if (activeDhamTab === "vrindavan-bihari" && product.id !== "vrindavan-banke-bihari-chhappan-bhog") return false;
-        if (activeDhamTab === "hanuman-garhi" && product.id !== "ayodhya-hanuman-garhi-sindoor-laddoo") return false;
-        if (activeDhamTab === "radha-vallabh" && product.id !== "vrindavan-radha-vallabh-peda") return false;
-      }
+      if (!matchesDhamTab(product, activeDhamTab)) return false;
 
       // 2. Search Query (Name, Hindi Name, Temple, Inclusions, Ingredients)
       if (searchQuery.trim()) {
@@ -393,7 +432,7 @@ export default function PrasadPage() {
       // Default: featured / popularity
       return b.reviewCount - a.reviewCount;
     });
-  }, [activeDhamTab, searchQuery, selectedSweetType, selectedPriceRange, sortBy]);
+  }, [prasadProducts, activeDhamTab, searchQuery, selectedSweetType, selectedPriceRange, sortBy]);
 
   // Handle Add to Cart with Instant Visual Feedback
   const handleAddToCart = (product: PrasadItem, e?: React.MouseEvent) => {
@@ -535,7 +574,7 @@ export default function PrasadPage() {
               <span className="text-[14px] font-bold text-[#555555] uppercase tracking-wider hidden lg:inline-flex items-center gap-1 mr-1">
                 <MandirIcon className="w-3.5 h-3.5 text-[#C62828]" /> Select Dham:
               </span>
-              {DHAM_TABS.map((tab) => {
+              {dhamTabs.map((tab) => {
                 const isActive = activeDhamTab === tab.id;
                 return (
                   <button
