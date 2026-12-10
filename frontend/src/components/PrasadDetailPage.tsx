@@ -9,7 +9,7 @@ import CartDrawer from "@/components/CartDrawer";
 import { useCart } from "@/context/CartContext";
 import { SHOW_UNVERIFIED_CLAIMS } from "@/data/siteConfig";
 import { PrasadItem, DESTINATIONS } from "@/data/tirthData";
-import { usePrasadProducts } from "@/services/prasadApi";
+import { usePrasadProducts } from "@/hooks/usePrasadProducts";
 import { toast } from "sonner";
 import {
   Sparkles,

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { fetchPrasadBySlug, fetchPrasadProducts } from "@/services/prasadApi";
@@ -48,7 +49,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function Page({
+async function PrasadDetailContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -61,4 +62,16 @@ export default async function Page({
   }
 
   return <PrasadDetailPage product={product} />;
+}
+
+export default function Page({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#FFFDF8]" />}>
+      <PrasadDetailContent params={params} />
+    </Suspense>
+  );
 }

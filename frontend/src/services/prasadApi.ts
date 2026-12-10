@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { PrasadItem } from "@/data/tirthData";
 
 const DEFAULT_API_BASE = "https://api.vedastructure.com/api";
@@ -167,27 +166,4 @@ export async function fetchPrasadBySlug(slug: string): Promise<PrasadItem | unde
     // Return undefined when product is not found or API is unavailable.
   }
   return undefined;
-}
-
-export function usePrasadProducts(initialProducts: PrasadItem[] = []) {
-  const [products, setProducts] = useState<PrasadItem[]>(initialProducts);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-
-  useEffect(() => {
-    let active = true;
-    fetchPrasadProducts()
-      .then((items) => {
-        if (active) {
-          setProducts(items);
-        }
-      })
-      .finally(() => {
-        if (active) setIsLoading(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  return { products, isLoading };
 }

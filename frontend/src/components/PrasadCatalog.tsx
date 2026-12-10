@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { PrasadItem } from "@/data/tirthData";
-import { usePrasadProducts } from "@/services/prasadApi";
+import { usePrasadProducts } from "@/hooks/usePrasadProducts";
 import { useCart } from "@/context/CartContext";
 import {
   MapPin,

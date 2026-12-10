@@ -7,7 +7,7 @@ import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
 import { useCart } from "@/context/CartContext";
 import { PRASAD_PRODUCTS, PrasadItem } from "@/data/tirthData";
-import { usePrasadProducts } from "@/services/prasadApi";
+import { usePrasadProducts } from "@/hooks/usePrasadProducts";
 import { SHOW_UNVERIFIED_CLAIMS } from "@/data/siteConfig";
 import { toast } from "sonner";
 import {

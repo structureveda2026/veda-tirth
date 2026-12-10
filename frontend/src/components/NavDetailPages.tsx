@@ -6,7 +6,7 @@ import { SHOW_UNVERIFIED_CLAIMS } from "@/data/siteConfig";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import { DESTINATIONS, ACTIVE_PUJAS } from "@/data/tirthData";
-import { usePrasadProducts } from "@/services/prasadApi";
+import { usePrasadProducts } from "@/hooks/usePrasadProducts";
 import { ALL_PUJAS, TirthDestination } from "@/data/pujaData";
 import { getChadhavaByDestination } from "@/data/chadhavaData";
 import {
