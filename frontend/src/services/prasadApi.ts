@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { PRASAD_PRODUCTS, PrasadItem } from "@/data/tirthData";
+import { PrasadItem } from "@/data/tirthData";
 
 const DEFAULT_API_BASE = "https://api.vedastructure.com/api";
 
@@ -132,19 +132,19 @@ export async function fetchPrasadProducts(options?: {
     const response = await fetch(`${getApiBaseUrl()}/veda-tirth/prasad?${params.toString()}`, {
       cache: "no-store",
     });
-    if (!response.ok) return PRASAD_PRODUCTS;
+    if (!response.ok) return [];
 
     const payload = (await response.json()) as {
       success?: boolean;
       data?: Record<string, unknown>[];
     };
-    if (!payload?.success || !Array.isArray(payload.data) || payload.data.length === 0) {
-      return PRASAD_PRODUCTS;
+    if (!payload?.success || !Array.isArray(payload.data)) {
+      return [];
     }
 
     return payload.data.map(normalizePrasadItem);
   } catch {
-    return PRASAD_PRODUCTS;
+    return [];
   }
 }
 
@@ -164,12 +164,12 @@ export async function fetchPrasadBySlug(slug: string): Promise<PrasadItem | unde
       }
     }
   } catch {
-    // Fall back to local catalog if API is unavailable.
+    // Return undefined when product is not found or API is unavailable.
   }
-  return PRASAD_PRODUCTS.find((item) => item.slug === slug);
+  return undefined;
 }
 
-export function usePrasadProducts(initialProducts: PrasadItem[] = PRASAD_PRODUCTS) {
+export function usePrasadProducts(initialProducts: PrasadItem[] = []) {
   const [products, setProducts] = useState<PrasadItem[]>(initialProducts);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
@@ -177,7 +177,7 @@ export function usePrasadProducts(initialProducts: PrasadItem[] = PRASAD_PRODUCT
     let active = true;
     fetchPrasadProducts()
       .then((items) => {
-        if (active && items.length > 0) {
+        if (active) {
           setProducts(items);
         }
       })

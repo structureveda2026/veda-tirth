@@ -1,11 +1,11 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PRASAD_PRODUCTS } from "@/data/tirthData";
-import { fetchPrasadBySlug } from "@/services/prasadApi";
+import { fetchPrasadBySlug, fetchPrasadProducts } from "@/services/prasadApi";
 import PrasadDetailPage from "@/components/PrasadDetailPage";
 
 export async function generateStaticParams() {
-  return PRASAD_PRODUCTS.map((product) => ({
+  const products = await fetchPrasadProducts();
+  return products.map((product) => ({
     slug: product.slug,
   }));
 }
