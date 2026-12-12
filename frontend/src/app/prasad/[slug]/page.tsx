@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { fetchPrasadBySlug, fetchPrasadProducts } from "@/services/prasadApi";
 import PrasadDetailPage from "@/components/PrasadDetailPage";
+import Loading from "@/app/loading";
 
 export async function generateStaticParams() {
   const products = await fetchPrasadProducts();
@@ -70,7 +71,7 @@ export default function Page({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#FFFDF8]" />}>
+    <Suspense fallback={<Loading />}>
       <PrasadDetailContent params={params} />
     </Suspense>
   );

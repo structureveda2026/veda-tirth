@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo, useRef, Suspense } from "react";
+import Loading from "@/app/loading";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import Navbar from "@/components/Navbar";
@@ -1652,7 +1653,7 @@ function PujaBookingContent() {
 
 export default function PujaBookingPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#FFFFFF]" />}>
+    <Suspense fallback={<Loading />}>
       <PujaBookingContent />
     </Suspense>
   );
