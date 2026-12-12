@@ -52,9 +52,7 @@ export default function TirthDestinationCards({
             const isSelected = activeFilter === dest.id;
             const aartiSchedule = TEMPLE_AARTI_SCHEDULES[dest.id] || "Conducted Daily by Temple Priests";
 
-            const { destinations } = useTirthDestinations();
-
-  return (
+            return (
               <div
                 key={dest.id}
                 id={`tirth-${dest.id}`}

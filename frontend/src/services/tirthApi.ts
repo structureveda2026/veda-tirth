@@ -44,7 +44,12 @@ export const normalizeTirthGuide = (raw: Record<string, unknown>): TirthGuideIte
     tagline: String(raw.tagline || ""),
     description: String(raw.description || ""),
     mainDeity: String(raw.mainDeity || ""),
-    heroImage: String(raw.heroImage || raw.image || "/hero_kashi_temple.jpg"),
+    heroImage:
+      typeof raw.heroImage === "string"
+        ? raw.heroImage
+        : typeof (raw.heroImage as { url?: unknown } | null)?.url === "string"
+          ? String((raw.heroImage as { url: string }).url)
+          : String(raw.image || "/hero_kashi_temple.jpg"),
     templesCount: Number(raw.templesCount || 0),
     pilgrimCountYearly: String(raw.pilgrimCountYearly || ""),
     colorTheme: String(raw.colorTheme || "from-amber-700 via-orange-600 to-amber-900"),

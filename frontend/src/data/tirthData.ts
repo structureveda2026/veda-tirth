@@ -62,8 +62,8 @@ export const DESTINATIONS: DestinationInfo[] = [
   {
     id: "kashi",
     name: "Kashi (Varanasi)",
-    hindiName: "à¤¶à¥à¤°à¥€ à¤•à¤¾à¤¶à¥€ à¤µà¤¿à¤¶à¥à¤µà¤¨à¤¾à¤¥ à¤§à¤¾à¤®",
-    mantra: "à¥ à¤¨à¤®à¤ƒ à¤¶à¤¿à¤µà¤¾à¤¯",
+    hindiName: "श्री काशी विश्वनाथ धाम",
+    mantra: "ॐ नमः शिवाय",
     tagline: "The Eternal City of Lord Shiva & Moksha",
     description:
       "Perched on the sacred crescent of Maa Ganga, Kashi is the eternal abode of Mahadev. Receive sacred Bhasma, Belpatra, Lal Peda, and Holy Gangajal blessed at the Jyotirlinga sanctum.",
@@ -77,8 +77,8 @@ export const DESTINATIONS: DestinationInfo[] = [
   {
     id: "ayodhya",
     name: "Ayodhya Dham",
-    hindiName: "à¤¶à¥à¤°à¥€ à¤…à¤¯à¥‹à¤§à¥à¤¯à¤¾ à¤§à¤¾à¤®",
-    mantra: "à¤¸à¤¿à¤¯à¤¾à¤µà¤° à¤°à¤¾à¤®à¤šà¤‚à¤¦à¥à¤° à¤•à¥€ à¤œà¤¯",
+    hindiName: "श्री अयोध्या धाम",
+    mantra: "सियावर रामचन्द्र की जय",
     tagline: "Sacred Janmabhoomi of Maryada Purushottam",
     description:
       "The divine birthplace of Prabhu Shri Ram on the banks of the sacred Sarayu. Receive sanctified Besan Laddoo, holy Sarayu Jal, Tulsi mala, and Ram Lalla Charan Paduka replica.",
@@ -92,8 +92,8 @@ export const DESTINATIONS: DestinationInfo[] = [
   {
     id: "vrindavan",
     name: "Vrindavan & Mathura",
-    hindiName: "à¤¶à¥à¤°à¥€ à¤µà¥ƒà¤¨à¥à¤¦à¤¾à¤µà¤¨ à¤§à¤¾à¤®",
-    mantra: "à¤°à¤¾à¤§à¥‡ à¤°à¤¾à¤§à¥‡",
+    hindiName: "श्री वृन्दावन धाम",
+    mantra: "राधे राधे",
     tagline: "The Divine Leela Sthali of Thakur Banke Bihari",
     description:
       "The land of divine love, flute melodies, and sacred Yamuna ghats. Receive authentic Mathura Peda, Brajraj sacred dust, Radha Rani Chandan, and Chhappan Bhog offerings.",
@@ -107,8 +107,8 @@ export const DESTINATIONS: DestinationInfo[] = [
   {
     id: "haridwar",
     name: "Haridwar & Rishikesh",
-    hindiName: "à¤¶à¥à¤°à¥€ à¤¹à¤°à¤¿à¤¦à¥à¤µà¤¾à¤° à¤à¤µà¤‚ à¤‹à¤·à¤¿à¤•à¥‡à¤¶ à¤§à¤¾à¤®",
-    mantra: "à¤¹à¤° à¤¹à¤° à¤—à¤‚à¤—à¥‡ â€¢ à¤¨à¤®à¤¾à¤®à¤¿ à¤—à¤‚à¤—à¥‡",
+    hindiName: "श्री हरिद्वार एवं ऋषिकेश धाम",
+    mantra: "हर हर गंगे • नमामि गंगे",
     tagline: "Devbhumi Ganga Dwar & Yoga Kshetra",
     description:
       "The sacred threshold where Maa Ganga descends from the Himalayas. Receive consecrated Har Ki Pauri Brahma Kund Gangajal, Mansa Devi Raksha Sutra, and Chandi Devi dry prasad blessed during the evening Maha Aarti.",
@@ -127,7 +127,7 @@ export const ACTIVE_PUJAS: PujaPreviewItem[] = [
   {
     id: "rudrabhishek-kashi",
     title: "Maha Rudrabhishek with Ganga Jal & Bilva Patra",
-    hindiTitle: "à¤¶à¥à¤°à¥€ à¤•à¤¾à¤¶à¥€ à¤µà¤¿à¤¶à¥à¤µà¤¨à¤¾à¤¥ à¤®à¤¹à¤¾ à¤°à¥à¤¦à¥à¤°à¤¾à¤­à¤¿à¤·à¥‡à¤•",
+    hindiTitle: "श्री काशी विश्वनाथ महा रुद्राभिषेक",
     destination: "kashi",
     temple: "Shri Kashi Vishwanath Dham",
     duration: "60-90 Mins",
@@ -143,7 +143,7 @@ export const ACTIVE_PUJAS: PujaPreviewItem[] = [
   {
     id: "ram-lalla-archana",
     title: "Shri Ram Lalla Sahasranama Archana & Pushpanjali",
-    hindiTitle: "à¤¶à¥à¤°à¥€ à¤°à¤¾à¤® à¤²à¤²à¤¾ à¤¸à¤¹à¤¸à¥à¤°à¤¨à¤¾à¤® à¤…à¤°à¥à¤šà¤¨à¤¾",
+    hindiTitle: "श्री राम लला सहस्रनाम अर्चना",
     destination: "ayodhya",
     temple: "Shri Ram Janmabhoomi Mandir",
     duration: "45 Mins",
@@ -159,7 +159,7 @@ export const ACTIVE_PUJAS: PujaPreviewItem[] = [
   {
     id: "banke-bihari-chhappan-bhog-seva",
     title: "Thakur Banke Bihari Chhappan Bhog & Shringar Seva",
-    hindiTitle: "à¤¬à¤¾à¤‚à¤•à¥‡ à¤¬à¤¿à¤¹à¤¾à¤°à¥€ à¤œà¥€ à¤›à¤ªà¥à¤ªà¤¨ à¤­à¥‹à¤— à¤à¤µà¤‚ à¤µà¤¿à¤¶à¥‡à¤· à¤¶à¥à¤°à¥ƒà¤‚à¤—à¤¾à¤°",
+    hindiTitle: "बांके बिहारी जी छप्पन भोग एवं विशेष शृंगार",
     destination: "vrindavan",
     temple: "Shri Banke Bihari Ji Mandir",
     duration: "Full Day Seva",
@@ -175,7 +175,7 @@ export const ACTIVE_PUJAS: PujaPreviewItem[] = [
   {
     id: "ganga-aarti-sankalp-haridwar",
     title: "Maha Ganga Aarti Sankalp & Navagraha Shanti Seva",
-    hindiTitle: "à¤¹à¤° à¤•à¥€ à¤ªà¥Œà¤¡à¤¼à¥€ à¤®à¤¹à¤¾ à¤—à¤‚à¤—à¤¾ à¤†à¤°à¤¤à¥€ à¤à¤µà¤‚ à¤¨à¤µà¤—à¥à¤°à¤¹ à¤¶à¤¾à¤‚à¤¤à¤¿ à¤¸à¤‚à¤•à¤²à¥à¤ª",
+    hindiTitle: "हर की पौड़ी महा गंगा आरती एवं नवग्रह शांति संकल्प",
     destination: "haridwar",
     temple: "Har Ki Pauri Ghat, Haridwar",
     duration: "45-60 Mins",

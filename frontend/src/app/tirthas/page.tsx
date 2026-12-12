@@ -1,8 +1,11 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
+import { useTirthDestinations } from "@/hooks/useTirthDestinations";
 import { MapPin, Clock, Train, Plane, ArrowRight, Flame } from "lucide-react";
 
 interface TirthGuide {
@@ -104,6 +107,26 @@ const TIRTH_GUIDES: TirthGuide[] = [
 ];
 
 export default function TirthasPage() {
+  const { tirthas } = useTirthDestinations();
+  const guides: TirthGuide[] =
+    tirthas.length > 0
+      ? tirthas.map((item) => ({
+          id: item.id,
+          name: item.name,
+          location: item.location || item.state || "",
+          temple: item.temple || item.mainDeity || "",
+          image: item.heroImage || "/hero_kashi_temple.jpg",
+          darshanTimings: item.darshanTimings || "Daily Darshan",
+          aartiSchedule: item.aartiSchedule || [],
+          howToReach: {
+            air: item.howToReach?.air || "Nearest Domestic Airport",
+            rail: item.howToReach?.rail || "Nearest Railway Junction",
+          },
+          pujaHref: item.pujaHref || "/all-pujas",
+          chadhavaHref: item.chadhavaHref || "/chadhava",
+        }))
+      : TIRTH_GUIDES;
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FFFFFF]">
       <Navbar />
@@ -132,7 +155,7 @@ export default function TirthasPage() {
 
       {/* Tirth Guide Cards */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 py-8 sm:py-10 space-y-6">
-        {TIRTH_GUIDES.map((tirth) => (
+        {guides.map((tirth) => (
           <div
             key={tirth.id}
             className="bg-[#FFFFFF] rounded-[12px] border border-[#EAEAEA] hover:border-[#D9A441] overflow-hidden shadow-[0_2px_8px_rgba(17,17,17,0.04)] grid grid-cols-1 lg:grid-cols-12 transition-colors"
