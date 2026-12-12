@@ -147,8 +147,8 @@ export function TirthDetailPage({ id }: { id: string }) {
       <Navbar />
 
       {/* 1. Clean Breadcrumb Navigation */}
-      <div className="bg-[#FAF6F0] border-b border-[#EAEAEA] py-2.5 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto flex items-center gap-2 text-[14px] text-[#555555]">
+      <div className="bg-[#FAF6F0] border-b border-[#EAEAEA] py-2.5 px-3 sm:px-4">
+        <div className="max-w-7xl mx-auto flex items-center gap-2 text-[14px] text-[#555555]">
           <Link href="/" className="hover:text-[#C62828] transition">
             Home
           </Link>
@@ -163,7 +163,7 @@ export function TirthDetailPage({ id }: { id: string }) {
 
       {/* 2. White Spec Hero Banner for /tirthas/[dham] */}
       <section className="bg-[#FFFFFF] text-[#111111] py-6 sm:py-8 md:py-10 border-b border-[#E5E5E5]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             {/* Left Column: Title & Key Details */}
             <div className="lg:col-span-7 space-y-3 sm:space-y-4">
@@ -261,7 +261,7 @@ export function TirthDetailPage({ id }: { id: string }) {
       </section>
 
       {/* 3. Essential Pilgrim Guide: Darshan Timings & Priest Credentials */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <section className="max-w-7xl mx-auto px-3 sm:px-4 py-8 sm:py-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
           {/* Box 1: Daily Darshan Timings */}
           <div className="bg-white rounded-xl border border-[#EAEAEA] shadow-sm p-4 sm:p-5">
@@ -321,7 +321,7 @@ export function TirthDetailPage({ id }: { id: string }) {
       {/* 4. Available Puja Sevas at this Dham */}
       <section
         id="available-sevas"
-        className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-12"
+        className="max-w-7xl mx-auto px-3 sm:px-4 pb-10 sm:pb-12"
       >
         <div className="border-t border-[#EAEAEA] pt-6">
           <div className="flex items-center justify-between mb-4">
@@ -674,8 +674,8 @@ export function PujaDetailPage({ id }: { id: string }) {
       <Navbar />
 
       {/* 1. Breadcrumbs */}
-      <div className="bg-[#FAF6F0] border-b border-[#EAEAEA] py-2.5 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto flex items-center gap-2 text-[14px] text-[#555555]">
+      <div className="bg-[#FAF6F0] border-b border-[#EAEAEA] py-2.5 px-3 sm:px-4">
+        <div className="max-w-7xl mx-auto flex items-center gap-2 text-[14px] text-[#555555]">
           <Link href="/" className="hover:text-[#C62828] transition">
             Home
           </Link>
@@ -702,7 +702,7 @@ export function PujaDetailPage({ id }: { id: string }) {
       </div>
 
       {/* 2. Main Two-Column Puja Detail Container */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-10">
+      <section className="max-w-7xl mx-auto px-3 sm:px-4 py-6 sm:py-8 md:py-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* LEFT COLUMN: Detailed Puja Information & Vidhi Breakdown */}
           <div className="lg:col-span-7 space-y-6">
@@ -946,7 +946,7 @@ export function ReviewsPage() {
   return (
     <main className="min-h-screen bg-[#FFFFFF] text-[#111111]">
       <Navbar />
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-4 text-center">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 pt-8 pb-4 text-center">
         <p className="text-[14px] font-medium text-[#555555]">
           Devotee experiences
         </p>
