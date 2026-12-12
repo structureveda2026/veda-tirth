@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { DESTINATIONS } from "@/data/tirthData";
+import { useTirthDestinations } from "@/hooks/useTirthDestinations";
 import { ArrowRight, Sparkles, MapPin, Droplets, Clock } from "lucide-react";
 import {
   TrishulIcon,
@@ -27,6 +27,8 @@ export default function TirthDestinationCards({
   onSelectDestination,
   activeFilter,
 }: TirthDestinationCardsProps) {
+  const { destinations } = useTirthDestinations();
+
   return (
     <section className="py-7 sm:py-8 bg-[#FFF8DB] via-[#FFFFFF] to-[#FFF8DB] relative border-b border-[#D9A441]/30">
       {/* Subtle Background Watermark */}
@@ -46,11 +48,13 @@ export default function TirthDestinationCards({
 
         {/* 4 Royal Destination Cards - Compact Height */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-          {DESTINATIONS.map((dest) => {
+          {destinations.map((dest) => {
             const isSelected = activeFilter === dest.id;
             const aartiSchedule = TEMPLE_AARTI_SCHEDULES[dest.id] || "Conducted Daily by Temple Priests";
 
-            return (
+            const { destinations } = useTirthDestinations();
+
+  return (
               <div
                 key={dest.id}
                 id={`tirth-${dest.id}`}

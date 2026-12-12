@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import { DESTINATIONS, ACTIVE_PUJAS } from "@/data/tirthData";
 import { usePrasadProducts } from "@/hooks/usePrasadProducts";
+import { useTirthDestinations } from "@/hooks/useTirthDestinations";
 import { ALL_PUJAS, TirthDestination } from "@/data/pujaData";
 import { getChadhavaByDestination } from "@/data/chadhavaData";
 import {
@@ -39,7 +40,8 @@ import {
    1. TIRTH DETAIL PAGE (e.g. /tirthas/kashi, /tirthas/ayodhya, etc.)
    -------------------------------------------------------------------------- */
 export function TirthDetailPage({ id }: { id: string }) {
-  const destination = DESTINATIONS.find((item) => item.id === id);
+  const { destinations } = useTirthDestinations();
+  const destination = destinations.find((item) => item.id === id) || DESTINATIONS.find((item) => item.id === id);
   if (!destination) return <MissingPage />;
 
   const { products: allPrasadProducts } = usePrasadProducts();
