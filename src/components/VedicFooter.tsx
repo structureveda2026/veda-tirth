@@ -65,8 +65,14 @@ export default function VedicFooter() {
   return (
     <footer className="relative bg-[#5A0A0F] text-[#F1DDBB] text-sm leading-relaxed overflow-hidden">
       <div className="h-1.5 bg-gradient-to-r from-[#7E0F15] via-[#D9A441] to-[#7E0F15]" aria-hidden="true" />
+      <img
+        src="/footer_temple_silhouette.jpg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute -right-4 sm:-right-8 -bottom-4 sm:-bottom-6 h-64 sm:h-80 w-auto object-contain object-bottom opacity-65 brightness-110 mix-blend-screen"
+      />
 
-      <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-8 pb-6">
+      <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 pt-8 pb-6">
         <div className="grid grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-x-6 gap-y-8 pb-8 border-b border-white/15">
           {/* Brand */}
           <div className="col-span-2 lg:col-span-1 space-y-4">

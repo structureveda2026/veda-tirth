@@ -473,7 +473,18 @@ export function HelpBand() {
   const { contact } = SITE_CONFIG;
   return (
     <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-2 pb-8 sm:pb-10">
-      <div className="relative overflow-hidden rounded-2xl bg-[#7E0F15] text-[#FFF9EF] p-5 sm:p-8 grid md:grid-cols-[1.4fr_1fr] gap-6 items-center">
+      <div className="relative isolate overflow-hidden rounded-2xl bg-[#7E0F15] text-[#FFF9EF] p-5 sm:p-8 grid md:grid-cols-[1.4fr_1fr] gap-6 items-center">
+        <img
+          src="/hero_kashi_ghat_sunset.jpg"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="absolute inset-0 -z-20 w-full h-full object-cover object-center"
+        />
+        <div
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-[#7E0F15]/90 via-[#7E0F15]/75 to-[#9A4A16]/60"
+          aria-hidden="true"
+        />
         <div className="relative">
           <h2 className="font-veda-serif text-xl sm:text-3xl font-bold text-white leading-tight tracking-normal">
             Not sure which puja to choose?
