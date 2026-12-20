@@ -29,7 +29,7 @@ export default function DevoteeAccessibilityControl() {
       <button
         type="button"
         onClick={toggleSound}
-        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-[8px] text-[14px] sm:text-[14px] font-bold border transition cursor-pointer active:scale-95 ${
+        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-[8px] text-sm sm:text-sm font-bold border transition cursor-pointer active:scale-95 ${
           soundEnabled
             ? "bg-[#FFD21F] text-[#111111] border-[#D9A441]/60 hover:bg-[#FFD21F] shadow-xs"
             : "bg-black/40 text-[#555555] border-[#EAEAEA] hover:text-[#EAEAEA]"

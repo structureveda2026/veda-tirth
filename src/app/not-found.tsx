@@ -10,26 +10,26 @@ export default function NotFound() {
       <Navbar />
 
       <div className="flex-1 flex items-center justify-center px-4 py-14 sm:py-20">
-        <div className="max-w-md w-full text-center space-y-5 bg-white p-6 sm:p-8 rounded-[16px] border border-[#E3D3B3]">
-          <p className="text-sm font-bold text-[#B8893A]">404</p>
+        <div className="max-w-md w-full text-center space-y-5 bg-white p-6 sm:p-8 rounded-2xl border border-[#E3D3B3]">
+          <p className="text-sm font-bold text-[#9A6B16]">404</p>
           <h1 className="font-veda-serif text-3xl md:text-4xl font-bold text-[#7E0F15]">
             Page Not Found
           </h1>
-          <p className="text-[15px] text-[#6B5A4A] leading-relaxed">
+          <p className="text-sm text-[#6B5A4A] leading-relaxed">
             The page you are looking for could not be found or may have been moved.
           </p>
 
           <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               href="/"
-              className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white font-semibold text-[15px] transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white font-semibold text-sm transition-colors"
             >
               <Home className="w-4 h-4" aria-hidden="true" />
               <span>Home</span>
             </Link>
             <Link
               href="/all-pujas"
-              className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] hover:bg-[#FBEFD6] text-[#7E0F15] font-semibold text-[15px] transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] hover:bg-[#FBEFD6] text-[#7E0F15] font-semibold text-sm transition-colors"
             >
               <Flame className="w-4 h-4" aria-hidden="true" />
               <span>Browse Pujas</span>

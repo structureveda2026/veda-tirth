@@ -384,7 +384,7 @@ export default function CartDrawer() {
               )}
               <h2
                 id="cart-drawer-title"
-                className="font-sans text-[18px] font-semibold text-[#111111] truncate"
+                className="font-sans text-lg font-semibold text-[#111111] truncate"
               >
                 {step === "thali" && "Your cart · आपकी थाली"}
                 {step === "sankalp" && "Sankalp & Address"}
@@ -411,14 +411,14 @@ export default function CartDrawer() {
               <div className="flex-1 overflow-y-auto p-4 space-y-3">
                 {items.length === 0 ? (
                   <div className="h-full flex flex-col items-center justify-center text-center p-6 space-y-4">
-                    <div className="w-14 h-14 rounded-[12px] bg-[#FFF8DB] border border-[#E5E5E5] flex items-center justify-center text-[#111111]">
+                    <div className="w-14 h-14 rounded-2xl bg-[#FFF8DB] border border-[#E5E5E5] flex items-center justify-center text-[#111111]">
                       <ShoppingBag className="w-7 h-7" />
                     </div>
                     <div className="space-y-1">
-                      <h3 className="font-sans text-[18px] font-semibold text-[#111111]">
+                      <h3 className="font-sans text-lg font-semibold text-[#111111]">
                         Your cart is empty.
                       </h3>
-                      <p className="text-[14px] text-[#555555]">
+                      <p className="text-sm text-[#555555]">
                         Select prasad or book a temple puja to get started.
                       </p>
                     </div>
@@ -429,7 +429,7 @@ export default function CartDrawer() {
                           handleClose();
                           router.push("/prasad");
                         }}
-                        className="min-h-[44px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] text-[15px] font-semibold px-5 py-2.5 rounded-[10px] transition cursor-pointer"
+                        className="min-h-[44px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] text-sm font-semibold px-5 py-2.5 rounded-2xl transition cursor-pointer"
                       >
                         Browse Prasad
                       </button>
@@ -439,7 +439,7 @@ export default function CartDrawer() {
                           handleClose();
                           router.push("/all-pujas");
                         }}
-                        className="min-h-[44px] bg-[#FFFFFF] hover:bg-[#FFF8DB] text-[#111111] border border-[#111111] text-[15px] font-semibold px-5 py-2.5 rounded-[10px] transition cursor-pointer"
+                        className="min-h-[44px] bg-[#FFFFFF] hover:bg-[#FFF8DB] text-[#111111] border border-[#111111] text-sm font-semibold px-5 py-2.5 rounded-2xl transition cursor-pointer"
                       >
                         Book a Puja
                       </button>
@@ -451,22 +451,22 @@ export default function CartDrawer() {
                     return (
                       <div
                         key={item.product.id}
-                        className="bg-[#FFFFFF] p-3 rounded-[12px] border border-[#E5E5E5] flex items-start gap-3"
+                        className="bg-[#FFFFFF] p-3 rounded-2xl border border-[#E5E5E5] flex items-start gap-3"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={item.product.images[0]}
                           alt={item.product.name}
-                          className="w-16 h-16 rounded-[10px] object-cover border border-[#E5E5E5] flex-shrink-0"
+                          className="w-16 h-16 rounded-2xl object-cover border border-[#E5E5E5] flex-shrink-0"
                         />
                         <div className="flex-1 min-w-0 space-y-1">
-                          <h3 className="font-sans text-[15px] font-semibold text-[#111111] truncate">
+                          <h3 className="font-sans text-sm font-semibold text-[#111111] truncate">
                             {item.product.name}
                           </h3>
-                          <p className="text-[14px] text-[#555555] truncate">
+                          <p className="text-sm text-[#555555] truncate">
                             {item.product.templeName}
                           </p>
-                          <p className="text-[14px] font-semibold text-[#111111]">
+                          <p className="text-sm font-semibold text-[#111111]">
                             ₹{item.product.price.toLocaleString("en-IN")} × {item.quantity} = ₹{lineTotal.toLocaleString("en-IN")}
                           </p>
 
@@ -476,18 +476,18 @@ export default function CartDrawer() {
                               <button
                                 type="button"
                                 onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
-                                className="px-2.5 py-1 text-[#111111] hover:bg-[#F5F5F5] font-semibold text-[14px] cursor-pointer"
+                                className="px-2.5 py-1 text-[#111111] hover:bg-[#F5F5F5] font-semibold text-sm cursor-pointer"
                                 aria-label={`Decrease quantity of ${item.product.name}`}
                               >
                                 <Minus className="w-3.5 h-3.5" />
                               </button>
-                              <span className="px-2.5 py-1 text-[14px] font-semibold text-[#111111]">
+                              <span className="px-2.5 py-1 text-sm font-semibold text-[#111111]">
                                 {item.quantity}
                               </span>
                               <button
                                 type="button"
                                 onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
-                                className="px-2.5 py-1 text-[#111111] hover:bg-[#F5F5F5] font-semibold text-[14px] cursor-pointer"
+                                className="px-2.5 py-1 text-[#111111] hover:bg-[#F5F5F5] font-semibold text-sm cursor-pointer"
                                 aria-label={`Increase quantity of ${item.product.name}`}
                               >
                                 <Plus className="w-3.5 h-3.5" />
@@ -511,8 +511,8 @@ export default function CartDrawer() {
 
                 {/* Add-ons (optional) · ऐच्छिक अर्पण (max 3 rows) */}
                 {items.length > 0 && (
-                  <div className="p-3 bg-[#FFFFFF] rounded-[12px] border border-[#E5E5E5] space-y-2">
-                    <h4 className="text-[14px] font-semibold text-[#111111]">
+                  <div className="p-3 bg-[#FFFFFF] rounded-2xl border border-[#E5E5E5] space-y-2">
+                    <h4 className="text-sm font-semibold text-[#111111]">
                       Add-ons (optional) · ऐच्छिक अर्पण
                     </h4>
 
@@ -522,7 +522,7 @@ export default function CartDrawer() {
                         return (
                           <label
                             key={addon.id}
-                            className={`w-full p-2.5 rounded-[10px] border text-left transition cursor-pointer flex items-start justify-between gap-2.5 ${
+                            className={`w-full p-2.5 rounded-2xl border text-left transition cursor-pointer flex items-start justify-between gap-2.5 ${
                               isSelected
                                 ? "bg-[#FFF8DB] border-[#111111]"
                                 : "bg-[#FFFFFF] border-[#E5E5E5] hover:border-[#D9A441]"
@@ -536,15 +536,15 @@ export default function CartDrawer() {
                                 className="mt-0.5 w-4 h-4 accent-[#111111] shrink-0 cursor-pointer"
                               />
                               <div className="min-w-0">
-                                <span className="text-[14px] font-semibold text-[#111111] block truncate">
+                                <span className="text-sm font-semibold text-[#111111] block truncate">
                                   {addon.name}
                                 </span>
-                                <span className="text-[14px] text-[#555555] block truncate">
+                                <span className="text-sm text-[#555555] block truncate">
                                   {addon.description}
                                 </span>
                               </div>
                             </div>
-                            <span className="text-[14px] font-semibold text-[#111111] shrink-0">
+                            <span className="text-sm font-semibold text-[#111111] shrink-0">
                               +₹{addon.price}
                             </span>
                           </label>
@@ -556,9 +556,9 @@ export default function CartDrawer() {
 
                 {/* Gau Seva Contribution (Default: None) */}
                 {items.length > 0 && (
-                  <div className="p-3 bg-[#FFFFFF] rounded-[12px] border border-[#E5E5E5] space-y-2">
+                  <div className="p-3 bg-[#FFFFFF] rounded-2xl border border-[#E5E5E5] space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[14px] font-semibold text-[#111111] flex items-center gap-1.5">
+                      <span className="text-sm font-semibold text-[#111111] flex items-center gap-1.5">
                         <Heart className="w-4 h-4 text-[#C62828]" /> Gau Seva (Optional)
                       </span>
                     </div>
@@ -568,7 +568,7 @@ export default function CartDrawer() {
                           key={amt}
                           type="button"
                           onClick={() => setGauSevaAmount(amt)}
-                          className={`text-[14px] font-semibold py-1.5 px-3 rounded-[8px] border transition cursor-pointer ${
+                          className={`text-sm font-semibold py-1.5 px-3 rounded-[8px] border transition cursor-pointer ${
                             gauSevaAmount === amt
                               ? "bg-[#FFD21F] text-[#111111] border-[#111111]"
                               : "bg-[#FFFFFF] text-[#555555] border-[#E5E5E5] hover:border-[#111111]"
@@ -586,7 +586,7 @@ export default function CartDrawer() {
               {items.length > 0 && (
                 <div className="p-4 bg-[#FFFFFF] border-t border-[#E5E5E5] space-y-2.5 flex-shrink-0">
                   {showBreakdown && (
-                    <div className="space-y-1 text-[14px] text-[#555555] pb-2 border-b border-[#E5E5E5]">
+                    <div className="space-y-1 text-sm text-[#555555] pb-2 border-b border-[#E5E5E5]">
                       <div className="flex justify-between">
                         <span>Subtotal</span>
                         <span className="font-semibold text-[#111111]">₹{subtotal.toLocaleString("en-IN")}</span>
@@ -623,16 +623,16 @@ export default function CartDrawer() {
 
                   <div className="flex items-center justify-between gap-2">
                     <div>
-                      <span className="text-[16px] font-bold text-[#111111]">
+                      <span className="text-base font-bold text-[#111111]">
                         Total ₹{effectiveGrandTotal.toLocaleString("en-IN")}
                       </span>
                       {!hasPhysicalPrasad && !showBreakdown && (
-                        <span className="ml-2 inline-flex items-center gap-1 text-[14px] text-[#555555]">
+                        <span className="ml-2 inline-flex items-center gap-1 text-sm text-[#555555]">
                           No shipping fee
                         </span>
                       )}
                       {hasPhysicalPrasad && shippingFee === 0 && !showBreakdown && (
-                        <span className="ml-2 inline-flex items-center gap-1 text-[14px] text-[#111111]">
+                        <span className="ml-2 inline-flex items-center gap-1 text-sm text-[#111111]">
                           <Check className="w-3.5 h-3.5 text-[#111111]" /> Free delivery
                         </span>
                       )}
@@ -641,7 +641,7 @@ export default function CartDrawer() {
                       type="button"
                       onClick={() => setShowBreakdown((v) => !v)}
                       aria-expanded={showBreakdown}
-                      className="inline-flex items-center gap-1 text-[14px] font-semibold text-[#555555] hover:text-[#111111] underline underline-offset-2 cursor-pointer"
+                      className="inline-flex items-center gap-1 text-sm font-semibold text-[#555555] hover:text-[#111111] underline underline-offset-2 cursor-pointer"
                     >
                       <span>{showBreakdown ? "Hide breakdown" : "View breakdown"}</span>
                       <ChevronDown className={`w-4 h-4 transition-transform ${showBreakdown ? "rotate-180" : ""}`} />
@@ -651,7 +651,7 @@ export default function CartDrawer() {
                   <button
                     type="button"
                     onClick={handleProceedToSankalp}
-                    className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[16px] py-2.5 px-4 rounded-[10px] transition cursor-pointer"
+                    className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-base py-2.5 px-4 rounded-2xl transition cursor-pointer"
                   >
                     <span>Continue · आगे बढ़ें</span>
                     <ArrowRight className="w-4 h-4" />
@@ -669,7 +669,7 @@ export default function CartDrawer() {
               <div className="flex-1 overflow-y-auto p-4 space-y-4">
                 <div className="space-y-3">
                   <div>
-                    <label className="text-[14px] font-semibold text-[#111111] block mb-1">
+                    <label className="text-sm font-semibold text-[#111111] block mb-1">
                       Devotee Full Name *
                     </label>
                     <div className="relative">
@@ -680,13 +680,13 @@ export default function CartDrawer() {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="Enter full name"
-                        className="w-full text-[14px] pl-9 pr-3 py-2.5 rounded-[10px] border border-[#E5E5E5] focus:ring-2 focus:ring-[#FFD21F] focus:outline-none bg-white font-medium text-[#111111]"
+                        className="w-full text-sm pl-9 pr-3 py-2.5 rounded-2xl border border-[#E5E5E5] focus:ring-2 focus:ring-[#FFD21F] focus:outline-none bg-white font-medium text-[#111111]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-[14px] font-semibold text-[#111111] block mb-1">
+                    <label className="text-sm font-semibold text-[#111111] block mb-1">
                       Gotra (Optional)
                     </label>
                     <input
@@ -694,12 +694,12 @@ export default function CartDrawer() {
                       value={gotra}
                       onChange={(e) => setGotra(e.target.value)}
                       placeholder="e.g. Kashyap, Bhardwaj, or leave blank"
-                      className="w-full text-[14px] p-2.5 rounded-[10px] border border-[#E5E5E5] focus:ring-2 focus:ring-[#FFD21F] focus:outline-none bg-white font-medium text-[#111111]"
+                      className="w-full text-sm p-2.5 rounded-2xl border border-[#E5E5E5] focus:ring-2 focus:ring-[#FFD21F] focus:outline-none bg-white font-medium text-[#111111]"
                     />
                   </div>
 
                   <div>
-                    <label className="text-[14px] font-semibold text-[#111111] block mb-1">
+                    <label className="text-sm font-semibold text-[#111111] block mb-1">
                       WhatsApp Mobile Number *
                     </label>
                     <div className="relative">
@@ -713,14 +713,14 @@ export default function CartDrawer() {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
                         placeholder="10-digit Indian mobile number"
-                        className="w-full text-[14px] pl-9 pr-3 py-2.5 rounded-[10px] border border-[#E5E5E5] focus:ring-2 focus:ring-[#FFD21F] focus:outline-none bg-white font-medium text-[#111111]"
+                        className="w-full text-sm pl-9 pr-3 py-2.5 rounded-2xl border border-[#E5E5E5] focus:ring-2 focus:ring-[#FFD21F] focus:outline-none bg-white font-medium text-[#111111]"
                       />
                     </div>
                   </div>
 
                   {hasPhysicalPrasad ? (
                     <div>
-                      <label className="text-[14px] font-semibold text-[#111111] block mb-1">
+                      <label className="text-sm font-semibold text-[#111111] block mb-1">
                         Delivery Address *
                       </label>
                       <div className="relative">
@@ -731,12 +731,12 @@ export default function CartDrawer() {
                           value={address}
                           onChange={(e) => setAddress(e.target.value)}
                           placeholder="House/Flat No., Street, Landmark, City, PIN"
-                          className="w-full text-[14px] pl-9 pr-3 py-2.5 rounded-[10px] border border-[#E5E5E5] focus:ring-2 focus:ring-[#FFD21F] focus:outline-none bg-white font-medium text-[#111111]"
+                          className="w-full text-sm pl-9 pr-3 py-2.5 rounded-2xl border border-[#E5E5E5] focus:ring-2 focus:ring-[#FFD21F] focus:outline-none bg-white font-medium text-[#111111]"
                         />
                       </div>
                     </div>
                   ) : (
-                    <div className="p-3 rounded-[10px] bg-[#FFF8DB] border border-[#EAEAEA] text-[14px] text-[#555555]">
+                    <div className="p-3 rounded-2xl bg-[#FFF8DB] border border-[#EAEAEA] text-sm text-[#555555]">
                       Temple offering — no physical courier or delivery address required.
                     </div>
                   )}
@@ -747,7 +747,7 @@ export default function CartDrawer() {
               <div className="p-4 bg-[#FFFFFF] border-t border-[#E5E5E5] space-y-2 flex-shrink-0">
                 <button
                   type="submit"
-                  className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[16px] py-2.5 px-4 rounded-[10px] transition cursor-pointer"
+                  className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-base py-2.5 px-4 rounded-2xl transition cursor-pointer"
                 >
                   <span>Continue to Payment</span>
                   <ArrowRight className="w-4 h-4" />
@@ -755,7 +755,7 @@ export default function CartDrawer() {
                 <button
                   type="button"
                   onClick={() => setStep("thali")}
-                  className="w-full text-center text-[14px] font-semibold text-[#555555] hover:text-[#111111] py-1 cursor-pointer"
+                  className="w-full text-center text-sm font-semibold text-[#555555] hover:text-[#111111] py-1 cursor-pointer"
                 >
                   Back to cart
                 </button>
@@ -769,16 +769,16 @@ export default function CartDrawer() {
           {step === "payment" && (
             <form onSubmit={handleCompleteOrder} className="flex-1 flex flex-col overflow-hidden">
               <div className="flex-1 overflow-y-auto p-4 space-y-4">
-                <div className="bg-white p-3.5 rounded-[12px] border border-[#E5E5E5] space-y-1">
-                  <div className="flex justify-between text-[14px]">
+                <div className="bg-white p-3.5 rounded-2xl border border-[#E5E5E5] space-y-1">
+                  <div className="flex justify-between text-sm">
                     <span className="text-[#555555] font-medium">Name & Gotra:</span>
                     <span className="font-semibold text-[#111111]">{fullName} ({gotra})</span>
                   </div>
-                  <div className="flex justify-between text-[14px]">
+                  <div className="flex justify-between text-sm">
                     <span className="text-[#555555] font-medium">WhatsApp:</span>
                     <span className="font-semibold text-[#111111]">{phone}</span>
                   </div>
-                  <div className="flex justify-between text-[14px] truncate">
+                  <div className="flex justify-between text-sm truncate">
                     <span className="text-[#555555] font-medium">Address:</span>
                     <span className="font-medium text-[#555555] truncate max-w-[200px]">{address}</span>
                   </div>
@@ -786,7 +786,7 @@ export default function CartDrawer() {
 
                 {/* Payment Methods */}
                 <div className="space-y-2">
-                  <label className="text-[14px] font-semibold text-[#111111] block">
+                  <label className="text-sm font-semibold text-[#111111] block">
                     Payment Method *
                   </label>
                   <div className="space-y-2">
@@ -794,7 +794,7 @@ export default function CartDrawer() {
                       type="button"
                       aria-pressed={paymentMethod === "cashfree"}
                       onClick={() => setPaymentMethod("cashfree")}
-                      className={`w-full p-3 rounded-[12px] border text-[14px] font-semibold flex items-center justify-between transition cursor-pointer ${
+                      className={`w-full p-3 rounded-2xl border text-sm font-semibold flex items-center justify-between transition cursor-pointer ${
                         paymentMethod === "cashfree"
                           ? "border-[#111111] bg-[#FFF8DB] text-[#111111]"
                           : "border-[#E5E5E5] bg-white text-[#555555]"
@@ -804,10 +804,10 @@ export default function CartDrawer() {
                         <ShieldCheck className="w-4 h-4 text-[#C62828]" />
                         <div className="text-left">
                           <span className="block text-[#111111]">Cashfree Sandbox (Test Gateway)</span>
-                          <span className="text-[12px] font-normal text-[#555555]">UPI, Card &amp; NetBanking test checkout</span>
+                          <span className="text-xs font-normal text-[#555555]">UPI, Card &amp; NetBanking test checkout</span>
                         </div>
                       </div>
-                      <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-[#FFD21F] text-[#111111]">
+                      <span className="text-xs font-bold px-2 py-0.5 rounded bg-[#FFD21F] text-[#111111]">
                         TEST
                       </span>
                     </button>
@@ -816,7 +816,7 @@ export default function CartDrawer() {
                       type="button"
                       aria-pressed={paymentMethod === "upi"}
                       onClick={() => setPaymentMethod("upi")}
-                      className={`w-full p-3 rounded-[12px] border text-[14px] font-semibold flex items-center justify-between transition cursor-pointer ${
+                      className={`w-full p-3 rounded-2xl border text-sm font-semibold flex items-center justify-between transition cursor-pointer ${
                         paymentMethod === "upi"
                           ? "border-[#111111] bg-[#FFF8DB] text-[#111111]"
                           : "border-[#E5E5E5] bg-white text-[#555555]"
@@ -826,7 +826,7 @@ export default function CartDrawer() {
                         <Zap className="w-4 h-4 text-[#111111]" />
                         <div className="text-left">
                           <span className="block text-[#111111]">Instant UPI (GPay / PhonePe / Paytm)</span>
-                          <span className="text-[14px] font-normal text-[#555555]">Zero surcharge</span>
+                          <span className="text-sm font-normal text-[#555555]">Zero surcharge</span>
                         </div>
                       </div>
                     </button>
@@ -835,7 +835,7 @@ export default function CartDrawer() {
                       type="button"
                       aria-pressed={paymentMethod === "card"}
                       onClick={() => setPaymentMethod("card")}
-                      className={`w-full p-3 rounded-[12px] border text-[14px] font-semibold flex items-center justify-between transition cursor-pointer ${
+                      className={`w-full p-3 rounded-2xl border text-sm font-semibold flex items-center justify-between transition cursor-pointer ${
                         paymentMethod === "card"
                           ? "border-[#111111] bg-[#FFF8DB] text-[#111111]"
                           : "border-[#E5E5E5] bg-white text-[#555555]"
@@ -845,7 +845,7 @@ export default function CartDrawer() {
                         <CreditCard className="w-4 h-4 text-[#111111]" />
                         <div className="text-left">
                           <span className="block text-[#111111]">Card / NetBanking</span>
-                          <span className="text-[14px] font-normal text-[#555555]">All major Indian banks</span>
+                          <span className="text-sm font-normal text-[#555555]">All major Indian banks</span>
                         </div>
                       </div>
                     </button>
@@ -854,7 +854,7 @@ export default function CartDrawer() {
                       type="button"
                       aria-pressed={paymentMethod === "cod"}
                       onClick={() => setPaymentMethod("cod")}
-                      className={`w-full p-3 rounded-[12px] border text-[14px] font-semibold flex items-center justify-between transition cursor-pointer ${
+                      className={`w-full p-3 rounded-2xl border text-sm font-semibold flex items-center justify-between transition cursor-pointer ${
                         paymentMethod === "cod"
                           ? "border-[#111111] bg-[#FFF8DB] text-[#111111]"
                           : "border-[#E5E5E5] bg-white text-[#555555]"
@@ -864,7 +864,7 @@ export default function CartDrawer() {
                         <ShoppingBag className="w-4 h-4 text-[#111111]" />
                         <div className="text-left">
                           <span className="block text-[#111111]">Cash on Delivery (COD)</span>
-                          <span className="text-[14px] font-normal text-[#555555]">Pay at doorstep</span>
+                          <span className="text-sm font-normal text-[#555555]">Pay at doorstep</span>
                         </div>
                       </div>
                     </button>
@@ -872,7 +872,7 @@ export default function CartDrawer() {
                 </div>
 
                 {/* Price Breakdown */}
-                <div className="p-3 bg-[#FFF8DB] rounded-[12px] border border-[#E5E5E5] text-[14px] space-y-1.5">
+                <div className="p-3 bg-[#FFF8DB] rounded-2xl border border-[#E5E5E5] text-sm space-y-1.5">
                   <div className="flex justify-between text-[#555555]">
                     <span>Subtotal:</span>
                     <span className="text-[#111111] font-medium">₹{subtotal.toLocaleString("en-IN")}</span>
@@ -905,11 +905,11 @@ export default function CartDrawer() {
                   </div>
                   <div className="flex justify-between pt-1.5 border-t border-[#E5E5E5] font-bold text-[#111111]">
                     <span>Total:</span>
-                    <span className="text-[18px] text-[#111111]">₹{effectiveGrandTotal.toLocaleString("en-IN")}</span>
+                    <span className="text-lg text-[#111111]">₹{effectiveGrandTotal.toLocaleString("en-IN")}</span>
                   </div>
                 </div>
 
-                <p className="text-[13px] text-[#555555] bg-[#FFFFFF] border border-[#EAEAEA] rounded-[10px] p-2.5">
+                <p className="text-sm text-[#555555] bg-[#FFFFFF] border border-[#EAEAEA] rounded-2xl p-2.5">
                   Demo checkout: No real payment gateway is connected yet. Submitting records your booking with status <strong>Payment Pending</strong>.
                 </p>
               </div>
@@ -919,7 +919,7 @@ export default function CartDrawer() {
                 <button
                   type="submit"
                   disabled={isProcessing}
-                  className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[16px] py-2.5 px-4 rounded-[10px] transition-colors cursor-pointer disabled:opacity-60"
+                  className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-base py-2.5 px-4 rounded-2xl transition-colors cursor-pointer disabled:opacity-60"
                 >
                   <Lock className="w-4 h-4 text-[#111111]" />
                   <span>
@@ -933,7 +933,7 @@ export default function CartDrawer() {
                 <button
                   type="button"
                   onClick={() => setStep("sankalp")}
-                  className="w-full text-center text-[14px] font-semibold text-[#555555] hover:text-[#111111] py-1 cursor-pointer"
+                  className="w-full text-center text-sm font-semibold text-[#555555] hover:text-[#111111] py-1 cursor-pointer"
                 >
                   Back to details
                 </button>
@@ -971,14 +971,14 @@ export default function CartDrawer() {
                       ? "Payment Successful & Confirmed!"
                       : "Booking Recorded (Payment Pending)"}
                   </h3>
-                  <p className="text-[14px] text-[#555555] max-w-xs mx-auto">
+                  <p className="text-sm text-[#555555] max-w-xs mx-auto">
                     {lastOrderPaid
                       ? "Your Cashfree test payment is verified and your sacred order is confirmed."
                       : "Your COD booking has been recorded. Pay at doorstep upon delivery."}
                   </p>
                 </div>
 
-                <div className="bg-[#FFF8DB] p-4 rounded-[12px] border border-[#E5E5E5] text-[14px] space-y-2 text-left">
+                <div className="bg-[#FFF8DB] p-4 rounded-2xl border border-[#E5E5E5] text-sm space-y-2 text-left">
                   <div className="flex justify-between pb-1.5 border-b border-[#E5E5E5]">
                     <span className="text-[#555555] font-medium">Order ID:</span>
                     <span className="font-semibold text-[#111111]">{confirmedOrderId}</span>
@@ -1012,7 +1012,7 @@ export default function CartDrawer() {
                 <button
                   type="button"
                   onClick={handleViewTracking}
-                  className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[16px] py-2.5 px-4 rounded-[10px] transition cursor-pointer"
+                  className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-base py-2.5 px-4 rounded-2xl transition cursor-pointer"
                 >
                   <span>Track Order</span>
                   <ArrowRight className="w-4 h-4" />
@@ -1021,7 +1021,7 @@ export default function CartDrawer() {
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="w-full text-center text-[14px] font-semibold text-[#555555] hover:text-[#111111] py-2 cursor-pointer"
+                  className="w-full text-center text-sm font-semibold text-[#555555] hover:text-[#111111] py-2 cursor-pointer"
                 >
                   Close
                 </button>
@@ -1049,10 +1049,10 @@ export default function CartDrawer() {
                 <ShieldCheck className="w-5 h-5 text-[#C62828]" />
                 <div>
                   <p className="text-sm font-bold text-[#111111]">Cashfree Payments • Sandbox Test</p>
-                  <p className="text-[11px] text-[#555555]">VedaTirth Checkout Simulator</p>
+                  <p className="text-xs text-[#555555]">VedaTirth Checkout Simulator</p>
                 </div>
               </div>
-              <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-[#FFD21F] text-[#111111]">
+              <span className="text-xs font-bold px-2 py-0.5 rounded bg-[#FFD21F] text-[#111111]">
                 TEST MODE
               </span>
             </div>

@@ -157,7 +157,7 @@ export default function HeroSection() {
         type="button"
         onClick={scrollPrev}
         aria-label="Previous puja"
-        className="hidden lg:flex absolute left-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-[10px] bg-[#111111]/80 hover:bg-[#FFD21F] border border-[#D9A441] text-white hover:text-[#111111] items-center justify-center transition cursor-pointer"
+        className="hidden lg:flex absolute left-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-2xl bg-[#111111]/80 hover:bg-[#FFD21F] border border-[#D9A441] text-white hover:text-[#111111] items-center justify-center transition cursor-pointer"
       >
         <ChevronLeft className="w-5 h-5" />
       </button>
@@ -165,7 +165,7 @@ export default function HeroSection() {
         type="button"
         onClick={scrollNext}
         aria-label="Next puja"
-        className="hidden lg:flex absolute right-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-[10px] bg-[#111111]/80 hover:bg-[#FFD21F] border border-[#D9A441] text-white hover:text-[#111111] items-center justify-center transition cursor-pointer"
+        className="hidden lg:flex absolute right-4 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-2xl bg-[#111111]/80 hover:bg-[#FFD21F] border border-[#D9A441] text-white hover:text-[#111111] items-center justify-center transition cursor-pointer"
       >
         <ChevronRight className="w-5 h-5" />
       </button>
@@ -175,27 +175,27 @@ export default function HeroSection() {
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           {/* Left: Platform Identity & Headline */}
           <div className="lg:col-span-7 space-y-3.5 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[6px] bg-[#C62828] text-white text-[14px] leading-[20px] font-semibold">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[6px] bg-[#C62828] text-white text-sm leading-[20px] font-semibold">
               <span className="w-2 h-2 rounded-[4px] bg-[#FFD21F]" />
               <span>Upcoming Auspicious Pujas &amp; Festivals</span>
             </div>
 
-            <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-white">
+            <h1 className="font-sans text-3xl sm:text-5xl leading-[1.2] font-semibold tracking-[-0.02em] text-white">
               Perform{" "}
               <span className="text-[#D9A441]">Vedic Pujas</span> &amp;{" "}
               Chadhava at India&apos;s Revered Mandirs
             </h1>
 
-            <p className="font-devanagari text-[16px] text-[#FFD21F] font-medium">
+            <p className="font-devanagari text-base text-[#FFD21F] font-medium">
               {currentSlide.hindiSubtitle}
             </p>
 
-            <p className="text-[#FFFFFF] text-[16px] leading-[26px] max-w-xl mx-auto lg:mx-0">
+            <p className="text-[#FFFFFF] text-base leading-[26px] max-w-xl mx-auto lg:mx-0">
               Book personalized Gotra Sankalp pujas performed by temple Acharyas. Receive your WhatsApp video darshan and temple prasad at home.
             </p>
 
             {/* Trust Micro-Bar */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-5 pt-1 text-[14px] leading-[22px] text-white font-medium">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-5 pt-1 text-sm leading-[22px] text-white font-medium">
               <span className="inline-flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#D9A441]" />
                 Temple Acharyas
@@ -211,15 +211,15 @@ export default function HeroSection() {
           <div className="lg:col-span-5">
             <div
               key={currentSlide.id}
-              className="bg-[#FFFFFF] text-[#111111] rounded-[12px] border border-[#EAEAEA] shadow-[0_6px_20px_rgba(17,17,17,0.12)] overflow-hidden"
+              className="bg-[#FFFFFF] text-[#111111] rounded-2xl border border-[#EAEAEA] shadow-[0_6px_20px_rgba(17,17,17,0.12)] overflow-hidden"
             >
               {/* Card Top Banner */}
               <div className="bg-[#FFF8DB] px-4 py-2.5 flex items-center justify-between text-[#111111] border-b border-[#EAEAEA]">
-                <div className="flex items-center gap-2 text-[14px] font-semibold">
+                <div className="flex items-center gap-2 text-sm font-semibold">
                   <Calendar className="w-4 h-4 text-[#C62828]" />
                   <span>{currentSlide.tithi}</span>
                 </div>
-                <span className="text-[14px] leading-[20px] font-semibold bg-[#FFD21F] text-[#111111] px-2.5 py-0.5 rounded-[6px] whitespace-nowrap shrink-0">
+                <span className="text-sm leading-[20px] font-semibold bg-[#FFD21F] text-[#111111] px-2.5 py-0.5 rounded-[6px] whitespace-nowrap shrink-0">
                   Sankalp Open
                 </span>
               </div>
@@ -227,13 +227,13 @@ export default function HeroSection() {
               {/* Card Body */}
               <div className="p-4 sm:p-5 space-y-3.5">
                 <div>
-                  <div className="flex items-center gap-1.5 text-[14px] font-semibold text-[#C62828] mb-1 min-w-0">
+                  <div className="flex items-center gap-1.5 text-sm font-semibold text-[#C62828] mb-1 min-w-0">
                     <MapPin className="w-4 h-4 text-[#C62828] shrink-0" />
                     <span className="truncate">{currentSlide.templeName}</span>
                     <span className="text-[#555555] shrink-0">•</span>
                     <span className="text-[#555555] font-normal truncate">{currentSlide.location}</span>
                   </div>
-                  <h2 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111]">
+                  <h2 className="font-sans text-lg leading-[28px] font-semibold text-[#111111]">
                     {currentSlide.pujaTitle}
                   </h2>
                 </div>
@@ -243,7 +243,7 @@ export default function HeroSection() {
                   <Link
                     id="hero-cta-puja"
                     href={`/puja-booking?puja=${currentSlide.pujaId}`}
-                    className="flex-1 min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[16px] px-5 py-3 rounded-[10px] transition-colors"
+                    className="flex-1 min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-base px-5 py-3 rounded-2xl transition-colors"
                   >
                     <Flame className="w-4 h-4 text-[#111111] shrink-0" />
                     <span>Book Sankalp (₹{currentSlide.startingPrice}+)</span>
@@ -253,7 +253,7 @@ export default function HeroSection() {
                   <Link
                     id="hero-cta-chadhava"
                     href="/chadhava"
-                    className="min-h-[46px] inline-flex items-center justify-center gap-1.5 bg-[#FFFFFF] hover:bg-[#FFF8DB] border border-[#111111] text-[#111111] font-semibold text-[16px] px-4 py-3 rounded-[10px] transition-colors"
+                    className="min-h-[46px] inline-flex items-center justify-center gap-1.5 bg-[#FFFFFF] hover:bg-[#FFF8DB] border border-[#111111] text-[#111111] font-semibold text-base px-4 py-3 rounded-2xl transition-colors"
                   >
                     <span>Chadhava ₹101+</span>
                   </Link>

@@ -111,25 +111,25 @@ export default function DevoteeReviews() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-8 space-y-2">
-          <h2 className="font-sans text-[24px] leading-[32px] sm:text-[28px] sm:leading-[36px] font-bold tracking-[-0.01em] text-[#111111]">
+          <h2 className="font-sans text-xl leading-[32px] sm:text-3xl sm:leading-[36px] font-bold tracking-[-0.01em] text-[#111111]">
             Trusted by Over 50,000+ Families Across India
           </h2>
-          <p className="text-[#555555] text-[16px] leading-[26px]">
+          <p className="text-[#555555] text-base leading-[26px]">
             Read words of devotion from families who received temple blessings directly at home.
           </p>
 
           {/* Social Proof Aggregate Banner */}
-          <div className="inline-flex items-center gap-3 px-4 py-2 rounded-[10px] bg-[#FFFFFF] border border-[#EAEAEA] mt-2">
+          <div className="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-[#FFFFFF] border border-[#EAEAEA] mt-2">
             <div className="flex items-center gap-0.5 text-[#D9A441]">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="w-4 h-4 fill-[#D9A441] text-[#D9A441]" />
               ))}
             </div>
-            <span className="text-[14px] font-bold text-[#111111]">
+            <span className="text-sm font-bold text-[#111111]">
               4.98 / 5.0 Rating
             </span>
             <span className="text-[#EAEAEA]">•</span>
-            <span className="text-[14px] font-medium text-[#555555]">
+            <span className="text-sm font-medium text-[#555555]">
               12,400+ Verified Devotees
             </span>
           </div>
@@ -137,7 +137,7 @@ export default function DevoteeReviews() {
 
         {/* Mobile Swipe Indicator */}
         <div className="flex items-center justify-between md:hidden mb-3 px-1">
-          <span className="text-[14px] font-semibold text-[#555555]">
+          <span className="text-sm font-semibold text-[#555555]">
             Reviews ({selectedIndex + 1}/{reviews.length})
           </span>
           <div className="flex items-center gap-2">
@@ -168,7 +168,7 @@ export default function DevoteeReviews() {
             {reviews.map((rev, idx) => (
               <div
                 key={idx}
-                className="flex-[0_0_88%] sm:flex-[0_0_320px] md:flex-initial bg-[#FFFFFF] p-5 rounded-[12px] border border-[#EAEAEA] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(17,17,17,0.04)] hover:shadow-[0_6px_18px_rgba(17,17,17,0.08)] transition-all duration-200 flex flex-col justify-between space-y-4 group"
+                className="flex-[0_0_88%] sm:flex-[0_0_320px] md:flex-initial bg-[#FFFFFF] p-5 rounded-2xl border border-[#EAEAEA] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(17,17,17,0.04)] hover:shadow-[0_6px_18px_rgba(17,17,17,0.08)] transition-all duration-200 flex flex-col justify-between space-y-4 group"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
@@ -177,14 +177,14 @@ export default function DevoteeReviews() {
                         <Star key={i} className="w-4 h-4 fill-[#D9A441] text-[#D9A441]" />
                       ))}
                     </div>
-                    <span className="text-[14px] leading-[20px] font-semibold text-[#111111] bg-[#FFF8DB] px-2.5 py-0.5 rounded-[6px] border border-[#EAEAEA] flex items-center gap-1 shrink-0">
+                    <span className="text-sm leading-[20px] font-semibold text-[#111111] bg-[#FFF8DB] px-2.5 py-0.5 rounded-[6px] border border-[#EAEAEA] flex items-center gap-1 shrink-0">
                       <CheckCircle2 className="w-3.5 h-3.5 text-[#166534] shrink-0" /> {rev.proof}
                     </span>
                   </div>
 
                   <div className="flex items-start gap-2">
                     <Quote className="w-4 h-4 text-[#D9A441] shrink-0 mt-1" />
-                    <p className="text-[14px] leading-[22px] text-[#555555] line-clamp-4">
+                    <p className="text-sm leading-[22px] text-[#555555] line-clamp-4">
                       {rev.comment}
                     </p>
                   </div>
@@ -192,13 +192,13 @@ export default function DevoteeReviews() {
 
                 <div className="pt-3 border-t border-[#EAEAEA] flex items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="text-[14px] font-semibold text-[#111111] truncate">{rev.name}</p>
-                    <p className="text-[14px] text-[#555555] truncate">{rev.location} • {rev.date}</p>
-                    <span className="text-[14px] font-semibold text-[#C62828] block truncate">
+                    <p className="text-sm font-semibold text-[#111111] truncate">{rev.name}</p>
+                    <p className="text-sm text-[#555555] truncate">{rev.location} • {rev.date}</p>
+                    <span className="text-sm font-semibold text-[#C62828] block truncate">
                       {rev.tirth}
                     </span>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-[14px] leading-[20px] font-semibold text-[#111111] bg-[#FFD21F] px-2.5 py-0.5 rounded-[6px] shrink-0">
+                  <span className="inline-flex items-center gap-1 text-sm leading-[20px] font-semibold text-[#111111] bg-[#FFD21F] px-2.5 py-0.5 rounded-[6px] shrink-0">
                     <ShieldCheck className="w-3.5 h-3.5 text-[#111111]" /> {rev.tag}
                   </span>
                 </div>

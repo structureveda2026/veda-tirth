@@ -75,10 +75,10 @@ export default function PrasadCatalog({
         {/* Header & Filter Controls */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-7 gap-4 border-b border-[#EAEAEA] pb-5">
           <div className="space-y-1.5">
-            <h2 className="font-sans text-[22px] sm:text-[28px] leading-[1.25] font-semibold text-[#111111] tracking-[-0.01em]">
+            <h2 className="font-sans text-xl sm:text-3xl leading-[1.25] font-semibold text-[#111111] tracking-[-0.01em]">
               Tirth Prasad
             </h2>
-            <p className="text-[#555555] text-[16px] leading-[26px] max-w-lg">
+            <p className="text-[#555555] text-base leading-[26px] max-w-lg">
               Hygienically prepared in pure Desi Cow Ghee, offered at the altar, and vacuum-sealed.
             </p>
           </div>
@@ -86,7 +86,7 @@ export default function PrasadCatalog({
           {limit ? (
             <Link
               href="/prasad"
-              className="inline-flex items-center gap-1.5 text-[16px] font-semibold text-[#111111] hover:underline transition min-h-[44px] shrink-0"
+              className="inline-flex items-center gap-1.5 text-base font-semibold text-[#111111] hover:underline transition min-h-[44px] shrink-0"
             >
               <span>Explore All Prasad</span>
               <ArrowRight className="w-4 h-4" />
@@ -126,7 +126,7 @@ export default function PrasadCatalog({
                 key={product.id}
                 id={`prasad-${product.slug || product.id}`}
                 className={cn(
-                  "group relative bg-[#FFFFFF] rounded-[12px] overflow-hidden border border-[#EAEAEA] hover:border-[#D9A441] transition-all duration-200 shadow-[0_2px_8px_rgba(17,17,17,0.04)] hover:shadow-[0_6px_18px_rgba(17,17,17,0.08)] flex flex-col justify-between",
+                  "group relative bg-[#FFFFFF] rounded-2xl overflow-hidden border border-[#EAEAEA] hover:border-[#D9A441] transition-all duration-200 shadow-[0_2px_8px_rgba(17,17,17,0.04)] hover:shadow-[0_6px_18px_rgba(17,17,17,0.08)] flex flex-col justify-between",
                   limit && "w-[82vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none"
                 )}
               >
@@ -143,7 +143,7 @@ export default function PrasadCatalog({
 
                   {product.badge && (
                     <div className="absolute top-3 left-3 z-10">
-                      <span className="inline-flex items-center text-[14px] leading-[20px] font-semibold bg-[#FFFFFF] text-[#111111] border border-[#E5E5E5] px-2.5 py-0.5 rounded-[6px]">
+                      <span className="inline-flex items-center text-sm leading-[20px] font-semibold bg-[#FFFFFF] text-[#111111] border border-[#E5E5E5] px-2.5 py-0.5 rounded-[6px]">
                         {product.badge}
                       </span>
                     </div>
@@ -153,17 +153,17 @@ export default function PrasadCatalog({
                 {/* Card Body */}
                 <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                   <div className="space-y-1.5">
-                    <p className="text-[14px] leading-[1.5] font-normal text-[#555555] truncate flex items-center gap-1">
+                    <p className="text-sm leading-[1.5] font-normal text-[#555555] truncate flex items-center gap-1">
                       <MapPin className="w-3.5 h-3.5 text-[#555555] shrink-0" />
                       <span className="truncate">{product.templeName}</span>
                     </p>
 
                     <Link href={`/prasad/${product.slug}`} className="block group/title">
-                      <h3 className="font-sans text-[17px] sm:text-[18px] leading-[1.35] font-semibold text-[#111111] group-hover/title:text-[#C62828] transition-colors line-clamp-2">
+                      <h3 className="font-sans text-lg sm:text-lg leading-[1.35] font-semibold text-[#111111] group-hover/title:text-[#C62828] transition-colors line-clamp-2">
                         {product.name}
                       </h3>
                     </Link>
-                    <p className="text-[14px] leading-[22px] text-[#555555] line-clamp-2">
+                    <p className="text-sm leading-[22px] text-[#555555] line-clamp-2">
                       {product.shortDesc}
                     </p>
                   </div>
@@ -172,14 +172,14 @@ export default function PrasadCatalog({
                   <div className="pt-3 border-t border-[#EAEAEA] space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-baseline gap-2">
-                        <span className="text-[20px] font-bold text-[#111111]">
+                        <span className="text-lg font-bold text-[#111111]">
                           ₹{product.price}
                         </span>
-                        <span className="text-[14px] text-[#555555] line-through font-medium">
+                        <span className="text-sm text-[#555555] line-through font-medium">
                           ₹{product.originalPrice}
                         </span>
                       </div>
-                      <span className="text-[14px] text-[#555555] whitespace-nowrap">
+                      <span className="text-sm text-[#555555] whitespace-nowrap">
                         {product.packageWeight} • Save {discountPercent}%
                       </span>
                     </div>
@@ -187,7 +187,7 @@ export default function PrasadCatalog({
                     <div className="grid grid-cols-2 gap-2">
                       <Link
                         href={`/prasad/${product.slug}`}
-                        className="inline-flex items-center justify-center w-full min-h-[44px] text-[14px] px-3 whitespace-nowrap rounded-[10px] font-semibold border border-[#111111] bg-[#FFFFFF] hover:bg-[#FFF8DB] text-[#111111] transition"
+                        className="inline-flex items-center justify-center w-full min-h-[44px] text-sm px-3 whitespace-nowrap rounded-2xl font-semibold border border-[#111111] bg-[#FFFFFF] hover:bg-[#FFF8DB] text-[#111111] transition"
                       >
                         Details
                       </Link>
@@ -197,7 +197,7 @@ export default function PrasadCatalog({
                         variant={isAdded ? "default" : "primary"}
                         onClick={() => handleAddToCart(product)}
                         className={cn(
-                          "w-full min-h-[44px] text-[16px] px-3 whitespace-nowrap font-semibold rounded-[10px]",
+                          "w-full min-h-[44px] text-base px-3 whitespace-nowrap font-semibold rounded-2xl",
                           isAdded && "bg-[#166534] text-[#FFFFFF] hover:bg-[#14532D]"
                         )}
                       >
@@ -225,7 +225,7 @@ export default function PrasadCatalog({
           <div className="mt-8 text-center">
             <Link
               href="/prasad"
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-[10px] bg-[#FFFFFF] hover:bg-[#FFF8DB] border border-[#111111] text-[#111111] font-semibold text-[16px] transition"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-2xl bg-[#FFFFFF] hover:bg-[#FFF8DB] border border-[#111111] text-[#111111] font-semibold text-base transition"
             >
               <span>View All {filteredProducts.length} Prasad Boxes</span>
               <ArrowRight className="w-4 h-4 text-[#111111]" />

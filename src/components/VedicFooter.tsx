@@ -63,18 +63,23 @@ export default function VedicFooter() {
     `${SITE_CONFIG.contact.whatsappUrl}?text=Jai%20Shri%20Krishna%2C%20I%20would%20like%20assistance%20with%20VedaTirth%20services`;
 
   return (
-    <footer className="relative bg-[#2A0507] text-[#E9D7BE] text-[14px] leading-relaxed overflow-hidden">
+    <footer className="relative bg-[#5A0A0F] text-[#F1DDBB] text-sm leading-relaxed overflow-hidden">
       <div className="h-1.5 bg-gradient-to-r from-[#7E0F15] via-[#D9A441] to-[#7E0F15]" aria-hidden="true" />
 
-
       <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-8 pb-6">
-        <div className="grid grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-x-6 gap-y-8 pb-8 border-b border-white/10">
+        <div className="grid grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-x-6 gap-y-8 pb-8 border-b border-white/15">
           {/* Brand */}
           <div className="col-span-2 lg:col-span-1 space-y-4">
-            <Link href="/" className="inline-flex rounded-[12px] bg-[#FEF7E7] px-3 py-2">
-              <img src="/veda-structure-logo.avif" alt="Veda Structure Logo" className="h-10 w-auto object-contain mix-blend-multiply" />
+            <Link href="/" className="inline-flex items-center focus-visible:outline-none group">
+              <img
+                src="/veda-structure-logo-footer.webp"
+                alt="Veda Structure Logo"
+                width={500}
+                height={138}
+                className="h-12 w-auto object-contain transition-transform group-hover:scale-[1.03]"
+              />
             </Link>
-            <p className="text-[#E9D7BE]/85 max-w-[340px]">
+            <p className="text-[#F1DDBB]/85 max-w-[340px]">
               Facilitating consecrated temple Prasad and online Vedic Pujas from Kashi, Ayodhya, Vrindavan, and Haridwar.
             </p>
             <div className="space-y-2">
@@ -103,7 +108,7 @@ export default function VedicFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Veda Structure ${s.label}`}
-                  className="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:bg-[#D9A441] hover:text-[#2A0507] hover:border-[#D9A441] flex items-center justify-center text-[#F3D58A] transition-colors"
+                  className="w-10 h-10 rounded-full border border-white/20 bg-white/10 hover:bg-[#D9A441] hover:text-[#5A0A0F] hover:border-[#D9A441] flex items-center justify-center text-[#F3D58A] transition-colors"
                 >
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d={s.d} />
@@ -115,13 +120,13 @@ export default function VedicFooter() {
 
           {COLUMNS.map((col, k) => (
             <div key={col.title} className={k === 2 ? "col-span-2 sm:col-span-1" : ""}>
-              <h2 className="font-veda-serif text-[17px] font-bold text-[#F3D58A] mb-3 flex items-center gap-2">
+              <h2 className="font-veda-serif text-lg font-bold text-[#F3D58A] mb-3 flex items-center gap-2">
                 {col.title}
               </h2>
               <ul className={k === 2 ? "grid grid-cols-2 sm:grid-cols-1 gap-x-4" : ""}>
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="inline-flex items-center min-h-[36px] text-[#E9D7BE] hover:text-white hover:translate-x-0.5 transition">
+                    <Link href={l.href} className="inline-flex items-center min-h-[36px] text-[#F1DDBB] hover:text-white hover:translate-x-0.5 transition">
                       {l.label}
                     </Link>
                   </li>
@@ -131,7 +136,7 @@ export default function VedicFooter() {
           ))}
         </div>
 
-        <div className="pt-6 flex flex-col-reverse md:flex-row items-center justify-between gap-4 text-[13px] text-[#E9D7BE]/75">
+        <div className="pt-6 flex flex-col-reverse md:flex-row items-center justify-between gap-4 text-xs text-[#F1DDBB]/75">
           <p>© 2026 Veda Structure. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
             <Link href="/privacy-policy" className="min-h-[36px] inline-flex items-center hover:text-white transition-colors">Privacy Policy</Link>

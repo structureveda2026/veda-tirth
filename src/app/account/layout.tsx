@@ -64,14 +64,14 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
             {/* Desktop Sidebar */}
             {isAuthenticated && devotee && !pathname.startsWith("/account/login") && (
               <aside className="lg:col-span-3 space-y-4">
-                <div className="rounded-[16px] border border-[#E3D3B3] bg-white p-5 space-y-3">
+                <div className="rounded-2xl border border-[#E3D3B3] bg-white p-5 space-y-3">
                   <div>
                     <p className="font-veda-serif text-lg font-bold text-[#7E0F15] truncate">
                       {devotee.fullName}
                     </p>
                     <p className="text-xs text-[#6B5A4A] truncate">{devotee.phone}</p>
                     {devotee.primaryGotra && (
-                      <p className="text-xs font-semibold text-[#B8893A] mt-1">
+                      <p className="text-xs font-semibold text-[#9A6B16] mt-1">
                         Gotra: {devotee.primaryGotra}
                       </p>
                     )}
@@ -87,7 +87,7 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
                         <Link
                           key={tab.href}
                           href={tab.href}
-                          className={`min-h-[44px] px-3.5 rounded-[10px] flex items-center gap-2.5 text-sm font-semibold transition-colors ${
+                          className={`min-h-[44px] px-3.5 rounded-2xl flex items-center gap-2.5 text-sm font-semibold transition-colors ${
                             active
                               ? "bg-[#7E0F15] text-white"
                               : "text-[#2A1A12] hover:bg-[#FBEFD6]"
@@ -104,7 +104,7 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
                         logout();
                         router.push("/account/login");
                       }}
-                      className="min-h-[44px] px-3.5 rounded-[10px] flex items-center gap-2.5 text-sm font-semibold text-[#7E0F15] hover:bg-[#FEF2F2] transition-colors mt-2 border-t border-[#F1DDBB] pt-2 text-left"
+                      className="min-h-[44px] px-3.5 rounded-2xl flex items-center gap-2.5 text-sm font-semibold text-[#7E0F15] hover:bg-[#FEF2F2] transition-colors mt-2 border-t border-[#F1DDBB] pt-2 text-left"
                     >
                       <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>Logout</span>
@@ -149,12 +149,12 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
               }
             >
               {!isLoaded ? (
-                <div className="rounded-[16px] border border-[#E3D3B3] bg-white p-8 animate-pulse motion-reduce:animate-none">
+                <div className="rounded-2xl border border-[#E3D3B3] bg-white p-8 animate-pulse motion-reduce:animate-none">
                   <div className="h-6 w-48 bg-[#FBEFD6] rounded mb-3" />
                   <div className="h-4 w-72 bg-[#F1DDBB] rounded" />
                 </div>
               ) : !isAuthenticated && !pathname.startsWith("/account/login") ? (
-                <div className="max-w-md mx-auto rounded-[16px] border border-[#E3D3B3] bg-white p-8 text-center space-y-4">
+                <div className="max-w-md mx-auto rounded-2xl border border-[#E3D3B3] bg-white p-8 text-center space-y-4">
                   <h1 className="font-veda-serif text-2xl font-bold text-[#7E0F15]">
                     Sign in to Your Account
                   </h1>

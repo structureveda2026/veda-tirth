@@ -103,7 +103,7 @@ export default function PujaCategoryPage({ category, offerings }: PujaCategoryPa
         <OrnateHeading title="What Every Booking Includes" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
           {INCLUDED.map(({ icon: Icon, title, desc }) => (
-            <div key={title} className="rounded-[12px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 flex items-start gap-3.5">
+            <div key={title} className="rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-5 flex items-start gap-3.5">
               <div className="w-10 h-10 rounded-full bg-[#FBEFD6] border border-[#E3D3B3] flex items-center justify-center text-[#7E0F15] shrink-0">
                 <Icon className="w-5 h-5" aria-hidden="true" />
               </div>

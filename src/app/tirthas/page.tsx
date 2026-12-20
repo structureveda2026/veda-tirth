@@ -148,7 +148,7 @@ export default function TirthasPage() {
                       </p>
                     </div>
 
-                    <div className="rounded-[10px] border border-[#F1DDBB] bg-[#FFF9EF] p-3.5 space-y-1.5 text-sm">
+                    <div className="rounded-2xl border border-[#F1DDBB] bg-[#FFF9EF] p-3.5 space-y-1.5 text-sm">
                       <p className="font-semibold text-[#2A1A12] flex items-center gap-1.5">
                         <Clock className="w-4 h-4 text-[#7E0F15]" aria-hidden="true" />
                         <span>Darshan: {dham.darshanTimings}</span>

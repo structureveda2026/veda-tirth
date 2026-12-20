@@ -186,7 +186,7 @@ export function BookingStep2Devotee({
             type="button"
             onClick={onAddFamilyMember}
             aria-label="Add family member"
-            className="shrink-0 min-h-[44px] px-4 rounded-[10px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold inline-flex items-center gap-1"
+            className="shrink-0 min-h-[44px] px-4 rounded-2xl bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold inline-flex items-center gap-1"
           >
             <Plus className="w-4 h-4" />
             <span>Add</span>
@@ -233,7 +233,7 @@ export function BookingStep2Devotee({
 
       {/* Pitru Ritual Fields */}
       {ritualType === "pitru" && (
-        <div className="rounded-[12px] border border-[#E3D3B3] bg-[#FBEFD6] p-4 space-y-4">
+        <div className="rounded-2xl border border-[#E3D3B3] bg-[#FBEFD6] p-4 space-y-4">
           <p className="font-veda-serif text-base font-bold text-[#7E0F15]">
             Pitru Sankalp Details
           </p>
@@ -283,7 +283,7 @@ export function BookingStep2Devotee({
 
       {/* Dosh Ritual Fields */}
       {ritualType === "dosh" && (
-        <div className="rounded-[12px] border border-[#E3D3B3] bg-[#FBEFD6] p-4 space-y-4">
+        <div className="rounded-2xl border border-[#E3D3B3] bg-[#FBEFD6] p-4 space-y-4">
           <p className="font-veda-serif text-base font-bold text-[#7E0F15]">
             Birth Details for Dosh Nivaran
           </p>

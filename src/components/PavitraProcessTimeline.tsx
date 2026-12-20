@@ -34,10 +34,10 @@ export default function PavitraProcessTimeline() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
-          <h2 className="font-sans text-[22px] sm:text-[28px] leading-[1.25] font-semibold tracking-[-0.01em] text-[#111111]">
+          <h2 className="font-sans text-xl sm:text-3xl leading-[1.25] font-semibold tracking-[-0.01em] text-[#111111]">
             How It Works
           </h2>
-          <p className="text-[#555555] text-[16px] leading-[26px]">
+          <p className="text-[#555555] text-base leading-[26px]">
             Sankalp → Puja → Video → Prasad
           </p>
         </div>
@@ -48,15 +48,15 @@ export default function PavitraProcessTimeline() {
             return (
               <div
                 key={item.title}
-                className="bg-[#FFFFFF] rounded-[12px] p-5 border border-[#EAEAEA] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(17,17,17,0.04)] transition-colors space-y-3"
+                className="bg-[#FFFFFF] rounded-2xl p-5 border border-[#EAEAEA] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(17,17,17,0.04)] transition-colors space-y-3"
               >
-                <div className="w-10 h-10 rounded-[10px] bg-[#FFD21F] text-[#111111] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-2xl bg-[#FFD21F] text-[#111111] flex items-center justify-center">
                   <Icon className="w-5 h-5 text-[#111111]" />
                 </div>
-                <h3 className="font-sans text-[17px] sm:text-[18px] leading-[1.35] font-semibold text-[#111111] line-clamp-2">
+                <h3 className="font-sans text-lg sm:text-lg leading-[1.35] font-semibold text-[#111111] line-clamp-2">
                   {item.title}
                 </h3>
-                <p className="text-[14px] leading-[22px] text-[#555555]">
+                <p className="text-sm leading-[22px] text-[#555555]">
                   {item.desc}
                 </p>
               </div>

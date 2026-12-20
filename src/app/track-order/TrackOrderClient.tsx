@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
@@ -137,7 +137,7 @@ export default function TrackOrderClient() {
         {/* Search Form */}
         <form
           onSubmit={handleSubmit}
-          className="max-w-2xl mx-auto rounded-[16px] border border-[#E3D3B3] bg-white p-4 sm:p-5 flex flex-col sm:flex-row gap-3 mb-8"
+          className="max-w-2xl mx-auto rounded-2xl border border-[#E3D3B3] bg-white p-4 sm:p-5 flex flex-col sm:flex-row gap-3 mb-8"
         >
           <div className="relative flex-1">
             <label htmlFor="track-input" className="sr-only">
@@ -167,7 +167,7 @@ export default function TrackOrderClient() {
         {matchedOrder ? (
           <div className="max-w-4xl mx-auto space-y-6">
             {/* Order Header Card */}
-            <div className="rounded-[16px] border border-[#E3D3B3] bg-white p-5 sm:p-6 space-y-4">
+            <div className="rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-6 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#F1DDBB]">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
@@ -200,7 +200,7 @@ export default function TrackOrderClient() {
                   return (
                     <li
                       key={s.num}
-                      className={`p-3.5 rounded-[12px] border ${
+                      className={`p-3.5 rounded-2xl border ${
                         active
                           ? "border-[#7E0F15] bg-[#FBEFD6]"
                           : completed
@@ -246,7 +246,7 @@ export default function TrackOrderClient() {
             </div>
 
             {/* Help Bar */}
-            <div className="rounded-[12px] border border-[#E3D3B3] bg-[#FBEFD6] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="rounded-2xl border border-[#E3D3B3] bg-[#FBEFD6] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <p className="text-sm font-medium text-[#2A1A12]">
                 Need an update on your puja video or parcel?
               </p>

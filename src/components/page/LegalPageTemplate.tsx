@@ -46,7 +46,7 @@ export function LegalPageTemplate({
 
       <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 md:py-14 flex-1">
         {/* Mobile collapsible Table of Contents */}
-        <div className="lg:hidden mb-6 rounded-[12px] border border-[#E3D3B3] bg-white overflow-hidden">
+        <div className="lg:hidden mb-6 rounded-2xl border border-[#E3D3B3] bg-white overflow-hidden">
           <button
             type="button"
             aria-expanded={tocOpen}
@@ -75,7 +75,7 @@ export function LegalPageTemplate({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
           {/* Desktop sticky TOC */}
           <aside className="hidden lg:block lg:col-span-4">
-            <div className="sticky top-24 rounded-[12px] border border-[#E3D3B3] bg-white p-5">
+            <div className="sticky top-24 rounded-2xl border border-[#E3D3B3] bg-white p-5">
               <h2 className="font-veda-serif text-lg font-bold text-[#7E0F15] mb-3">Contents</h2>
               <nav aria-label="Legal sections" className="space-y-1.5">
                 {sections.map((s) => (
@@ -98,7 +98,7 @@ export function LegalPageTemplate({
                 <h2 className="font-veda-serif text-xl md:text-2xl font-bold text-[#7E0F15] mb-3">
                   {section.title}
                 </h2>
-                <div className="space-y-3 max-w-prose text-[15px] md:text-base text-[#2A1A12] leading-relaxed">
+                <div className="space-y-3 max-w-prose text-sm md:text-base text-[#2A1A12] leading-relaxed">
                   {section.paragraphs.map((p, i) => (
                     <p key={i}>{p}</p>
                   ))}
@@ -114,9 +114,9 @@ export function LegalPageTemplate({
             ))}
 
             {/* Contact block */}
-            <section className="rounded-[12px] border border-[#E3D3B3] bg-[#FBEFD6] p-6">
+            <section className="rounded-2xl border border-[#E3D3B3] bg-[#FBEFD6] p-6">
               <h2 className="font-veda-serif text-xl font-bold text-[#7E0F15]">Questions about this policy?</h2>
-              <p className="mt-1.5 text-[15px] text-[#6B5A4A] max-w-prose">
+              <p className="mt-1.5 text-sm text-[#6B5A4A] max-w-prose">
                 Reach out to our devotee support desk for any clarification.
               </p>
               <div className="mt-4 flex flex-wrap gap-3">

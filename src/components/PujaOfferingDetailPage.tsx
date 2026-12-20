@@ -238,7 +238,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
           {/* Left Column: Image, Mode, Packages, Chadhava Add-ons */}
           <div className="lg:col-span-7 space-y-8 min-w-0">
-            <div className="relative aspect-[16/10] rounded-[16px] overflow-hidden border border-[#E3D3B3] bg-[#FBEFD6]">
+            <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#E3D3B3] bg-[#FBEFD6]">
               <img
                 src={offering.image}
                 alt={`${offering.title} at ${offering.temple}`}
@@ -255,11 +255,11 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
             </div>
 
             {/* Key Facts Summary (GEO-friendly plain HTML) */}
-            <div className="rounded-[12px] border border-[#E3D3B3] bg-white p-5 space-y-3">
+            <div className="rounded-2xl border border-[#E3D3B3] bg-white p-5 space-y-3">
               <h2 className="font-veda-serif text-xl font-bold text-[#7E0F15]">
                 About {offering.title}
               </h2>
-              <p className="text-[15px] text-[#2A1A12] leading-relaxed max-w-prose">
+              <p className="text-sm text-[#2A1A12] leading-relaxed max-w-prose">
                 {offering.title} ({offering.hindiTitle}) is performed at {offering.temple} in{" "}
                 {DESTINATION_NAMES[offering.destination] || offering.destination} by initiated
                 Vedic Acharyas. The ritual takes approximately {offering.duration} and is conducted
@@ -307,7 +307,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                       key={mode.id}
                       type="button"
                       onClick={() => setSelectedMode(mode.id)}
-                      className={`p-4 rounded-[12px] border text-left transition-colors ${
+                      className={`p-4 rounded-2xl border text-left transition-colors ${
                         active
                           ? "border-[#7E0F15] bg-[#FBEFD6]"
                           : "border-[#E3D3B3] bg-white hover:border-[#B8893A]"
@@ -341,7 +341,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                         key={pkg.id}
                         type="button"
                         onClick={() => setSelectedPackageId(pkg.id)}
-                        className={`w-full p-4 sm:p-5 rounded-[12px] border text-left transition-colors ${
+                        className={`w-full p-4 sm:p-5 rounded-2xl border text-left transition-colors ${
                           active
                             ? "border-[#7E0F15] bg-[#FBEFD6]"
                             : "border-[#E3D3B3] bg-white hover:border-[#B8893A]"
@@ -392,7 +392,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                         key={item.id}
                         type="button"
                         onClick={() => toggleChadhava(item.id)}
-                        className={`p-3.5 rounded-[12px] border text-left flex items-center justify-between gap-3 transition-colors ${
+                        className={`p-3.5 rounded-2xl border text-left flex items-center justify-between gap-3 transition-colors ${
                           checked
                             ? "border-[#7E0F15] bg-[#FBEFD6]"
                             : "border-[#E3D3B3] bg-white hover:border-[#B8893A]"
@@ -424,13 +424,13 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
 
             {/* Benefits */}
             {offering.benefits && offering.benefits.length > 0 && (
-              <div className="rounded-[12px] border border-[#E3D3B3] bg-white p-5 space-y-3">
+              <div className="rounded-2xl border border-[#E3D3B3] bg-white p-5 space-y-3">
                 <h2 className="font-veda-serif text-xl font-bold text-[#7E0F15]">
                   Spiritual Benefits
                 </h2>
                 <ul className="space-y-2">
                   {offering.benefits.map((b) => (
-                    <li key={b} className="flex items-start gap-2 text-[15px] text-[#2A1A12]">
+                    <li key={b} className="flex items-start gap-2 text-sm text-[#2A1A12]">
                       <Sparkles className="w-4 h-4 text-[#B8893A] shrink-0 mt-1" aria-hidden="true" />
                       <span>{b}</span>
                     </li>
@@ -442,7 +442,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
 
           {/* Right Column: Sticky Booking Summary (Desktop) */}
           <aside className="lg:col-span-5 lg:sticky lg:top-24">
-            <div className="rounded-[16px] border border-[#E3D3B3] bg-white p-6 shadow-[0_6px_24px_rgba(61,10,10,0.06)] space-y-5">
+            <div className="rounded-2xl border border-[#E3D3B3] bg-white p-6 shadow-[0_6px_24px_rgba(61,10,10,0.06)] space-y-5">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-[#B8893A]">
                   Booking Summary
@@ -512,7 +512,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {PROCESS_STEPS.map((item) => (
-            <div key={item.step} className="rounded-[12px] border border-[#E3D3B3] bg-[#FFF9EF] p-5">
+            <div key={item.step} className="rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-5">
               <span className="inline-flex w-8 h-8 rounded-full bg-[#7E0F15] text-white text-sm font-bold items-center justify-center">
                 {item.step}
               </span>

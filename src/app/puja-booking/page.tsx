@@ -437,7 +437,7 @@ function PujaBookingContent() {
                       onClick={() => {
                         if (s.num < step) setStep(s.num as 1 | 2 | 3 | 4);
                       }}
-                      className={`w-full text-left p-2.5 sm:p-3 rounded-[10px] border transition-colors ${
+                      className={`w-full text-left p-2.5 sm:p-3 rounded-2xl border transition-colors ${
                         active
                           ? "border-[#7E0F15] bg-[#FBEFD6]"
                           : done
@@ -459,7 +459,7 @@ function PujaBookingContent() {
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-            <div className="lg:col-span-7 rounded-[16px] border border-[#E3D3B3] bg-white p-5 sm:p-7 space-y-6">
+            <div className="lg:col-span-7 rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-7 space-y-6">
               {step === 1 && (
                 <BookingStep1Puja
                   isPreselectedPuja={isPreselectedPuja}
@@ -596,7 +596,7 @@ function PujaBookingContent() {
                 <button
                   type="button"
                   onClick={handleContinue}
-                  className="inline-flex items-center gap-2 min-h-[46px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[15px] font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 min-h-[46px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold transition-colors"
                 >
                   <span>{step === 4 ? "Confirm Puja Booking" : "Continue"}</span>
                   <ArrowRight className="w-4 h-4" />

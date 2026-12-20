@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import Link from "next/link";
 import { ArrowRight, Flame, Package, ShieldCheck, Video } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -64,7 +64,7 @@ export default function AboutPage() {
           {PILLARS.map(({ icon: Icon, title, desc }) => (
             <div
               key={title}
-              className="rounded-[12px] border border-[#E3D3B3] bg-white p-5 space-y-3"
+              className="rounded-2xl border border-[#E3D3B3] bg-white p-5 space-y-3"
             >
               <div className="w-10 h-10 rounded-full bg-[#FBEFD6] border border-[#E3D3B3] flex items-center justify-center text-[#7E0F15]">
                 <Icon className="w-5 h-5" aria-hidden="true" />

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -73,7 +73,7 @@ export default function SupportPage() {
             href={SITE_CONFIG.contact.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-[12px] border border-[#E3D3B3] bg-white hover:border-[#B8893A] p-5 space-y-2 transition-colors"
+            className="rounded-2xl border border-[#E3D3B3] bg-white hover:border-[#B8893A] p-5 space-y-2 transition-colors"
           >
             <MessageCircle className="w-6 h-6 text-[#7E0F15]" aria-hidden="true" />
             <h2 className="font-veda-serif text-lg font-bold text-[#2A1A12]">WhatsApp Seva</h2>
@@ -82,7 +82,7 @@ export default function SupportPage() {
 
           <a
             href={`tel:+${SITE_CONFIG.contact.phoneRaw}`}
-            className="rounded-[12px] border border-[#E3D3B3] bg-white hover:border-[#B8893A] p-5 space-y-2 transition-colors"
+            className="rounded-2xl border border-[#E3D3B3] bg-white hover:border-[#B8893A] p-5 space-y-2 transition-colors"
           >
             <Phone className="w-6 h-6 text-[#7E0F15]" aria-hidden="true" />
             <h2 className="font-veda-serif text-lg font-bold text-[#2A1A12]">Call Helpline</h2>
@@ -91,7 +91,7 @@ export default function SupportPage() {
 
           <a
             href={`mailto:${SITE_CONFIG.contact.email}`}
-            className="rounded-[12px] border border-[#E3D3B3] bg-white hover:border-[#B8893A] p-5 space-y-2 transition-colors"
+            className="rounded-2xl border border-[#E3D3B3] bg-white hover:border-[#B8893A] p-5 space-y-2 transition-colors"
           >
             <Mail className="w-6 h-6 text-[#7E0F15]" aria-hidden="true" />
             <h2 className="font-veda-serif text-lg font-bold text-[#2A1A12]">Email Desk</h2>
@@ -100,7 +100,7 @@ export default function SupportPage() {
 
           <Link
             href="/track-order"
-            className="rounded-[12px] border border-[#E3D3B3] bg-white hover:border-[#B8893A] p-5 space-y-2 transition-colors"
+            className="rounded-2xl border border-[#E3D3B3] bg-white hover:border-[#B8893A] p-5 space-y-2 transition-colors"
           >
             <Truck className="w-6 h-6 text-[#7E0F15]" aria-hidden="true" />
             <h2 className="font-veda-serif text-lg font-bold text-[#2A1A12]">Track Order</h2>
@@ -112,10 +112,10 @@ export default function SupportPage() {
       {/* Inquiry Form + FAQs */}
       <SectionShell tint className="flex-1">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-6 rounded-[16px] border border-[#E3D3B3] bg-white p-5 sm:p-6">
+          <div className="lg:col-span-6 rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-6">
             <OrnateHeading title="Send a Message" subtitle="We typically reply within 2 hours." />
             {submitted ? (
-              <div className="rounded-[12px] border border-[#BBF7D0] bg-[#ECFDF5] p-5 text-sm text-[#166534] space-y-2">
+              <div className="rounded-2xl border border-[#BBF7D0] bg-[#ECFDF5] p-5 text-sm text-[#166534] space-y-2">
                 <p className="font-bold">Thank you, {name}!</p>
                 <p>Your inquiry has been logged. Our seva coordinator will contact you on {phone}.</p>
                 <button

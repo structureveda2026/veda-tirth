@@ -90,9 +90,9 @@ export default function SanctityClientView() {
           {PILLARS.map(({ badge, title, line, icon: Icon }) => (
             <div
               key={title}
-              className="rounded-[12px] border border-[#E3D3B3] bg-white p-5 space-y-3"
+              className="rounded-2xl border border-[#E3D3B3] bg-white p-5 space-y-3"
             >
-              <p className="font-devanagari text-xs font-semibold text-[#B8893A]">{badge}</p>
+              <p className="font-devanagari text-xs font-semibold text-[#9A6B16]">{badge}</p>
               <div className="w-10 h-10 rounded-full bg-[#FBEFD6] border border-[#E3D3B3] flex items-center justify-center text-[#7E0F15]">
                 <Icon className="w-5 h-5" aria-hidden="true" />
               </div>

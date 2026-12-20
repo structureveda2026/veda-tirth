@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -152,11 +152,11 @@ export function TirthDetailPage({ id }: { id: string }) {
               <h2 className="font-veda-serif text-2xl font-bold text-[#7E0F15]">
                 About {destination.name}
               </h2>
-              <p className="text-[15px] md:text-base text-[#2A1A12] leading-relaxed max-w-prose">
+              <p className="text-sm md:text-base text-[#2A1A12] leading-relaxed max-w-prose">
                 {destination.description}
               </p>
             </div>
-            <div className="lg:col-span-5 rounded-[12px] border border-[#E3D3B3] bg-white p-5 space-y-3">
+            <div className="lg:col-span-5 rounded-2xl border border-[#E3D3B3] bg-white p-5 space-y-3">
               <h3 className="font-veda-serif text-lg font-bold text-[#7E0F15] flex items-center gap-2">
                 <Clock className="w-4 h-4" aria-hidden="true" />
                 <span>Daily Aarti &amp; Darshan Timings</span>

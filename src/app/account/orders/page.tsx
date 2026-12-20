@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -90,7 +90,7 @@ export default function AccountOrdersPage() {
           {filteredOrders.map((order) => (
             <article
               key={order.orderId}
-              className="rounded-[16px] border border-[#E3D3B3] bg-white p-5 space-y-4"
+              className="rounded-2xl border border-[#E3D3B3] bg-white p-5 space-y-4"
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 <div className="space-y-1">
@@ -120,7 +120,7 @@ export default function AccountOrdersPage() {
               </div>
 
               {order.items.length > 0 && (
-                <div className="rounded-[10px] border border-[#F1DDBB] bg-[#FFF9EF] p-3 space-y-1 text-sm">
+                <div className="rounded-2xl border border-[#F1DDBB] bg-[#FFF9EF] p-3 space-y-1 text-sm">
                   {order.items.map((item, idx) => (
                     <div key={idx} className="flex justify-between gap-2">
                       <span className="font-medium text-[#2A1A12]">{item.name}</span>

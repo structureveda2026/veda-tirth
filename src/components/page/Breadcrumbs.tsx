@@ -15,10 +15,10 @@ interface BreadcrumbsProps {
 
 export function Breadcrumbs({ items, variant = "light", className = "" }: BreadcrumbsProps) {
   const isDark = variant === "dark";
-  const textBase = isDark ? "text-[#FBE9D0]/80" : "text-[#6B5A4A]";
+  const textBase = isDark ? "text-[#FFF9EF]/80" : "text-[#6B5A4A]";
   const linkHover = isDark ? "hover:text-[#F3D58A]" : "hover:text-[#7E0F15]";
   const activeText = isDark ? "text-[#F3D58A] font-semibold" : "text-[#7E0F15] font-semibold";
-  const sepColor = isDark ? "text-[#F3D58A]/60" : "text-[#B8893A]";
+  const sepColor = isDark ? "text-[#F3D58A]/60" : "text-[#9A6B16]";
 
   const jsonLd = {
     "@context": "https://schema.org",

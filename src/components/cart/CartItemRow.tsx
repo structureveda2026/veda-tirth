@@ -19,11 +19,11 @@ export function CartItemRow({
   onRemove,
 }: CartItemRowProps) {
   return (
-    <div className="rounded-[12px] border border-[#E3D3B3] bg-white p-3.5 sm:p-4 flex gap-3.5 items-start">
+    <div className="rounded-2xl border border-[#E3D3B3] bg-white p-3.5 sm:p-4 flex gap-3.5 items-start">
       <img
         src={product.images[0]}
         alt={product.name}
-        className="w-20 h-20 rounded-[10px] object-cover border border-[#F1DDBB] bg-[#FBEFD6] shrink-0"
+        className="w-20 h-20 rounded-2xl object-cover border border-[#F1DDBB] bg-[#FBEFD6] shrink-0"
       />
       <div className="flex-1 min-w-0 space-y-1.5">
         <div className="flex items-start justify-between gap-2">

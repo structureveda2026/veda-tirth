@@ -75,8 +75,8 @@
 
   html,
   body {
-    background-color: var(--color-white);
-    color: var(--color-black);
+    background-color: #FFF9EF;
+    color: #2A1A12;
     font-family: var(--font-sans);
     font-size: 16px;
     line-height: 1.6;
@@ -133,6 +133,12 @@
 .font-devanagari {
   font-family: var(--font-devanagari), var(--font-inter), system-ui, sans-serif;
   line-height: 1.7;
+}
+
+/* Global accessible focus ring */
+*:focus-visible {
+  outline: 2px solid #D9A441;
+  outline-offset: 2px;
 }
 
 /* Ensure all buttons have cursor pointer across the application */
@@ -207,7 +213,7 @@ input[type="reset"]:disabled {
 
 /* ===== Veda theme (shared with Veda Library) — used by redesigned pages ===== */
 .veda-canvas {
-  background-color: #FEF7E7;
+  background-color: #FFF9EF;
   color: #2A1A12;
 }
 .font-veda-serif {

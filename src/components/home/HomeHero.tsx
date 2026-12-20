@@ -100,9 +100,9 @@ function UpcomingPujaCard() {
   }, [emblaApi, onSelect]);
 
   return (
-    <div className="bg-[#FFF9EF] rounded-[16px] border border-[#D9A441]/70 shadow-[0_16px_40px_rgba(0,0,0,0.35)] overflow-hidden">
-      <div className="flex items-center justify-between gap-2 px-4 py-2 bg-[#7E0F15] text-[#FBE9D0]">
-        <span className="text-[13px] font-semibold tracking-wide uppercase">Upcoming puja</span>
+    <div className="bg-[#FFF9EF] rounded-2xl border border-[#D9A441]/70 shadow-[0_16px_40px_rgba(0,0,0,0.35)] overflow-hidden">
+      <div className="flex items-center justify-between gap-2 px-4 py-2 bg-[#7E0F15] text-[#FFF9EF]">
+        <span className="text-sm font-semibold tracking-wide uppercase">Upcoming puja</span>
         <div className="flex items-center gap-1">
           <button
             type="button"
@@ -112,7 +112,7 @@ function UpcomingPujaCard() {
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
-          <span className="text-[13px] tabular-nums min-w-[36px] text-center" aria-live="polite">
+          <span className="text-sm tabular-nums min-w-[36px] text-center" aria-live="polite">
             {selected + 1} / {UPCOMING_PUJA_SLIDES.length}
           </span>
           <button
@@ -137,26 +137,26 @@ function UpcomingPujaCard() {
                   className="w-full h-full object-cover"
                   loading={i === 0 ? "eager" : "lazy"}
                 />
-                <span className="absolute left-3 bottom-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFF9EF]/95 text-[#5A0A0F] text-[13px] font-semibold">
+                <span className="absolute left-3 bottom-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFF9EF]/95 text-[#5A0A0F] text-sm font-semibold">
                   <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
                   {slide.tithi}
                 </span>
               </div>
               <div className="p-4 sm:p-5">
-                <p className="flex items-center gap-1.5 text-[14px] text-[#6B5A4A] min-w-0">
+                <p className="flex items-center gap-1.5 text-sm text-[#6B5A4A] min-w-0">
                   <MapPin className="w-4 h-4 text-[#B8893A] shrink-0" aria-hidden="true" />
                   <span className="truncate">
                     {slide.templeName} · {slide.location}
                   </span>
                 </p>
-                <h2 className="font-veda-serif text-[19px] sm:text-[21px] font-bold text-[#7E0F15] leading-snug mt-1.5">
+                <h2 className="font-veda-serif text-lg sm:text-xl font-bold text-[#7E0F15] leading-snug mt-1.5">
                   {slide.pujaTitle}
                 </h2>
-                <p className="font-devanagari text-[14px] text-[#5C1412] mt-0.5 line-clamp-1">{slide.hindiTitle}</p>
+                <p className="font-devanagari text-sm text-[#5C1412] mt-0.5 line-clamp-1">{slide.hindiTitle}</p>
                 <div className="mt-4 flex items-center justify-between gap-3">
                   <div>
-                    <span className="block text-[13px] text-[#6B5A4A]">Dakshina from</span>
-                    <span className="text-[20px] font-bold text-[#2A1A12]">₹{slide.startingPrice}</span>
+                    <span className="block text-sm text-[#6B5A4A]">Dakshina from</span>
+                    <span className="text-lg font-bold text-[#2A1A12]">₹{slide.startingPrice}</span>
                   </div>
                   <Link
                     id={i === 0 ? "hero-cta-puja" : undefined}
@@ -198,7 +198,7 @@ function UpcomingPujaCard() {
 
 export default function HomeHero() {
   return (
-    <section id="hero-section" className="relative isolate overflow-hidden bg-[#3D0A0A] text-[#FBE9D0]">
+    <section id="hero-section" className="relative isolate overflow-hidden bg-[#3D0A0A] text-[#FFF9EF]">
       {/* Background: Kashi ghat aarti, with a deep maroon wash (no white haze) */}
       <div className="absolute inset-0 -z-10" aria-hidden="true">
         <img
@@ -207,25 +207,25 @@ export default function HomeHero() {
           fetchPriority="high"
           className="absolute inset-0 w-full h-full object-cover object-[62%_center] hero-kenburns"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#2A0507]/55 via-[#3D0A0A]/80 to-[#3D0A0A] lg:hidden" />
-        <div className="absolute inset-0 hidden lg:block bg-gradient-to-r from-[#2A0507]/95 via-[#3D0A0A]/75 via-[45%] to-[#3D0A0A]/20" />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#2A0507]/70 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#2A0507]/40 to-[#2A0507]/75 lg:hidden" />
+        <div className="absolute inset-0 hidden lg:block bg-gradient-to-r from-[#2A0507]/75 via-[#3D0A0A]/30 via-[45%] to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#2A0507]/60 to-transparent" />
       </div>
 
       <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-4 pb-8 sm:pt-5 sm:pb-10 lg:pt-6 lg:pb-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         <div className="lg:col-span-7 min-w-0 text-center lg:text-left">
-          <p className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#D9A441]/50 bg-white/5 backdrop-blur-sm text-[13px] font-semibold text-[#F3D58A]">
+          <p className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#D9A441]/50 bg-white/5 backdrop-blur-sm text-sm font-semibold text-[#F3D58A]">
             Kashi · Ayodhya · Vrindavan · Haridwar
           </p>
 
-          <p className="font-devanagari sm:mt-4 text-[17px] sm:text-[19px] font-semibold text-[#F3D58A]">
+          <p className="font-devanagari sm:mt-4 text-sm sm:text-base font-semibold text-[#F3D58A]">
             ॥ श्रद्धा से संकल्प, मंदिर से प्रसाद ॥
           </p>
-          <h1 className="font-veda-serif mt-2 text-[34px] sm:text-[46px] lg:text-[56px] font-bold text-white leading-[1.08] tracking-normal">
+          <h1 className="font-veda-serif mt-2 text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight tracking-tight">
             Vedic Puja &amp; Chadhava at{" "}
 <span className="text-[#F3D58A]">India&apos;s revered Mandirs</span>
           </h1>
-          <p className="mt-4 text-[16px] sm:text-[18px] leading-[1.65] text-[#FBE9D0]/90 max-w-[560px] mx-auto lg:mx-0">
+          <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#FFF9EF]/90 max-w-[540px] mx-auto lg:mx-0">
             Book a Gotra Sankalp puja performed by temple Acharyas in your family&apos;s name. Receive the video on
             WhatsApp and temple prasad at your home.
           </p>
@@ -233,7 +233,7 @@ export default function HomeHero() {
           <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
             <Link
               href="/all-pujas"
-              className="inline-flex items-center justify-center gap-2 min-h-[50px] px-6 rounded-full bg-[#F3D58A] hover:bg-[#E9C46A] text-[#3D0A0A] text-[16px] font-bold transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[50px] px-6 rounded-full bg-[#F3D58A] hover:bg-[#E9C46A] text-[#3D0A0A] text-base font-bold transition-colors"
             >
               Book a Puja
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -241,7 +241,7 @@ export default function HomeHero() {
             <Link
               id="hero-cta-chadhava"
               href="/chadhava"
-              className="inline-flex items-center justify-center gap-2 min-h-[50px] px-6 rounded-full border border-[#F3D58A]/60 bg-white/5 hover:bg-white/10 backdrop-blur-sm text-white text-[16px] font-semibold transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[50px] px-6 rounded-full border border-[#F3D58A]/60 bg-white/5 hover:bg-white/10 backdrop-blur-sm text-white text-base font-semibold transition-colors"
             >
               Offer Chadhava · ₹101+
             </Link>
@@ -249,7 +249,7 @@ export default function HomeHero() {
 
           <ul className="mt-5 flex flex-wrap justify-center lg:justify-start gap-x-5 gap-y-2">
             {TRUST.map(({ icon: Icon, label }) => (
-              <li key={label} className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#FBE9D0]/90">
+              <li key={label} className="inline-flex items-center gap-1.5 text-sm font-medium text-[#FFF9EF]/90">
                 <Icon className="w-4 h-4 text-[#F3D58A]" aria-hidden="true" />
                 {label}
               </li>

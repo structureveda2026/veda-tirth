@@ -68,7 +68,7 @@ export default function DhamSwitcher({
     <div className={`relative ${className}`}>
       <div className="overflow-x-auto no-scrollbar pr-8">
         <div className="flex items-center gap-2 min-w-max">
-          <span className="text-[14px] font-semibold text-[#555555] mr-1 inline-flex items-center gap-1 shrink-0">
+          <span className="text-sm font-semibold text-[#555555] mr-1 inline-flex items-center gap-1 shrink-0">
             <MapPin className="w-4 h-4 text-[#C62828]" />
             <span>Dham:</span>
           </span>
@@ -77,7 +77,7 @@ export default function DhamSwitcher({
             <button
               type="button"
               onClick={() => onSelect?.("all")}
-              className={`inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-[8px] text-[14px] font-semibold transition border whitespace-nowrap cursor-pointer ${
+              className={`inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-[8px] text-sm font-semibold transition border whitespace-nowrap cursor-pointer ${
                 selected === "all"
                   ? "bg-[#FFD21F] text-[#111111] border-[#D9A441]"
                   : "bg-[#FFFFFF] text-[#111111] hover:bg-[#FFF8DB] border-[#EAEAEA]"
@@ -99,7 +99,7 @@ export default function DhamSwitcher({
                 <Link
                   key={dham.id}
                   href={dham.href}
-                  className={`inline-flex items-center gap-2 pl-2 pr-3.5 py-2 min-h-[40px] rounded-[8px] text-[14px] font-semibold transition border whitespace-nowrap ${
+                  className={`inline-flex items-center gap-2 pl-2 pr-3.5 py-2 min-h-[40px] rounded-[8px] text-sm font-semibold transition border whitespace-nowrap ${
                     isActive
                       ? "bg-[#FFD21F] text-[#111111] border-[#D9A441]"
                       : "bg-[#FFFFFF] text-[#111111] hover:bg-[#FFF8DB] border-[#EAEAEA]"
@@ -120,7 +120,7 @@ export default function DhamSwitcher({
                 key={dham.id}
                 type="button"
                 onClick={() => onSelect?.(dham.id)}
-                className={`inline-flex items-center gap-2 pl-2 pr-3.5 py-2 min-h-[40px] rounded-[8px] text-[14px] font-semibold transition border whitespace-nowrap cursor-pointer ${
+                className={`inline-flex items-center gap-2 pl-2 pr-3.5 py-2 min-h-[40px] rounded-[8px] text-sm font-semibold transition border whitespace-nowrap cursor-pointer ${
                   isActive
                     ? "bg-[#FFD21F] text-[#111111] border-[#D9A441]"
                     : "bg-[#FFFFFF] text-[#111111] hover:bg-[#FFF8DB] border-[#EAEAEA]"

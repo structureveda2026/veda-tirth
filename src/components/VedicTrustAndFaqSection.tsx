@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import {
@@ -81,10 +81,10 @@ export default function VedicTrustAndFaqSection() {
                   className="w-full p-3 sm:p-3.5 text-left flex items-start justify-between gap-3 cursor-pointer hover:bg-[#FFF8DB]"
                 >
                   <div className="space-y-0.5 pr-2">
-                    <p className="font-devanagari text-[14px] font-bold text-[#C62828]">
+                    <p className="font-devanagari text-sm font-bold text-[#C62828]">
                       {faq.hindiQ}
                     </p>
-                    <h3 className="font-sans text-[14px] sm:text-sm font-bold text-[#111111] leading-snug">
+                    <h3 className="font-sans text-sm sm:text-sm font-bold text-[#111111] leading-snug">
                       {faq.q}
                     </h3>
                   </div>
@@ -98,7 +98,7 @@ export default function VedicTrustAndFaqSection() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-3 sm:px-3.5 pb-3.5 pt-1 text-[14px] text-[#555555] leading-relaxed border-t border-[#EAEAEA] bg-[#FFF8DB] to-transparent">
+                  <div className="px-3 sm:px-3.5 pb-3.5 pt-1 text-sm text-[#555555] leading-relaxed border-t border-[#EAEAEA] bg-[#FFF8DB] to-transparent">
                     {faq.a}
                   </div>
                 )}
@@ -108,19 +108,19 @@ export default function VedicTrustAndFaqSection() {
         </div>
 
         {/* Live Help Callout */}
-        <div className="mt-6 sm:mt-8 max-w-2xl mx-auto bg-[#FFF8DB] p-4 sm:p-5 rounded-[14px] text-[#111111] text-center border border-[#EAEAEA] flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+        <div className="mt-6 sm:mt-8 max-w-2xl mx-auto bg-[#FFF8DB] p-4 sm:p-5 rounded-2xl text-[#111111] text-center border border-[#EAEAEA] flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
           <div className="text-center sm:text-left">
-            <p className="font-sans text-[15px] sm:text-[16px] font-semibold text-[#111111]">
+            <p className="font-sans text-sm sm:text-base font-semibold text-[#111111]">
               Have questions about your family Sankalp?
             </p>
-            <p className="text-[14px] text-[#555555]">
+            <p className="text-sm text-[#555555]">
               Speak directly with our Vedic temple coordinators.
             </p>
           </div>
           <div className="flex items-center gap-2">
             <a
               href="tel:+919621340116"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FFF8DB] hover:bg-[#FFD21F] text-[#C62828] text-[14px] font-bold shadow transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FFF8DB] hover:bg-[#FFD21F] text-[#C62828] text-sm font-bold shadow transition cursor-pointer"
             >
               <PhoneCall className="w-3.5 h-3.5" />
               <span>+91 96213 40116</span>

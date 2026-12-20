@@ -133,7 +133,7 @@ function AllPujasContent() {
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(true)}
-                className="md:hidden inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-[10px] border border-[#E3D3B3] bg-white text-sm font-semibold text-[#7E0F15]"
+                className="md:hidden inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-2xl border border-[#E3D3B3] bg-white text-sm font-semibold text-[#7E0F15]"
               >
                 <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
                 <span>Filters</span>
@@ -365,7 +365,7 @@ function AllPujasContent() {
                 <button
                   type="button"
                   onClick={() => setShowAll(true)}
-                  className="min-h-[46px] px-6 rounded-full border border-[#7E0F15]/40 bg-white hover:bg-[#FBEFD6] text-[#7E0F15] font-semibold text-[15px] transition-colors"
+                  className="min-h-[46px] px-6 rounded-full border border-[#7E0F15]/40 bg-white hover:bg-[#FBEFD6] text-[#7E0F15] font-semibold text-sm transition-colors"
                 >
                   Show more ({filteredPujas.length - 8} more)
                 </button>
@@ -383,7 +383,7 @@ function AllPujasContent() {
         />
         <a
           href={`tel:+${SITE_CONFIG.contact.phoneRaw}`}
-          className="inline-flex items-center gap-2 min-h-[46px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[15px] font-semibold transition-colors"
+          className="inline-flex items-center gap-2 min-h-[46px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold transition-colors"
         >
           <Phone className="w-4 h-4" aria-hidden="true" />
           <span>Call {SITE_CONFIG.contact.phoneDisplay}</span>

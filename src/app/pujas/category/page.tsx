@@ -1,4 +1,4 @@
-﻿import { Metadata } from "next";
+import { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -93,7 +93,7 @@ export default function PujaCategoriesIndexPage() {
                 </div>
                 <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
                   <div>
-                    <p className="font-devanagari text-sm font-semibold text-[#B8893A]">
+                    <p className="font-devanagari text-sm font-semibold text-[#9A6B16]">
                       {cat.hindiTitle}
                     </p>
                     <h3 className="font-veda-serif text-lg md:text-xl font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors mt-0.5">

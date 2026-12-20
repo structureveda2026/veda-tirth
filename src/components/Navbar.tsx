@@ -60,10 +60,10 @@ function DropdownPanel({
 }) {
   return (
     <div className="absolute top-full left-0 pt-2 z-50 normal-case tracking-normal">
-      <div className="w-[420px] bg-[#FFF9EF] rounded-[16px] shadow-[0_18px_40px_rgba(61,10,10,0.18)] border border-[#E3D3B3] p-3">
+      <div className="w-[420px] bg-[#FFF9EF] rounded-2xl shadow-[0_18px_40px_rgba(61,10,10,0.18)] border border-[#E3D3B3] p-3">
         <div className="flex items-center justify-between px-2 pt-1 pb-2.5 mb-1 border-b border-[#F1DDBB]">
-          <span className="font-veda-serif text-[15px] font-bold text-[#7E0F15]">{heading}</span>
-          <span className="text-[12px] font-semibold text-[#9A6B16]">{note}</span>
+          <span className="font-veda-serif text-sm font-bold text-[#7E0F15]">{heading}</span>
+          <span className="text-xs font-semibold text-[#9A6B16]">{note}</span>
         </div>
         <div className="space-y-0.5">
           {items.map((it) => (
@@ -71,15 +71,15 @@ function DropdownPanel({
               key={it.href}
               href={it.href}
               onClick={onNavigate}
-              className="group flex items-center gap-3 p-2 rounded-[10px] hover:bg-[#FBEFD6] transition-colors"
+              className="group flex items-center gap-3 p-2 rounded-2xl hover:bg-[#FBEFD6] transition-colors"
             >
-              <img src={it.img} alt="" className="w-12 h-12 rounded-[10px] object-cover border border-[#F1DDBB] shrink-0" />
+              <img src={it.img} alt="" className="w-12 h-12 rounded-2xl object-cover border border-[#F1DDBB] shrink-0" />
               <div className="flex-1 min-w-0">
-                <p className="text-[14px] font-semibold text-[#2A1A12] group-hover:text-[#7E0F15] truncate">{it.title}</p>
-                <p className="text-[13px] text-[#6B5A4A] truncate">{it.desc}</p>
+                <p className="text-sm font-semibold text-[#2A1A12] group-hover:text-[#7E0F15] truncate">{it.title}</p>
+                <p className="text-sm text-[#6B5A4A] truncate">{it.desc}</p>
               </div>
               {it.tag && (
-                <span className="text-[12px] font-semibold text-[#7E0F15] bg-[#F3D58A]/50 px-2 py-0.5 rounded-full shrink-0">
+                <span className="text-xs font-semibold text-[#7E0F15] bg-[#F3D58A]/50 px-2 py-0.5 rounded-full shrink-0">
                   {it.tag}
                 </span>
               )}
@@ -89,7 +89,7 @@ function DropdownPanel({
         <Link
           href={footerHref}
           onClick={onNavigate}
-          className="mt-2 w-full flex items-center justify-center gap-2 min-h-[44px] rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold transition-colors"
+          className="mt-2 w-full flex items-center justify-center gap-2 min-h-[44px] rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold transition-colors"
         >
           {footerLabel}
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -156,7 +156,7 @@ export default function Navbar() {
     pathname === prefix || (prefix !== "/" && pathname?.startsWith(prefix));
 
   const linkCls = (active: boolean) =>
-    `relative inline-flex items-center gap-1 h-10 px-3 rounded-full text-[15px] font-semibold whitespace-nowrap transition-colors ${
+    `relative inline-flex items-center gap-1 h-10 px-3 rounded-full text-sm font-semibold whitespace-nowrap transition-colors ${
       active ? "text-[#7E0F15] bg-[#FBEFD6]" : "text-[#3A2A1E] hover:text-[#7E0F15] hover:bg-[#FBEFD6]/70"
     }`;
 
@@ -177,12 +177,12 @@ export default function Navbar() {
   );
 
   const mobileLink =
-    "flex items-center gap-3 px-3 min-h-[48px] rounded-[12px] text-[15px] font-semibold text-[#2A1A12] hover:bg-[#FBEFD6] transition-colors";
+    "flex items-center gap-3 px-3 min-h-[48px] rounded-2xl text-sm font-semibold text-[#2A1A12] hover:bg-[#FBEFD6] transition-colors";
 
   return (
     <header
       ref={navRef}
-      className={`sticky top-0 z-50 w-full bg-[#FEF7E7]/95 backdrop-blur-md border-b transition-shadow ${
+      className={`sticky top-0 z-50 w-full bg-[#FFF9EF]/95 backdrop-blur-md border-b transition-shadow ${
         scrolled ? "border-[#E3D3B3] shadow-[0_4px_18px_rgba(61,10,10,0.08)]" : "border-[#F1DDBB]"
       }`}
     >
@@ -246,7 +246,7 @@ export default function Navbar() {
             <div className="flex items-center gap-2 shrink-0">
               <Link
                 href="/all-pujas"
-                className="hidden md:inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold transition-colors"
+                className="hidden md:inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold transition-colors"
               >
                 <Flame className="w-4 h-4 text-[#F3D58A]" aria-hidden="true" />
                 Book Puja
@@ -262,7 +262,7 @@ export default function Navbar() {
               >
                 <ShoppingBag className="w-5 h-5" aria-hidden="true" />
                 {totalItems > 0 && (
-                  <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-[#7E0F15] text-white text-[12px] font-bold flex items-center justify-center ring-2 ring-[#FEF7E7]">
+                  <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-[#7E0F15] text-white text-xs font-bold flex items-center justify-center ring-2 ring-[#FFF9EF]">
                     {totalItems}
                   </span>
                 )}
@@ -289,13 +289,13 @@ export default function Navbar() {
             <div className="lg:hidden fixed inset-0 z-[9999] flex" role="dialog" aria-modal="true" aria-label="Menu">
               <div className="fixed inset-0 bg-[#2A0507]/60 backdrop-blur-[2px]" onClick={closeMobileMenu} />
 
-              <div className="relative ml-auto w-full sm:max-w-md h-full bg-[#FEF7E7] shadow-2xl flex flex-col z-10 overflow-y-auto">
+              <div className="relative ml-auto w-full sm:max-w-md h-full bg-[#FFF9EF] shadow-2xl flex flex-col z-10 overflow-y-auto">
                 {/* Header */}
                 <div className="shrink-0 bg-[#7E0F15] text-white px-4 pt-4 pb-4">
                   <div className="relative flex items-center justify-between">
                     <div>
-                      <p className="font-veda-serif text-[20px] font-bold leading-tight">Veda Structure</p>
-                      <p className="text-[13px] text-[#F3D58A]">Temple Puja, Chadhava & Prasad</p>
+                      <p className="font-veda-serif text-lg font-bold leading-tight">Veda Structure</p>
+                      <p className="text-sm text-[#F3D58A]">Temple Puja, Chadhava & Prasad</p>
                     </div>
                     <button
                       type="button"
@@ -310,7 +310,7 @@ export default function Navbar() {
                     <Link
                       href="/all-pujas"
                       onClick={closeMobileMenu}
-                      className="inline-flex items-center justify-center gap-1.5 min-h-[46px] rounded-full bg-[#F3D58A] text-[#3D0A0A] text-[15px] font-bold"
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[46px] rounded-full bg-[#F3D58A] text-[#3D0A0A] text-sm font-bold"
                     >
                       <Flame className="w-4 h-4" aria-hidden="true" />
                       Book Puja
@@ -318,7 +318,7 @@ export default function Navbar() {
                     <Link
                       href="/chadhava"
                       onClick={closeMobileMenu}
-                      className="inline-flex items-center justify-center gap-1.5 min-h-[46px] rounded-full border border-[#F3D58A]/60 text-white text-[15px] font-semibold"
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[46px] rounded-full border border-[#F3D58A]/60 text-white text-sm font-semibold"
                     >
                       <Sparkles className="w-4 h-4 text-[#F3D58A]" aria-hidden="true" />
                       Chadhava
@@ -343,15 +343,15 @@ export default function Navbar() {
                   {mobileSection === "puja" && (
                     <div className="ml-5 pl-3 border-l-2 border-[#D9A441]/60 space-y-0.5 pb-1">
                       {PUJA_LINKS.map((it) => (
-                        <Link key={it.href} href={it.href} onClick={closeMobileMenu} className="flex items-center gap-3 p-2 min-h-[48px] rounded-[10px] hover:bg-[#FBEFD6]">
+                        <Link key={it.href} href={it.href} onClick={closeMobileMenu} className="flex items-center gap-3 p-2 min-h-[48px] rounded-2xl hover:bg-[#FBEFD6]">
                           <img src={it.img} alt="" className="w-10 h-10 rounded-[8px] object-cover border border-[#F1DDBB] shrink-0" />
                           <span className="min-w-0">
-                            <span className="block text-[14px] font-semibold text-[#2A1A12] truncate">{it.title}</span>
-                            <span className="block text-[13px] text-[#6B5A4A] truncate">{it.desc}</span>
+                            <span className="block text-sm font-semibold text-[#2A1A12] truncate">{it.title}</span>
+                            <span className="block text-sm text-[#6B5A4A] truncate">{it.desc}</span>
                           </span>
                         </Link>
                       ))}
-                      <Link href="/all-pujas" onClick={closeMobileMenu} className="flex items-center gap-1.5 px-2 min-h-[44px] text-[14px] font-semibold text-[#7E0F15]">
+                      <Link href="/all-pujas" onClick={closeMobileMenu} className="flex items-center gap-1.5 px-2 min-h-[44px] text-sm font-semibold text-[#7E0F15]">
                         All pujas <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </Link>
                     </div>
@@ -373,15 +373,15 @@ export default function Navbar() {
                   {mobileSection === "prasad" && (
                     <div className="ml-5 pl-3 border-l-2 border-[#D9A441]/60 space-y-0.5 pb-1">
                       {DHAM_LINKS.map((it) => (
-                        <Link key={it.href} href={it.href} onClick={closeMobileMenu} className="flex items-center gap-3 p-2 min-h-[48px] rounded-[10px] hover:bg-[#FBEFD6]">
+                        <Link key={it.href} href={it.href} onClick={closeMobileMenu} className="flex items-center gap-3 p-2 min-h-[48px] rounded-2xl hover:bg-[#FBEFD6]">
                           <img src={it.img} alt="" className="w-10 h-10 rounded-[8px] object-cover border border-[#F1DDBB] shrink-0" />
                           <span className="min-w-0">
-                            <span className="block text-[14px] font-semibold text-[#2A1A12] truncate">{it.title}</span>
-                            <span className="block text-[13px] text-[#6B5A4A] truncate">{it.desc}</span>
+                            <span className="block text-sm font-semibold text-[#2A1A12] truncate">{it.title}</span>
+                            <span className="block text-sm text-[#6B5A4A] truncate">{it.desc}</span>
                           </span>
                         </Link>
                       ))}
-                      <Link href="/prasad" onClick={closeMobileMenu} className="flex items-center gap-1.5 px-2 min-h-[44px] text-[14px] font-semibold text-[#7E0F15]">
+                      <Link href="/prasad" onClick={closeMobileMenu} className="flex items-center gap-1.5 px-2 min-h-[44px] text-sm font-semibold text-[#7E0F15]">
                         All prasad <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </Link>
                     </div>
@@ -410,7 +410,7 @@ export default function Navbar() {
                       <Link
                         href="/account"
                         onClick={closeMobileMenu}
-                        className="flex items-center justify-center gap-2 min-h-[48px] rounded-[12px] border border-[#E3D3B3] bg-[#FFF9EF] text-[14px] font-semibold text-[#2A1A12]"
+                        className="flex items-center justify-center gap-2 min-h-[48px] rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] text-sm font-semibold text-[#2A1A12]"
                       >
                         <User className="w-4 h-4 text-[#7E0F15]" aria-hidden="true" /> My Account
                       </Link>
@@ -418,7 +418,7 @@ export default function Navbar() {
                       <Link
                         href="/account/login"
                         onClick={closeMobileMenu}
-                        className="flex items-center justify-center gap-2 min-h-[48px] rounded-[12px] border border-[#E3D3B3] bg-[#FFF9EF] text-[14px] font-semibold text-[#2A1A12]"
+                        className="flex items-center justify-center gap-2 min-h-[48px] rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] text-sm font-semibold text-[#2A1A12]"
                       >
                         <LogIn className="w-4 h-4 text-[#7E0F15]" aria-hidden="true" /> Login
                       </Link>
@@ -426,7 +426,7 @@ export default function Navbar() {
                     <Link
                       href="/track-order"
                       onClick={closeMobileMenu}
-                      className="flex items-center justify-center gap-2 min-h-[48px] rounded-[12px] border border-[#E3D3B3] bg-[#FFF9EF] text-[14px] font-semibold text-[#2A1A12]"
+                      className="flex items-center justify-center gap-2 min-h-[48px] rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] text-sm font-semibold text-[#2A1A12]"
                     >
                       <Clock className="w-4 h-4 text-[#7E0F15]" aria-hidden="true" /> Track Order
                     </Link>
@@ -439,7 +439,7 @@ export default function Navbar() {
                         closeMobileMenu();
                         router.push("/account/login");
                       }}
-                      className="w-full flex items-center justify-center gap-2 min-h-[44px] rounded-[12px] border border-[#C62828]/30 bg-red-50/60 text-[14px] font-semibold text-[#C62828] cursor-pointer"
+                      className="w-full flex items-center justify-center gap-2 min-h-[44px] rounded-2xl border border-[#C62828]/30 bg-red-50/60 text-sm font-semibold text-[#C62828] cursor-pointer"
                     >
                       <LogOut className="w-4 h-4" aria-hidden="true" /> Logout
                     </button>
@@ -451,13 +451,13 @@ export default function Navbar() {
                     href={SITE_CONFIG.contact.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 min-h-[46px] rounded-full bg-[#7E0F15] text-white text-[14px] font-semibold"
+                    className="flex items-center justify-center gap-2 min-h-[46px] rounded-full bg-[#7E0F15] text-white text-sm font-semibold"
                   >
                     <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp
                   </a>
                   <a
                     href={`tel:+${SITE_CONFIG.contact.phoneRaw}`}
-                    className="flex items-center justify-center gap-2 min-h-[46px] rounded-full border border-[#7E0F15]/40 bg-[#FFF9EF] text-[#7E0F15] text-[14px] font-semibold"
+                    className="flex items-center justify-center gap-2 min-h-[46px] rounded-full border border-[#7E0F15]/40 bg-[#FFF9EF] text-[#7E0F15] text-sm font-semibold"
                   >
                     <PhoneCall className="w-4 h-4" aria-hidden="true" /> Call us
                   </a>

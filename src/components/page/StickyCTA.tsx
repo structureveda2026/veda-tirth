@@ -36,7 +36,7 @@ export function StickyCTA({
           type="button"
           onClick={onAction}
           disabled={disabled}
-          className="shrink-0 min-h-[46px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] disabled:opacity-60 text-white text-[15px] font-semibold shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8893A]"
+          className="shrink-0 min-h-[46px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] disabled:opacity-60 text-white text-sm font-semibold shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8893A]"
         >
           {label}
         </button>

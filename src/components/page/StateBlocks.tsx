@@ -16,7 +16,7 @@ export function CardGridSkeleton({ count = 6, cols = 3 }: { count?: number; cols
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={i}
-          className="rounded-[12px] border border-[#F1DDBB] bg-white overflow-hidden animate-pulse motion-reduce:animate-none"
+          className="rounded-2xl border border-[#F1DDBB] bg-white overflow-hidden animate-pulse motion-reduce:animate-none"
         >
           <div className="aspect-[16/10] bg-[#FBEFD6]" />
           <div className="p-4 space-y-3">
@@ -50,12 +50,12 @@ export function EmptyState({
   onAction?: () => void;
 }) {
   return (
-    <div className="rounded-[16px] border border-[#E3D3B3] bg-white p-8 md:p-12 text-center max-w-lg mx-auto my-6">
+    <div className="rounded-2xl border border-[#E3D3B3] bg-white p-8 md:p-12 text-center max-w-lg mx-auto my-6">
       <div className="w-12 h-12 mx-auto rounded-full bg-[#FBEFD6] border border-[#E3D3B3] flex items-center justify-center text-[#7E0F15] mb-4">
         <Icon className="w-6 h-6" aria-hidden="true" />
       </div>
       <h3 className="font-veda-serif text-xl font-bold text-[#2A1A12]">{title}</h3>
-      <p className="mt-2 text-sm md:text-[15px] text-[#6B5A4A] leading-relaxed">{description}</p>
+      <p className="mt-2 text-sm md:text-sm text-[#6B5A4A] leading-relaxed">{description}</p>
       {actionLabel && actionHref && (
         <div className="mt-5">
           <Link href={actionHref} className={btnPrimary}>
@@ -84,10 +84,10 @@ export function ErrorState({
   return (
     <div
       role="alert"
-      className="rounded-[16px] border border-[#FECACA] bg-[#FEF2F2] p-6 md:p-8 text-center max-w-lg mx-auto my-6"
+      className="rounded-2xl border border-[#FECACA] bg-[#FEF2F2] p-6 md:p-8 text-center max-w-lg mx-auto my-6"
     >
       <AlertCircle className="w-8 h-8 text-[#991B1B] mx-auto mb-3" aria-hidden="true" />
-      <p className="text-[15px] font-semibold text-[#991B1B]">{message}</p>
+      <p className="text-sm font-semibold text-[#991B1B]">{message}</p>
       {onRetry && (
         <button
           type="button"

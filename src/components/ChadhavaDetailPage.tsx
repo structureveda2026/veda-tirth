@@ -205,7 +205,7 @@ export default function ChadhavaDetailPage({ offering }: ChadhavaDetailPageProps
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
           {/* Left Column: Image & Offering Details */}
           <div className="lg:col-span-7 space-y-6 min-w-0">
-            <div className="relative aspect-[16/10] rounded-[16px] overflow-hidden border border-[#E3D3B3] bg-[#FBEFD6]">
+            <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#E3D3B3] bg-[#FBEFD6]">
               <img
                 src={offering.image}
                 alt={`${offering.name} at ${offering.templeName}`}
@@ -216,13 +216,13 @@ export default function ChadhavaDetailPage({ offering }: ChadhavaDetailPageProps
               </div>
             </div>
 
-            <div className="rounded-[12px] border border-[#E3D3B3] bg-white p-5 space-y-3">
+            <div className="rounded-2xl border border-[#E3D3B3] bg-white p-5 space-y-3">
               <h2 className="font-veda-serif text-xl font-bold text-[#7E0F15]">
                 What Is Offered
               </h2>
               <ul className="space-y-2.5">
                 {includedItems.map((item) => (
-                  <li key={item.name} className="flex items-start gap-2.5 text-[15px]">
+                  <li key={item.name} className="flex items-start gap-2.5 text-sm">
                     <Check className="w-4 h-4 text-[#7E0F15] shrink-0 mt-1" aria-hidden="true" />
                     <div>
                       <p className="font-semibold text-[#2A1A12]">{item.name}</p>
@@ -248,7 +248,7 @@ export default function ChadhavaDetailPage({ offering }: ChadhavaDetailPageProps
           <div ref={formSectionRef} className="lg:col-span-5 lg:sticky lg:top-24">
             <form
               onSubmit={handleProceedToCheckout}
-              className="rounded-[16px] border border-[#E3D3B3] bg-white p-5 sm:p-6 shadow-[0_6px_24px_rgba(61,10,10,0.06)] space-y-4"
+              className="rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-6 shadow-[0_6px_24px_rgba(61,10,10,0.06)] space-y-4"
             >
               <div className="flex items-baseline justify-between gap-2 pb-3 border-b border-[#F1DDBB]">
                 <div>

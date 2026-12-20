@@ -92,7 +92,7 @@ export function BookingStep1Puja({
                 key={opt.id}
                 type="button"
                 onClick={() => onSelectMode(opt.id)}
-                className={`p-4 rounded-[12px] border text-left transition-colors ${
+                className={`p-4 rounded-2xl border text-left transition-colors ${
                   active
                     ? "border-[#7E0F15] bg-[#FBEFD6]"
                     : "border-[#E3D3B3] bg-white hover:border-[#B8893A]"
@@ -124,7 +124,7 @@ export function BookingStep1Puja({
                   key={pkg.id}
                   type="button"
                   onClick={() => onSelectPackage(pkg.id)}
-                  className={`w-full p-4 rounded-[12px] border text-left flex items-start justify-between gap-3 transition-colors ${
+                  className={`w-full p-4 rounded-2xl border text-left flex items-start justify-between gap-3 transition-colors ${
                     active
                       ? "border-[#7E0F15] bg-[#FBEFD6]"
                       : "border-[#E3D3B3] bg-white hover:border-[#B8893A]"
@@ -151,7 +151,7 @@ export function BookingStep1Puja({
 
       {/* Date */}
       {ritualType === "festival" ? (
-        <div className="rounded-[12px] border border-[#E3D3B3] bg-[#FBEFD6] p-4 text-sm text-[#2A1A12]">
+        <div className="rounded-2xl border border-[#E3D3B3] bg-[#FBEFD6] p-4 text-sm text-[#2A1A12]">
           <strong>Festival Tithi:</strong> {selectedPuja.fixedFestivalDate || "Auspicious Festival Date"}
         </div>
       ) : (
@@ -189,7 +189,7 @@ export function BookingStep1Puja({
                 type="button"
                 disabled={disabled}
                 onClick={() => onChangeSlot(slot.id)}
-                className={`min-h-[48px] px-4 py-3 rounded-[12px] border text-left flex items-center justify-between gap-3 transition-colors disabled:opacity-50 ${
+                className={`min-h-[48px] px-4 py-3 rounded-2xl border text-left flex items-center justify-between gap-3 transition-colors disabled:opacity-50 ${
                   active
                     ? "border-[#7E0F15] bg-[#FBEFD6]"
                     : "border-[#E3D3B3] bg-white hover:border-[#B8893A]"

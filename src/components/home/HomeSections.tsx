@@ -74,7 +74,7 @@ export function ServiceDoors() {
       <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
         {SERVICES.map(({ title, hindi, desc, price, image, href, cta, icon: Icon }) => (
           <Link key={href} href={href} className={`group overflow-hidden flex flex-col ${cardBase}`}>
-            <div className="relative h-20 sm:h-36 md:h-44 overflow-hidden bg-[#F5E8CE]">
+            <div className="relative h-20 sm:h-36 md:h-44 overflow-hidden bg-[#FBEFD6]">
               <img
                 src={image}
                 alt={`${title} — ${hindi}`}
@@ -85,12 +85,12 @@ export function ServiceDoors() {
             <div className="p-2.5 sm:p-5 flex flex-col gap-0.5 sm:gap-1 min-w-0 flex-1">
               <div className="flex items-center gap-2">
                 <Icon className="hidden sm:block w-5 h-5 text-[#B8893A] shrink-0" aria-hidden="true" />
-                <h3 className="font-veda-serif text-[16px] sm:text-[22px] font-bold text-[#7E0F15] tracking-normal">{title}</h3>
+                <h3 className="font-veda-serif text-base sm:text-xl font-bold text-[#7E0F15] tracking-normal">{title}</h3>
               </div>
-              <p className="font-devanagari text-[12px] sm:text-[14px] text-[#5C1412]">{hindi}</p>
-              <p className="hidden sm:block text-[15px] text-[#5A4634] leading-snug">{desc}</p>
-              <p className="text-[12px] sm:text-[13px] font-semibold text-[#9A6B16] mt-auto sm:mt-1 leading-tight">{price}</p>
-              <span className="hidden sm:inline-flex mt-2 items-center gap-1 text-[15px] font-semibold text-[#7E0F15] group-hover:underline underline-offset-4">
+              <p className="font-devanagari text-xs sm:text-sm text-[#5C1412]">{hindi}</p>
+              <p className="hidden sm:block text-sm text-[#5A4634] leading-snug">{desc}</p>
+              <p className="text-xs sm:text-sm font-semibold text-[#9A6B16] mt-auto sm:mt-1 leading-tight">{price}</p>
+              <span className="hidden sm:inline-flex mt-2 items-center gap-1 text-sm font-semibold text-[#7E0F15] group-hover:underline underline-offset-4">
                 {cta}
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </span>
@@ -130,47 +130,47 @@ export function PopularPujas() {
           const inPerson = getPujaStartingDakshina(puja, "in-person");
           return (
             <article key={puja.id} className={`${scrollItem} group overflow-hidden flex flex-col ${cardBase}`}>
-              <Link href={`/pujas/${puja.slug}`} className="relative block h-44 overflow-hidden bg-[#F5E8CE]">
+              <Link href={`/pujas/${puja.slug}`} className="relative block h-44 overflow-hidden bg-[#FBEFD6]">
                 <img
                   src={puja.image}
                   alt={puja.title}
                   loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF9EF]/95 text-[#5A0A0F] text-[13px] font-semibold">
+                <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF9EF]/95 text-[#5A0A0F] text-sm font-semibold">
                   <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                   {puja.duration}
                 </span>
               </Link>
               <div className="p-4 flex flex-col flex-1">
-                <p className="flex items-center gap-1.5 text-[13px] text-[#6B5A4A] min-w-0">
+                <p className="flex items-center gap-1.5 text-sm text-[#6B5A4A] min-w-0">
                   <MapPin className="w-3.5 h-3.5 text-[#B8893A] shrink-0" aria-hidden="true" />
                   <span className="truncate">{puja.temple}</span>
                 </p>
                 <Link href={`/pujas/${puja.slug}`}>
-                  <h3 className="font-veda-serif mt-1 text-[18px] font-bold text-[#7E0F15] leading-snug line-clamp-2 tracking-normal hover:underline underline-offset-4">
+                  <h3 className="font-veda-serif mt-1 text-lg font-bold text-[#7E0F15] leading-snug line-clamp-2 tracking-normal hover:underline underline-offset-4">
                     {puja.title}
                   </h3>
                 </Link>
-                <p className="mt-1.5 text-[14px] text-[#5A4634] leading-relaxed line-clamp-2">{puja.description}</p>
+                <p className="mt-1.5 text-sm text-[#5A4634] leading-relaxed line-clamp-2">{puja.description}</p>
 
-                <dl className="mt-3 grid grid-cols-2 rounded-[10px] border border-[#F1DDBB] bg-[#FEF7E7] text-center divide-x divide-[#F1DDBB]">
+                <dl className="mt-3 grid grid-cols-2 rounded-2xl border border-[#F1DDBB] bg-[#FFF9EF] text-center divide-x divide-[#F1DDBB]">
                   <div className="py-2">
-                    <dt className="text-[13px] text-[#6B5A4A]">Online</dt>
-                    <dd className="text-[16px] font-bold text-[#2A1A12]">₹{online.toLocaleString("en-IN")}</dd>
+                    <dt className="text-sm text-[#6B5A4A]">Online</dt>
+                    <dd className="text-base font-bold text-[#2A1A12]">₹{online.toLocaleString("en-IN")}</dd>
                   </div>
                   <div className="py-2">
-                    <dt className="text-[13px] text-[#6B5A4A]">In-person</dt>
-                    <dd className="text-[16px] font-bold text-[#2A1A12]">₹{inPerson.toLocaleString("en-IN")}</dd>
+                    <dt className="text-sm text-[#6B5A4A]">In-person</dt>
+                    <dd className="text-base font-bold text-[#2A1A12]">₹{inPerson.toLocaleString("en-IN")}</dd>
                   </div>
                 </dl>
 
                 <div className="mt-auto pt-3 grid grid-cols-2 gap-2">
-                  <Link href={`/puja-booking?puja=${puja.id}&mode=online`} className={`${btnPrimary} !px-3 !text-[14px]`}>
+                  <Link href={`/puja-booking?puja=${puja.id}&mode=online`} className={`${btnPrimary} !px-3 !text-sm`}>
                     <Video className="w-4 h-4" aria-hidden="true" />
                     Online
                   </Link>
-                  <Link href={`/puja-booking?puja=${puja.id}&mode=in-person`} className={`${btnSecondary} !px-3 !text-[14px]`}>
+                  <Link href={`/puja-booking?puja=${puja.id}&mode=in-person`} className={`${btnSecondary} !px-3 !text-sm`}>
                     In-person
                   </Link>
                 </div>
@@ -201,11 +201,11 @@ export function PujaCategories() {
               src={cat.heroImage}
               alt=""
               loading="lazy"
-              className="w-full h-20 sm:w-14 sm:h-14 rounded-[10px] object-cover shrink-0 border border-[#F1DDBB]"
+              className="w-full h-20 sm:w-14 sm:h-14 rounded-2xl object-cover shrink-0 border border-[#F1DDBB]"
             />
             <div className="min-w-0 flex-1 px-0.5 sm:px-0">
-              <h3 className="font-veda-serif text-[15px] sm:text-[16px] font-bold text-[#7E0F15] leading-snug tracking-normal">{cat.title}</h3>
-              <p className="font-devanagari text-[13px] text-[#6B5A4A] truncate">{cat.hindiTitle}</p>
+              <h3 className="font-veda-serif text-sm sm:text-base font-bold text-[#7E0F15] leading-snug tracking-normal">{cat.title}</h3>
+              <p className="font-devanagari text-sm text-[#6B5A4A] truncate">{cat.hindiTitle}</p>
             </div>
             <ArrowRight className="hidden sm:block w-4 h-4 text-[#B8893A] shrink-0 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
           </Link>
@@ -230,7 +230,7 @@ export function ChadhavaHighlights() {
       <div className={`${scrollRow} md:grid-cols-2 lg:grid-cols-4`}>
         {items.map((item) => (
           <article key={item.id} className={`${scrollItem} group overflow-hidden flex flex-col ${cardBase}`}>
-            <Link href={`/chadhava/${item.id}`} className="relative block h-40 overflow-hidden bg-[#F5E8CE]">
+            <Link href={`/chadhava/${item.id}`} className="relative block h-40 overflow-hidden bg-[#FBEFD6]">
               <img
                 src={item.image}
                 alt={item.name}
@@ -238,24 +238,24 @@ export function ChadhavaHighlights() {
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               {item.deityName && (
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#FFF9EF]/95 text-[#5A0A0F] text-[13px] font-semibold max-w-[85%] truncate">
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#FFF9EF]/95 text-[#5A0A0F] text-sm font-semibold max-w-[85%] truncate">
                   {item.deityName}
                 </span>
               )}
             </Link>
             <div className="p-4 flex flex-col flex-1">
-              <h3 className="font-veda-serif text-[17px] font-bold text-[#7E0F15] leading-snug line-clamp-2 tracking-normal">{item.name}</h3>
-              <p className="font-devanagari text-[13px] text-[#5C1412]">{item.hindiName}</p>
-              <p className="mt-1 flex items-center gap-1.5 text-[13px] text-[#6B5A4A] min-w-0">
+              <h3 className="font-veda-serif text-lg font-bold text-[#7E0F15] leading-snug line-clamp-2 tracking-normal">{item.name}</h3>
+              <p className="font-devanagari text-sm text-[#5C1412]">{item.hindiName}</p>
+              <p className="mt-1 flex items-center gap-1.5 text-sm text-[#6B5A4A] min-w-0">
                 <MapPin className="w-3.5 h-3.5 text-[#B8893A] shrink-0" aria-hidden="true" />
                 <span className="truncate">{item.templeName}</span>
               </p>
               <div className="mt-auto pt-4 flex items-center justify-between gap-2">
                 <div>
-                  <span className="block text-[13px] text-[#6B5A4A]">Dakshina</span>
-                  <span className="text-[18px] font-bold text-[#2A1A12]">₹{item.price}</span>
+                  <span className="block text-sm text-[#6B5A4A]">Dakshina</span>
+                  <span className="text-lg font-bold text-[#2A1A12]">₹{item.price}</span>
                 </div>
-                <Link href={`/chadhava/${item.id}`} className={`${btnPrimary} !min-h-[42px] !px-4 !text-[14px]`}>
+                <Link href={`/chadhava/${item.id}`} className={`${btnPrimary} !min-h-[42px] !px-4 !text-sm`}>
                   Arpan Karein
                 </Link>
               </div>
@@ -293,7 +293,7 @@ export function DhamGrid() {
             key={d.id}
             id={`tirth-${d.id}`}
             href={d.href}
-            className="group relative overflow-hidden rounded-[12px] border border-[#E3D3B3] min-h-[180px] sm:min-h-[220px] flex items-end shadow-[0_2px_8px_rgba(120,60,10,0.08)] hover:shadow-[0_8px_20px_rgba(120,60,10,0.16)] transition-shadow"
+            className="group relative overflow-hidden rounded-2xl border border-[#E3D3B3] min-h-[180px] sm:min-h-[220px] flex items-end shadow-[0_2px_8px_rgba(120,60,10,0.08)] hover:shadow-[0_8px_20px_rgba(120,60,10,0.16)] transition-shadow"
           >
             <img
               src={d.image}
@@ -301,14 +301,14 @@ export function DhamGrid() {
               loading="lazy"
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#3D0A0A]/90 via-[#3D0A0A]/35 to-transparent" />
-            <div className="relative p-3 sm:p-4 text-white w-full">
-              <p className="font-devanagari text-[14px] text-[#F3D58A]">{DHAM_HINDI[d.id]}</p>
-              <h3 className="font-veda-serif text-[20px] sm:text-[24px] font-bold text-white leading-tight tracking-normal">
+            <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#2A0507]/75 via-[#2A0507]/30 to-transparent" />
+            <div className="relative p-3 sm:p-4 text-white w-full [text-shadow:0_1px_3px_rgba(42,5,7,0.8)]">
+              <p className="font-devanagari text-sm text-[#F3D58A]">{DHAM_HINDI[d.id]}</p>
+              <h3 className="font-veda-serif text-lg sm:text-xl font-bold text-white leading-tight tracking-normal">
                 {d.label}
               </h3>
-              <p className="text-[13px] text-white/85 truncate">{DHAM_DEITY[d.id] || d.city}</p>
-              <span className="mt-2 inline-flex items-center gap-1 text-[14px] font-semibold text-[#F3D58A]">
+              <p className="text-sm text-white/85 truncate">{DHAM_DEITY[d.id] || d.city}</p>
+              <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[#F3D58A]">
                 Explore
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </span>
@@ -347,12 +347,12 @@ export function PrasadHighlights() {
       {isLoading ? (
         <div className={`${scrollRow} md:grid-cols-2 lg:grid-cols-4`} aria-busy="true">
           {[0, 1, 2, 3].map((i) => (
-            <div key={i} className={`${scrollItem} h-[330px] rounded-[12px] bg-[#F5E8CE] animate-pulse`} />
+            <div key={i} className={`${scrollItem} h-[330px] rounded-2xl bg-[#FBEFD6] animate-pulse`} />
           ))}
         </div>
       ) : items.length === 0 ? (
-        <div className="text-center py-8 rounded-[12px] border border-dashed border-[#D9A441] bg-[#FFF9EF]">
-          <p className="text-[15px] text-[#5A4634]">Prasad boxes are being restocked.</p>
+        <div className="text-center py-8 rounded-2xl border border-dashed border-[#D9A441] bg-[#FFF9EF]">
+          <p className="text-sm text-[#5A4634]">Prasad boxes are being restocked.</p>
           <div className="mt-3 flex justify-center">
             <GoldLink href="/prasad">Visit the Prasad page</GoldLink>
           </div>
@@ -367,7 +367,7 @@ export function PrasadHighlights() {
                 : 0;
             return (
               <article key={product.id} className={`${scrollItem} group overflow-hidden flex flex-col ${cardBase}`}>
-                <Link href={`/prasad/${product.slug}`} className="relative block h-44 overflow-hidden bg-[#F5E8CE]">
+                <Link href={`/prasad/${product.slug}`} className="relative block h-44 overflow-hidden bg-[#FBEFD6]">
                   {product.images?.[0] && (
                     <img
                       src={product.images[0]}
@@ -377,33 +377,33 @@ export function PrasadHighlights() {
                     />
                   )}
                   {product.badge && (
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#FFF9EF]/95 text-[#5A0A0F] text-[13px] font-semibold">
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#FFF9EF]/95 text-[#5A0A0F] text-sm font-semibold">
                       {product.badge}
                     </span>
                   )}
                 </Link>
                 <div className="p-4 flex flex-col flex-1">
-                  <p className="flex items-center gap-1.5 text-[13px] text-[#6B5A4A] min-w-0">
+                  <p className="flex items-center gap-1.5 text-sm text-[#6B5A4A] min-w-0">
                     <MapPin className="w-3.5 h-3.5 text-[#B8893A] shrink-0" aria-hidden="true" />
                     <span className="truncate">{product.templeName}</span>
                   </p>
                   <Link href={`/prasad/${product.slug}`}>
-                    <h3 className="font-veda-serif mt-1 text-[17px] font-bold text-[#7E0F15] leading-snug line-clamp-2 tracking-normal hover:underline underline-offset-4">
+                    <h3 className="font-veda-serif mt-1 text-lg font-bold text-[#7E0F15] leading-snug line-clamp-2 tracking-normal hover:underline underline-offset-4">
                       {product.name}
                     </h3>
                   </Link>
-                  <p className="mt-1 text-[13px] text-[#6B5A4A]">
+                  <p className="mt-1 text-sm text-[#6B5A4A]">
                     {[product.packageWeight, save ? `Save ${save}%` : ""].filter(Boolean).join(" · ")}
                   </p>
                   <div className="mt-auto pt-4 flex items-center justify-between gap-2">
                     <div className="flex items-baseline gap-1.5">
-                      <span className="text-[18px] font-bold text-[#2A1A12]">₹{product.price}</span>
-                      {save > 0 && <span className="text-[13px] text-[#6B5A4A] line-through">₹{product.originalPrice}</span>}
+                      <span className="text-lg font-bold text-[#2A1A12]">₹{product.price}</span>
+                      {save > 0 && <span className="text-sm text-[#6B5A4A] line-through">₹{product.originalPrice}</span>}
                     </div>
                     <button
                       type="button"
                       onClick={() => handleAdd(product)}
-                      className={`${btnPrimary} !min-h-[42px] !px-4 !text-[14px]`}
+                      className={`${btnPrimary} !min-h-[42px] !px-4 !text-sm`}
                       aria-label={`Add ${product.name} to Thali`}
                     >
                       {added ? <Check className="w-4 h-4" aria-hidden="true" /> : <ShoppingBag className="w-4 h-4" aria-hidden="true" />}
@@ -445,11 +445,11 @@ export function HowItWorks() {
               <Icon className="w-6 h-6" aria-hidden="true" />
             </span>
             <div>
-              <p className="text-[13px] font-semibold text-[#9A6B16]">
+              <p className="text-sm font-semibold text-[#9A6B16]">
                 Step {i + 1} · <span className="font-devanagari">{hindi}</span>
               </p>
-              <h3 className="font-veda-serif text-[19px] font-bold text-[#7E0F15] tracking-normal">{title}</h3>
-              <p className="mt-1 text-[14px] sm:text-[15px] text-[#5A4634] leading-relaxed max-w-[280px] lg:mx-auto">{desc}</p>
+              <h3 className="font-veda-serif text-lg font-bold text-[#7E0F15] tracking-normal">{title}</h3>
+              <p className="mt-1 text-sm sm:text-sm text-[#5A4634] leading-relaxed max-w-[280px] lg:mx-auto">{desc}</p>
             </div>
           </li>
         ))}
@@ -473,12 +473,12 @@ export function HelpBand() {
   const { contact } = SITE_CONFIG;
   return (
     <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-2 pb-8 sm:pb-10">
-      <div className="relative overflow-hidden rounded-[14px] bg-[#7E0F15] text-[#FBE9D0] p-5 sm:p-8 grid md:grid-cols-[1.4fr_1fr] gap-6 items-center">
+      <div className="relative overflow-hidden rounded-2xl bg-[#7E0F15] text-[#FFF9EF] p-5 sm:p-8 grid md:grid-cols-[1.4fr_1fr] gap-6 items-center">
         <div className="relative">
-          <h2 className="font-veda-serif text-[24px] sm:text-[30px] font-bold text-white leading-tight tracking-normal">
+          <h2 className="font-veda-serif text-xl sm:text-3xl font-bold text-white leading-tight tracking-normal">
             Not sure which puja to choose?
           </h2>
-          <p className="mt-2 text-[15px] sm:text-[16px] leading-relaxed text-[#FBE9D0]/90 max-w-[520px]">
+          <p className="mt-2 text-sm sm:text-base leading-relaxed text-[#FFF9EF]/90 max-w-[520px]">
             Tell our seva desk the occasion or concern. We will suggest the right puja, Dham and muhurat for your Sankalp.
           </p>
         </div>
@@ -487,14 +487,14 @@ export function HelpBand() {
             href={contact.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-full bg-[#F3D58A] hover:bg-[#D9A441] text-[#3D0A0A] text-[15px] font-semibold transition-colors"
+            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-full bg-[#F3D58A] hover:bg-[#D9A441] text-[#3D0A0A] text-sm font-semibold transition-colors"
           >
             <MessageCircle className="w-4 h-4" aria-hidden="true" />
             WhatsApp us
           </a>
           <a
             href={`tel:+${contact.phoneRaw}`}
-            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-full border border-[#F3D58A]/60 hover:bg-white/10 text-white text-[15px] font-semibold transition-colors"
+            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-full border border-[#F3D58A]/60 hover:bg-white/10 text-white text-sm font-semibold transition-colors"
           >
             <Phone className="w-4 h-4" aria-hidden="true" />
             {contact.phoneDisplay}

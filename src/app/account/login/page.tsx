@@ -72,7 +72,7 @@ function DevoteeLoginContent() {
   if (isAuthenticated && user) {
     return (
       <div className="max-w-md mx-auto py-8 text-center">
-        <div className="rounded-[16px] border border-[#E3D3B3] bg-white p-6 space-y-3">
+        <div className="rounded-2xl border border-[#E3D3B3] bg-white p-6 space-y-3">
           <CheckCircle2 className="w-8 h-8 text-[#166534] mx-auto" />
           <p className="font-veda-serif text-lg font-bold text-[#2A1A12]">
             Signed in as {user.fullName}
@@ -92,9 +92,9 @@ function DevoteeLoginContent() {
 
   return (
     <div className="max-w-md mx-auto py-4 sm:py-8">
-      <div className="rounded-[16px] border border-[#E3D3B3] bg-white p-6 sm:p-8 shadow-[0_6px_24px_rgba(61,10,10,0.06)] space-y-6">
+      <div className="rounded-2xl border border-[#E3D3B3] bg-white p-6 sm:p-8 shadow-[0_6px_24px_rgba(61,10,10,0.06)] space-y-6">
         <div className="text-center space-y-1">
-          <p className="font-devanagari text-sm font-semibold text-[#B8893A]">
+          <p className="font-devanagari text-sm font-semibold text-[#9A6B16]">
             ॥ यजमान प्रवेश ॥
           </p>
           <h1 className="font-veda-serif text-2xl sm:text-3xl font-bold text-[#7E0F15]">
@@ -134,7 +134,7 @@ function DevoteeLoginContent() {
         </div>
 
         {error && (
-          <div role="alert" className="rounded-[10px] border border-[#FECACA] bg-[#FEF2F2] p-3 text-sm text-[#991B1B]">
+          <div role="alert" className="rounded-2xl border border-[#FECACA] bg-[#FEF2F2] p-3 text-sm text-[#991B1B]">
             {error}
           </div>
         )}
@@ -205,7 +205,7 @@ function DevoteeLoginContent() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full min-h-[48px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] disabled:opacity-60 text-white text-[15px] font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+            className="w-full min-h-[48px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] disabled:opacity-60 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
           >
             <span>{isLoading ? "Please wait..." : mode === "login" ? "Sign In" : "Create Account"}</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />

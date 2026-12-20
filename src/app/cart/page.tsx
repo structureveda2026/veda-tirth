@@ -68,7 +68,7 @@ export default function CartPage() {
               ))}
             </div>
 
-            <aside className="lg:col-span-4 lg:sticky lg:top-24 rounded-[16px] border border-[#E3D3B3] bg-white p-5 sm:p-6 space-y-4">
+            <aside className="lg:col-span-4 lg:sticky lg:top-24 rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-6 space-y-4">
               <h2 className="font-veda-serif text-xl font-bold text-[#7E0F15]">
                 Order Summary
               </h2>
@@ -107,7 +107,7 @@ export default function CartPage() {
 
               <Link
                 href="/checkout"
-                className="w-full min-h-[48px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[15px] font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+                className="w-full min-h-[48px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
               >
                 <span>Proceed to Checkout</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

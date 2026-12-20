@@ -31,7 +31,7 @@ export default function PincodeDeliveryBar() {
   return (
     <section className="py-5 bg-[#FBEFD6] border-b border-[#F1DDBB]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-[16px] bg-white border border-[#E3D3B3] p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+        <div className="rounded-2xl bg-white border border-[#E3D3B3] p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
           <div className="lg:col-span-4 flex items-center gap-3">
             <div className="w-11 h-11 rounded-full bg-[#FBEFD6] border border-[#E3D3B3] flex items-center justify-center text-[#7E0F15] shrink-0">
               <MapPin className="w-5 h-5" aria-hidden="true" />
@@ -91,7 +91,7 @@ export default function PincodeDeliveryBar() {
 
           <div className="lg:col-span-3 flex lg:justify-end">
             {isServiceable ? (
-              <div className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-[12px] bg-[#ECFDF5] border border-[#BBF7D0] text-sm font-medium text-[#166534] w-full lg:w-auto">
+              <div className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-[#ECFDF5] border border-[#BBF7D0] text-sm font-medium text-[#166534] w-full lg:w-auto">
                 <Truck className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>
                   {pincodeCity ? `${pincodeCity}: ` : ""}

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -39,17 +39,17 @@ export default function QuickCategoryPills() {
               <Link
                 key={door.href}
                 href={door.href}
-                className="min-h-[60px] flex items-center justify-between gap-3 px-4 py-3.5 rounded-[12px] bg-[#FFFFFF] hover:bg-[#FFF8DB] border border-[#EAEAEA] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(17,17,17,0.03)] transition-all group"
+                className="min-h-[60px] flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl bg-[#FFFFFF] hover:bg-[#FFF8DB] border border-[#EAEAEA] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(17,17,17,0.03)] transition-all group"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-10 h-10 rounded-[8px] bg-[#FFF8DB] border border-[#EAEAEA] flex items-center justify-center shrink-0">
                     <Icon className={`w-5 h-5 ${door.iconColor}`} />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[16px] font-semibold text-[#111111]">
+                    <p className="text-base font-semibold text-[#111111]">
                       {door.label}
                     </p>
-                    <p className="text-[14px] text-[#555555] truncate">
+                    <p className="text-sm text-[#555555] truncate">
                       {door.desc}
                     </p>
                   </div>

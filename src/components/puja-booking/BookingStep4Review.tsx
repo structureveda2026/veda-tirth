@@ -36,7 +36,7 @@ export function BookingStep4Review({
 }: BookingStep4ReviewProps) {
   return (
     <div className="space-y-5">
-      <div className="rounded-[12px] border border-[#E3D3B3] bg-[#FFF9EF] p-5 space-y-3 text-sm">
+      <div className="rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-5 space-y-3 text-sm">
         <h2 className="font-veda-serif text-lg font-bold text-[#7E0F15]">
           Review Your Sankalp &amp; Booking
         </h2>
@@ -93,7 +93,7 @@ export function BookingStep4Review({
         </div>
       </div>
 
-      <div className="rounded-[12px] border border-[#E3D3B3] bg-[#FBEFD6] p-4 flex items-start gap-3 text-sm text-[#2A1A12]">
+      <div className="rounded-2xl border border-[#E3D3B3] bg-[#FBEFD6] p-4 flex items-start gap-3 text-sm text-[#2A1A12]">
         <ShieldCheck className="w-5 h-5 text-[#7E0F15] shrink-0 mt-0.5" aria-hidden="true" />
         <p>
           Once you submit, our temple seva desk will confirm your Muhurat slot and share payment

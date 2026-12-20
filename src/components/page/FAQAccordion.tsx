@@ -48,7 +48,7 @@ export function FAQAccordion({
           return (
             <div
               key={item.question}
-              className="rounded-[12px] border border-[#F1DDBB] bg-white overflow-hidden"
+              className="rounded-2xl border border-[#F1DDBB] bg-white overflow-hidden"
             >
               <button
                 id={btnId}
@@ -56,7 +56,7 @@ export function FAQAccordion({
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
-                className="w-full min-h-[52px] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-4 text-left text-[15px] md:text-base font-semibold text-[#2A1A12] hover:bg-[#FFF9EF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#B8893A]"
+                className="w-full min-h-[52px] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-4 text-left text-sm md:text-base font-semibold text-[#2A1A12] hover:bg-[#FFF9EF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#B8893A]"
               >
                 <span>{item.question}</span>
                 <ChevronDown
@@ -71,7 +71,7 @@ export function FAQAccordion({
                   id={panelId}
                   role="region"
                   aria-labelledby={btnId}
-                  className="px-4 sm:px-5 pb-4 pt-1 text-[15px] text-[#6B5A4A] leading-relaxed border-t border-[#F1DDBB]/60"
+                  className="px-4 sm:px-5 pb-4 pt-1 text-sm text-[#6B5A4A] leading-relaxed border-t border-[#F1DDBB]/60"
                 >
                   {item.answer}
                 </div>

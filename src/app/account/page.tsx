@@ -36,9 +36,9 @@ export default function AccountOverviewPage() {
   return (
     <div className="space-y-6">
       {/* Greeting & Profile Summary */}
-      <section className="rounded-[16px] border border-[#E3D3B3] bg-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section className="rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <p className="font-devanagari text-sm font-semibold text-[#B8893A]">
+          <p className="font-devanagari text-sm font-semibold text-[#9A6B16]">
             ॥ यजमान डैशबोर्ड ॥
           </p>
           <h1 className="font-veda-serif text-2xl md:text-3xl font-bold text-[#7E0F15] mt-0.5">
@@ -109,7 +109,7 @@ export default function AccountOverviewPage() {
       </div>
 
       {/* Recent Orders */}
-      <section className="rounded-[16px] border border-[#E3D3B3] bg-white p-5 sm:p-6 space-y-4">
+      <section className="rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-6 space-y-4">
         <div className="flex items-center justify-between gap-3">
           <h2 className="font-veda-serif text-xl font-bold text-[#7E0F15]">Recent Orders</h2>
           <Link href="/account/orders" className="text-sm font-semibold text-[#7E0F15] hover:underline">
@@ -119,7 +119,7 @@ export default function AccountOverviewPage() {
 
         {recentOrders.length === 0 ? (
           <div className="py-6 text-center space-y-3">
-            <Flame className="w-8 h-8 text-[#B8893A] mx-auto" aria-hidden="true" />
+            <Flame className="w-8 h-8 text-[#9A6B16] mx-auto" aria-hidden="true" />
             <p className="text-sm text-[#6B5A4A]">You haven&apos;t placed any puja or prasad order yet.</p>
             <Link
               href="/all-pujas"
@@ -133,7 +133,7 @@ export default function AccountOverviewPage() {
             {recentOrders.map((order) => (
               <div
                 key={order.orderId}
-                className="rounded-[12px] border border-[#F1DDBB] bg-[#FFF9EF] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="rounded-2xl border border-[#F1DDBB] bg-[#FFF9EF] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">

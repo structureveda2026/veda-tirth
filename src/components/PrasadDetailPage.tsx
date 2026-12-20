@@ -142,7 +142,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
           {/* Gallery */}
           <div className="lg:col-span-6 space-y-3">
-            <div className="relative aspect-[4/3] rounded-[16px] overflow-hidden border border-[#E3D3B3] bg-[#FBEFD6]">
+            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#E3D3B3] bg-[#FBEFD6]">
               <img
                 src={product.images[selectedImageIndex] || product.images[0]}
                 alt={`${product.name} from ${product.templeName}`}
@@ -158,7 +158,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                     type="button"
                     onClick={() => setSelectedImageIndex(idx)}
                     aria-label={`View image ${idx + 1}`}
-                    className={`w-20 h-16 rounded-[10px] overflow-hidden border-2 shrink-0 ${
+                    className={`w-20 h-16 rounded-2xl overflow-hidden border-2 shrink-0 ${
                       selectedImageIndex === idx ? "border-[#7E0F15]" : "border-[#E3D3B3]"
                     }`}
                   >
@@ -171,7 +171,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
 
           {/* Buy Box */}
           <div className="lg:col-span-6 space-y-5">
-            <div className="rounded-[16px] border border-[#E3D3B3] bg-white p-5 sm:p-6 space-y-5">
+            <div className="rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-6 space-y-5">
               <div className="flex flex-wrap items-baseline justify-between gap-3">
                 <div className="flex items-baseline gap-2.5">
                   <span className="text-3xl font-bold text-[#7E0F15] tabular-nums">
@@ -231,7 +231,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                   type="button"
                   onClick={handleAddToCart}
                   disabled={!product.inStock}
-                  className="min-h-[48px] px-5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] disabled:opacity-50 text-white text-[15px] font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+                  className="min-h-[48px] px-5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] disabled:opacity-50 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
                 >
                   {isAdded ? <Check className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
                   <span>{isAdded ? "Added to Cart" : "Add to Cart"}</span>
@@ -240,7 +240,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                   type="button"
                   onClick={handleExpressOrder}
                   disabled={!product.inStock}
-                  className="min-h-[48px] px-5 rounded-full border border-[#7E0F15] bg-[#FFF9EF] hover:bg-[#FBEFD6] disabled:opacity-50 text-[#7E0F15] text-[15px] font-semibold inline-flex items-center justify-center transition-colors"
+                  className="min-h-[48px] px-5 rounded-full border border-[#7E0F15] bg-[#FFF9EF] hover:bg-[#FBEFD6] disabled:opacity-50 text-[#7E0F15] text-sm font-semibold inline-flex items-center justify-center transition-colors"
                 >
                   Buy Now
                 </button>
@@ -290,7 +290,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
             <h2 className="font-veda-serif text-2xl font-bold text-[#7E0F15]">
               About This Prasad
             </h2>
-            <p className="text-[15px] md:text-base text-[#2A1A12] leading-relaxed max-w-prose">
+            <p className="text-sm md:text-base text-[#2A1A12] leading-relaxed max-w-prose">
               {product.longDesc}
             </p>
             <p className="text-sm text-[#6B5A4A] flex items-center gap-2 pt-1">
@@ -307,7 +307,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
               {product.inclusions.map((inc) => (
                 <li
                   key={inc.title}
-                  className="rounded-[12px] border border-[#E3D3B3] bg-[#FFF9EF] p-3.5 flex items-start gap-2.5"
+                  className="rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-3.5 flex items-start gap-2.5"
                 >
                   <Check className="w-4 h-4 text-[#7E0F15] shrink-0 mt-1" aria-hidden="true" />
                   <div>

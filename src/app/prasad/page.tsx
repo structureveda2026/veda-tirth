@@ -220,7 +220,7 @@ export default function PrasadStorePage() {
 
                     <div className="p-3 sm:p-4 space-y-1.5">
                       <Link href={`/prasad/${item.slug}`} className="block">
-                        <h3 className="font-veda-serif text-[15px] sm:text-lg font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors line-clamp-2">
+                        <h3 className="font-veda-serif text-sm sm:text-lg font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors line-clamp-2">
                           {item.name}
                         </h3>
                       </Link>

@@ -153,7 +153,7 @@ export default function CheckoutPage() {
 
       <SectionShell className="flex-1">
         {confirmedId ? (
-          <div className="max-w-xl mx-auto rounded-[16px] border border-[#E3D3B3] bg-white p-6 sm:p-8 text-center space-y-4">
+          <div className="max-w-xl mx-auto rounded-2xl border border-[#E3D3B3] bg-white p-6 sm:p-8 text-center space-y-4">
             <div className="w-14 h-14 mx-auto rounded-full bg-[#ECFDF5] border border-[#BBF7D0] flex items-center justify-center text-[#166534]">
               <CheckCircle2 className="w-8 h-8" aria-hidden="true" />
             </div>
@@ -199,7 +199,7 @@ export default function CheckoutPage() {
                 ].map((s) => (
                   <li
                     key={s.n}
-                    className={`p-3 rounded-[10px] border text-sm font-semibold ${
+                    className={`p-3 rounded-2xl border text-sm font-semibold ${
                       step === s.n
                         ? "border-[#7E0F15] bg-[#FBEFD6] text-[#7E0F15]"
                         : step > s.n
@@ -215,7 +215,7 @@ export default function CheckoutPage() {
                 ))}
               </ol>
 
-              <div className="rounded-[16px] border border-[#E3D3B3] bg-white p-5 sm:p-6 space-y-4">
+              <div className="rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-6 space-y-4">
                 {step === 1 && (
                   <>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -318,7 +318,7 @@ export default function CheckoutPage() {
                     <h2 className="font-veda-serif text-lg font-bold text-[#7E0F15]">
                       Confirm &amp; Place Order
                     </h2>
-                    <div className="rounded-[12px] border border-[#E3D3B3] bg-[#FBEFD6] p-4 flex items-start gap-3">
+                    <div className="rounded-2xl border border-[#E3D3B3] bg-[#FBEFD6] p-4 flex items-start gap-3">
                       <ShieldCheck className="w-5 h-5 text-[#7E0F15] shrink-0 mt-0.5" />
                       <p>
                         Total payable: <strong>{formatINR(grandTotal)}</strong>. Our seva desk will
@@ -345,7 +345,7 @@ export default function CheckoutPage() {
                   <button
                     type="button"
                     onClick={handleNext}
-                    className="min-h-[46px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[15px] font-semibold inline-flex items-center gap-2"
+                    className="min-h-[46px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold inline-flex items-center gap-2"
                   >
                     <span>{step === 3 ? "Place Order" : "Continue"}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -354,7 +354,7 @@ export default function CheckoutPage() {
               </div>
             </div>
 
-            <aside className="lg:col-span-5 lg:sticky lg:top-24 rounded-[16px] border border-[#E3D3B3] bg-white p-5 sm:p-6 space-y-3">
+            <aside className="lg:col-span-5 lg:sticky lg:top-24 rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-6 space-y-3">
               <h2 className="font-veda-serif text-xl font-bold text-[#7E0F15]">
                 Thali Summary ({items.length})
               </h2>

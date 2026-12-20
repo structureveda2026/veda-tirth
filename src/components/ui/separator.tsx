@@ -13,7 +13,7 @@ const Separator = React.forwardRef<HTMLDivElement, SeparatorProps>(
       return (
         <div className={cn("flex items-center gap-3 my-4", className)}>
           <div className="flex-1 h-[1px] bg-[#EAEAEA]" />
-          <span className="text-[#111111] font-semibold text-[14px] select-none font-devanagari">ॐ</span>
+          <span className="text-[#111111] font-semibold text-sm select-none font-devanagari">ॐ</span>
           <div className="flex-1 h-[1px] bg-[#EAEAEA]" />
         </div>
       );

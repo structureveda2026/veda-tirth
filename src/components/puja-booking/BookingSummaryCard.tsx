@@ -27,15 +27,15 @@ export function BookingSummaryCard({
   pujaSlot,
 }: BookingSummaryCardProps) {
   return (
-    <div className="rounded-[16px] border border-[#E3D3B3] bg-white p-5 sm:p-6 shadow-[0_6px_24px_rgba(61,10,10,0.06)] space-y-4">
+    <div className="rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-6 shadow-[0_6px_24px_rgba(61,10,10,0.06)] space-y-4">
       <div className="flex items-start gap-3">
         <img
           src={puja.image}
           alt={puja.title}
-          className="w-16 h-16 rounded-[10px] object-cover border border-[#E3D3B3] shrink-0"
+          className="w-16 h-16 rounded-2xl object-cover border border-[#E3D3B3] shrink-0"
         />
         <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#B8893A]">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#9A6B16]">
             Seva Summary
           </p>
           <h3 className="font-veda-serif text-lg font-bold text-[#2A1A12] leading-snug">

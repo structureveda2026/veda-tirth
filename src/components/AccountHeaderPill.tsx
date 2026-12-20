@@ -54,7 +54,7 @@ export default function AccountHeaderPill({
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-expanded={menuOpen}
           aria-label="Profile menu"
-          className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] hover:bg-[#FBEFD6] text-[#7E0F15] text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] hover:bg-[#FBEFD6] text-[#7E0F15] text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
         >
           <User className="w-4 h-4 text-[#7E0F15] shrink-0" />
           {!compact ? (
@@ -73,12 +73,12 @@ export default function AccountHeaderPill({
           <div className="absolute right-0 top-12 w-52 bg-white rounded-xl border border-[#EAEAEA] shadow-lg py-1.5 z-50">
             <div className="px-3.5 py-2 border-b border-[#F2F2F2]">
               <p className="text-xs font-bold text-[#111111] truncate">{devotee.fullName}</p>
-              <p className="text-[11px] text-[#555555] truncate">{devotee.phone}</p>
+              <p className="text-xs text-[#555555] truncate">{devotee.phone}</p>
             </div>
             <Link
               href="/account"
               onClick={() => setMenuOpen(false)}
-              className="flex items-center gap-2 px-3.5 py-2 text-[13px] font-medium text-[#111111] hover:bg-[#FFF9EF] transition-colors"
+              className="flex items-center gap-2 px-3.5 py-2 text-sm font-medium text-[#111111] hover:bg-[#FFF9EF] transition-colors"
             >
               <User className="w-4 h-4 text-[#7E0F15]" />
               <span>My Profile</span>
@@ -86,7 +86,7 @@ export default function AccountHeaderPill({
             <Link
               href="/account/orders"
               onClick={() => setMenuOpen(false)}
-              className="flex items-center gap-2 px-3.5 py-2 text-[13px] font-medium text-[#111111] hover:bg-[#FFF9EF] transition-colors"
+              className="flex items-center gap-2 px-3.5 py-2 text-sm font-medium text-[#111111] hover:bg-[#FFF9EF] transition-colors"
             >
               <Package className="w-4 h-4 text-[#7E0F15]" />
               <span>My Orders</span>
@@ -98,7 +98,7 @@ export default function AccountHeaderPill({
                 logout?.();
                 router.push("/account/login");
               }}
-              className="w-full flex items-center gap-2 px-3.5 py-2 text-[13px] font-semibold text-[#C62828] hover:bg-red-50 transition-colors border-t border-[#F2F2F2] mt-1 cursor-pointer text-left"
+              className="w-full flex items-center gap-2 px-3.5 py-2 text-sm font-semibold text-[#C62828] hover:bg-red-50 transition-colors border-t border-[#F2F2F2] mt-1 cursor-pointer text-left"
             >
               <LogOut className="w-4 h-4" />
               <span>Logout</span>
@@ -114,7 +114,7 @@ export default function AccountHeaderPill({
       href="/account/login"
       title="Login"
       aria-label="Login"
-      className={`inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] hover:bg-[#FBEFD6] text-[#7E0F15] text-[13px] font-semibold transition-colors whitespace-nowrap ${className}`}
+      className={`inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] hover:bg-[#FBEFD6] text-[#7E0F15] text-sm font-semibold transition-colors whitespace-nowrap ${className}`}
     >
       <LogIn className="w-4 h-4 text-[#7E0F15] shrink-0" />
       <span>Login</span>

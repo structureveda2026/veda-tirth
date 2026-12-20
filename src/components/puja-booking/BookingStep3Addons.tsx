@@ -68,7 +68,7 @@ export function BookingStep3Addons({
                   key={item.id}
                   type="button"
                   onClick={() => onToggleChadhava(item.id)}
-                  className={`p-3.5 rounded-[12px] border text-left flex items-center justify-between gap-3 transition-colors ${
+                  className={`p-3.5 rounded-2xl border text-left flex items-center justify-between gap-3 transition-colors ${
                     checked
                       ? "border-[#7E0F15] bg-[#FBEFD6]"
                       : "border-[#E3D3B3] bg-white hover:border-[#B8893A]"
@@ -100,7 +100,7 @@ export function BookingStep3Addons({
 
       {/* In-Person Attendees */}
       {mode === "in-person" && (
-        <div className="rounded-[12px] border border-[#E3D3B3] bg-[#FBEFD6] p-4 space-y-3">
+        <div className="rounded-2xl border border-[#E3D3B3] bg-[#FBEFD6] p-4 space-y-3">
           <FormField id="field-attendeeCount" label="Number of Attendees at Temple">
             <input
               id="field-attendeeCount"
@@ -129,7 +129,7 @@ export function BookingStep3Addons({
 
       {/* Prasad Delivery Address */}
       {needsPrasadAddress && (
-        <div className="rounded-[12px] border border-[#E3D3B3] bg-white p-5 space-y-4">
+        <div className="rounded-2xl border border-[#E3D3B3] bg-white p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-veda-serif text-lg font-bold text-[#7E0F15]">
               Prasad Delivery Address

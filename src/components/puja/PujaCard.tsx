@@ -61,7 +61,7 @@ export function PujaCard({ puja }: { puja: PujaOffering }) {
               </span>
             </div>
             <span className="inline-flex items-center gap-1 text-xs text-[#6B5A4A] whitespace-nowrap">
-              <Clock className="w-3.5 h-3.5 text-[#B8893A]" aria-hidden="true" />
+              <Clock className="w-3.5 h-3.5 text-[#9A6B16]" aria-hidden="true" />
               {puja.duration}
               {puja.includesPrasad ? " · Prasad" : ""}
             </span>
@@ -69,7 +69,7 @@ export function PujaCard({ puja }: { puja: PujaOffering }) {
 
           <Link
             href={`/puja-booking?puja=${puja.id}`}
-            className="w-full min-h-[44px] py-2.5 px-4 rounded-full font-semibold text-[15px] flex items-center justify-center gap-2 bg-[#7E0F15] hover:bg-[#5A0A0F] text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8893A]"
+            className="w-full min-h-[44px] py-2.5 px-4 rounded-full font-semibold text-sm flex items-center justify-center gap-2 bg-[#7E0F15] hover:bg-[#5A0A0F] text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8893A]"
           >
             <span>Book Puja</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />

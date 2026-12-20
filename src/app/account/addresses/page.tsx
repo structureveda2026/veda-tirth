@@ -100,7 +100,7 @@ export default function AddressesPage() {
       {isFormOpen && (
         <form
           onSubmit={handleSubmit}
-          className="rounded-[16px] border border-[#E3D3B3] bg-white p-5 sm:p-6 space-y-4"
+          className="rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-6 space-y-4"
         >
           <h2 className="font-veda-serif text-lg font-bold text-[#7E0F15]">New Delivery Address</h2>
 
@@ -225,7 +225,7 @@ export default function AddressesPage() {
           {addresses.map((addr) => (
             <article
               key={addr.id}
-              className="rounded-[16px] border border-[#E3D3B3] bg-white p-5 flex flex-col justify-between gap-4"
+              className="rounded-2xl border border-[#E3D3B3] bg-white p-5 flex flex-col justify-between gap-4"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
