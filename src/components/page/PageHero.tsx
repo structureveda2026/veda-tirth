@@ -35,7 +35,7 @@ export function PageHero({
             alt={imageAlt}
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#3D0A0A]/92 via-[#5A0A0F]/75 to-[#3D0A0A]/35" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#3D0A0A]/80 via-[#3D0A0A]/35 via-50% to-transparent" />
         </div>
       )}
 
