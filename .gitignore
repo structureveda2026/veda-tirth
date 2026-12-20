@@ -58,3 +58,6 @@ scratch/
 *.jsonl
 *.transcript*
 subagents/
+
+# Markdown docs (keep local, do not push)
+*.md
