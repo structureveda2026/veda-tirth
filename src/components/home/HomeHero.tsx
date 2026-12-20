@@ -11,12 +11,12 @@ export default function HomeHero() {
       className="relative isolate overflow-hidden bg-[#FFF9EF] text-[#2A1A12]"
     >
       {/* Background: Golden sunset Kashi ghat temple */}
-      <div className="absolute inset-0 -z-10" aria-hidden="true">
+      <div className="absolute inset-0  -z-10" aria-hidden="true">
         <img
           src="/hero_kashi_ghat_sunset.jpg"
           alt=""
           fetchPriority="high"
-          className="absolute inset-0 w-full h-full object-cover object-right md:object-center"
+          className="absolute inset-0  w-full h-full  object-right md:object-center"
         />
         {/* Very light warm fade behind text only so the sunset temple stays crystal clear */}
         <div className="absolute inset-0 bg-gradient-to-b from-[#FFF9EF]/55 via-[#FFF9EF]/15 to-transparent lg:hidden" />
