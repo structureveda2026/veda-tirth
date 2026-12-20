@@ -1,0 +1,12 @@
+export { Breadcrumbs } from "./Breadcrumbs";
+export type { BreadcrumbItem } from "./Breadcrumbs";
+export { PageHero } from "./PageHero";
+export { formatINR, PriceTag, VedaBadge } from "./PriceTag";
+export { CardGridSkeleton, EmptyState, ErrorState } from "./StateBlocks";
+export { FormField, inputBaseClass } from "./FormField";
+export { StickyCTA } from "./StickyCTA";
+export { FAQAccordion } from "./FAQAccordion";
+export type { FAQItem } from "./FAQAccordion";
+export { LegalPageTemplate } from "./LegalPageTemplate";
+export type { LegalSection } from "./LegalPageTemplate";
+export { OrnateHeading, SectionShell, GoldLink, btnPrimary, btnSecondary, cardBase, VEDA } from "@/components/home/shared";

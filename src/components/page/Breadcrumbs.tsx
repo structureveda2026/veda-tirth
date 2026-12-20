@@ -1,0 +1,66 @@
+import React from "react";
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface BreadcrumbsProps {
+  items: BreadcrumbItem[];
+  variant?: "dark" | "light";
+  className?: string;
+}
+
+export function Breadcrumbs({ items, variant = "light", className = "" }: BreadcrumbsProps) {
+  const isDark = variant === "dark";
+  const textBase = isDark ? "text-[#FBE9D0]/80" : "text-[#6B5A4A]";
+  const linkHover = isDark ? "hover:text-[#F3D58A]" : "hover:text-[#7E0F15]";
+  const activeText = isDark ? "text-[#F3D58A] font-semibold" : "text-[#7E0F15] font-semibold";
+  const sepColor = isDark ? "text-[#F3D58A]/60" : "text-[#B8893A]";
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.label,
+      ...(item.href ? { item: `https://vedatirth.com${item.href}` } : {}),
+    })),
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <nav aria-label="Breadcrumb" className={`text-sm ${textBase} ${className}`}>
+        <ol className="flex flex-wrap items-center gap-1.5">
+          {items.map((item, index) => {
+            const isLast = index === items.length - 1;
+            return (
+              <li key={`${item.label}-${index}`} className="inline-flex items-center gap-1.5 min-w-0">
+                {index > 0 && <ChevronRight className={`w-3.5 h-3.5 shrink-0 ${sepColor}`} aria-hidden="true" />}
+                {isLast || !item.href ? (
+                  <span aria-current={isLast ? "page" : undefined} className={`truncate max-w-[220px] sm:max-w-none ${activeText}`}>
+                    {item.label}
+                  </span>
+                ) : (
+                  <Link
+                    href={item.href}
+                    className={`transition-colors underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8893A] rounded ${linkHover}`}
+                  >
+                    {item.label}
+                  </Link>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
+    </>
+  );
+}

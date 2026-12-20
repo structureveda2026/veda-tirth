@@ -125,7 +125,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#111111] antialiased font-sans selection:bg-[#FFD21F]/40 selection:text-[#111111]"
+        className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#2A1A12] antialiased font-sans selection:bg-[#D9A441]/30 selection:text-[#2A1A12]"
       >
         <AccountProvider>
           <CartProvider>
@@ -136,9 +136,9 @@ export default function RootLayout({
               position="top-center"
               toastOptions={{
                 style: {
-                  background: "#FFFFFF",
-                  color: "#111111",
-                  border: "1px solid #E5E5E5",
+                  background: "#FFF9EF",
+                  color: "#2A1A12",
+                  border: "1px solid #E3D3B3",
                 },
               }}
             />
