@@ -88,7 +88,6 @@ export default function RootLayout({
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="shortcut icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-        <link rel="preload" as="image" href="/hero_vedic_altar_banner.jpg" fetchPriority="high" />
         {/* Structured Data: Organization & Website Schema */}
         <script
           type="application/ld+json"
