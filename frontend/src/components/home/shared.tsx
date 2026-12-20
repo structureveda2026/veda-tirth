@@ -21,28 +21,31 @@ export function OrnateHeading({
   subtitle,
   eyebrow,
   id,
+  action,
 }: {
   title: string;
   subtitle?: string;
   eyebrow?: string;
   id?: string;
+  action?: { href: string; label: string };
 }) {
   return (
-    <div id={id} className="scroll-mt-24 mb-6 sm:mb-8 text-center">
-      {eyebrow && (
-        <p className="font-devanagari text-[14px] font-semibold text-[#9A6B16] mb-1">{eyebrow}</p>
-      )}
-      <div className="flex items-center justify-center gap-3 sm:gap-4">
-        <span className="hidden sm:block h-px w-16 md:w-28 bg-gradient-to-r from-transparent to-[#D9A441]" aria-hidden="true" />
-        <span className="text-[#D9A441] text-sm" aria-hidden="true">❖</span>
-        <h2 className="font-veda-serif text-[24px] sm:text-[30px] font-bold text-[#7E0F15] leading-tight tracking-normal">
+    <div id={id} className="scroll-mt-24 mb-4 sm:mb-5 flex items-end justify-between gap-4">
+      <div className="min-w-0">
+        {eyebrow && <p className="font-devanagari text-[14px] font-semibold text-[#9A6B16] leading-tight">{eyebrow}</p>}
+        <h2 className="font-veda-serif text-[22px] sm:text-[28px] font-bold text-[#7E0F15] leading-tight tracking-normal">
           {title}
         </h2>
-        <span className="text-[#D9A441] text-sm" aria-hidden="true">❖</span>
-        <span className="hidden sm:block h-px w-16 md:w-28 bg-gradient-to-l from-transparent to-[#D9A441]" aria-hidden="true" />
+        {subtitle && <p className="mt-1 text-[14px] sm:text-[15px] text-[#6B5A4A] leading-snug">{subtitle}</p>}
       </div>
-      {subtitle && (
-        <p className="mt-2 text-[15px] sm:text-[16px] text-[#6B5A4A] max-w-2xl mx-auto leading-relaxed">{subtitle}</p>
+      {action && (
+        <Link
+          href={action.href}
+          className="shrink-0 inline-flex items-center gap-1 min-h-[44px] text-[14px] sm:text-[15px] font-semibold text-[#7E0F15] hover:underline underline-offset-4"
+        >
+          {action.label}
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </Link>
       )}
     </div>
   );
@@ -64,7 +67,7 @@ export function SectionShell({
       id={id}
       className={`scroll-mt-20 ${tint ? "bg-[#FBEFD6] border-y border-[#F1DDBB]" : ""} ${className}`}
     >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-14">{children}</div>
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-7 sm:py-10">{children}</div>
     </section>
   );
 }

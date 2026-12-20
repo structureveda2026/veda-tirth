@@ -205,3 +205,11 @@ input[type="reset"]:disabled {
 }
 .veda-noscroll { scrollbar-width: none; }
 .veda-noscroll::-webkit-scrollbar { display: none; }
+
+@keyframes hero-kenburns { from { transform: scale(1.04); } to { transform: scale(1.12); } }
+@keyframes hero-spin { to { transform: rotate(360deg); } }
+.hero-kenburns { animation: hero-kenburns 24s ease-in-out infinite alternate; }
+.hero-spin-slow { animation: hero-spin 120s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-kenburns, .hero-spin-slow { animation: none; }
+}

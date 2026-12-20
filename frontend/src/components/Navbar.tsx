@@ -16,16 +16,85 @@ import {
   ArrowRight,
   Flame,
   Star,
-  CheckCircle2,
   User,
   Sparkles,
+  MapPin,
+  MessageCircle,
 } from "lucide-react";
 import AccountHeaderPill from "@/components/AccountHeaderPill";
 import { SITE_CONFIG } from "@/data/siteConfig";
-import {
-  KalashIcon,
-  DiyaIcon,
-} from "@/components/icons/VedicIcons";
+
+/* Same destinations as before; only the presentation changed. */
+const DHAM_LINKS = [
+  { href: "/tirthas/kashi", img: "/hero_kashi_temple.jpg", title: "Shri Kashi Vishwanath Dham", tag: "Kashi", desc: "Banarasi Lal Peda, Bhasma & Holy Gangajal" },
+  { href: "/tirthas/ayodhya", img: "/hero_ayodhya_ram_mandir_altar.jpg", title: "Shri Ayodhya Dham (Ram Lalla)", tag: "Ayodhya", desc: "Besan Laddoo, Charan Paduka & Sarayu Jal" },
+  { href: "/tirthas/vrindavan", img: "/hero_vrindavan_banke_bihari_altar.jpg", title: "Shri Vrindavan Dham (Banke Bihari)", tag: "Vrindavan", desc: "Mathura Peda, Brajraj Chandan & Chhappan Bhog" },
+  { href: "/tirthas/haridwar", img: "/hero_haridwar_ganga_aarti_altar.jpg", title: "Shri Haridwar & Rishikesh Dham", tag: "Haridwar", desc: "Brahma Kund Gangajal & Chandi Devi Prasad" },
+];
+
+const PUJA_LINKS = [
+  { href: "/pujas/rudrabhishek-kashi", img: "/hero_kashi_temple.jpg", title: "Maha Rudrabhishek (Kashi)", desc: "11 Anuvakas of Sri Rudram with your family Gotra" },
+  { href: "/pujas/ram-lalla-archana", img: "/hero_ayodhya_ram_mandir_altar.jpg", title: "Ram Lalla Sahasranama (Ayodhya)", desc: "1008 holy names with Tulsi & lotus" },
+  { href: "/pujas/banke-bihari-chhappan-bhog-seva", img: "/hero_vrindavan_banke_bihari_altar.jpg", title: "Banke Bihari Shringar (Vrindavan)", desc: "Rajbhog Darshan offering with video proof" },
+];
+
+type MenuItem = { href: string; img: string; title: string; desc: string; tag?: string };
+
+function DropdownPanel({
+  heading,
+  note,
+  items,
+  footerHref,
+  footerLabel,
+  onNavigate,
+}: {
+  heading: string;
+  note: string;
+  items: MenuItem[];
+  footerHref: string;
+  footerLabel: string;
+  onNavigate: () => void;
+}) {
+  return (
+    <div className="absolute top-full left-0 pt-2 z-50 normal-case tracking-normal">
+      <div className="w-[420px] bg-[#FFF9EF] rounded-[16px] shadow-[0_18px_40px_rgba(61,10,10,0.18)] border border-[#E3D3B3] p-3">
+        <div className="flex items-center justify-between px-2 pt-1 pb-2.5 mb-1 border-b border-[#F1DDBB]">
+          <span className="font-veda-serif text-[15px] font-bold text-[#7E0F15]">{heading}</span>
+          <span className="text-[12px] font-semibold text-[#9A6B16]">{note}</span>
+        </div>
+        <div className="space-y-0.5">
+          {items.map((it) => (
+            <Link
+              key={it.href}
+              href={it.href}
+              onClick={onNavigate}
+              className="group flex items-center gap-3 p-2 rounded-[10px] hover:bg-[#FBEFD6] transition-colors"
+            >
+              <img src={it.img} alt="" className="w-12 h-12 rounded-[10px] object-cover border border-[#F1DDBB] shrink-0" />
+              <div className="flex-1 min-w-0">
+                <p className="text-[14px] font-semibold text-[#2A1A12] group-hover:text-[#7E0F15] truncate">{it.title}</p>
+                <p className="text-[13px] text-[#6B5A4A] truncate">{it.desc}</p>
+              </div>
+              {it.tag && (
+                <span className="text-[12px] font-semibold text-[#7E0F15] bg-[#F3D58A]/50 px-2 py-0.5 rounded-full shrink-0">
+                  {it.tag}
+                </span>
+              )}
+            </Link>
+          ))}
+        </div>
+        <Link
+          href={footerHref}
+          onClick={onNavigate}
+          className="mt-2 w-full flex items-center justify-center gap-2 min-h-[44px] rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold transition-colors"
+        >
+          {footerLabel}
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </Link>
+      </div>
+    </div>
+  );
+}
 
 export default function Navbar() {
   const { totalItems, setIsCartOpen } = useCart();
@@ -33,13 +102,16 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [desktopDropdown, setDesktopDropdown] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileSection, setMobileSection] = useState<"puja" | "prasad" | null>("puja");
 
   useEffect(() => {
     setMounted(true);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  const [mobilePrasadOpen, setMobilePrasadOpen] = useState(true);
-  const [mobilePujaOpen, setMobilePujaOpen] = useState(false);
 
   const closeMobileMenu = () => {
     setMobileMenuOpen(false);
@@ -61,22 +133,14 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && mobileMenuOpen) {
-        closeMobileMenu();
+      if (e.key === "Escape") {
+        if (mobileMenuOpen) closeMobileMenu();
+        setDesktopDropdown(null);
       }
     };
-
-    if (mobileMenuOpen) {
-      window.addEventListener("keydown", handleKeyDown);
-    }
-
+    window.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", handleKeyDown);
@@ -86,640 +150,289 @@ export default function Navbar() {
   const isActive = (prefix: string) =>
     pathname === prefix || (prefix !== "/" && pathname?.startsWith(prefix));
 
+  const linkCls = (active: boolean) =>
+    `relative inline-flex items-center gap-1 h-10 px-3 rounded-full text-[15px] font-semibold whitespace-nowrap transition-colors ${
+      active ? "text-[#7E0F15] bg-[#FBEFD6]" : "text-[#3A2A1E] hover:text-[#7E0F15] hover:bg-[#FBEFD6]/70"
+    }`;
+
+  const dropdownTrigger = (key: string, label: string, active: boolean) => (
+    <button
+      type="button"
+      onClick={() => setDesktopDropdown(desktopDropdown === key ? null : key)}
+      aria-expanded={desktopDropdown === key}
+      aria-haspopup="true"
+      className={linkCls(active || desktopDropdown === key)}
+    >
+      {label}
+      <ChevronDown
+        className={`w-4 h-4 transition-transform duration-200 ${desktopDropdown === key ? "rotate-180" : ""}`}
+        aria-hidden="true"
+      />
+    </button>
+  );
+
+  const mobileLink =
+    "flex items-center gap-3 px-3 min-h-[48px] rounded-[12px] text-[15px] font-semibold text-[#2A1A12] hover:bg-[#FBEFD6] transition-colors";
+
   return (
-    <header ref={navRef} className="sticky top-0 z-50 w-full bg-[#FFFFFF] border-b border-[#E5E5E5]">
-      {/* Main Navigation Bar */}
-      <nav className="bg-[#FFFFFF] relative">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-14 sm:h-16">
-            {/* Logo */}
-            <div className="flex items-center">
-              <Link href="/" className="flex items-center group cursor-pointer">
-                <img
-                  src="/veda-structure-logo.avif"
-                  alt="Veda Structure Logo"
-                  className="h-9 sm:h-13 w-auto object-contain flex-shrink-0 group-hover:opacity-90 transition-opacity"
-                />
-              </Link>
-            </div>
+    <header
+      ref={navRef}
+      className={`sticky top-0 z-50 w-full bg-[#FEF7E7]/95 backdrop-blur-md border-b transition-shadow ${
+        scrolled ? "border-[#E3D3B3] shadow-[0_4px_18px_rgba(61,10,10,0.08)]" : "border-[#F1DDBB]"
+      }`}
+    >
+      <nav className="relative" aria-label="Main">
+        <div className="max-w-[1200px] mx-auto px-3 sm:px-6">
+          <div className="flex items-center justify-between gap-3 h-14 sm:h-16">
+            <Link href="/" className="flex items-center shrink-0 group" aria-label="Veda Structure home">
+              <img
+                src="/veda-structure-logo.avif"
+                alt="Veda Structure Logo"
+                className="h-9 sm:h-12 w-auto object-contain mix-blend-multiply group-hover:opacity-90 transition-opacity"
+              />
+            </Link>
 
-            {/* Desktop Navigation Links */}
-            <div className="hidden lg:flex items-center space-x-1 xl:space-x-2 text-[14px] font-semibold uppercase tracking-wide text-[#111111]">
-              {/* Menu 1: Tirth Prasad */}
-              <div
-                className="relative"
-                onMouseEnter={() => setDesktopDropdown("prasad")}
-                onMouseLeave={() => setDesktopDropdown(null)}
-              >
-                <button
-                  onClick={() => setDesktopDropdown(desktopDropdown === "prasad" ? null : "prasad")}
-                  className={`inline-flex items-center gap-1 px-3 py-2 transition-colors cursor-pointer whitespace-nowrap uppercase border-b-2 ${
-                    desktopDropdown === "prasad" || isActive("/prasad")
-                      ? "border-[#FFD21F] text-[#111111]"
-                      : "border-transparent text-[#111111] hover:border-[#FFD21F]"
-                  }`}
-                >
-                  <span>Tirth Prasad</span>
-                  <ChevronDown
-                    className={`w-4 h-4 transition-transform duration-200 ${
-                      desktopDropdown === "prasad" ? "rotate-180 text-[#111111]" : "text-[#555555]"
-                    }`}
-                  />
-                </button>
-
-                {desktopDropdown === "prasad" && (
-                  <div className="absolute top-full left-0 w-[420px] bg-[#FFFFFF] rounded-[14px] shadow-[0_12px_32px_rgba(17,17,17,0.12)] border border-[#EAEAEA] p-4 space-y-2.5 z-50 normal-case tracking-normal">
-                    <div className="text-[14px] font-semibold text-[#555555] px-2 pb-2 border-b border-[#EAEAEA] flex items-center justify-between">
-                      <span>Select Sacred Tirth Dham</span>
-                      <span className="text-[#C62828] font-semibold">Mandir Consecrated</span>
-                    </div>
-
-                    <Link
-                      href="/tirthas/kashi"
-                      onClick={() => setDesktopDropdown(null)}
-                      className="group flex items-start gap-3 p-2.5 rounded-[10px] hover:bg-[#FFF8DB] transition border border-transparent hover:border-[#D9A441]"
-                    >
-                      <img
-                        src="/hero_kashi_temple.jpg"
-                        alt="Shri Kashi Vishwanath Dham"
-                        className="w-11 h-11 rounded-[8px] object-cover border border-[#EAEAEA] flex-shrink-0"
-                      />
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between gap-2">
-                          <p className="font-sans font-semibold text-[14px] text-[#111111]">
-                            Shri Kashi Vishwanath Dham
-                          </p>
-                          <span className="text-[14px] bg-[#FFD21F] text-[#111111] font-semibold px-2 py-0.5 rounded-[6px]">
-                            Kashi
-                          </span>
-                        </div>
-                        <p className="text-[14px] text-[#555555] truncate">
-                          Pure Banarasi Lal Peda, Bhasma & Holy Gangajal
-                        </p>
-                      </div>
-                    </Link>
-
-                    <Link
-                      href="/tirthas/ayodhya"
-                      onClick={() => setDesktopDropdown(null)}
-                      className="group flex items-start gap-3 p-2.5 rounded-[10px] hover:bg-[#FFF8DB] transition border border-transparent hover:border-[#D9A441]"
-                    >
-                      <img
-                        src="/hero_ayodhya_ram_mandir_altar.jpg"
-                        alt="Shri Ayodhya Dham"
-                        className="w-11 h-11 rounded-[8px] object-cover border border-[#EAEAEA] flex-shrink-0"
-                      />
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between gap-2">
-                          <p className="font-sans font-semibold text-[14px] text-[#111111]">
-                            Shri Ayodhya Dham (Ram Lalla)
-                          </p>
-                          <span className="text-[14px] bg-[#FFD21F] text-[#111111] font-semibold px-2 py-0.5 rounded-[6px]">
-                            Ayodhya
-                          </span>
-                        </div>
-                        <p className="text-[14px] text-[#555555] truncate">
-                          Ram Mandir Besan Laddoo, Charan Paduka & Sarayu Jal
-                        </p>
-                      </div>
-                    </Link>
-
-                    <Link
-                      href="/tirthas/vrindavan"
-                      onClick={() => setDesktopDropdown(null)}
-                      className="group flex items-start gap-3 p-2.5 rounded-[10px] hover:bg-[#FFF8DB] transition border border-transparent hover:border-[#D9A441]"
-                    >
-                      <img
-                        src="/hero_vrindavan_banke_bihari_altar.jpg"
-                        alt="Shri Vrindavan Dham"
-                        className="w-11 h-11 rounded-[8px] object-cover border border-[#EAEAEA] flex-shrink-0"
-                      />
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between gap-2">
-                          <p className="font-sans font-semibold text-[14px] text-[#111111]">
-                            Shri Vrindavan Dham (Banke Bihari)
-                          </p>
-                          <span className="text-[14px] bg-[#FFD21F] text-[#111111] font-semibold px-2 py-0.5 rounded-[6px]">
-                            Vrindavan
-                          </span>
-                        </div>
-                        <p className="text-[14px] text-[#555555] truncate">
-                          Mathura Peda, Brajraj Sandalwood & Chhappan Bhog
-                        </p>
-                      </div>
-                    </Link>
-
-                    <Link
-                      href="/tirthas/haridwar"
-                      onClick={() => setDesktopDropdown(null)}
-                      className="group flex items-start gap-3 p-2.5 rounded-[10px] hover:bg-[#FFF8DB] transition border border-transparent hover:border-[#D9A441]"
-                    >
-                      <img
-                        src="/hero_haridwar_ganga_aarti_altar.jpg"
-                        alt="Shri Haridwar & Rishikesh Dham"
-                        className="w-11 h-11 rounded-[8px] object-cover border border-[#EAEAEA] flex-shrink-0"
-                      />
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between gap-2">
-                          <p className="font-sans font-semibold text-[14px] text-[#111111]">
-                            Shri Haridwar & Rishikesh Dham
-                          </p>
-                          <span className="text-[14px] bg-[#FFD21F] text-[#111111] font-semibold px-2 py-0.5 rounded-[6px]">
-                            Haridwar
-                          </span>
-                        </div>
-                        <p className="text-[14px] text-[#555555] truncate">
-                          Har Ki Pauri Brahma Kund Gangajal & Chandi Devi Prasad
-                        </p>
-                      </div>
-                    </Link>
-
-                    <div className="pt-2 border-t border-[#EAEAEA]">
-                      <Link
-                        href="/prasad"
-                        onClick={() => setDesktopDropdown(null)}
-                        className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[14px] font-semibold text-[#111111] transition"
-                      >
-                        <ShoppingBag className="w-4 h-4 text-[#111111]" />
-                        <span>View All Consecrated Prasad</span>
-                        <ArrowRight className="w-4 h-4 text-[#111111]" />
-                      </Link>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Menu 2: Online Puja */}
-              <div
-                className="relative"
-                onMouseEnter={() => setDesktopDropdown("puja")}
-                onMouseLeave={() => setDesktopDropdown(null)}
-              >
-                <button
-                  onClick={() => setDesktopDropdown(desktopDropdown === "puja" ? null : "puja")}
-                  className={`inline-flex items-center gap-1 px-3 py-2 transition-colors cursor-pointer whitespace-nowrap uppercase border-b-2 ${
-                    desktopDropdown === "puja" || isActive("/all-pujas") || isActive("/pujas")
-                      ? "border-[#FFD21F] text-[#111111]"
-                      : "border-transparent text-[#111111] hover:border-[#FFD21F]"
-                  }`}
-                >
-                  <span>Online Puja Seva</span>
-                  <ChevronDown
-                    className={`w-4 h-4 transition-transform duration-200 ${
-                      desktopDropdown === "puja" ? "rotate-180 text-[#111111]" : "text-[#555555]"
-                    }`}
-                  />
-                </button>
-
+            {/* Desktop links */}
+            <div className="hidden lg:flex items-center gap-0.5 xl:gap-1">
+              <div className="relative" onMouseEnter={() => setDesktopDropdown("puja")} onMouseLeave={() => setDesktopDropdown(null)}>
+                {dropdownTrigger("puja", "Puja Seva", Boolean(isActive("/all-pujas") || isActive("/pujas") || isActive("/puja-booking")))}
                 {desktopDropdown === "puja" && (
-                  <div className="absolute top-full left-0 w-[400px] bg-[#FFFFFF] rounded-[14px] shadow-[0_12px_32px_rgba(17,17,17,0.12)] border border-[#EAEAEA] p-4 space-y-2.5 z-50 normal-case tracking-normal">
-                    <div className="text-[14px] font-semibold text-[#555555] px-2 pb-2 border-b border-[#EAEAEA] flex items-center justify-between">
-                      <span>Vedic Puja & Sankalp</span>
-                      <span className="text-[#111111] font-semibold flex items-center gap-1">
-                        <CheckCircle2 className="w-4 h-4 text-[#111111]" /> WhatsApp Video
-                      </span>
-                    </div>
-
-                    <Link
-                      href="/pujas/rudrabhishek-kashi"
-                      onClick={() => setDesktopDropdown(null)}
-                      className="group flex items-start gap-3 p-2.5 rounded-[10px] hover:bg-[#FFF8DB] cursor-pointer transition border border-transparent hover:border-[#D9A441]"
-                    >
-                      <img
-                        src="/hero_kashi_temple.jpg"
-                        alt="Maha Rudrabhishek Kashi"
-                        className="w-11 h-11 rounded-[8px] object-cover border border-[#EAEAEA] flex-shrink-0"
-                      />
-                      <div className="flex-1 min-w-0">
-                        <p className="font-sans font-semibold text-[14px] text-[#111111]">
-                          Maha Rudrabhishek (Kashi)
-                        </p>
-                        <p className="text-[14px] text-[#555555]">
-                          11 Anuvakas Sri Rudram chanted with your family Gotra
-                        </p>
-                      </div>
-                    </Link>
-
-                    <Link
-                      href="/pujas/ram-lalla-archana"
-                      onClick={() => setDesktopDropdown(null)}
-                      className="group flex items-start gap-3 p-2.5 rounded-[10px] hover:bg-[#FFF8DB] cursor-pointer transition border border-transparent hover:border-[#D9A441]"
-                    >
-                      <img
-                        src="/hero_ayodhya_ram_mandir_altar.jpg"
-                        alt="Ram Lalla Sahasranama Ayodhya"
-                        className="w-11 h-11 rounded-[8px] object-cover border border-[#EAEAEA] flex-shrink-0"
-                      />
-                      <div className="flex-1 min-w-0">
-                        <p className="font-sans font-semibold text-[14px] text-[#111111]">
-                          Ram Lalla Sahasranama (Ayodhya)
-                        </p>
-                        <p className="text-[14px] text-[#555555]">
-                          1008 Holy Names chanted with Tulsi & Lotus flowers
-                        </p>
-                      </div>
-                    </Link>
-
-                    <Link
-                      href="/pujas/banke-bihari-chhappan-bhog-seva"
-                      onClick={() => setDesktopDropdown(null)}
-                      className="group flex items-start gap-3 p-2.5 rounded-[10px] hover:bg-[#FFF8DB] cursor-pointer transition border border-transparent hover:border-[#D9A441]"
-                    >
-                      <img
-                        src="/hero_vrindavan_banke_bihari_altar.jpg"
-                        alt="Banke Bihari Shringar Vrindavan"
-                        className="w-11 h-11 rounded-[8px] object-cover border border-[#EAEAEA] flex-shrink-0"
-                      />
-                      <div className="flex-1 min-w-0">
-                        <p className="font-sans font-semibold text-[14px] text-[#111111]">
-                          Banke Bihari Shringar (Vrindavan)
-                        </p>
-                        <p className="text-[14px] text-[#555555]">
-                          Rajbhog Darshan offering with video proof
-                        </p>
-                      </div>
-                    </Link>
-
-                    <div className="pt-2 border-t border-[#EAEAEA]">
-                      <Link
-                        href="/all-pujas"
-                        onClick={() => setDesktopDropdown(null)}
-                        className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] text-[14px] font-semibold transition cursor-pointer"
-                      >
-                        <Flame className="w-4 h-4 text-[#111111]" />
-                        <span>Explore All 21 Sacred Pujas</span>
-                        <ArrowRight className="w-4 h-4 text-[#111111]" />
-                      </Link>
-                    </div>
-                  </div>
+                  <DropdownPanel
+                    heading="Vedic Puja & Sankalp"
+                    note="Video on WhatsApp"
+                    items={PUJA_LINKS}
+                    footerHref="/all-pujas"
+                    footerLabel="Explore all pujas"
+                    onNavigate={() => setDesktopDropdown(null)}
+                  />
                 )}
               </div>
 
-              {/* Menu 3: Holy Tirthas */}
-              <Link
-                href="/tirthas"
-                className={`px-3 py-2 transition cursor-pointer whitespace-nowrap border-b-2 ${
-                  isActive("/tirthas")
-                    ? "border-[#FFD21F] text-[#111111]"
-                    : "border-transparent text-[#111111] hover:border-[#FFD21F]"
-                }`}
-              >
+              <Link href="/chadhava" className={linkCls(Boolean(isActive("/chadhava")))}>
+                Chadhava
+              </Link>
+
+              <div className="relative" onMouseEnter={() => setDesktopDropdown("prasad")} onMouseLeave={() => setDesktopDropdown(null)}>
+                {dropdownTrigger("prasad", "Tirth Prasad", Boolean(isActive("/prasad")))}
+                {desktopDropdown === "prasad" && (
+                  <DropdownPanel
+                    heading="Prasad by Dham"
+                    note="Mandir consecrated"
+                    items={DHAM_LINKS}
+                    footerHref="/prasad"
+                    footerLabel="View all prasad"
+                    onNavigate={() => setDesktopDropdown(null)}
+                  />
+                )}
+              </div>
+
+              <Link href="/tirthas" className={linkCls(Boolean(isActive("/tirthas")))}>
                 Holy Tirthas
               </Link>
-
-              {/* Menu 4: Sanctity Guarantee */}
-              <Link
-                href="/sanctity"
-                className={`px-3 py-2 transition cursor-pointer whitespace-nowrap border-b-2 ${
-                  isActive("/sanctity")
-                    ? "border-[#FFD21F] text-[#111111]"
-                    : "border-transparent text-[#111111] hover:border-[#FFD21F]"
-                }`}
-              >
-                Sanctity Guarantee
+              <Link href="/sanctity" className={`${linkCls(Boolean(isActive("/sanctity")))} hidden xl:inline-flex`}>
+                Sanctity
               </Link>
-
-              {/* Menu 5: Devotee Support */}
-              <Link
-                href="/support"
-                className={`px-3 py-2 transition cursor-pointer whitespace-nowrap border-b-2 ${
-                  isActive("/support")
-                    ? "border-[#FFD21F] text-[#111111]"
-                    : "border-transparent text-[#111111] hover:border-[#FFD21F]"
-                }`}
-              >
+              <Link href="/support" className={linkCls(Boolean(isActive("/support")))}>
                 Support
               </Link>
             </div>
 
-            {/* Right Action Buttons */}
-            <div className="flex items-center gap-2 flex-shrink-0 flex-nowrap">
-              
-              <div className="inline-flex items-center">
-                <AccountHeaderPill compact />
-              </div>
-
-              {/* Cart Button — Approved #E65100 Exception (Icon Only) */}
-              <button
-                onClick={() => setIsCartOpen(true)}
-                className="relative inline-flex items-center justify-center gap-1.5 bg-[#E65100] hover:opacity-90 text-white min-w-10 h-10 px-2.5 rounded-[10px] font-semibold text-[14px] transition-opacity cursor-pointer"
-                aria-label="View sacred cart thali"
+            {/* Actions */}
+            <div className="flex items-center gap-2 shrink-0">
+              <Link
+                href="/all-pujas"
+                className="hidden md:inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[14px] font-semibold transition-colors"
               >
-                <ShoppingBag className="w-5 h-5 text-white shrink-0" />
+                <Flame className="w-4 h-4 text-[#F3D58A]" aria-hidden="true" />
+                Book Puja
+              </Link>
+
+              <AccountHeaderPill compact />
+
+              <button
+                type="button"
+                onClick={() => setIsCartOpen(true)}
+                className="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] hover:bg-[#FBEFD6] text-[#7E0F15] transition-colors"
+                aria-label={totalItems > 0 ? `View cart, ${totalItems} items` : "View cart"}
+              >
+                <ShoppingBag className="w-5 h-5" aria-hidden="true" />
                 {totalItems > 0 && (
-                  <span className="bg-[#FFD21F] text-[#111111] font-bold text-[14px] min-w-[20px] h-[20px] px-1 rounded-[6px] flex items-center justify-center">
+                  <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-[#7E0F15] text-white text-[12px] font-bold flex items-center justify-center ring-2 ring-[#FEF7E7]">
                     {totalItems}
                   </span>
                 )}
               </button>
 
-              {/* Mobile Menu Toggle Button */}
               <button
+                type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-[10px] text-[#111111] bg-[#FFFFFF] hover:bg-[#FFF8DB] border border-[#E5E5E5] transition focus:outline-none focus:ring-2 focus:ring-[#FFD21F] cursor-pointer"
+                className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441]"
                 aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={mobileMenuOpen}
               >
-                {mobileMenuOpen ? <X className="w-5 h-5 text-[#111111]" /> : <Menu className="w-5 h-5 text-[#111111]" />}
+                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
             </div>
           </div>
         </div>
 
-        {/* 3. Mobile Slide-Over Navigation Drawer */}
+        {/* Mobile drawer */}
         {mounted &&
           mobileMenuOpen &&
           typeof document !== "undefined" &&
           createPortal(
-            <div className="lg:hidden fixed inset-0 z-[9999] flex">
-              <div
-                className="fixed inset-0 bg-black/50 transition-opacity"
-                onClick={closeMobileMenu}
-              />
+            <div className="lg:hidden fixed inset-0 z-[9999] flex" role="dialog" aria-modal="true" aria-label="Menu">
+              <div className="fixed inset-0 bg-[#2A0507]/60 backdrop-blur-[2px]" onClick={closeMobileMenu} />
 
-              <div className="relative ml-auto w-full max-w-full sm:max-w-md bg-[#FFFFFF] h-full shadow-2xl flex flex-col z-10 border-l border-[#EAEAEA] overflow-y-auto">
-                {/* Drawer Header */}
-                <div className="flex items-center justify-between p-4 bg-[#FFFFFF] border-b border-[#EAEAEA]">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-[8px] bg-[#FFD21F] flex items-center justify-center text-[#111111]">
-                      <KalashIcon className="w-5 h-5 text-[#111111]" />
-                    </div>
+              <div className="relative ml-auto w-full sm:max-w-md h-full bg-[#FEF7E7] shadow-2xl flex flex-col z-10 overflow-y-auto">
+                {/* Header */}
+                <div className="shrink-0 bg-[#7E0F15] text-white px-4 pt-4 pb-4">
+                  <div className="relative flex items-center justify-between">
                     <div>
-                      <h2 className="font-sans text-[18px] font-bold text-[#111111] leading-tight">
-                        VedaTirth Seva
-                      </h2>
-                      <p className="text-[14px] text-[#555555]">
-                        Sacred Temple Prasad & Vedic Puja
-                      </p>
+                      <p className="font-veda-serif text-[20px] font-bold leading-tight">Veda Structure</p>
+                      <p className="text-[13px] text-[#F3D58A]">Temple Puja, Chadhava & Prasad</p>
                     </div>
+                    <button
+                      type="button"
+                      onClick={closeMobileMenu}
+                      className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center"
+                      aria-label="Close navigation menu"
+                    >
+                      <X className="w-5 h-5" />
+                    </button>
                   </div>
+                  <div className="relative mt-4 grid grid-cols-2 gap-2">
+                    <Link
+                      href="/all-pujas"
+                      onClick={closeMobileMenu}
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[46px] rounded-full bg-[#F3D58A] text-[#3D0A0A] text-[15px] font-bold"
+                    >
+                      <Flame className="w-4 h-4" aria-hidden="true" />
+                      Book Puja
+                    </Link>
+                    <Link
+                      href="/chadhava"
+                      onClick={closeMobileMenu}
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[46px] rounded-full border border-[#F3D58A]/60 text-white text-[15px] font-semibold"
+                    >
+                      <Sparkles className="w-4 h-4 text-[#F3D58A]" aria-hidden="true" />
+                      Chadhava
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="flex-1 p-3 space-y-1">
+                  {/* Puja accordion */}
                   <button
-                    onClick={closeMobileMenu}
-                    className="w-10 h-10 rounded-[8px] bg-[#F5F5F5] hover:bg-[#EAEAEA] flex items-center justify-center text-[#111111] transition cursor-pointer"
-                    aria-label="Close navigation menu"
+                    type="button"
+                    onClick={() => setMobileSection(mobileSection === "puja" ? null : "puja")}
+                    aria-expanded={mobileSection === "puja"}
+                    className={`${mobileLink} w-full justify-between`}
                   >
-                    <X className="w-5 h-5" />
+                    <span className="flex items-center gap-3">
+                      <Flame className="w-5 h-5 text-[#B8893A]" aria-hidden="true" />
+                      Puja Seva
+                    </span>
+                    <ChevronDown className={`w-4 h-4 text-[#6B5A4A] transition-transform ${mobileSection === "puja" ? "rotate-180" : ""}`} />
                   </button>
-                </div>
-
-                {/* Navigation Items */}
-                <div className="flex-1 p-4 space-y-2 divide-y divide-[#EAEAEA]">
-                  {/* Accordion 1: Tirth Dhams & Prasad */}
-                  <div className="pt-1">
-                    <button
-                      onClick={() => setMobilePrasadOpen(!mobilePrasadOpen)}
-                      className="w-full flex items-center justify-between py-3 min-h-[44px] text-left text-[15px] font-semibold text-[#111111] cursor-pointer"
-                    >
-                      <span className="flex items-center gap-2">
-                        <DiyaIcon className="w-4 h-4 text-[#C62828]" />
-                        Tirth Dhams & Prasad
-                      </span>
-                      <ChevronDown
-                        className={`w-4 h-4 text-[#555555] transition-transform ${
-                          mobilePrasadOpen ? "rotate-180 text-[#111111]" : ""
-                        }`}
-                      />
-                    </button>
-
-                    {mobilePrasadOpen && (
-                      <div className="mt-1 pl-3 space-y-1.5 border-l-2 border-[#FFD21F]">
-                        <Link
-                          href="/tirthas/kashi"
-                          onClick={closeMobileMenu}
-                          className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-[8px] text-[14px] font-semibold text-[#111111] hover:bg-[#FFF8DB]"
-                        >
-                          <img
-                            src="/hero_kashi_temple.jpg"
-                            alt="Shri Kashi Vishwanath Dham"
-                            className="w-9 h-9 rounded-[8px] object-cover border border-[#EAEAEA] shrink-0"
-                          />
-                          <div>
-                            <p className="font-sans">Shri Kashi Vishwanath Dham</p>
-                            <p className="text-[14px] text-[#555555] font-normal">Banarasi Lal Peda & Ganga Jal</p>
-                          </div>
+                  {mobileSection === "puja" && (
+                    <div className="ml-5 pl-3 border-l-2 border-[#D9A441]/60 space-y-0.5 pb-1">
+                      {PUJA_LINKS.map((it) => (
+                        <Link key={it.href} href={it.href} onClick={closeMobileMenu} className="flex items-center gap-3 p-2 min-h-[48px] rounded-[10px] hover:bg-[#FBEFD6]">
+                          <img src={it.img} alt="" className="w-10 h-10 rounded-[8px] object-cover border border-[#F1DDBB] shrink-0" />
+                          <span className="min-w-0">
+                            <span className="block text-[14px] font-semibold text-[#2A1A12] truncate">{it.title}</span>
+                            <span className="block text-[13px] text-[#6B5A4A] truncate">{it.desc}</span>
+                          </span>
                         </Link>
+                      ))}
+                      <Link href="/all-pujas" onClick={closeMobileMenu} className="flex items-center gap-1.5 px-2 min-h-[44px] text-[14px] font-semibold text-[#7E0F15]">
+                        All pujas <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  )}
 
-                        <Link
-                          href="/tirthas/ayodhya"
-                          onClick={closeMobileMenu}
-                          className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-[8px] text-[14px] font-semibold text-[#111111] hover:bg-[#FFF8DB]"
-                        >
-                          <img
-                            src="/hero_ayodhya_ram_mandir_altar.jpg"
-                            alt="Shri Ayodhya Dham"
-                            className="w-9 h-9 rounded-[8px] object-cover border border-[#EAEAEA] shrink-0"
-                          />
-                          <div>
-                            <p className="font-sans">Shri Ayodhya Dham (Ram Lalla)</p>
-                            <p className="text-[14px] text-[#555555] font-normal">Besan Laddoo & Charan Paduka</p>
-                          </div>
+                  {/* Prasad accordion */}
+                  <button
+                    type="button"
+                    onClick={() => setMobileSection(mobileSection === "prasad" ? null : "prasad")}
+                    aria-expanded={mobileSection === "prasad"}
+                    className={`${mobileLink} w-full justify-between`}
+                  >
+                    <span className="flex items-center gap-3">
+                      <ShoppingBag className="w-5 h-5 text-[#B8893A]" aria-hidden="true" />
+                      Tirth Prasad
+                    </span>
+                    <ChevronDown className={`w-4 h-4 text-[#6B5A4A] transition-transform ${mobileSection === "prasad" ? "rotate-180" : ""}`} />
+                  </button>
+                  {mobileSection === "prasad" && (
+                    <div className="ml-5 pl-3 border-l-2 border-[#D9A441]/60 space-y-0.5 pb-1">
+                      {DHAM_LINKS.map((it) => (
+                        <Link key={it.href} href={it.href} onClick={closeMobileMenu} className="flex items-center gap-3 p-2 min-h-[48px] rounded-[10px] hover:bg-[#FBEFD6]">
+                          <img src={it.img} alt="" className="w-10 h-10 rounded-[8px] object-cover border border-[#F1DDBB] shrink-0" />
+                          <span className="min-w-0">
+                            <span className="block text-[14px] font-semibold text-[#2A1A12] truncate">{it.title}</span>
+                            <span className="block text-[13px] text-[#6B5A4A] truncate">{it.desc}</span>
+                          </span>
                         </Link>
+                      ))}
+                      <Link href="/prasad" onClick={closeMobileMenu} className="flex items-center gap-1.5 px-2 min-h-[44px] text-[14px] font-semibold text-[#7E0F15]">
+                        All prasad <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  )}
 
-                        <Link
-                          href="/tirthas/vrindavan"
-                          onClick={closeMobileMenu}
-                          className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-[8px] text-[14px] font-semibold text-[#111111] hover:bg-[#FFF8DB]"
-                        >
-                          <img
-                            src="/hero_vrindavan_banke_bihari_altar.jpg"
-                            alt="Shri Vrindavan Dham"
-                            className="w-9 h-9 rounded-[8px] object-cover border border-[#EAEAEA] shrink-0"
-                          />
-                          <div>
-                            <p className="font-sans">Shri Vrindavan Dham (Banke Bihari)</p>
-                            <p className="text-[14px] text-[#555555] font-normal">Mathura Peda & Brajraj Chandan</p>
-                          </div>
-                        </Link>
+                  <Link href="/chadhava" onClick={closeMobileMenu} className={mobileLink}>
+                    <Sparkles className="w-5 h-5 text-[#B8893A]" aria-hidden="true" /> Chadhava
+                  </Link>
+                  <Link href="/tirthas" onClick={closeMobileMenu} className={mobileLink}>
+                    <MapPin className="w-5 h-5 text-[#B8893A]" aria-hidden="true" /> Holy Tirthas
+                  </Link>
+                  <Link href="/sanctity" onClick={closeMobileMenu} className={mobileLink}>
+                    <ShieldCheck className="w-5 h-5 text-[#B8893A]" aria-hidden="true" /> Sanctity Guarantee
+                  </Link>
+                  <Link href="/reviews" onClick={closeMobileMenu} className={mobileLink}>
+                    <Star className="w-5 h-5 text-[#B8893A]" aria-hidden="true" /> Devotee Reviews
+                  </Link>
+                  <Link href="/support" onClick={closeMobileMenu} className={mobileLink}>
+                    <PhoneCall className="w-5 h-5 text-[#B8893A]" aria-hidden="true" /> Devotee Support
+                  </Link>
 
-                        <Link
-                          href="/tirthas/haridwar"
-                          onClick={closeMobileMenu}
-                          className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-[8px] text-[14px] font-semibold text-[#111111] hover:bg-[#FFF8DB]"
-                        >
-                          <img
-                            src="/hero_haridwar_ganga_aarti_altar.jpg"
-                            alt="Shri Haridwar Dham"
-                            className="w-9 h-9 rounded-[8px] object-cover border border-[#EAEAEA] shrink-0"
-                          />
-                          <div>
-                            <p className="font-sans">Shri Haridwar & Rishikesh Dham</p>
-                            <p className="text-[14px] text-[#555555] font-normal">Brahma Kund Gangajal & Chandi Devi Prasad</p>
-                          </div>
-                        </Link>
+                  <div className="h-px bg-[#F1DDBB] my-2" />
 
-                        <Link
-                          href="/prasad"
-                          onClick={closeMobileMenu}
-                          className="flex items-center gap-2 p-2.5 min-h-[44px] rounded-[8px] text-[14px] font-semibold text-[#111111] bg-[#FFD21F]"
-                        >
-                          <ShoppingBag className="w-4 h-4 text-[#111111]" />
-                          <span>View All Consecrated Prasad →</span>
-                        </Link>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Accordion 2: Online Puja */}
-                  <div className="pt-2">
-                    <button
-                      onClick={() => setMobilePujaOpen(!mobilePujaOpen)}
-                      className="w-full flex items-center justify-between py-3 min-h-[44px] text-left text-[15px] font-semibold text-[#111111] cursor-pointer"
-                    >
-                      <span className="flex items-center gap-2">
-                        <Flame className="w-4 h-4 text-[#C62828]" />
-                        Online Puja Seva
-                      </span>
-                      <ChevronDown
-                        className={`w-4 h-4 text-[#555555] transition-transform ${
-                          mobilePujaOpen ? "rotate-180 text-[#111111]" : ""
-                        }`}
-                      />
-                    </button>
-
-                    {mobilePujaOpen && (
-                      <div className="mt-1 pl-3 space-y-1.5 border-l-2 border-[#FFD21F]">
-                        <Link
-                          href="/pujas/rudrabhishek-kashi"
-                          onClick={closeMobileMenu}
-                          className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-[8px] text-[14px] font-semibold text-[#111111] hover:bg-[#FFF8DB] cursor-pointer"
-                        >
-                          <img
-                            src="/hero_kashi_temple.jpg"
-                            alt="Maha Rudrabhishek Kashi"
-                            className="w-9 h-9 rounded-[8px] object-cover border border-[#EAEAEA] shrink-0"
-                          />
-                          <div>
-                            <p className="font-sans">Maha Rudrabhishek (Kashi)</p>
-                            <p className="text-[14px] text-[#555555] font-medium">₹2,100 • Video Sankalp</p>
-                          </div>
-                        </Link>
-
-                        <Link
-                          href="/pujas/ram-lalla-archana"
-                          onClick={closeMobileMenu}
-                          className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-[8px] text-[14px] font-semibold text-[#111111] hover:bg-[#FFF8DB] cursor-pointer"
-                        >
-                          <img
-                            src="/hero_ayodhya_ram_mandir_altar.jpg"
-                            alt="Ram Lalla Sahasranama Ayodhya"
-                            className="w-9 h-9 rounded-[8px] object-cover border border-[#EAEAEA] shrink-0"
-                          />
-                          <div>
-                            <p className="font-sans">Ram Lalla Sahasranama (Ayodhya)</p>
-                            <p className="text-[14px] text-[#555555] font-medium">₹1,501 • Video Darshan</p>
-                          </div>
-                        </Link>
-
-                        <Link
-                          href="/pujas/banke-bihari-chhappan-bhog-seva"
-                          onClick={closeMobileMenu}
-                          className="flex items-center gap-2.5 p-2.5 min-h-[44px] rounded-[8px] text-[14px] font-semibold text-[#111111] hover:bg-[#FFF8DB] cursor-pointer"
-                        >
-                          <img
-                            src="/hero_vrindavan_banke_bihari_altar.jpg"
-                            alt="Banke Bihari Shringar Vrindavan"
-                            className="w-9 h-9 rounded-[8px] object-cover border border-[#EAEAEA] shrink-0"
-                          />
-                          <div>
-                            <p className="font-sans">Banke Bihari Shringar (Vrindavan)</p>
-                            <p className="text-[14px] text-[#555555] font-medium">₹3,100 • Daily Rajbhog Darshan</p>
-                          </div>
-                        </Link>
-
-                        <Link
-                          href="/all-pujas"
-                          onClick={closeMobileMenu}
-                          className="flex items-center gap-2 p-2.5 min-h-[44px] rounded-[8px] text-[14px] font-semibold text-[#111111] bg-[#FFD21F] cursor-pointer"
-                        >
-                          <Flame className="w-4 h-4 text-[#C62828]" />
-                          <span>View All Puja Services →</span>
-                        </Link>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Direct Links */}
-                  <div className="pt-2">
+                  <div className="grid grid-cols-2 gap-2">
                     <Link
-                      href="/tirthas"
+                      href="/account"
                       onClick={closeMobileMenu}
-                      className="flex items-center gap-2.5 py-3 min-h-[44px] text-[15px] font-semibold text-[#111111] hover:text-[#C62828] cursor-pointer"
+                      className="flex items-center justify-center gap-2 min-h-[48px] rounded-[12px] border border-[#E3D3B3] bg-[#FFF9EF] text-[14px] font-semibold text-[#2A1A12]"
                     >
-                      <KalashIcon className="w-4 h-4 text-[#111111]" />
-                      <span>Sacred Tirth Dhaams</span>
+                      <User className="w-4 h-4 text-[#7E0F15]" aria-hidden="true" /> My Account
                     </Link>
-                  </div>
-
-                  <div className="pt-2">
                     <Link
-                      href="/sanctity"
+                      href="/track-order"
                       onClick={closeMobileMenu}
-                      className="flex items-center gap-2.5 py-3 min-h-[44px] text-[15px] font-semibold text-[#111111] hover:text-[#C62828] cursor-pointer"
+                      className="flex items-center justify-center gap-2 min-h-[48px] rounded-[12px] border border-[#E3D3B3] bg-[#FFF9EF] text-[14px] font-semibold text-[#2A1A12]"
                     >
-                      <ShieldCheck className="w-4 h-4 text-[#111111]" />
-                      <span>Sanctity & Purity Guarantee</span>
-                    </Link>
-                  </div>
-
-                  <div className="pt-2">
-                    <Link
-                      href="/support"
-                      onClick={closeMobileMenu}
-                      className="flex items-center gap-2.5 py-3 min-h-[44px] text-[15px] font-semibold text-[#111111] hover:text-[#C62828] cursor-pointer"
-                    >
-                      <PhoneCall className="w-4 h-4 text-[#111111]" />
-                      <span>Devotee Support & Seva</span>
-                    </Link>
-                  </div>
-
-                  <div className="pt-2">
-                    <Link
-                      href="/reviews"
-                      onClick={closeMobileMenu}
-                      className="flex items-center gap-2.5 py-3 min-h-[44px] text-[15px] font-semibold text-[#111111] hover:text-[#C62828] cursor-pointer"
-                    >
-                      <Star className="w-4 h-4 text-[#D9A441] fill-[#D9A441]" />
-                      <span>Devotee Reviews</span>
+                      <Clock className="w-4 h-4 text-[#7E0F15]" aria-hidden="true" /> Track Order
                     </Link>
                   </div>
                 </div>
 
-                {/* Drawer Footer Actions */}
-                <div className="p-4 bg-[#FFF8DB] border-t border-[#EAEAEA] space-y-2.5">
-                  <Link
-                    href="/account"
-                    onClick={closeMobileMenu}
-                    className="w-full py-2.5 px-4 min-h-[46px] rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[15px] font-semibold text-[#111111] transition flex items-center justify-center gap-2 cursor-pointer"
+                <div className="shrink-0 p-3 border-t border-[#F1DDBB] bg-[#FBEFD6] grid grid-cols-2 gap-2">
+                  <a
+                    href={SITE_CONFIG.contact.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 min-h-[46px] rounded-full bg-[#7E0F15] text-white text-[14px] font-semibold"
                   >
-                    <User className="w-4 h-4 text-[#111111]" />
-                    <span>Devotee Profile (यजमान)</span>
-                  </Link>
-
-                  <Link
-                    href="/track-order"
-                    onClick={closeMobileMenu}
-                    className="w-full py-2.5 px-4 min-h-[46px] rounded-[10px] bg-[#FFFFFF] border border-[#EAEAEA] hover:border-[#D9A441] text-[15px] font-semibold text-[#111111] transition flex items-center justify-center gap-2 cursor-pointer"
+                    <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp
+                  </a>
+                  <a
+                    href={`tel:+${SITE_CONFIG.contact.phoneRaw}`}
+                    className="flex items-center justify-center gap-2 min-h-[46px] rounded-full border border-[#7E0F15]/40 bg-[#FFF9EF] text-[#7E0F15] text-[14px] font-semibold"
                   >
-                    <Clock className="w-4 h-4 text-[#111111]" />
-                    <span>Track Order Status</span>
-                  </Link>
-
-                  <Link
-                    href="/all-pujas"
-                    onClick={closeMobileMenu}
-                    className="w-full py-3 px-4 min-h-[46px] rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] text-[16px] font-semibold transition flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <Flame className="w-4 h-4 text-[#111111]" />
-                    <span>Book Puja</span>
-                  </Link>
-
-                  <div className="pt-2 flex items-center justify-end text-[14px] text-[#555555] border-t border-[#E5E5E5]">
-                    <a
-                      href={`tel:+${SITE_CONFIG.contact.phoneRaw}`}
-                      className="flex items-center gap-1.5 font-semibold text-[#111111] hover:underline"
-                    >
-                      <PhoneCall className="w-4 h-4" /> {SITE_CONFIG.contact.phoneDisplay}
-                    </a>
-                  </div>
+                    <PhoneCall className="w-4 h-4" aria-hidden="true" /> Call us
+                  </a>
                 </div>
               </div>
             </div>,

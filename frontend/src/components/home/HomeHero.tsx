@@ -5,7 +5,7 @@ import Link from "next/link";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import { ArrowRight, Calendar, ChevronLeft, ChevronRight, MapPin, Package, ShieldCheck, Video } from "lucide-react";
-import { btnPrimary, btnSecondary } from "./shared";
+import { btnPrimary } from "./shared";
 
 interface UpcomingPujaSlide {
   id: string;
@@ -75,8 +75,8 @@ const UPCOMING_PUJA_SLIDES: UpcomingPujaSlide[] = [
 
 const TRUST = [
   { icon: ShieldCheck, label: "Temple Acharyas" },
-  { icon: Video, label: "Sankalp video on WhatsApp" },
-  { icon: Package, label: "Prasad at your home" },
+  { icon: Video, label: "Video on WhatsApp" },
+  { icon: Package, label: "Prasad at home" },
 ];
 
 function UpcomingPujaCard() {
@@ -100,7 +100,7 @@ function UpcomingPujaCard() {
   }, [emblaApi, onSelect]);
 
   return (
-    <div className="bg-[#FFF9EF] rounded-[14px] border border-[#E3D3B3] shadow-[0_12px_32px_rgba(90,10,15,0.18)] overflow-hidden">
+    <div className="bg-[#FFF9EF] rounded-[16px] border border-[#D9A441]/70 shadow-[0_16px_40px_rgba(0,0,0,0.35)] overflow-hidden">
       <div className="flex items-center justify-between gap-2 px-4 py-2.5 bg-[#7E0F15] text-[#FBE9D0]">
         <span className="text-[13px] font-semibold tracking-wide uppercase">Upcoming puja</span>
         <div className="flex items-center gap-1">
@@ -198,61 +198,72 @@ function UpcomingPujaCard() {
 
 export default function HomeHero() {
   return (
-    <section id="hero-section" className="relative bg-[#FEF7E7] border-b border-[#F1DDBB] overflow-hidden">
-      {/* Background photograph: right side on desktop, faded top band on mobile */}
-      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <section id="hero-section" className="relative isolate overflow-hidden bg-[#3D0A0A] text-[#FBE9D0]">
+      {/* Background: Kashi ghat aarti, with a deep maroon wash (no white haze) */}
+      <div className="absolute inset-0 -z-10" aria-hidden="true">
         <img
-          src="/hero_pandit_puja_source.jpg"
+          src="/hero_kashi_temple.jpg"
           alt=""
           fetchPriority="high"
-          className="absolute inset-y-0 right-0 h-full w-full lg:w-[68%] object-cover object-[70%_center]"
+          className="absolute inset-0 w-full h-full object-cover object-[62%_center] hero-kenburns"
         />
-        <div className="absolute inset-0 lg:hidden bg-gradient-to-b from-[#FEF7E7]/80 via-[#FEF7E7]/93 to-[#FEF7E7]" />
-        <div className="absolute inset-0 hidden lg:block bg-gradient-to-r from-[#FEF7E7] from-[34%] via-[#FEF7E7]/80 via-[48%] to-[#FEF7E7]/0 to-[70%]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#2A0507]/55 via-[#3D0A0A]/80 to-[#3D0A0A] lg:hidden" />
+        <div className="absolute inset-0 hidden lg:block bg-gradient-to-r from-[#2A0507]/95 via-[#3D0A0A]/75 via-[45%] to-[#3D0A0A]/20" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#2A0507]/70 to-transparent" />
       </div>
 
-      <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-12 lg:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <div className="lg:col-span-6 min-w-0 text-center lg:text-left">
-          <p className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#D9A441]/60 bg-[#FFF9EF]/90 text-[13px] font-semibold text-[#7E0F15]">
+      <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-10 lg:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div className="lg:col-span-7 min-w-0 text-center lg:text-left">
+          <p className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#D9A441]/50 bg-white/5 backdrop-blur-sm text-[13px] font-semibold text-[#F3D58A]">
             Kashi · Ayodhya · Vrindavan · Haridwar
           </p>
-          <h1 className="font-veda-serif mt-4 text-[32px] sm:text-[44px] lg:text-[50px] font-bold text-[#7E0F15] leading-[1.1] tracking-normal">
-            Vedic Puja &amp; Chadhava at India&apos;s revered Mandirs
+
+          <p className="font-devanagari sm:mt-4 text-[17px] sm:text-[19px] font-semibold text-[#F3D58A]">
+            ॥ श्रद्धा से संकल्प, मंदिर से प्रसाद ॥
+          </p>
+          <h1 className="font-veda-serif mt-2 text-[34px] sm:text-[46px] lg:text-[56px] font-bold text-white leading-[1.08] tracking-normal">
+            Vedic Puja &amp; Chadhava at{" "}
+<span className="text-[#F3D58A]">India&apos;s revered Mandirs</span>
           </h1>
-          <div className="flex items-center justify-center lg:justify-start gap-2.5 my-3" aria-hidden="true">
-            <span className="h-px w-12 bg-gradient-to-r from-transparent to-[#D9A441]" />
-            <span className="font-devanagari text-[15px] font-semibold text-[#9A6B16]">॥ संकल्प · पूजा · प्रसाद ॥</span>
-            <span className="h-px w-12 bg-gradient-to-l from-transparent to-[#D9A441]" />
-          </div>
-          <p className="text-[16px] sm:text-[17px] leading-[1.7] text-[#3A2A1E] max-w-[520px] mx-auto lg:mx-0">
+          <p className="mt-4 text-[16px] sm:text-[18px] leading-[1.65] text-[#FBE9D0]/90 max-w-[560px] mx-auto lg:mx-0">
             Book a Gotra Sankalp puja performed by temple Acharyas in your family&apos;s name. Receive the video on
             WhatsApp and temple prasad at your home.
           </p>
 
           <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
-            <Link href="/all-pujas" className={btnPrimary}>
+            <Link
+              href="/all-pujas"
+              className="inline-flex items-center justify-center gap-2 min-h-[50px] px-6 rounded-full bg-[#F3D58A] hover:bg-[#E9C46A] text-[#3D0A0A] text-[16px] font-bold transition-colors"
+            >
               Book a Puja
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
-            <Link id="hero-cta-chadhava" href="/chadhava" className={btnSecondary}>
+            <Link
+              id="hero-cta-chadhava"
+              href="/chadhava"
+              className="inline-flex items-center justify-center gap-2 min-h-[50px] px-6 rounded-full border border-[#F3D58A]/60 bg-white/5 hover:bg-white/10 backdrop-blur-sm text-white text-[16px] font-semibold transition-colors"
+            >
               Offer Chadhava · ₹101+
             </Link>
           </div>
 
-          <ul className="mt-6 flex flex-wrap justify-center lg:justify-start gap-x-5 gap-y-2">
+          <ul className="mt-5 flex flex-wrap justify-center lg:justify-start gap-x-5 gap-y-2">
             {TRUST.map(({ icon: Icon, label }) => (
-              <li key={label} className="inline-flex items-center gap-2 text-[14px] font-medium text-[#3A2A1E]">
-                <Icon className="w-4 h-4 text-[#B8893A]" aria-hidden="true" />
+              <li key={label} className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#FBE9D0]/90">
+                <Icon className="w-4 h-4 text-[#F3D58A]" aria-hidden="true" />
                 {label}
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="lg:col-span-5 lg:col-start-8 min-w-0 w-full max-w-[440px] mx-auto lg:max-w-none">
+        <div className="lg:col-span-5 min-w-0 w-full max-w-[440px] mx-auto lg:max-w-none text-left">
           <UpcomingPujaCard />
         </div>
       </div>
+
+      {/* gold ornamental edge */}
+      <div className="h-1.5 bg-gradient-to-r from-[#7E0F15] via-[#D9A441] to-[#7E0F15]" aria-hidden="true" />
     </section>
   );
 }

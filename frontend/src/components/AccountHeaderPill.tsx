@@ -34,9 +34,9 @@ export default function AccountHeaderPill({ className = "inline-flex", compact =
         href="/account"
         title={devotee.fullName}
         aria-label="Account"
-        className={`items-center justify-center w-10 h-10 rounded-[10px] border border-[#E5E5E5] bg-[#FFFFFF] hover:border-[#D9A441] hover:bg-[#FFF8DB] transition-colors text-[#111111] ${className}`}
+        className={`items-center justify-center w-10 h-10 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] hover:bg-[#FBEFD6] transition-colors text-[#7E0F15] ${className}`}
       >
-        <User className="w-5 h-5 text-[#111111]" />
+        <User className="w-5 h-5" />
       </Link>
     );
   }
@@ -46,9 +46,9 @@ export default function AccountHeaderPill({ className = "inline-flex", compact =
       href="/account/login"
       title="Login"
       aria-label="Login"
-      className={`items-center justify-center w-10 h-10 rounded-[10px] border border-[#E5E5E5] bg-[#FFFFFF] hover:border-[#D9A441] hover:bg-[#FFF8DB] text-[#111111] transition-colors ${className}`}
+      className={`items-center justify-center w-10 h-10 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] hover:bg-[#FBEFD6] text-[#7E0F15] transition-colors ${className}`}
     >
-      <User className="w-5 h-5 text-[#111111]" />
+      <User className="w-5 h-5" />
     </Link>
   );
 }

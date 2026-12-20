@@ -59,7 +59,7 @@ const SERVICES = [
     title: "Prasad",
     hindi: "पावन प्रसाद",
     desc: "Temple prasad, vacuum-sealed and delivered home",
-    price: "Delivered across India",
+    price: "Home delivery",
     image: "/banner_prasad_hero.jpg",
     href: "/prasad",
     cta: "Order Prasad",
@@ -69,12 +69,12 @@ const SERVICES = [
 
 export function ServiceDoors() {
   return (
-    <SectionShell id="services" className="!pb-0">
-      <OrnateHeading title="What would you like to offer?" subtitle="Three ways to take part in seva at the Dhams, from wherever you are." />
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <SectionShell id="services" className="[&>div]:!pb-0">
+      <h2 className="sr-only">Our services</h2>
+      <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
         {SERVICES.map(({ title, hindi, desc, price, image, href, cta, icon: Icon }) => (
-          <Link key={href} href={href} className={`group overflow-hidden flex flex-row md:flex-col ${cardBase}`}>
-            <div className="relative w-[38%] md:w-full shrink-0 md:h-44 overflow-hidden bg-[#F5E8CE]">
+          <Link key={href} href={href} className={`group overflow-hidden flex flex-col ${cardBase}`}>
+            <div className="relative h-20 sm:h-36 md:h-44 overflow-hidden bg-[#F5E8CE]">
               <img
                 src={image}
                 alt={`${title} — ${hindi}`}
@@ -82,15 +82,15 @@ export function ServiceDoors() {
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </div>
-            <div className="p-4 sm:p-5 flex flex-col gap-1 min-w-0">
+            <div className="p-2.5 sm:p-5 flex flex-col gap-0.5 sm:gap-1 min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <Icon className="w-5 h-5 text-[#B8893A] shrink-0" aria-hidden="true" />
-                <h3 className="font-veda-serif text-[20px] sm:text-[22px] font-bold text-[#7E0F15] tracking-normal">{title}</h3>
+                <Icon className="hidden sm:block w-5 h-5 text-[#B8893A] shrink-0" aria-hidden="true" />
+                <h3 className="font-veda-serif text-[16px] sm:text-[22px] font-bold text-[#7E0F15] tracking-normal">{title}</h3>
               </div>
-              <p className="font-devanagari text-[14px] text-[#5C1412]">{hindi}</p>
-              <p className="text-[14px] sm:text-[15px] text-[#5A4634] leading-snug">{desc}</p>
-              <p className="text-[13px] font-semibold text-[#9A6B16] mt-1">{price}</p>
-              <span className="mt-2 inline-flex items-center gap-1 text-[15px] font-semibold text-[#7E0F15] group-hover:underline underline-offset-4">
+              <p className="font-devanagari text-[12px] sm:text-[14px] text-[#5C1412]">{hindi}</p>
+              <p className="hidden sm:block text-[15px] text-[#5A4634] leading-snug">{desc}</p>
+              <p className="text-[12px] sm:text-[13px] font-semibold text-[#9A6B16] mt-auto sm:mt-1 leading-tight">{price}</p>
+              <span className="hidden sm:inline-flex mt-2 items-center gap-1 text-[15px] font-semibold text-[#7E0F15] group-hover:underline underline-offset-4">
                 {cta}
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </span>
@@ -120,9 +120,9 @@ export function PopularPujas() {
   return (
     <SectionShell id="popular-pujas">
       <OrnateHeading
-        eyebrow="गोत्र संकल्प सहित वैदिक पूजा"
-        title="Popular Temple Pujas"
+        title="Popular temple pujas"
         subtitle="Performed in your name and Gotra by the Acharyas of each Dham."
+        action={{ href: "/all-pujas", label: "See all" }}
       />
       <div className={`${scrollRow} md:grid-cols-2 lg:grid-cols-4`}>
         {pujas.map((puja) => {
@@ -165,7 +165,7 @@ export function PopularPujas() {
                   </div>
                 </dl>
 
-                <div className="mt-auto pt-4 grid grid-cols-2 gap-2">
+                <div className="mt-auto pt-3 grid grid-cols-2 gap-2">
                   <Link href={`/puja-booking?puja=${puja.id}&mode=online`} className={`${btnPrimary} !px-3 !text-[14px]`}>
                     <Video className="w-4 h-4" aria-hidden="true" />
                     Online
@@ -179,9 +179,6 @@ export function PopularPujas() {
           );
         })}
       </div>
-      <div className="mt-8 flex justify-center">
-        <GoldLink href="/all-pujas">See all pujas</GoldLink>
-      </div>
     </SectionShell>
   );
 }
@@ -192,7 +189,7 @@ export function PopularPujas() {
 export function PujaCategories() {
   return (
     <SectionShell id="puja-categories" tint>
-      <OrnateHeading title="Find a puja by purpose" subtitle="Choose what the Sankalp is for — we will show the pujas that fit." />
+      <OrnateHeading title="Pujas by purpose" action={{ href: "/pujas/category", label: "All categories" }} />
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {PUJA_CATEGORIES.map((cat) => (
           <Link
@@ -213,13 +210,6 @@ export function PujaCategories() {
             <ArrowRight className="hidden sm:block w-4 h-4 text-[#B8893A] shrink-0 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
           </Link>
         ))}
-        <Link
-          href="/all-pujas"
-          className="flex items-center justify-center gap-2 p-3 min-h-[80px] col-span-2 sm:col-span-1 rounded-[12px] border border-dashed border-[#B8893A] text-[15px] font-semibold text-[#7E0F15] hover:bg-[#FFF1D6] transition-colors"
-        >
-          All pujas
-          <ArrowRight className="w-4 h-4" aria-hidden="true" />
-        </Link>
       </div>
     </SectionShell>
   );
@@ -233,9 +223,9 @@ export function ChadhavaHighlights() {
   return (
     <SectionShell id="chadhava-offerings">
       <OrnateHeading
-        eyebrow="मंदिर में चढ़ावा चढ़ाएँ"
-        title="Chadhava at the Sanctum"
-        subtitle="Small offerings from ₹101, placed before the deity on your behalf."
+        title="Chadhava at the sanctum"
+        subtitle="Offerings from ₹101, placed before the deity on your behalf."
+        action={{ href: "/chadhava", label: "See all" }}
       />
       <div className={`${scrollRow} md:grid-cols-2 lg:grid-cols-4`}>
         {items.map((item) => (
@@ -273,9 +263,6 @@ export function ChadhavaHighlights() {
           </article>
         ))}
       </div>
-      <div className="mt-8 flex justify-center">
-        <GoldLink href="/chadhava">See all Chadhava</GoldLink>
-      </div>
     </SectionShell>
   );
 }
@@ -299,7 +286,7 @@ const DHAM_DEITY: Record<string, string> = {
 export function DhamGrid() {
   return (
     <SectionShell id="dhams" tint>
-      <OrnateHeading title="Seva at the four Dhams" subtitle="See every puja, Chadhava and prasad available at each Tirth." />
+      <OrnateHeading title="Choose a Dham" action={{ href: "/tirthas", label: "All Tirthas" }} />
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {FOUR_DHAMS.map((d) => (
           <Link
@@ -352,9 +339,9 @@ export function PrasadHighlights() {
   return (
     <SectionShell id="prasad-store">
       <OrnateHeading
-        eyebrow="पावन प्रसाद घर पर"
-        title="Temple Prasad"
-        subtitle="Prepared in pure desi ghee, offered at the altar and vacuum-sealed for the journey."
+        title="Temple prasad"
+        subtitle="Offered at the altar, vacuum-sealed and delivered home."
+        action={{ href: "/prasad", label: "See all" }}
       />
 
       {isLoading ? (
@@ -429,9 +416,6 @@ export function PrasadHighlights() {
           })}
         </div>
       )}
-      <div className="mt-8 flex justify-center">
-        <GoldLink href="/prasad">See all Prasad</GoldLink>
-      </div>
     </SectionShell>
   );
 }
@@ -449,7 +433,7 @@ const STEPS = [
 export function HowItWorks() {
   return (
     <SectionShell id="how-it-works" tint>
-      <OrnateHeading title="How your puja happens" subtitle="Four steps, from your Sankalp to prasad at your door." />
+      <OrnateHeading title="How it works" />
       <ol className="relative grid grid-cols-1 lg:grid-cols-4 gap-0 lg:gap-6">
         <span className="hidden lg:block absolute top-7 left-[12%] right-[12%] h-px bg-[#D9A441]/70" aria-hidden="true" />
         {STEPS.map(({ title, hindi, desc, icon: Icon }, i) => (
@@ -470,7 +454,7 @@ export function HowItWorks() {
           </li>
         ))}
       </ol>
-      <div className="mt-8 flex flex-wrap justify-center gap-3">
+      <div className="mt-6 flex flex-wrap justify-center lg:justify-start gap-3">
         <Link href="/sanctity" className={btnSecondary}>
           Our sanctity process
         </Link>
@@ -488,11 +472,8 @@ export function HowItWorks() {
 export function HelpBand() {
   const { contact } = SITE_CONFIG;
   return (
-    <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-14">
-      <div className="relative overflow-hidden rounded-[16px] bg-gradient-to-br from-[#7E0F15] to-[#5A0A0F] text-[#FBE9D0] p-6 sm:p-10 grid md:grid-cols-[1.4fr_1fr] gap-6 items-center">
-        <span className="absolute -right-8 -bottom-10 font-devanagari text-[160px] leading-none text-white/5 select-none" aria-hidden="true">
-          ॐ
-        </span>
+    <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-2 pb-8 sm:pb-10">
+      <div className="relative overflow-hidden rounded-[14px] bg-[#7E0F15] text-[#FBE9D0] p-5 sm:p-8 grid md:grid-cols-[1.4fr_1fr] gap-6 items-center">
         <div className="relative">
           <h2 className="font-veda-serif text-[24px] sm:text-[30px] font-bold text-white leading-tight tracking-normal">
             Not sure which puja to choose?
