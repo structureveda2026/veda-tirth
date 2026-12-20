@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { inter, devanagari } from "@/lib/fonts";
+import { inter, devanagari, vedaSerif, vedaSerifDeva } from "@/lib/fonts";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import { AccountProvider } from "@/context/AccountContext";
@@ -80,7 +80,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${devanagari.variable}`}
+      className={`${inter.variable} ${devanagari.variable} ${vedaSerif.variable} ${vedaSerifDeva.variable}`}
     >
       <head>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

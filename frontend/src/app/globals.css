@@ -194,3 +194,14 @@ input[type="reset"]:disabled {
   flex: 1;
   background: var(--color-border);
 }
+
+/* ===== Veda theme (shared with Veda Library) — used by redesigned pages ===== */
+.veda-canvas {
+  background-color: #FEF7E7;
+  color: #2A1A12;
+}
+.font-veda-serif {
+  font-family: var(--font-veda-serif, Georgia), var(--font-veda-serif-deva, "Noto Serif Devanagari"), Georgia, serif;
+}
+.veda-noscroll { scrollbar-width: none; }
+.veda-noscroll::-webkit-scrollbar { display: none; }
