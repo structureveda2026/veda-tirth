@@ -1,87 +1,153 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
+import { Search, X } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
-import { ChevronDown } from "lucide-react";
+import {
+  PageHero,
+  SectionShell,
+  FAQAccordion,
+  FAQItem,
+  EmptyState,
+  inputBaseClass,
+} from "@/components/page";
 
-const DEVOTEE_FAQS = [
+interface CategorizedFaq extends FAQItem {
+  category: "Puja" | "Prasad" | "Chadhava" | "Orders";
+}
+
+const DEVOTEE_FAQS: CategorizedFaq[] = [
   {
-    q: "What is the shelf-life of consecrated Temple Prasad?",
-    a: "All Prasad boxes are prepared in pure Desi Cow Ghee without artificial preservatives and vacuum-sealed with food-grade oxygen absorbers. Dry sweets like Besan Laddoo, Mathura Peda, and Panchmeva have a shelf-life of 21 to 30 days at room temperature.",
+    category: "Prasad",
+    question: "What is the shelf-life of consecrated Temple Prasad?",
+    answer:
+      "All Prasad boxes are prepared in pure Desi Cow Ghee without artificial preservatives and vacuum-sealed with food-grade oxygen absorbers. Dry sweets like Besan Laddoo and Mathura Peda have a shelf-life of 21 to 30 days at room temperature.",
   },
   {
-    q: "What if I don't know my family Gotra?",
-    a: "According to Vedic scriptures, if you do not know your ancestral Gotra, you may select 'Kashyap' Gotra during Sankalp booking. Maharishi Kashyap is revered as the universal Rishi lineage for all devotees.",
+    category: "Puja",
+    question: "What if I don't know my family Gotra?",
+    answer:
+      "According to Vedic scriptures, if you do not know your ancestral Gotra, you may select 'Kashyap' Gotra during Sankalp booking. Maharishi Kashyap is revered as the universal Rishi lineage.",
   },
   {
-    q: "When will I receive my Puja Sankalp video on WhatsApp?",
-    a: "Your HD Sankalp & Aarti video clip is shared on your registered WhatsApp number within 24 to 48 hours of the scheduled Puja Muhurat.",
+    category: "Puja",
+    question: "When will I receive my Puja Sankalp video on WhatsApp?",
+    answer:
+      "Your HD Sankalp & Aarti video clip is shared on your registered WhatsApp number after the scheduled Puja Muhurat concludes.",
   },
   {
-    q: "How is Chadhava offered at the temple sanctum?",
-    a: "Our temple coordinators procure fresh Bilva Patra, Sindoor Chola, Deep Daan diyas, or Til Tel at the Mandir and hand them to the sanctum Acharya who chants your Name and Gotra during the Arpan.",
+    category: "Chadhava",
+    question: "How is Chadhava offered at the temple sanctum?",
+    answer:
+      "Our temple coordinators arrange fresh Bilva Patra, Sindoor Chola, Deep Daan diyas, or Til Tel at the Mandir and hand them to the sanctum Acharya who recites your Name and Gotra during the Arpan.",
   },
   {
-    q: "How long does Prasad delivery take across India?",
-    a: "Consecrated Prasad is dispatched via express air courier within 24 hours of the Puja/consecration and typically reaches metro cities in 2–4 days and other pincodes in 4–6 days.",
+    category: "Orders",
+    question: "How long does Prasad delivery take across India?",
+    answer:
+      "Consecrated Prasad is dispatched via express courier and typically reaches metro cities in 2–4 days and other pincodes in 4–6 days.",
   },
 ];
 
+const CATEGORIES = ["All", "Puja", "Prasad", "Chadhava", "Orders"] as const;
+
 export default function FaqPage() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [activeCat, setActiveCat] = useState<(typeof CATEGORIES)[number]>("All");
+  const [search, setSearch] = useState("");
+
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return DEVOTEE_FAQS.filter((item) => {
+      const matchCat = activeCat === "All" || item.category === activeCat;
+      const matchQ =
+        !q ||
+        item.question.toLowerCase().includes(q) ||
+        item.answer.toLowerCase().includes(q);
+      return matchCat && matchQ;
+    });
+  }, [activeCat, search]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFFFF]">
+    <main className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#2A1A12]">
       <Navbar />
 
-      <section className="bg-[#FFFFFF] text-[#111111] py-10 border-b border-[#D9A441]/50">
-        <div className="max-w-3xl mx-auto px-4 text-center space-y-2">
-          <p className="text-[14px] font-bold uppercase tracking-wider text-[#111111]">
-            Devotee Help Center
-          </p>
-          <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em]">
-            Frequently Asked Questions
-          </h1>
-          <p className="text-sm text-[#111111]">
-            Answers about Gotra rules, Prasad shelf-life, WhatsApp video delivery, and Chadhava.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title="Frequently Asked Questions"
+        hindiEyebrow="॥ जिज्ञासा एवं समाधान ॥"
+        description="Answers about Gotra rules, Prasad shelf-life, WhatsApp video delivery, and Chadhava."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "FAQ", href: "/faq" },
+        ]}
+      />
 
-      <main className="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-10 space-y-3">
-        {DEVOTEE_FAQS.map((item, idx) => {
-          const isOpen = openIndex === idx;
-          return (
-            <div
-              key={item.q}
-              className="bg-white rounded-2xl border border-[#EAEAEA] overflow-hidden shadow-2xs"
-            >
-              <button
-                type="button"
-                onClick={() => setOpenIndex(isOpen ? null : idx)}
-                className="w-full min-h-[52px] px-5 py-4 flex items-center justify-between gap-3 text-left font-sans font-bold text-base text-[#111111] hover:bg-[#FFF8DB]/50 transition cursor-pointer"
-              >
-                <span>{item.q}</span>
-                <ChevronDown
-                  className={`w-5 h-5 text-[#C62828] shrink-0 transition-transform ${
-                    isOpen ? "rotate-180" : ""
+      <SectionShell className="flex-1">
+        <div className="max-w-3xl space-y-6">
+          <div className="flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
+            <div className="flex flex-wrap gap-2">
+              {CATEGORIES.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActiveCat(cat)}
+                  className={`min-h-[38px] px-4 rounded-full text-sm font-semibold border transition-colors ${
+                    activeCat === cat
+                      ? "bg-[#7E0F15] text-white border-[#7E0F15]"
+                      : "bg-white text-[#2A1A12] border-[#E3D3B3]"
                   }`}
-                />
-              </button>
-              {isOpen && (
-                <div className="px-5 pb-4 pt-1 text-sm text-[#555555] leading-relaxed border-t border-[#FFF8DB]">
-                  {item.a}
-                </div>
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+
+            <div className="relative sm:w-60">
+              <Search
+                className="w-4 h-4 text-[#6B5A4A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search questions..."
+                aria-label="Search FAQs"
+                className={`${inputBaseClass} pl-10 pr-8`}
+              />
+              {search && (
+                <button
+                  type="button"
+                  onClick={() => setSearch("")}
+                  aria-label="Clear search"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#6B5A4A]"
+                >
+                  <X className="w-4 h-4" />
+                </button>
               )}
             </div>
-          );
-        })}
-      </main>
+          </div>
+
+          {filtered.length === 0 ? (
+            <EmptyState
+              icon={Search}
+              title="No Matching Questions"
+              description="Try another keyword or clear the category filter."
+              actionLabel="Reset Filters"
+              onAction={() => {
+                setActiveCat("All");
+                setSearch("");
+              }}
+            />
+          ) : (
+            <FAQAccordion items={filtered} includeJsonLd />
+          )}
+        </div>
+      </SectionShell>
 
       <VedicFooter />
       <CartDrawer />
-    </div>
+    </main>
   );
 }

@@ -1,1134 +1,203 @@
 ﻿"use client";
 
-import React, { useState, useId } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import {
-  Phone,
-  MessageCircle,
-  Mail,
-  MapPin,
-  Clock,
-  ShieldCheck,
-  CheckCircle2,
-  Copy,
-  Check,
-  ChevronDown,
-  ChevronUp,
-  Search,
-  Sparkles,
-  Flame,
-  ArrowRight,
-  ExternalLink,
-  Globe,
-  Award,
-  Heart,
-  HelpCircle,
-  Send,
-  FileText,
-  RefreshCw,
-  AlertCircle,
-  Video,
-  UserCheck,
-  Building2,
-  Calendar,
-  Languages,
-} from "lucide-react";
-import {
-  TrishulIcon,
-  BowArrowIcon,
-  PeacockFeatherIcon,
-  KalashIcon,
-  DiyaIcon,
-  OmIcon,
-  MandirIcon,
-  TempleBellIcon,
-  ShankhIcon,
-} from "@/components/icons/VedicIcons";
+import { Mail, MessageCircle, Phone, Send, Truck } from "lucide-react";
+import { toast } from "sonner";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
-import { SHOW_UNVERIFIED_CLAIMS } from "@/data/siteConfig";
+import { SITE_CONFIG } from "@/data/siteConfig";
+import {
+  PageHero,
+  SectionShell,
+  OrnateHeading,
+  FormField,
+  FAQAccordion,
+  FAQItem,
+  inputBaseClass,
+} from "@/components/page";
 
-// ============================================================================
-// DATA STRUCTURES & DEFINITIONS
-// ============================================================================
-
-interface TempleOffice {
-  id: string;
-  tirthName: string;
-  hindiName: string;
-  deity: string;
-  mantra: string;
-  address: string;
-  pincode: string;
-  inCharge: string;
-  inChargeTitle: string;
-  phone: string;
-  officeHours: string;
-  aartiTimings: string;
-  sanctumSpecialty: string;
-  landmarks: string;
-  icon: React.ReactNode;
-  accentColor: string;
-}
-
-const TEMPLE_OFFICES: TempleOffice[] = [
+const TOP_FAQS: FAQItem[] = [
   {
-    id: "varanasi",
-    tirthName: "Shri Kashi Vishwanath Dham Seva Kendra",
-    hindiName: "श्री काशी विश्वनाथ धाम सेवा केंद्र • वाराणसी",
-    deity: "Mahadev Lord Shiva",
-    mantra: "॥ ॐ नमः शिवाय • हर हर महादेव ॥",
-    address: "Near Gate No. 4, Shri Kashi Vishwanath Corridor, Dashashwamedh Ward, Varanasi",
-    pincode: "221001",
-    inCharge: "Acharya Ramendra Nath Tripathi",
-    inChargeTitle: "Pradhan Mandir Seva Coordinator & Vedic Archaka",
-    phone: "+91 96213 40116",
-    officeHours: "05:00 AM – 10:00 PM IST (Mangala to Shayan Aarti, All 7 Days)",
-    aartiTimings: "Mangala Aarti: 03:00 AM | Bhog: 11:30 AM | Sandhya: 07:00 PM | Shayan: 10:30 PM",
-    sanctumSpecialty:
-      "Daily Bhasma Aarti consecration, authentic Dashashwamedh Ghat Gangajal crystal collection, Banarasi Pure Desi Ghee Lal Peda inspection & packaging.",
-    landmarks: "Opposite Shri Annapurna Temple, 2-minute walk from Dashashwamedh Ghat entrance.",
-    icon: <TrishulIcon className="w-5 h-5 text-amber-300" />,
-    accentColor: "from-[#C62828] via-[#111111] to-[#111111]",
+    question: "How can I check my Puja video or Prasad courier status?",
+    answer:
+      "Visit the Track Order page with your Booking ID (e.g. VT-123456) or registered mobile number, or message us on WhatsApp.",
   },
   {
-    id: "ayodhya",
-    tirthName: "Ayodhya Ram Janmabhoomi Seva Karyalay",
-    hindiName: "श्री राम जन्मभूमि तीर्थ सेवा कार्यालय • अयोध्या धाम",
-    deity: "Maryada Purushottam Prabhu Shri Ram Lalla",
-    mantra: "॥ मंगल भवन अमंगल हारी • जय सिया राम ॥",
-    address: "Ram Janmabhoomi Path, Near Sugriva Qila, Ranopali, Ayodhya Dham",
-    pincode: "224123",
-    inCharge: "Pandit Vishwambhar Das",
-    inChargeTitle: "Ayodhya Dham Seva Incharge & Gotra Sankalp Custodian",
-    phone: "+91 96213 40116",
-    officeHours: "06:00 AM – 09:30 PM IST (Shringaar Aarti to Sandhya Aarti)",
-    aartiTimings: "Shringaar Aarti: 06:30 AM | Bhog: 12:00 PM | Sandhya: 07:30 PM | Shayan: 09:30 PM",
-    sanctumSpecialty:
-      "Consecration at Ram Janmabhoomi sanctum, sacred Sarayu Jal bottling, Hanuman Garhi Sindoor Seva, Satvik Besan Ladoo dispatch within 3 hours of Bhog.",
-    landmarks: "Main Ram Path Promenade, Adjacent to Sugriva Fort Complex.",
-    icon: <BowArrowIcon className="w-5 h-5 text-amber-300" />,
-    accentColor: "from-[#FFD21F] via-[#D9A441] to-[#111111]",
+    question: "Can I update my Gotra or delivery address after booking?",
+    answer:
+      "Yes, message our WhatsApp seva desk with your Booking ID before the scheduled Muhurat or parcel dispatch.",
   },
   {
-    id: "vrindavan",
-    tirthName: "Vrindavan Banke Bihari Seva Niketan",
-    hindiName: "श्री बांके बिहारी मंदिर सेवा निकेतन • वृन्दावन",
-    deity: "Thakur Shri Banke Bihari Ji Maharaj",
-    mantra: "॥ राधे राधे • श्री बांके बिहारी लाल की जय ॥",
-    address: "Banke Bihari Mandir Marg, Near Raman Reti, Vrindavan, Mathura District",
-    pincode: "281121",
-    inCharge: "Goswami Shyam Bihari Maharaj",
-    inChargeTitle: "Vrindavan Dham Seva Adhyaksha & Prasad Supervisor",
-    phone: "+91 96213 40116",
-    officeHours: "06:30 AM – 09:00 PM IST (Morning Shringaar to Shayan Darshan)",
-    aartiTimings: "Shringaar Darshan: 07:45 AM | Rajbhog: 12:00 PM | Utthapan: 05:30 PM | Shayan: 09:30 PM",
-    sanctumSpecialty:
-      "Gir Cow A2 Desi Ghee Mathura Peda, energized Braj Raj holy soil, sacred Tulsi Mala consecration, and Yamuna Jal blessings.",
-    landmarks: "200 meters from Mandir Gate No. 2, near Radha Vallabh Chowk.",
-    icon: <PeacockFeatherIcon className="w-5 h-5 text-amber-300" />,
-    accentColor: "from-[#166534] via-[#0F5132] to-[#0B3B24]",
+    question: "What are the Seva Desk support hours?",
+    answer: "Our devotee support team is available daily from 6:00 AM to 10:00 PM IST.",
   },
 ];
 
-interface FAQItem {
-  id: string;
-  category: "prasad" | "puja" | "shipping" | "policy";
-  question: string;
-  hindiQuestion: string;
-  answer: string;
-  highlight: string;
-  tag: string;
-}
+export default function SupportPage() {
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [orderId, setOrderId] = useState("");
+  const [message, setMessage] = useState("");
+  const [submitted, setSubmitted] = useState(false);
 
-const FAQS: FAQItem[] = [
-  // Category 1: Sacred Prasad & Freshness
-  {
-    id: "faq-shelf-life",
-    category: "prasad",
-    question: "What is the shelf-life of the consecrated Mahaprasad sweets, and how is freshness maintained?",
-    hindiQuestion: "महाप्रसाद की शेल्फ-लाइफ कितनी है और यह बिना किसी रसायन के कैसे ताजा रहता है?",
-    answer:
-      "Our temple prasad sweets are prepared strictly with 100% pure satvik A2 Gir Cow Desi Ghee and traditional sulfur-free khand. Sweets are immediately packaged inside food-grade multi-layer hermetic pouches with pharmaceutical-grade oxygen absorbers. This natural preservation maintains sanctum freshness, aroma, and crisp texture for up to 30 days without a single artificial preservative or chemical additive. An auspicious date seal confirms the exact morning Aarti of consecration.",
-    highlight: SHOW_UNVERIFIED_CLAIMS
-      ? "30-Day Freshness Guarantee • Hermetically Vacuum-Sealed with Zero Chemicals"
-      : "Hermetically Vacuum-Sealed Packaging",
-    tag: "Shelf Life & Packaging",
-  },
-  {
-    id: "faq-ghee-purity",
-    category: "prasad",
-    question: "How can devotees be certain about the 100% purity of Cow Ghee and satvik ingredients?",
-    hindiQuestion: "गाय के शुद्ध देसी घी और सात्विक शुद्धता का क्या प्रमाण है?",
-    answer:
-      "Every single batch of prasad prepared for Kashi Vishwanath, Ayodhya Ram Mandir, and Vrindavan is audited under strict Vedic Satvik kitchen protocols. We source pure Desi Ghee exclusively from indigenous Gir and Sahiwal cow gaushalas managed by traditional temple trusts. Offerings are 100% vegetarian, free from white refined sugar, artificial colorings, or animal fat derivatives. Devotees receive a certified Satvik Purity Guarantee card inside every tamper-proof hamper.",
-    highlight: "Pure A2 Gaushala Desi Ghee • Lab-Verified & Temple Trust Certified",
-    tag: "Pure Cow Ghee",
-  },
-  {
-    id: "faq-delivery-timelines",
-    category: "prasad",
-    question: "What are the exact delivery timelines across India, especially for small towns and rural pincodes?",
-    hindiQuestion: "भारत के प्रमुख शहरों एवं ग्रामीण पिनकोडों तक डिलीवरी में कितना समय लगता है?",
-    answer:
-      "Metro & Tier-1 cities (Delhi NCR, Mumbai, Bengaluru, Hyderabad, Kolkata, Chennai, Pune) typically receive delivery within 24 to 48 hours of consecration via Bluedart Air Express. Tier-2 and Tier-3 cities receive delivery within 2 to 4 business days. For remote pilgrimage circuits and rural pincodes across all 28 Indian States, we partner with India Speed Post with end-to-end SMS & WhatsApp GPS dispatch updates. Live tracking is dispatched the moment your package leaves the temple packaging facility.",
-    highlight: "24-48 Hours Metro Delivery • 100% All-India Pincode Coverage",
-    tag: "Delivery Speed",
-  },
-  {
-    id: "faq-sacred-inclusions",
-    category: "prasad",
-    question: "What sacred items are included alongside the prasad in every holy hamper?",
-    hindiQuestion: "प्रसाद के साथ हर डिब्बे में और कौन-कौन सी पावन वस्तुएं प्राप्त होती हैं?",
-    answer:
-      "Along with the consecrated sweets (e.g. Kashi Lal Peda, Ayodhya Besan Ladoo, or Vrindavan Peda), every hamper is accompanied by: (1) A sealed 50ml crystal vial of authentic Dashashwamedh Gangajal or Sarayu Jal, (2) Temple-energized Raksha Sutra / Kalava tied during morning aarti, (3) Blessed Bhasma or Chandan tilak, (4) A laminated sanctum darshan blessing card, and (5) A personalized Gotra Sankalp certificate blessed by the Head Pandit.",
-    highlight: "Complete Home Puja Kit Included: Gangajal, Kalava, Chandan & Blessings Token",
-    tag: "Sacred Inclusions",
-  },
-
-  // Category 2: Online Puja & Gotra Recitation
-  {
-    id: "faq-video-darshan",
-    category: "puja",
-    question: "How do I receive the puja video darshan, and can our family participate live?",
-    hindiQuestion: "पूजा का वीडियो दर्शन कैसे प्राप्त होगा, क्या हम लाइव जुड़ सकते हैं?",
-    answer:
-      "Devotees can choose between two modes: (1) Live Video Call via WhatsApp / Google Meet during the ritual, where the pandit connects directly to your home altar, or (2) HD video Recorded Darshan delivered to your registered WhatsApp and email within 3 to 6 hours of ritual completion. The video clearly captures the temple altar, the burning sacrificial fire (Havan), the deity's Shringaar, and your personalized sankalp recitation.",
-    highlight: "Live WhatsApp Video Darshan or Private HD Recording Dispatched Within 6 Hours",
-    tag: "Live Video Darshan",
-  },
-  {
-    id: "faq-gotra-recitation",
-    category: "puja",
-    question: "How can I verify that my family Gotra, Nakshatra, and names were properly recited in the Sankalp?",
-    hindiQuestion: "गोत्र, नक्षत्र एवं परिजनों के नामों का उच्चारण मन्त्रों में हुआ, इसका क्या प्रमाण है?",
-    answer:
-      "VedaTirth maintains an auditable Vedic Sankalp protocol. Before beginning the Archana or Homa, our Head Archaka speaks directly into the microphone, clearly pronouncing your family lineage (e.g., 'Shri Kashyap Gotrotpanna...'), the names of all included family members, your residential city, and your specific prayer objective (Arogya, Vivah, Karobar, or Santaan Prapti). In the video proof, this Sankalp segment is recorded with crisp high-definition audio so your entire family can listen and meditate.",
-    highlight: "Audible High-Definition Voice Recording of Family Names & Gotra Recited by Head Acharya",
-    tag: "Gotra Recitation Proof",
-  },
-  {
-    id: "faq-dakshina-policy",
-    category: "puja",
-    question: "Are there any hidden costs, or do I need to pay extra Dakshina to the temple priests?",
-    hindiQuestion: "क्या पंडित जी को अलग से दक्षिणा देनी होगी या कोई अतिरिक्त शुल्क है?",
-    answer:
-      "Absolutely not. VedaTirth adheres to a strict Zero Hidden Dakshina policy. The booking dakshina shown on the platform covers the complete sacred samagri, desi cow ghee for havan, temple trust registration fees, archaka honorarium, express courier packing, and doorstep delivery. You will NEVER be contacted or pressured for additional tipping or pandit dakshina. Furthermore, a portion of every booking is contributed directly to the Sri Gaushala Seva Fund.",
-    highlight: "Transparent All-Inclusive Dakshina • Zero Demands for Extra Tips or Charges",
-    tag: "Priest Dakshina",
-  },
-  {
-    id: "faq-elder-gotra-help",
-    category: "puja",
-    question: "I am an elder or do not know my Gotra or Nakshatra. Can I still book a puja?",
-    hindiQuestion: "यदि मुझे अपना गोत्र या नक्षत्र नहीं पता है, तो क्या मैं पूजा करा सकता हूँ?",
-    answer:
-      "Yes, absolutely. According to the ancient Dharmashastras and Parashara Smriti, if a devotee's biological Gotra is unknown or forgotten, the ritual is consecrated under 'Kashyap Gotra' (अज्ञाते काश्यपो गोत्रः), as Sage Kashyap is reverenced as the universal progenitor of humanity. You can also simply select 'Do Not Know' on our booking form or call our Toll-Free helpline; our Acharyas will happily guide you through astrological nakshatra lookup based on birth date or janma rashi.",
-    highlight: "Shastric Kashyap Gotra Sankalp for Unknown Lineages • Free Acharya Phone Guidance",
-    tag: "Elder Devotee Support",
-  },
-
-  // Category 3: International Shipments & Customs
-  {
-    id: "faq-international-shipping",
-    category: "shipping",
-    question: "Do you ship sanctified temple prasad to the USA, UK, Canada, Australia, and UAE?",
-    hindiQuestion: "क्या आप अमेरिका, ब्रिटेन, कनाडा, ऑस्ट्रेलिया और खाड़ी देशों में प्रसाद भेजते हैं?",
-    answer:
-      "Yes! VedaTirth ships consecrated Mahaprasad to over 38 countries across North America, Europe, the Middle East, and Asia-Pacific via DHL Express and FedEx International Priority. Sweets are vacuum-sealed inside FDA-compliant containers accompanied by official Phytosanitary and Satvik food safety documentation. Delivery to the USA, UK, and UAE typically takes 4 to 6 business days from the date of sanctum consecration.",
-    highlight: "Express International Delivery to 38+ Countries via DHL Express & FedEx Priority",
-    tag: "International Shipments",
-  },
-  {
-    id: "faq-customs-regulations",
-    category: "shipping",
-    question: "How are international customs inspections and agricultural food clearances managed?",
-    hindiQuestion: "विदेशी सीमा शुल्क (कस्टम्स) और खाद्य सुरक्षा नियमों का पालन कैसे किया जाता है?",
-    answer:
-      "All international hampers are packaged in certified export-grade facilities. The parcels are clearly labelled with comprehensive ingredient declarations, HSN codes, and official non-perishable confectionery clearance.gangajal crystal vials are double-sealed in leak-proof acrylic casings. Parcels clear customs smoothly without devotee intervention.",
-    highlight: "Customs-Cleared Export Packaging • Certified Vegetarian & Food-Safe Compliant",
-    tag: "Customs & Clearance",
-  },
-
-  // Category 4: Orders, Cancellations & Sanctity Guarantee
-  {
-    id: "faq-cancellation-policy",
-    category: "policy",
-    question: "Can I cancel or reschedule my online puja or prasad booking?",
-    hindiQuestion: "क्या पूजा की तिथि बदली जा सकती है या बुकिंग रद्द की जा सकती है?",
-    answer:
-      "For Online Pujas, you can reschedule the auspicious date or update family member details free of charge up to 24 hours prior to the scheduled puja muhurat by messaging our WhatsApp helpline. For Consecrated Prasad deliveries, orders can be modified or cancelled prior to morning Aarti dispatch (08:00 AM IST). Once the prasad is offered at the deity's lotus feet, it is considered sanctified and dispatched immediately; hence cancellations post-consecration cannot be honored due to ritual sanctity.",
-    highlight: "Free Date Rescheduling Up to 24 Hours Before Puja • Instant WhatsApp Assistance",
-    tag: "Cancellation & Rescheduling",
-  },
-  {
-    id: "faq-damage-guarantee",
-    category: "policy",
-    question: "What is your Sanctity & Damage Guarantee if the holy package is delayed or outer seal is broken?",
-    hindiQuestion: "यदि पार्सल रास्ते में क्षतिग्रस्त हो जाए या सील टूटी मिले तो क्या होगा?",
-    answer:
-      "We treat every holy parcel with utmost divine reverence. If your package arrives with a compromised tamper-evident seal, transit box damage, or if delivery is unusually delayed, simply send a photo to our WhatsApp Devotee Helpline (+91 96213 40116). Without any interrogation or delay, our Seva desk will immediately dispatch a fresh, reconsecrated Mahaprasad box from the next morning's Aarti with zero additional dakshina. That is our inviolable Devotee Seva Vow.",
-    highlight: "Zero-Hassle Instant Reconsecrated Replacement • 100% Divine Reverence Guarantee",
-    tag: "Sanctity Guarantee",
-  },
-];
-
-// ============================================================================
-// MAIN PAGE COMPONENT
-// ============================================================================
-
-export default function DevoteeSupportPage() {
-  // FAQ Filter & Search state
-  const [activeFaqCategory, setActiveFaqCategory] = useState<string>("all");
-  const [searchQuery, setSearchQuery] = useState<string>("");
-  const [expandedFaqId, setExpandedFaqId] = useState<string | null>("faq-shelf-life");
-
-  // Temple Offices Tab state
-  const [selectedOfficeId, setSelectedOfficeId] = useState<string>("varanasi");
-
-  // Form State
-  const [formData, setFormData] = useState({
-    devoteeName: "",
-    mobileNumber: "",
-    emailAddress: "",
-    gotra: "",
-    templeSanctum: "kashi",
-    inquiryType: "prasad-delivery",
-    orderReference: "",
-    message: "",
-  });
-
-  const [formSubmitting, setFormSubmitting] = useState<boolean>(false);
-  const [formSubmitted, setFormSubmitted] = useState<boolean>(false);
-  const [referenceId, setReferenceId] = useState<string>("");
-  const [copiedRef, setCopiedRef] = useState<boolean>(false);
-
-  // Filter FAQs based on category and search query
-  const filteredFaqs = FAQS.filter((faq) => {
-    const matchesCategory =
-      activeFaqCategory === "all" || faq.category === activeFaqCategory;
-    const matchesSearch =
-      searchQuery.trim() === "" ||
-      faq.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      faq.hindiQuestion.includes(searchQuery) ||
-      faq.answer.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      faq.highlight.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
-
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setFormSubmitting(true);
-
-    // Simulate authentic API response with reference ID generation
-    setTimeout(() => {
-      const randomNum = Math.floor(10000 + Math.random() * 90000);
-      const generatedRef = `VT-SEVA-${randomNum}`;
-      setReferenceId(generatedRef);
-      setFormSubmitting(false);
-      setFormSubmitted(true);
-    }, 1200);
-  };
-
-  const copyReferenceToClipboard = () => {
-    if (referenceId) {
-      navigator.clipboard.writeText(referenceId);
-      setCopiedRef(true);
-      setTimeout(() => setCopiedRef(false), 2500);
+    if (!name.trim() || !/^[6-9]\d{9}$/.test(phone.replace(/\D/g, "")) || !message.trim()) {
+      toast.error("Please enter your name, 10-digit mobile number, and message.");
+      return;
     }
-  };
-
-  const resetForm = () => {
-    setFormData({
-      devoteeName: "",
-      mobileNumber: "",
-      emailAddress: "",
-      gotra: "",
-      templeSanctum: "kashi",
-      inquiryType: "prasad-delivery",
-      orderReference: "",
-      message: "",
-    });
-    setFormSubmitted(false);
-    setReferenceId("");
-  };
-
-  const selectedOffice =
-    TEMPLE_OFFICES.find((o) => o.id === selectedOfficeId) || TEMPLE_OFFICES[0];
-
-  // ContactPoint Schema JSON-LD
-  const schemaJsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://vedatirth.com/#organization",
-        name: "VedaTirth Seva",
-        url: "https://www.vedastructure.com/",
-        logo: "/veda-structure-logo.avif",
-        sameAs: [
-          "https://www.youtube.com/@vedastructure",
-          "https://www.instagram.com/vedastructure.official/",
-          "https://www.linkedin.com/in/veda-structure-ba7517355/",
-          "https://www.facebook.com/vedastructure/",
-        ],
-        contactPoint: [
-          {
-            "@type": "ContactPoint",
-            telephone: "+91-96213-40116",
-            contactType: "Devotee Support & Helpdesk",
-            areaServed: "IN",
-            availableLanguage: [
-              "Hindi",
-              "English",
-              "Sanskrit",
-              "Gujarati",
-              "Marathi",
-              "Bengali",
-              "Telugu",
-            ],
-            contactOption: "TollFree",
-            hoursAvailable: {
-              "@type": "OpeningHoursSpecification",
-              dayOfWeek: [
-                "Monday",
-                "Tuesday",
-                "Wednesday",
-                "Thursday",
-                "Friday",
-                "Saturday",
-                "Sunday",
-              ],
-              opens: "06:00",
-              closes: "22:00",
-            },
-          },
-          {
-            "@type": "ContactPoint",
-            telephone: "+91-96213-40116",
-            contactType: "WhatsApp Devotee Helpline",
-            areaServed: ["IN", "US", "GB", "CA", "AE", "AU"],
-            availableLanguage: ["Hindi", "English"],
-            contactOption: "InstantChat",
-          },
-        ],
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://vedatirth.com/support#faq",
-        mainEntity: FAQS.map((faq) => ({
-          "@type": "Question",
-          name: `${faq.question} (${faq.hindiQuestion})`,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: faq.answer,
-          },
-        })),
-      },
-    ],
+    setSubmitted(true);
+    toast.success("Support request submitted! Our seva desk will reach out shortly.");
   };
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#111111]">
-      {/* JSON-LD Schema for SEO Rich Results */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJsonLd) }}
-      />
-
-      {/* Global Navigation */}
+    <main className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#2A1A12]">
       <Navbar />
 
-      {/* ================================================================== */}
-      {/* 1. COMPACT PAGE HEADER BANNER */}
-      {/* ================================================================== */}
-      <section className="relative overflow-hidden bg-[#111111] text-white py-6 sm:py-8 border-b border-[#EAEAEA]">
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <img
-            src="/hero_vrindavan_dham.jpg"
-            alt="VedaTirth Devotee Support"
-            className="w-full h-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-[#111111]/68" />
+      <PageHero
+        title="Seva Desk & Devotee Support"
+        hindiEyebrow="॥ सेवा एवं सहायता केंद्र ॥"
+        description="Need help with a puja booking, Sankalp details, or prasad delivery? Reach us on WhatsApp, phone, or email."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Support", href: "/support" },
+        ]}
+      />
+
+      {/* Contact Channels */}
+      <SectionShell>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a
+            href={SITE_CONFIG.contact.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-[12px] border border-[#E3D3B3] bg-white hover:border-[#B8893A] p-5 space-y-2 transition-colors"
+          >
+            <MessageCircle className="w-6 h-6 text-[#7E0F15]" aria-hidden="true" />
+            <h2 className="font-veda-serif text-lg font-bold text-[#2A1A12]">WhatsApp Seva</h2>
+            <p className="text-sm text-[#6B5A4A]">Fastest response for video &amp; order help</p>
+          </a>
+
+          <a
+            href={`tel:+${SITE_CONFIG.contact.phoneRaw}`}
+            className="rounded-[12px] border border-[#E3D3B3] bg-white hover:border-[#B8893A] p-5 space-y-2 transition-colors"
+          >
+            <Phone className="w-6 h-6 text-[#7E0F15]" aria-hidden="true" />
+            <h2 className="font-veda-serif text-lg font-bold text-[#2A1A12]">Call Helpline</h2>
+            <p className="text-sm text-[#6B5A4A]">{SITE_CONFIG.contact.phoneDisplay}</p>
+          </a>
+
+          <a
+            href={`mailto:${SITE_CONFIG.contact.email}`}
+            className="rounded-[12px] border border-[#E3D3B3] bg-white hover:border-[#B8893A] p-5 space-y-2 transition-colors"
+          >
+            <Mail className="w-6 h-6 text-[#7E0F15]" aria-hidden="true" />
+            <h2 className="font-veda-serif text-lg font-bold text-[#2A1A12]">Email Desk</h2>
+            <p className="text-sm text-[#6B5A4A] truncate">{SITE_CONFIG.contact.email}</p>
+          </a>
+
+          <Link
+            href="/track-order"
+            className="rounded-[12px] border border-[#E3D3B3] bg-white hover:border-[#B8893A] p-5 space-y-2 transition-colors"
+          >
+            <Truck className="w-6 h-6 text-[#7E0F15]" aria-hidden="true" />
+            <h2 className="font-veda-serif text-lg font-bold text-[#2A1A12]">Track Order</h2>
+            <p className="text-sm text-[#6B5A4A]">Check live Puja &amp; Prasad status</p>
+          </Link>
         </div>
+      </SectionShell>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-3">
-          {/* Breadcrumb Navigation */}
-          <nav className="hidden sm:flex items-center justify-center gap-2 text-[14px] font-medium text-white/85">
-            <Link href="/" className="hover:text-[#FFD21F] transition flex items-center gap-1">
-              <MandirIcon className="w-4 h-4" />
-              <span>Home</span>
-            </Link>
-            <span>/</span>
-            <span className="text-white font-semibold">Support &amp; Helpdesk</span>
-          </nav>
-
-          {/* Top Crest */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[6px] bg-[#FFD21F] text-[#111111]">
-            <DiyaIcon className="w-4 h-4 text-[#111111]" />
-            <span className="text-[14px] font-devanagari font-semibold text-[#111111]">
-              ॥ अतिथिदेवो भव • सेवा परमो धर्मः ॥
-            </span>
-          </div>
-
-          {/* Headline */}
-          <div className="space-y-2 max-w-3xl mx-auto">
-            <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-white">
-              Devotee Support &amp; Helpdesk
-            </h1>
-            <p className="text-[16px] leading-[26px] text-white/90 font-sans max-w-2xl mx-auto">
-              Speak with temple coordinators for Gotra assistance, Aarti tracking, or parcel help.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================== */}
-      {/* 2. THREE DIRECT INSTANT CONTACT CHANNELS */}
-      {/* ================================================================== */}
-      <section id="instant-channels" className="py-8 relative z-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-            
-            {/* 1. WhatsApp Devotee Helpline */}
-            <div className="bg-[#FFFFFF] rounded-[12px] border border-[#EAEAEA] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(17,17,17,0.04)] p-5 flex flex-col justify-between space-y-4">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="w-11 h-11 rounded-[10px] bg-[#FFF8DB] border border-[#E5E5E5] text-[#111111] flex items-center justify-center">
-                    <svg className="w-5 h-5" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-                      <path d="M16.002 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.352.616 4.648 1.787 6.672L2.667 29.333l6.832-1.792A13.28 13.28 0 0 0 16.002 29.333C23.36 29.333 29.333 23.36 29.333 16c0-7.36-5.973-13.333-13.331-13.333zm0 24.448a11.07 11.07 0 0 1-5.643-1.544l-.405-.24-4.053 1.064 1.083-3.952-.264-.421A11.065 11.065 0 0 1 4.907 16c0-6.117 4.976-11.093 11.095-11.093S27.093 9.883 27.093 16s-4.976 11.115-11.091 11.115zm6.085-8.304c-.333-.168-1.973-.973-2.277-1.085-.304-.112-.528-.168-.752.168-.224.336-.864 1.085-1.059 1.309-.195.224-.389.253-.723.085-.333-.168-1.408-.517-2.683-1.653-.992-.885-1.661-1.979-1.856-2.312-.195-.336-.021-.517.147-.685.152-.149.333-.389.501-.584.168-.195.224-.336.336-.56.112-.224.056-.419-.027-.584-.083-.168-.752-1.811-1.032-2.48-.272-.651-.549-.563-.752-.573-.195-.011-.419-.011-.643-.011-.224 0-.587.083-.893.419-.307.336-1.173 1.147-1.173 2.795s1.203 3.24 1.371 3.464c.168.224 2.368 3.616 5.736 5.069.803.347 1.429.555 1.917.709.805.256 1.539.219 2.117.133.645-.096 1.973-.805 2.253-1.584.28-.779.28-1.445.195-1.584-.083-.141-.307-.224-.64-.392z" />
-                    </svg>
-                  </div>
-                  <span className="text-[14px] leading-[20px] font-semibold px-2.5 py-0.5 rounded-[6px] bg-[#FFF8DB] text-[#111111] border border-[#E5E5E5]">
-                    Instant Chat
-                  </span>
-                </div>
-
-                <div>
-                  <p className="text-[14px] font-semibold text-[#555555]">
-                    WhatsApp Helpdesk
-                  </p>
-                  <h3 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111]">
-                    +91 96213 40116
-                  </h3>
-                </div>
-
-                <p className="text-[#555555] text-[14px] leading-[22px]">
-                  Send voice notes, Gotra details, address updates, or request Puja video status.
-                </p>
-              </div>
-
-              <a
-                href="https://wa.me/919621340116?text=Pranam%20VedaTirth%2C%20I%20am%20seeking%20assistance%20with%20my%20puja%20or%20prasad%20order."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full min-h-[44px] bg-[#111111] hover:bg-[#262626] text-white font-semibold py-2.5 px-4 rounded-[10px] transition-colors flex items-center justify-center gap-2 text-[16px] cursor-pointer"
-              >
-                <svg className="w-4 h-4" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-                  <path d="M16.002 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.352.616 4.648 1.787 6.672L2.667 29.333l6.832-1.792A13.28 13.28 0 0 0 16.002 29.333C23.36 29.333 29.333 23.36 29.333 16c0-7.36-5.973-13.333-13.331-13.333zm0 24.448a11.07 11.07 0 0 1-5.643-1.544l-.405-.24-4.053 1.064 1.083-3.952-.264-.421A11.065 11.065 0 0 1 4.907 16c0-6.117 4.976-11.093 11.095-11.093S27.093 9.883 27.093 16s-4.976 11.115-11.091 11.115zm6.085-8.304c-.333-.168-1.973-.973-2.277-1.085-.304-.112-.528-.168-.752.168-.224.336-.864 1.085-1.059 1.309-.195.224-.389.253-.723.085-.333-.168-1.408-.517-2.683-1.653-.992-.885-1.661-1.979-1.856-2.312-.195-.336-.021-.517.147-.685.152-.149.333-.389.501-.584.168-.195.224-.336.336-.56.112-.224.056-.419-.027-.584-.083-.168-.752-1.811-1.032-2.48-.272-.651-.549-.563-.752-.573-.195-.011-.419-.011-.643-.011-.224 0-.587.083-.893.419-.307.336-1.173 1.147-1.173 2.795s1.203 3.24 1.371 3.464c.168.224 2.368 3.616 5.736 5.069.803.347 1.429.555 1.917.709.805.256 1.539.219 2.117.133.645-.096 1.973-.805 2.253-1.584.28-.779.28-1.445.195-1.584-.083-.141-.307-.224-.64-.392z" />
-                </svg>
-                <span>Start WhatsApp Chat</span>
-              </a>
-            </div>
-
-            {/* 2. Phone Helpline */}
-            <div className="bg-[#FFFFFF] rounded-[12px] border border-[#EAEAEA] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(17,17,17,0.04)] p-5 flex flex-col justify-between space-y-4">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="w-11 h-11 rounded-[10px] bg-[#FFF8DB] border border-[#EAEAEA] text-[#C62828] flex items-center justify-center">
-                    <Phone className="w-5 h-5 text-[#C62828]" />
-                  </div>
-                  <span className="text-[14px] leading-[20px] font-semibold px-2.5 py-0.5 rounded-[6px] bg-[#FFD21F] text-[#111111]">
-                    Call Support
-                  </span>
-                </div>
-
-                <div>
-                  <p className="text-[14px] font-semibold text-[#555555]">
-                    Devotee Helpline
-                  </p>
-                  <h3 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111]">
-                    +91 96213 40116
-                  </h3>
-                </div>
-
-                <p className="flex items-center gap-1.5 text-[#555555] text-[14px] leading-[22px]">
-                  <Clock className="w-4 h-4 text-[#111111] flex-shrink-0" />
-                  <span>Mon – Sun: 06:00 AM – 10:00 PM IST</span>
-                </p>
-              </div>
-
-              <a
-                href="tel:+919621340116"
-                className="w-full min-h-[44px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold py-2.5 px-4 rounded-[10px] transition-colors flex items-center justify-center gap-2 text-[16px] cursor-pointer"
-              >
-                <Phone className="w-4 h-4" />
-                <span>Call +91 96213 40116</span>
-              </a>
-            </div>
-
-            {/* 3. Email Support */}
-            <div className="bg-[#FFFFFF] rounded-[12px] border border-[#EAEAEA] hover:border-[#D9A441] shadow-[0_2px_8px_rgba(17,17,17,0.04)] p-5 flex flex-col justify-between space-y-4">
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="w-11 h-11 rounded-[10px] bg-[#FFF8DB] border border-[#EAEAEA] text-[#111111] flex items-center justify-center">
-                    <Mail className="w-5 h-5 text-[#111111]" />
-                  </div>
-                  <span className="text-[14px] leading-[20px] font-semibold px-2.5 py-0.5 rounded-[6px] bg-[#FFF8DB] text-[#111111] border border-[#EAEAEA]">
-                    Email
-                  </span>
-                </div>
-
-                <div>
-                  <p className="text-[14px] font-semibold text-[#555555]">
-                    Written Inquiries
-                  </p>
-                  <h3 className="font-sans text-[18px] leading-[26px] font-semibold text-[#111111] break-all">
-                    support@vedastructure.com
-                  </h3>
-                </div>
-
-                <p className="text-[#555555] text-[14px] leading-[22px]">
-                  For Gotra records, bulk inquiries, or order support.
-                </p>
-              </div>
-
-              <a
-                href="mailto:support@vedastructure.com?subject=Devotee%20Seva%20Inquiry%20-%20VedaStructure"
-                className="w-full min-h-[44px] bg-[#111111] hover:bg-[#262626] text-[#FFD21F] font-semibold py-2.5 px-4 rounded-[10px] transition-colors flex items-center justify-center gap-2 text-[16px] cursor-pointer"
-              >
-                <Mail className="w-4 h-4" />
-                <span>Send Official Email</span>
-              </a>
-            </div>
-
-          </div>
-
-          {/* Dedicated Elderly Devotee Reassurance Banner */}
-          <div className="mt-8 bg-[#FFF8DB] border border-[#E5E5E5] rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-start sm:items-center gap-3 sm:gap-4">
-              <div className="w-11 h-11 rounded-[8px] bg-[#FFD21F] border border-[#D9A441] text-[#C62828] flex items-center justify-center flex-shrink-0 shadow-inner">
-                <Heart className="w-5 h-5 text-[#C62828]" />
-              </div>
-              <div className="space-y-0.5">
-                <h4 className="font-sans font-bold text-base sm:text-lg text-[#111111]">
-                  Are you an elder devotee or booking on behalf of elderly parents?
-                </h4>
-                <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
-                  Call us or tap the WhatsApp button. Our sevaks will personally note down
-                  gotra names, recite the sankalp over the phone, and track the delivery to your doorstep.
-                </p>
-              </div>
-            </div>
-            <a
-              href="tel:+919621340116"
-              className="px-4 py-2 rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[14px] sm:text-sm whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer"
-            >
-              <Phone className="w-3.5 h-3.5" />
-              <span>Elder Care Priority Line</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================== */}
-      {/* 3. SANCTUM TEMPLE SEVA OFFICES (gated) */}
-      {/* ================================================================== */}
-
-      {/* ================================================================== */}
-      {/* 4. INTERACTIVE CATEGORIZED DEVOTEE FAQ ACCORDION */}
-      {/* ================================================================== */}
-      <section id="devotee-faq" className="py-6 sm:py-10 bg-[#FFFFFF] via-[#FFF8DB] to-[#FFFFFF]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          
-          {/* Section Header */}
-          <div className="text-center space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[8px] bg-[#FFF8DB] border border-[#E5E5E5] text-[#555555] text-[14px] font-semibold">
-              <HelpCircle className="w-3.5 h-3.5 text-[#555555]" />
-              Devotee Questions &amp; Doubts Resolved
-            </div>
-            <h2 className="font-sans text-[22px] sm:text-[28px] leading-[1.25] font-semibold tracking-[-0.01em] text-[#111111]">
-              Frequently Asked Devotee Questions
-            </h2>
-            <p className="text-[#555555] text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-              Transparent answers regarding sacred shelf-life, A2 Desi Cow Ghee authenticity,
-              live video darshan, gotra recitation proof, and doorstep delivery guarantees.
-            </p>
-          </div>
-
-          {/* Search Bar for Elder Devotees */}
-          <div className="relative max-w-xl mx-auto">
-            <Search className="w-5 h-5 text-[#555555] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by keyword (e.g. gotra, cow ghee, video, tracking, shelf-life)..."
-              className="w-full pl-11 pr-4 py-3 sm:py-3.5 rounded-2xl bg-white border-2 border-[#D9A441]/50 focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[14px] sm:text-sm text-[#111111] placeholder-stone-400 font-medium shadow-md transition outline-none"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery("")}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[14px] text-[#555555] hover:text-[#555555] bg-[#FFF8DB] px-2 py-0.5 rounded cursor-pointer"
-              >
-                Clear
-              </button>
-            )}
-          </div>
-
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 pt-2">
-            {[
-              { id: "all", label: "All Questions (12)" },
-              { id: "prasad", label: "Sacred Prasad & Freshness (4)" },
-              { id: "puja", label: "Online Puja & Gotra (4)" },
-              { id: "shipping", label: "International Shipments (2)" },
-              { id: "policy", label: "Sanctity Guarantee & Orders (2)" },
-            ].map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setActiveFaqCategory(cat.id)}
-                className={`px-3.5 py-1.5 rounded-xl text-[14px] sm:text-sm font-semibold transition-all cursor-pointer ${
-                  activeFaqCategory === cat.id
-                    ? "bg-[#FFD21F] text-[#111111] border border-[#111111] font-semibold"
-                    : "bg-white text-[#555555] border border-[#E5E5E5] hover:bg-[#FFF8DB]"
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Accordion Questions List */}
-          <div className="space-y-3 pt-2">
-            {filteredFaqs.length === 0 ? (
-              <div className="text-center py-10 bg-white rounded-2xl border border-[#EAEAEA] p-6 space-y-2">
-                <AlertCircle className="w-8 h-8 text-[#555555] mx-auto" />
-                <p className="font-bold text-[#555555] text-sm">No matching questions found.</p>
-                <p className="text-[14px] text-[#555555]">
-                  Try searching for another keyword or ask our Sevak directly on WhatsApp.
-                </p>
+      {/* Inquiry Form + FAQs */}
+      <SectionShell tint className="flex-1">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-6 rounded-[16px] border border-[#E3D3B3] bg-white p-5 sm:p-6">
+            <OrnateHeading title="Send a Message" subtitle="We typically reply within 2 hours." />
+            {submitted ? (
+              <div className="rounded-[12px] border border-[#BBF7D0] bg-[#ECFDF5] p-5 text-sm text-[#166534] space-y-2">
+                <p className="font-bold">Thank you, {name}!</p>
+                <p>Your inquiry has been logged. Our seva coordinator will contact you on {phone}.</p>
                 <button
+                  type="button"
                   onClick={() => {
-                    setSearchQuery("");
-                    setActiveFaqCategory("all");
+                    setSubmitted(false);
+                    setMessage("");
                   }}
-                  className="mt-2 text-[14px] text-[#C62828] font-bold underline cursor-pointer"
+                  className="text-xs font-semibold underline"
                 >
-                  View All Questions
+                  Send another message
                 </button>
               </div>
             ) : (
-              filteredFaqs.map((faq) => {
-                const isOpen = expandedFaqId === faq.id;
-                return (
-                  <div
-                    key={faq.id}
-                    className={`rounded-2xl transition-all border ${
-                      isOpen
-                        ? "bg-white border-[#D9A441] shadow-lg ring-1 ring-[#D9A441]/30"
-                        : "bg-white/80 hover:bg-white border-[#EAEAEA] hover:border-[#D9A441]/50 shadow-xs"
-                    }`}
-                  >
-                    <button
-                      onClick={() => setExpandedFaqId(isOpen ? null : faq.id)}
-                      className="w-full p-4 sm:p-5 text-left flex items-start justify-between gap-4 cursor-pointer"
-                    >
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-2">
-                          <span className="text-[14px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-[#FFF8DB] text-[#C62828] border border-[#EAEAEA]">
-                            {faq.tag}
-                          </span>
-                          <span className="text-[14px] font-devanagari text-[#555555] font-bold">
-                            {faq.hindiQuestion}
-                          </span>
-                        </div>
-                        <h3 className="font-sans font-bold text-[#111111] text-sm sm:text-base leading-snug">
-                          {faq.question}
-                        </h3>
-                      </div>
-                      <div
-                        className={`w-7 h-7 rounded-[8px] flex items-center justify-center flex-shrink-0 transition-transform ${
-                          isOpen
-                            ? "bg-[#C62828] text-amber-200 rotate-180"
-                            : "bg-[#FFF8DB] text-[#555555]"
-                        }`}
-                      >
-                        <ChevronDown className="w-4 h-4" />
-                      </div>
-                    </button>
-
-                    {isOpen && (
-                      <div className="px-4 pb-5 sm:px-5 sm:pb-6 pt-0 border-t border-[#EAEAEA] mt-1 space-y-3">
-                        <p className="text-[#555555] text-[14px] sm:text-sm leading-relaxed pt-3">
-                          {faq.answer}
-                        </p>
-                        
-                        {/* Shastric Trust Highlight Pill */}
-                        <div className="p-2.5 rounded-xl bg-[#FFF8DB] border border-[#EAEAEA] text-[14px] sm:text-[14px] font-semibold text-[#C62828] flex items-center gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-[#111111] flex-shrink-0" />
-                          <span>{faq.highlight}</span>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                );
-              })
-            )}
-          </div>
-
-          {/* Quick FAQ Footer Callout */}
-          <div className="text-center pt-4">
-            <p className="text-[14px] text-[#555555]">
-              Have a question not listed here? Connect with our Acharya directly on{" "}
-              <a
-                href="https://wa.me/919621340116"
-                className="text-[#C62828] font-bold underline hover:text-[#111111]"
-              >
-                WhatsApp Devotee Helpline
-              </a>{" "}
-              or call us{" "}
-              <a href="tel:+919621340116" className="text-[#C62828] font-bold underline">
-                +91 96213 40116
-              </a>
-              .
-            </p>
-          </div>
-
-        </div>
-      </section>
-
-      {/* ================================================================== */}
-      {/* 5. DEDICATED DEVOTEE CONTACT & INQUIRY FORM */}
-      {/* ================================================================== */}
-      <section id="inquiry-form" className="py-6 sm:py-10 bg-[#FFFFFF] border-t border-[#D9A441]/40 relative">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
-          
-          {/* Section Header */}
-          <div className="text-center space-y-2">
-            <p className="text-[14px] font-medium text-[#555555]">
-              Inquiry form
-            </p>
-            <h2 className="font-sans text-[22px] sm:text-[28px] leading-[1.25] font-semibold tracking-[-0.01em] text-[#111111]">
-              Submit Inquiry &amp; Seva Request
-            </h2>
-            <p className="text-[#555555] text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-              We reply via WhatsApp, phone, or email within 2–4 hours.
-            </p>
-          </div>
-
-          {/* Form Container */}
-          <div className="veda-card rounded-3xl p-4 sm:p-8 shadow-2xl relative overflow-hidden">
-            {/* Auspicious Watermark */}
-            <div className="absolute right-0 bottom-0 opacity-5 pointer-events-none p-6">
-              <OmIcon className="w-56 h-56 text-[#555555]" />
-            </div>
-
-            {formSubmitted ? (
-              /* Success State with Reference ID */
-              <div className="text-center py-6 sm:py-10 space-y-6 relative z-10">
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-[8px] bg-[#FFF8DB] border border-[#E5E5E5] text-[#111111] flex items-center justify-center mx-auto shadow-lg animate-bounce">
-                  <CheckCircle2 className="w-9 h-9 sm:w-11 sm:h-11" />
-                </div>
-
-                <div className="space-y-2">
-                  <p className="font-devanagari text-base font-bold text-[#C62828]">
-                    ॥ ॐ श्री गणेशाय नमः • निवेदनम् स्वीकृतम् ॥
-                  </p>
-                  <h3 className="font-sans text-[18px] leading-[1.35] font-semibold text-[#111111]">
-                    Devotee Seva Request Registered
-                  </h3>
-                  <p className="text-[#555555] text-[14px] sm:text-sm max-w-md mx-auto leading-relaxed">
-                    Pranam, <strong>{formData.devoteeName}</strong>! Your inquiry has been received at our
-                    sanctum helpdesk. An Acharya has been assigned to assist you.
-                  </p>
-                </div>
-
-                {/* Generated Reference ID Box */}
-                <div className="max-w-md mx-auto bg-[#FFF8DB] border-2 border-[#D9A441] rounded-2xl p-4 sm:p-6 space-y-2 shadow-inner">
-                  <span className="text-[14px] font-medium text-[#555555] block">
-                    Your seva tracking ID
-                  </span>
-                  <div className="flex items-center justify-center gap-3">
-                    <span className="font-sans text-[20px] font-bold text-[#111111]">
-                      {referenceId}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={copyReferenceToClipboard}
-                      className="px-3 py-1.5 rounded-lg bg-white border border-[#D9A441] text-[14px] font-bold text-[#C62828] hover:bg-[#FFF8DB] transition flex items-center gap-1 cursor-pointer shadow-xs"
-                    >
-                      {copiedRef ? (
-                        <>
-                          <Check className="w-3.5 h-3.5 text-[#111111]" />
-                          <span>Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3.5 h-3.5" />
-                          <span>Copy</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                  <p className="text-[14px] text-[#555555]">
-                    A confirmation message has been queued for your WhatsApp number:{" "}
-                    <strong>{formData.mobileNumber}</strong>
-                  </p>
-                </div>
-
-                {/* Action Buttons for Devotee */}
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-                  <a
-                    href={`https://wa.me/919621340116?text=Pranam%20VedaTirth%20Seva%2C%20I%20have%20submitted%20inquiry%20ticket%20${referenceId}.%20Kindly%20assist.`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full sm:w-auto bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold py-3 px-6 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm cursor-pointer"
-                  >
-                    <MessageCircle className="w-4 h-4 fill-white" />
-                    <span>Follow Up on WhatsApp with ID</span>
-                  </a>
-
-                  <button
-                    type="button"
-                    onClick={resetForm}
-                    className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white border border-[#EAEAEA] hover:bg-[#FFF8DB] text-[#555555] text-sm font-semibold transition cursor-pointer"
-                  >
-                    Submit Another Inquiry
-                  </button>
-                </div>
-              </div>
-            ) : (
-              /* Active Form */
-              <form onSubmit={handleFormSubmit} className="space-y-5 sm:space-y-6 relative z-10">
-                
-                {/* Devotee Name & Phone */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-                  <div className="space-y-1.5">
-                    <label className="text-[14px] sm:text-sm font-bold text-[#111111] flex items-center justify-between">
-                      <span>Devotee Full Name / भक्त का नाम *</span>
-                      <span className="text-[14px] text-[#555555] font-normal">श्री / श्रीमती</span>
-                    </label>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <FormField id="sup-name" label="Your Name" required>
                     <input
+                      id="sup-name"
                       type="text"
-                      required
-                      value={formData.devoteeName}
-                      onChange={(e) => setFormData({ ...formData, devoteeName: e.target.value })}
-                      placeholder="e.g. Rameshwar Sharma"
-                      className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[#FFFFFF] border border-[#EAEAEA] focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[14px] sm:text-sm font-medium text-[#111111] outline-none transition"
+                      autoComplete="name"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      className={inputBaseClass}
                     />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-[14px] sm:text-sm font-bold text-[#111111] flex items-center justify-between">
-                      <span>WhatsApp Mobile Number *</span>
-                      <span className="text-[14px] text-[#111111] font-semibold">For instant resolution</span>
-                    </label>
+                  </FormField>
+                  <FormField id="sup-phone" label="WhatsApp / Mobile" required>
                     <input
+                      id="sup-phone"
                       type="tel"
-                      required
-                      value={formData.mobileNumber}
-                      onChange={(e) => setFormData({ ...formData, mobileNumber: e.target.value })}
-                      placeholder="+91 96213 40116"
-                      className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[#FFFFFF] border border-[#EAEAEA] focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[14px] sm:text-sm font-medium text-[#111111] outline-none transition"
+                      inputMode="numeric"
+                      autoComplete="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      className={inputBaseClass}
                     />
-                  </div>
+                  </FormField>
                 </div>
 
-                {/* Email Address & Gotra */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-                  <div className="space-y-1.5">
-                    <label className="text-[14px] sm:text-sm font-bold text-[#111111] flex items-center justify-between">
-                      <span>Email Address</span>
-                      <span className="text-[14px] text-[#555555] font-normal">Optional</span>
-                    </label>
-                    <input
-                      type="email"
-                      value={formData.emailAddress}
-                      onChange={(e) => setFormData({ ...formData, emailAddress: e.target.value })}
-                      placeholder="e.g. devotee@example.com"
-                      className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[#FFFFFF] border border-[#EAEAEA] focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[14px] sm:text-sm font-medium text-[#111111] outline-none transition"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-[14px] sm:text-sm font-bold text-[#111111] flex items-center justify-between">
-                      <span>Devotee Gotra / कुल गोत्र</span>
-                      <span className="text-[14px] text-[#555555] font-medium">For Puja Inquiries</span>
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.gotra}
-                      onChange={(e) => setFormData({ ...formData, gotra: e.target.value })}
-                      placeholder="e.g. Kashyap, Shandilya, Bharadwaj (or Unknown)"
-                      className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[#FFFFFF] border border-[#EAEAEA] focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[14px] sm:text-sm font-medium text-[#111111] outline-none transition"
-                    />
-                  </div>
-                </div>
-
-                {/* Temple Sanctum Selection & Inquiry Category */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-                  <div className="space-y-1.5">
-                    <label className="text-[14px] sm:text-sm font-bold text-[#111111]">
-                      Temple Sanctum of Interest / सम्बद्ध तीर्थ
-                    </label>
-                    <select
-                      value={formData.templeSanctum}
-                      onChange={(e) => setFormData({ ...formData, templeSanctum: e.target.value })}
-                      className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[#FFFFFF] border border-[#EAEAEA] focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[14px] sm:text-sm font-medium text-[#111111] outline-none transition cursor-pointer"
-                    >
-                      <option value="kashi">Shri Kashi Vishwanath Dham (Varanasi)</option>
-                      <option value="ayodhya">Shri Ram Janmabhoomi (Ayodhya Dham)</option>
-                      <option value="vrindavan">Shri Banke Bihari Mandir (Vrindavan)</option>
-                      <option value="all">General Pilgrimage Helpdesk (All Tirthas)</option>
-                    </select>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-[14px] sm:text-sm font-bold text-[#111111]">
-                      Nature of Seva Inquiry / विषय श्रेणी
-                    </label>
-                    <select
-                      value={formData.inquiryType}
-                      onChange={(e) => setFormData({ ...formData, inquiryType: e.target.value })}
-                      className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[#FFFFFF] border border-[#EAEAEA] focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[14px] sm:text-sm font-medium text-[#111111] outline-none transition cursor-pointer"
-                    >
-                      <option value="prasad-delivery">Prasad Freshness, Sanctity & Pincode Delivery</option>
-                      <option value="puja-booking">Online Puja, Live Video Darshan & Gotra Sankalp</option>
-                      <option value="elder-assistance">Elderly Devotee Assistance over Phone</option>
-                      <option value="order-status">Existing Order Tracking / Seal Concern</option>
-                      <option value="international">International Courier (USA, UK, UAE, etc.)</option>
-                      <option value="trust-donation">Temple Trust / Gaushala Seva Inquiry</option>
-                    </select>
-                  </div>
-                </div>
-
-                {/* Optional Order Reference Number */}
-                <div className="space-y-1.5">
-                  <label className="text-[14px] sm:text-sm font-bold text-[#111111] flex items-center justify-between">
-                    <span>Order Reference Number (if existing booking)</span>
-                    <span className="text-[14px] text-[#555555] font-normal">Optional</span>
-                  </label>
+                <FormField id="sup-order" label="Booking / Order ID (Optional)">
                   <input
+                    id="sup-order"
                     type="text"
-                    value={formData.orderReference}
-                    onChange={(e) => setFormData({ ...formData, orderReference: e.target.value })}
-                    placeholder="e.g. VT-ORD-78234 or leave blank"
-                    className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[#FFFFFF] border border-[#EAEAEA] focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[14px] sm:text-sm font-medium text-[#111111] outline-none transition"
+                    value={orderId}
+                    onChange={(e) => setOrderId(e.target.value)}
+                    placeholder="e.g. VT-123456"
+                    className={inputBaseClass}
                   />
-                </div>
+                </FormField>
 
-                {/* Sacred Message / Query Details */}
-                <div className="space-y-1.5">
-                  <label className="text-[14px] sm:text-sm font-bold text-[#111111]">
-                    Devotee Prayer Request or Inquiry Details / अपना संदेश लिखें *
-                  </label>
+                <FormField id="sup-msg" label="How can we help?" required>
                   <textarea
-                    required
+                    id="sup-msg"
                     rows={4}
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Kindly describe your inquiry, gotra details, or delivery query in English or Hindi..."
-                    className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#EAEAEA] focus:border-[#D9A441] focus:ring-2 focus:ring-[#D9A441]/20 text-[14px] sm:text-sm font-medium text-[#111111] outline-none transition resize-y"
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    className={inputBaseClass}
                   />
-                </div>
+                </FormField>
 
-                {/* Form Action & Guarantee */}
-                <div className="pt-2 space-y-3">
-                  <button
-                    type="submit"
-                    disabled={formSubmitting}
-                    className="w-full bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold py-3.5 px-6 rounded-[10px] transition-all flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
-                  >
-                    {formSubmitting ? (
-                      <>
-                        <RefreshCw className="w-5 h-5 animate-spin" />
-                        <span>Chanting Sankalp & Registering Seva Ticket...</span>
-                      </>
-                    ) : (
-                      <>
-                        <Send className="w-5 h-5 text-amber-200" />
-                        <span>Submit Seva Request • Get Reference ID</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </>
-                    )}
-                  </button>
-
-                  <p className="text-center text-[14px] text-[#555555]">
-                    Devotee Privacy Guaranteed: Your telephone number and family Gotra are never shared with commercial entities.
-                  </p>
-                </div>
-
+                <button
+                  type="submit"
+                  className="min-h-[46px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+                >
+                  <Send className="w-4 h-4" aria-hidden="true" />
+                  <span>Submit Inquiry</span>
+                </button>
               </form>
             )}
-
           </div>
 
-        </div>
-      </section>
-
-      {/* ================================================================== */}
-      {/* 6. SANCTITY ASSURANCE PILLARS & TRUST BADGES */}
-      {/* ================================================================== */}
-      <section className="py-10 bg-[#FFF8DB] text-[#111111] border-t border-[#EAEAEA]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-center">
-            <div className="bg-[#FFFFFF] border border-[#EAEAEA] rounded-[12px] p-5 space-y-2.5">
-              <div className="w-11 h-11 rounded-[10px] bg-[#FFD21F] text-[#111111] flex items-center justify-center mx-auto">
-                <MandirIcon className="w-5 h-5" />
-              </div>
-              <h4 className="font-sans font-semibold text-[16px] text-[#111111]">
-                100% Sanctum Consecrated
-              </h4>
-              <p className="text-[14px] leading-[22px] text-[#555555]">
-                Offerings blessed directly at Mangala &amp; Bhog Aarti of the primary sanctum.
-              </p>
-            </div>
-
-            <div className="bg-[#FFFFFF] border border-[#EAEAEA] rounded-[12px] p-5 space-y-2.5">
-              <div className="w-11 h-11 rounded-[10px] bg-[#FFD21F] text-[#111111] flex items-center justify-center mx-auto">
-                <DiyaIcon className="w-5 h-5" />
-              </div>
-              <h4 className="font-sans font-semibold text-[16px] text-[#111111]">
-                Pure A2 Gaushala Ghee
-              </h4>
-              <p className="text-[14px] leading-[22px] text-[#555555]">
-                Prepared strictly with pure Desi Cow Ghee and traditional satvik ingredients.
-              </p>
-            </div>
-
-            <div className="bg-[#FFFFFF] border border-[#EAEAEA] rounded-[12px] p-5 space-y-2.5">
-              <div className="w-11 h-11 rounded-[10px] bg-[#FFD21F] text-[#111111] flex items-center justify-center mx-auto">
-                <Video className="w-5 h-5" />
-              </div>
-              <h4 className="font-sans font-semibold text-[16px] text-[#111111]">
-                Audible Gotra Video Proof
-              </h4>
-              <p className="text-[14px] leading-[22px] text-[#555555]">
-                Personalized high-definition recording capturing your family name recitation.
-              </p>
-            </div>
-
-            <div className="bg-[#FFFFFF] border border-[#EAEAEA] rounded-[12px] p-5 space-y-2.5">
-              <div className="w-11 h-11 rounded-[10px] bg-[#FFD21F] text-[#111111] flex items-center justify-center mx-auto">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <h4 className="font-sans font-semibold text-[16px] text-[#111111]">
-                Zero-Hassle Damage Vow
-              </h4>
-              <p className="text-[14px] leading-[22px] text-[#555555]">
-                Instant reconsecrated replacement if the outer holy seal is ever compromised.
-              </p>
-            </div>
+          <div className="lg:col-span-6 space-y-4">
+            <OrnateHeading
+              title="Common Support Questions"
+              action={{ href: "/faq", label: "All FAQs" }}
+            />
+            <FAQAccordion items={TOP_FAQS} includeJsonLd />
           </div>
         </div>
-      </section>
+      </SectionShell>
 
-      {/* Global Sacred Vedic Footer */}
       <VedicFooter />
-
-      {/* Global Interactive Drawers */}
       <CartDrawer />
     </main>
   );

@@ -1,211 +1,47 @@
-"use client";
+import type { Metadata } from "next";
+import { LegalPageTemplate, LegalSection } from "@/components/page";
 
-import React from "react";
-import Link from "next/link";
-import Navbar from "@/components/Navbar";
-import VedicFooter from "@/components/VedicFooter";
-import { RefreshCw, CheckCircle2, Clock, AlertTriangle, ShieldCheck, ArrowLeft, PhoneCall, PackageX, Truck, FileCheck, HelpCircle } from "lucide-react";
-import { KalashIcon, DiyaIcon, OmIcon } from "@/components/icons/VedicIcons";
+export const metadata: Metadata = {
+  title: "Refund & Cancellation Policy | VedaTirth",
+  description:
+    "Guidelines for puja cancellation, Muhurat rescheduling, and damaged prasad parcel replacements on VedaTirth.",
+  alternates: { canonical: "https://vedatirth.com/refund-policy" },
+};
+
+const SECTIONS: LegalSection[] = [
+  {
+    id: "puja-cancellation",
+    title: "1. Puja Cancellation & Rescheduling",
+    paragraphs: [
+      "You may reschedule your Puja Muhurat or cancel for a full refund up to 24 hours before the scheduled ritual time by contacting our WhatsApp seva desk with your Booking ID.",
+      "Once the temple Acharya has begun Sankalp preparations or samagri procurement within 24 hours of the Muhurat, cancellations are not eligible for a refund, though rescheduling may still be accommodated.",
+    ],
+  },
+  {
+    id: "prasad-returns",
+    title: "2. Prasad Orders & Damaged Parcels",
+    paragraphs: [
+      "Because temple prasad is a perishable consecrated food offering, opened or delivered boxes cannot be returned.",
+      "However, if your parcel arrives with a broken tamper-evident seal or transit damage, share a photo on WhatsApp within 24 hours of delivery for a free replacement or full refund.",
+    ],
+  },
+  {
+    id: "refund-timeline",
+    title: "3. Refund Processing Timeline",
+    paragraphs: [
+      "Approved refunds are initiated to your original payment method (UPI/card/bank) within 5–7 business days.",
+    ],
+  },
+];
 
 export default function RefundPolicyPage() {
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#111111] flex flex-col font-sans">
-      <Navbar />
-
-      <main className="flex-1">
-        {/* Header Banner */}
-        <section className="relative bg-[#111111] text-white py-8 sm:py-10 px-4 sm:px-6 lg:px-8 border-b border-[#E5E5E5] overflow-hidden">
-          <img
-            src="/hero_vedic_altar_banner.jpg"
-            alt="VedaTirth Refund and Cancellation Banner"
-            className="absolute inset-0 w-full h-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-[#111111]/45 pointer-events-none" />
-
-          <div className="max-w-4xl mx-auto relative z-10 text-center space-y-3">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-white hover:text-[#FFD21F] transition bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-[8px] border border-white/25"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Back to Home</span>
-            </Link>
-
-            <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-white">
-              Refund &amp; Cancellation Policy
-            </h1>
-            <p className="text-[16px] leading-[26px] text-white/90 max-w-xl mx-auto">
-              Clear guidelines for puja cancellation, rescheduling, and parcel replacements.
-            </p>
-
-            {/* Policy Interlinking Navigation Switcher */}
-            <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
-              <Link
-                href="/privacy-policy"
-                className="px-3.5 py-1.5 rounded-[8px] text-[14px] font-medium bg-white/15 text-white border border-white/25 hover:bg-white/25 transition"
-              >
-                Privacy Policy
-              </Link>
-              <Link
-                href="/terms-and-conditions"
-                className="px-3.5 py-1.5 rounded-[8px] text-[14px] font-medium bg-white/15 text-white border border-white/25 hover:bg-white/25 transition"
-              >
-                Terms & Conditions
-              </Link>
-              <span className="px-3.5 py-1.5 rounded-[8px] text-[14px] font-semibold bg-[#FFD21F] text-[#111111] border border-[#FFD21F]">
-                Refund & Cancellation
-              </span>
-            </div>
-          </div>
-        </section>
-
-        {/* Content Container */}
-        <section className="py-10 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <div className="bg-white rounded-[12px] sm:rounded-2xl p-5 sm:p-8 border border-[#E5E5E5] shadow-[0_2px_8px_rgba(17,17,17,0.04)] space-y-6">
-            {/* Guarantee Highlight Banner */}
-            <div className="p-4 sm:p-6 rounded-2xl bg-[#ECFDF5] via-teal-50 to-emerald-50 border border-emerald-300 flex items-start gap-3.5 shadow-sm">
-              <ShieldCheck className="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" />
-              <div className="space-y-1">
-                <p className="font-sans font-bold text-base sm:text-lg text-emerald-950">
-                  100% Pavitra Sankalp & Freshness Guarantee
-                </p>
-                <p className="text-[14px] sm:text-sm text-emerald-800 leading-relaxed">
-                  Every ritual booked through VedaTirth is solemnized by certified Vedmurti Archakas with audible recitation of your sacred Gotra. If your consecrated prasad arrives damaged, unsealed, or delayed past edible shelf life, we guarantee an immediate zero-cost priority replacement or a 100% full refund within 3 to 5 business days.
-                </p>
-              </div>
-            </div>
-
-            {/* Section 1: Vedic Puja Cancellation & Rescheduling */}
-            <div className="space-y-3.5 border-b border-[#EAEAEA] pb-6">
-              <h2 className="font-sans text-lg sm:text-xl font-bold text-[#C62828] flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[#C62828]" />
-                <span>1. Vedic Puja Cancellation & Rescheduling Guidelines</span>
-              </h2>
-              <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
-                We understand that unexpected family emergencies, health concerns, or travel changes may necessitate rescheduling or cancelling a scheduled ceremony:
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
-                <div className="p-4 rounded-xl bg-[#FFF8DB] border border-[#EAEAEA] text-[14px] text-[#555555] space-y-2">
-                  <p className="font-bold text-sm text-[#C62828] flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>Cancellation &gt; 24 Hours Prior to Muhurat:</span>
-                  </p>
-                  <p className="text-[#555555] leading-relaxed">
-                    <strong>100% Unconditional Refund:</strong> Full refund processed immediately with zero deduction, OR complimentary date rescheduling to any future auspicious tithi of your choice without any surcharge.
-                  </p>
-                </div>
-                <div className="p-4 rounded-xl bg-[#FFF8DB] border border-[#EAEAEA] text-[14px] text-[#555555] space-y-2">
-                  <p className="font-bold text-sm text-[#C62828] flex items-center gap-1.5">
-                    <AlertTriangle className="w-4 h-4 text-[#555555] shrink-0" />
-                    <span>Cancellation &lt; 24 Hours Prior to Muhurat:</span>
-                  </p>
-                  <p className="text-[#555555] leading-relaxed">
-                    Because fresh perishable samagri (bilva patra, sacred flowers, desi cow ghee) and Brahmin archaka reservations are locked 24 hours prior: <strong>Free Rescheduling at Zero Extra Fee</strong>, or an 80% refund (20% retained strictly for perishable samagri costs).
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Section 2: Consecrated Prasad & Damaged Package Policy */}
-            <div className="space-y-3.5 border-b border-[#EAEAEA] pb-6">
-              <h2 className="font-sans text-lg sm:text-xl font-bold text-[#C62828] flex items-center gap-2">
-                <KalashIcon className="w-4 h-4 text-[#C62828]" />
-                <span>2. Consecrated Prasad Orders & Replacement Protocol</span>
-              </h2>
-              <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
-                Temple prasad contains sacred edible bhog consecrated during morning sanctum aarti and packed under strict hygiene conditions:
-              </p>
-              <ul className="space-y-3 text-[14px] sm:text-sm text-[#555555]">
-                <li className="flex items-start gap-2.5 p-3 rounded-xl bg-[#FFF8DB] border border-[#EAEAEA]">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>
-                    <strong>Immediate WhatsApp Photo Re-dispatch:</strong> If your prasad arrives damaged, with a broken food-grade seal, or dented in transit, simply share a photograph with our Devotee Desk at <strong>+91 96213 40116</strong> within 48 hours of delivery. A brand-new freshly consecrated prasad box is dispatched from the next morning's aarti at zero extra cost.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5 p-3 rounded-xl bg-[#FFF8DB] border border-[#EAEAEA]">
-                  <Truck className="w-4 h-4 text-[#C62828] shrink-0 mt-0.5" />
-                  <span>
-                    <strong>Transit Delay &amp; Lost Consignments:</strong> If shipment exceeds the committed express timeline (3–5 working days) due to courier bottlenecks or natural blockades, devotees may elect either an instant 100% refund or priority air express replacement.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5 p-3 rounded-xl bg-emerald-50/60 border border-emerald-200/80">
-                  <PackageX className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
-                  <span>
-                    <strong>No Physical Return Requirement for Sacred Offerings:</strong> In reverence to holy temple bhog, consecrated items, and sacred Gangajal, devotees are <strong>never required to physically return or ship back</strong> damaged, delayed, or broken consecrated prasad. Sacred items may be respectfully immersed in soil or natural flowing water according to Vedic tradition.
-                  </span>
-                </li>
-              </ul>
-            </div>
-
-            {/* Section 3: 100% Money-Back Guarantee Conditions */}
-            <div className="space-y-3.5 border-b border-[#EAEAEA] pb-6">
-              <h2 className="font-sans text-lg sm:text-xl font-bold text-[#C62828] flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#C62828]" />
-                <span>3. Unconditional 100% Money-Back Scenarios</span>
-              </h2>
-              <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
-                A 100% full refund is unconditionally granted to devotees in any of the following circumstances:
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-[14px] text-[#555555]">
-                <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#EAEAEA] space-y-1.5">
-                  <p className="font-bold text-[#C62828]">1. Sanctum Force Majeure</p>
-                  <p className="text-[#555555]">If a booked puja cannot be solemnized due to temple closures, eclipses (Grahan Sutak), or security curfews and the devotee declines rescheduling.</p>
-                </div>
-                <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#EAEAEA] space-y-1.5">
-                  <p className="font-bold text-[#C62828]">2. Video Proof Audio Failure</p>
-                  <p className="text-[#555555]">If high-definition video proof capturing your audible Gotra recitation cannot be furnished due to unforeseen recording equipment failure.</p>
-                </div>
-                <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#EAEAEA] space-y-1.5">
-                  <p className="font-bold text-[#C62828]">3. Courier Non-Serviceability</p>
-                  <p className="text-[#555555]">If the devotee's delivery address PIN code is found strictly unserviceable by express logistics carriers and alternative delivery cannot be arranged.</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Section 4: Refund Processing & Timeline */}
-            <div className="space-y-3.5">
-              <h2 className="font-sans text-lg sm:text-xl font-bold text-[#C62828] flex items-center gap-2">
-                <RefreshCw className="w-4 h-4 text-[#C62828]" />
-                <span>4. Refund Processing & Banking Timelines</span>
-              </h2>
-              <p className="text-[14px] sm:text-sm text-[#555555] leading-relaxed">
-                Approved refunds are initiated immediately and credited directly back to the original source method (UPI, Bank Account, or Debit/Credit Card):
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[14px] text-[#555555] pt-1">
-                <div className="p-3 rounded-xl bg-[#FFF8DB] border border-[#EAEAEA]">
-                  <p className="font-bold text-[#C62828]">UPI &amp; NetBanking Refunds:</p>
-                  <p className="text-[#555555] mt-1">Settled within <strong>24 to 48 hours</strong> with immediate bank refund ARN / RRN reference shared via WhatsApp.</p>
-                </div>
-                <div className="p-3 rounded-xl bg-[#FFF8DB] border border-[#EAEAEA]">
-                  <p className="font-bold text-[#C62828]">Credit &amp; Debit Card Refunds:</p>
-                  <p className="text-[#555555] mt-1">Processed within <strong>3 to 5 business days</strong> depending on the card-issuing bank's clearing cycle.</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Devotee Helpline Callout */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-[#FFF8DB] border border-[#E5E5E5] text-[14px] text-[#555555] flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-[8px] bg-[#FFF8DB] border border-[#E5E5E5] flex items-center justify-center text-[#C62828] shrink-0">
-                  <PhoneCall className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="font-bold text-sm text-[#C62828]">Devotee Seva Helpline (Toll-Free)</p>
-                  <p className="text-[#555555]">Need immediate help with cancellation, date change, or prasad dispatch? Call +91 96213 40116 (06:00 AM – 10:00 PM IST)</p>
-                </div>
-              </div>
-              <a
-                href="tel:+919621340116"
-                className="px-4 py-2 rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold transition shrink-0 text-center"
-              >
-                Call +91 96213 40116
-              </a>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <VedicFooter />
-    </div>
+    <LegalPageTemplate
+      title="Refund & Cancellation Policy"
+      description="Clear guidelines for puja cancellation, rescheduling, and parcel replacements."
+      lastUpdated="October 2026"
+      canonicalPath="/refund-policy"
+      sections={SECTIONS}
+    />
   );
 }
