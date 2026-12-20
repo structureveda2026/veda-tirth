@@ -2,1060 +2,285 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
+import { Check, MapPin, Package, Search, ShoppingBag, X } from "lucide-react";
+import { toast } from "sonner";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
+import PincodeDeliveryBar from "@/components/PincodeDeliveryBar";
 import { useCart } from "@/context/CartContext";
-import { PRASAD_PRODUCTS, PrasadItem } from "@/data/tirthData";
+import { PrasadItem } from "@/data/tirthData";
 import { usePrasadProducts } from "@/hooks/usePrasadProducts";
-import { SHOW_UNVERIFIED_CLAIMS } from "@/data/siteConfig";
-import { toast } from "sonner";
 import {
-  Sparkles,
-  ShoppingBag,
-  Star,
-  ShieldCheck,
-  Clock,
-  Flame,
-  ArrowRight,
-  Search,
-  Filter,
-  Check,
-  CheckCircle2,
-  Heart,
-  ChevronDown,
-  ChevronUp,
-  RefreshCw,
-  Award,
-  Package,
-  MapPin,
-  Truck,
-  Droplets,
-  Scroll,
-  Scale,
-  Eye,
-  SlidersHorizontal,
-  BadgePercent,
-  CheckCircle,
-  PhoneCall,
-  MessageSquare,
-  Gift,
-  Box,
-  Layers,
-  HelpCircle,
-} from "lucide-react";
-import {
-  TrishulIcon,
-  BowArrowIcon,
-  PeacockFeatherIcon,
-  BajrangFlagIcon,
-  AnnapurnaGrainIcon,
-  KalashIcon,
-  DiyaIcon,
-  OmIcon,
-  MandirIcon,
-} from "@/components/icons/VedicIcons";
+  PageHero,
+  SectionShell,
+  OrnateHeading,
+  CardGridSkeleton,
+  EmptyState,
+  FAQAccordion,
+  FAQItem,
+  VedaBadge,
+  formatINR,
+  inputBaseClass,
+  cardBase,
+} from "@/components/page";
 
-// Schema JSON-LD for Search Engines & Rich Snippets
-const SCHEMA_JSON_LD = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://vedatirth.com"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Sacred Prasad Store",
-          "item": "https://vedatirth.com/prasad"
-        }
-      ]
-    },
-    {
-      "@type": "ItemList",
-      "name": "Consecrated Sacred Temple Prasad Catalog",
-      "description": "Authentic temple prasad from Kashi Vishwanath, Ayodhya Ram Mandir, Vrindavan Banke Bihari, and Hanuman Garhi with Gangajal, Chandan, and Raksha Sutra.",
-      "numberOfItems": PRASAD_PRODUCTS.length,
-      "itemListElement": PRASAD_PRODUCTS.map((item, index) => ({
-        "@type": "ListItem",
-        "position": index + 1,
-        "item": {
-          "@type": "Product",
-          "name": item.name,
-          "description": item.shortDesc,
-          "image": `https://vedatirth.com${item.images[0]}`,
-          "sku": item.id,
-          "brand": {
-            "@type": "Brand",
-            "name": "VedaTirth Seva"
-          },
-          "offers": {
-            "@type": "Offer",
-            "url": "https://vedatirth.com/prasad",
-            "priceCurrency": "INR",
-            "price": item.price,
-            "availability": item.inStock
-              ? "https://schema.org/InStock"
-              : "https://schema.org/OutOfStock",
-            "itemCondition": "https://schema.org/NewCondition"
-          },
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": item.rating,
-            "reviewCount": item.reviewCount
-          }
-        }
-      }))
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How is the prasad guaranteed to be authentic from the temple sanctum?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Every prasad hamper is sourced directly through registered temple seva archakas of Kashi Vishwanath, Ayodhya Ram Janmabhoomi, Vrindavan Banke Bihari, and Hanuman Garhi during morning Aarti rituals."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How long does the prasad remain fresh in vacuum packaging?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "We utilize food-grade multi-layer hermetic vacuum sealing with oxygen scavengers, preserving 100% natural flavor, texture, and aroma for up to 30 days without artificial preservatives."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can non-technical elders easily order their desired temple prasad?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, our interface is engineered with high-contrast dual Hindi-English labels, large buttons, and dedicated phone and WhatsApp ordering assistance for Indian elders."
-          }
-        }
-      ]
-    }
-  ]
-};
-
-// Dham Tabs Definition
 const DHAM_TABS = [
+  { id: "all", label: "All Temples" },
+  { id: "kashi", label: "Kashi" },
+  { id: "ayodhya", label: "Ayodhya" },
+  { id: "vrindavan", label: "Vrindavan" },
+  { id: "haridwar", label: "Haridwar" },
+];
+
+type SortOrder = "featured" | "price-asc" | "price-desc";
+
+const PRASAD_FAQS: FAQItem[] = [
   {
-    id: "all",
-    label: "All Holy Dhams",
-    hindiLabel: "समस्त पावन धाम",
-    image: "/hero_consecrated_prasad_thali.jpg",
-    count: PRASAD_PRODUCTS.length,
+    question: "How is temple prasad kept fresh during delivery?",
+    answer:
+      "Every prasad box is vacuum-sealed in food-grade packaging with oxygen absorbers shortly after consecration, preserving freshness without artificial preservatives.",
   },
   {
-    id: "kashi",
-    label: "Kashi Vishwanath",
-    hindiLabel: "श्री काशी विश्वनाथ",
-    image: "/hero_kashi_temple.jpg",
-    count: PRASAD_PRODUCTS.filter((p) => p.destination === "kashi").length,
+    question: "How long does delivery take across India?",
+    answer:
+      "Orders are dispatched via express air/surface courier and typically arrive within 2–5 business days depending on your pincode.",
   },
   {
-    id: "ayodhya-ram",
-    label: "Ayodhya Ram Mandir",
-    hindiLabel: "श्री राम जन्मभूमि",
-    image: "/hero_ayodhya_ram_mandir_altar.jpg",
-    count: PRASAD_PRODUCTS.filter((p) => p.id === "ayodhya-ram-lalla-prasad").length,
-  },
-  {
-    id: "vrindavan-bihari",
-    label: "Banke Bihari Vrindavan",
-    hindiLabel: "बांके बिहारी वृन्दावन",
-    image: "/hero_vrindavan_banke_bihari_altar.jpg",
-    count: PRASAD_PRODUCTS.filter((p) => p.id === "vrindavan-banke-bihari-chhappan-bhog").length,
-  },
-  {
-    id: "hanuman-garhi",
-    label: "Hanuman Garhi",
-    hindiLabel: "श्री हनुमान गढ़ी",
-    image: "/prasad_hanuman_garhi.jpg",
-    count: PRASAD_PRODUCTS.filter((p) => p.id === "ayodhya-hanuman-garhi-sindoor-laddoo").length,
-  },
-  {
-    id: "radha-vallabh",
-    label: "Radha Vallabh",
-    hindiLabel: "श्री राधा वल्लभ",
-    image: "/prasad_radha_vallabh.jpg",
-    count: PRASAD_PRODUCTS.filter((p) => p.id === "vrindavan-radha-vallabh-peda").length,
+    question: "What comes inside a sacred prasad box?",
+    answer:
+      "Each box includes the main temple prasad along with sacred accompaniments such as Gangajal, Chandan, or Raksha Sutra as listed on the product page.",
   },
 ];
 
-// Aashirwad Box Visual Unboxing Breakdown Elements
-const AASHIRWAD_BOX_ITEMS = [
-  {
-    id: "gangajal",
-    title: "Sanctified Holy Gangajal Vial",
-    hindiTitle: "पवित्र गंगाजल / सरयू जल",
-    spec: "50ml Hermetic Sealed Glass-Grade Vial",
-    description:
-      "Collected at sacred dawn ghats (Brahmavart Ghat / Ram Ki Paidi) and consecrated at the sanctum sanctorum during morning Aarti. 100% pure and sealed with a tamper-evident leakproof gold cap.",
-    badge: "100% Sanctum Consecrated",
-    icon: Droplets,
-    borderColor: "border-[#EAEAEA]",
-    bgColor: "bg-[#FFF8DB] text-[#111111]",
-  },
-  {
-    id: "bhasma",
-    title: "Consecrated Bhasma & Chandan",
-    hindiTitle: "सिद्ध भस्म, चन्दन एवं सिन्दूर",
-    spec: "Direct Deity Touch Blessings",
-    description:
-      "Sanctified Jyotirlinga Bhasma from Kashi Vishwanath, Hanuman Garhi Chola Sindoor, or Radha Rani Gopichandan. Auspicious for daily forehead tilak invoking divine grace and spiritual tranquility.",
-    badge: "Sanctum Vibhuti",
-    icon: Sparkles,
-    borderColor: "border-[#EAEAEA]",
-    bgColor: "bg-amber-950/40 text-[#111111]",
-  },
-  {
-    id: "kalava",
-    title: "Energized Raksha Kalava (Sutra)",
-    hindiTitle: "सिद्ध रक्षा सूत्र (मौली/कलावा)",
-    spec: "108 Vedic Mantras Chanted",
-    description:
-      "Handcrafted pure cotton sacred thread energized at the feet of the deity. Tied around the family's wrists for protective shielding, positive vibrations, and health longevity.",
-    badge: "Protective Shield",
-    icon: Scroll,
-    borderColor: "border-[#EAEAEA]",
-    bgColor: "bg-[#FFFFFF] text-[#555555]",
-  },
-  {
-    id: "sweets",
-    title: "Pure Desi Cow Ghee Sweets",
-    hindiTitle: "शुद्ध देसी गाय के घी का प्रसाद",
-    spec: "A2 Bilona Ghee • Vacuum Sealed",
-    description:
-      "Authentic Banarasi Lal Peda, Ayodhya Besan Laddoo, or Mathura Peda prepared strictly in pure cow ghee and khoya. Sealed with medical-grade nitrogen flush for 30-day untouched freshness.",
-    badge: "30-Day Sealed Fresh",
-    icon: Flame,
-    borderColor: "border-yellow-400/50",
-    bgColor: "bg-yellow-950/40 text-yellow-200",
-  },
-];
+export default function PrasadStorePage() {
+  const { products, isLoading } = usePrasadProducts();
+  const { addToCart, setIsCartOpen } = useCart();
 
-// Prasad FAQs
-const PRASAD_FAQS = [
-  {
-    q: "How is the prasad guaranteed to be 100% authentic from the sanctum?",
-    hindiQ: "महाप्रसाद सीधे मन्दिर के गर्भगृह से ही प्राप्त होता है, इसका क्या प्रमाण है?",
-    a: "Every offering is procured strictly via authorized temple archakas and sevait families of Shri Kashi Vishwanath, Ayodhya Ram Janmabhoomi, Vrindavan Banke Bihari, and Hanuman Garhi. Sweets are consecrated during morning Mangala and Bhog Aartis, sealed with tamper-evident sacred hologram seals, and dispatched with an authorized temple trust blessing certificate.",
-  },
-  {
-    q: "How does the prasad stay fresh for 30 days without artificial preservatives?",
-    hindiQ: "बिना किसी केमिकल या परिरक्षक के प्रसाद 30 दिनों तक ताजा कैसे रहता है?",
-    a: "We utilize hospital-grade multi-layer hermetic oxygen-barrier vacuum sealing inside food-safe golden presentation boxes. Prepared strictly with 100% pure desi cow bilona ghee and natural khoya, the prasad naturally retains sanctum freshness, soft texture, and authentic aroma for up to 30 days.",
-  },
-  {
-    q: "What sacred items are included in every Aashirwad Box?",
-    hindiQ: "प्रत्येक प्रसाद डिब्बे में कौन-कौन सी पावन वस्तुएं प्राप्त होती हैं?",
-    a: "Alongside the consecrated temple sweets, every box includes: (1) Certified 50ml sealed vial of Holy Gangajal or Sarayu/Yamuna Jal, (2) Sanctified Bhasma, Sindoor, or Radha Rani Chandan, (3) Energized Raksha Sutra (Kalava), and (4) Sacred deity token / Charan Paduka with a personalized Gotra Sankalp card.",
-  },
-  {
-    q: "How does delivery work for remote towns and villages across India?",
-    hindiQ: "भारत के छोटे शहरों और गांवों में डिलीवरी कैसे की जाती है?",
-    a: "We partner with Bluedart Air Express and India Speed Post to service all 19,000+ PIN codes across India. Orders dispatched from holy dhams reach metropolitan cities in 2-3 days and tier-2/3 towns in 3-4 days with end-to-end live WhatsApp SMS tracking.",
-  },
-  {
-    q: "Can non-technical Indian elders easily order by phone or WhatsApp?",
-    hindiQ: "क्या बुजुर्ग या फोन से अपरिचित श्रद्धालु फोन/व्हाट्सएप द्वारा ऑर्डर कर सकते हैं?",
-    a: "Absolutely! Devotees and elders can call or WhatsApp our dedicated Seva team (+91 96213 40116). Our sevaks will record your family Gotra, preferred temple prasad, and address directly with zero online complications.",
-  },
-  {
-    q: "Can this prasad be used for Graha Pravesh, Annaprashan, or Festivals?",
-    hindiQ: "क्या यह प्रसाद गृह प्रवेश, जन्मदिन अथवा मांगलिक अवसरों के लिए मंगा सकते हैं?",
-    a: "Yes! Thousands of devotees order our consecrated hampers for family festivals (Diwali, Janmashtami, Shivratri, Ram Navami), elder birthdays, Griha Pravesh, and sacred gifting. Custom Gotra blessing cards are included free of charge.",
-  },
-];
-
-// Devotee Testimonials
-const PRASAD_REVIEWS = [
-  {
-    name: "Pandit Ramkishore Trivedi",
-    location: "Varanasi, Uttar Pradesh",
-    rating: 5,
-    tirth: "Kashi Vishwanath Mahaprasad Box",
-    date: "1 day ago",
-    comment:
-      "काशी विश्वनाथ जी का लाल पेड़ा और गंगाजल बिल्कुल सात्विक एवं दिव्य सुगंध से परिपूर्ण है। बुजुर्ग माता-पिता के लिए यह साक्षात बाबा विश्वनाथ का आशीर्वाद बनकर आया। पैकेजिंग की शुद्धता अद्वितीय है।",
-    tag: "Verified Holy Darshan",
-    inclusionsNote: "Received Bhasma & Belpatra",
-  },
-  {
-    name: "Meenakshi & Sundaram Iyer",
-    location: "Chennai, Tamil Nadu",
-    rating: 5,
-    tirth: "Ayodhya Ram Lalla Mahaprasad Box",
-    date: "3 days ago",
-    comment:
-      "Receiving Prabhu Ram Lalla's pure cow ghee laddoo and Sarayu Jal in Chennai within 3 days felt like a divine miracle. The silver-plated Charan Paduka yantra is now in our puja mandir. Sincere gratitude to VedaTirth!",
-    tag: "Verified Temple Seva",
-    inclusionsNote: "Ram Paduka & Kalava Received",
-  },
-  {
-    name: "Smt. Shashi Prabha Sharma",
-    location: "Jaipur, Rajasthan",
-    rating: 5,
-    tirth: "Banke Bihari Chhappan Bhog Prasad",
-    date: "4 days ago",
-    comment:
-      "ठाकुर बांके बिहारी जी का मथुरा पेड़ा अत्यंत स्वादिष्ट और शुद्ध है। डिब्बा खोलते ही ब्रजराज की सुगंध से पूरा घर महक उठा। राधा रानी का गोपीचन्दन प्रतिदिन माथे पर लगाती हूँ। जय श्री राधे!",
-    tag: "Verified Devotee",
-    inclusionsNote: "Brajraj Soil & Gopichandan",
-  },
-  {
-    name: "Capt. Vikramaditya Rathore",
-    location: "Dehradun, Uttarakhand",
-    rating: 5,
-    tirth: "Hanuman Garhi Sindoor & Boondi Laddoo",
-    date: "1 week ago",
-    comment:
-      "The sanctified Hanuman Garhi orange chola sindoor and boondi laddoos brought great peace to our home. Freshly prepared in desi ghee, vacuum sealed without any leakage. Har Har Mahadev, Jai Bajrangbali!",
-    tag: "Verified Family Seva",
-    inclusionsNote: "Hanuman Chalisa & Raksha Dhaga",
-  },
-];
-
-export default function PrasadPage() {
-  const { addToCart, pincode, pincodeCity, deliveryDays } = useCart();
-  const { products: prasadProducts } = usePrasadProducts();
-
-  const matchesDhamTab = (product: PrasadItem, tabId: string) => {
-    if (tabId === "all") return true;
-    if (tabId === "kashi") return product.destination === "kashi";
-    if (tabId === "ayodhya-ram") {
-      return (
-        product.id === "ayodhya-ram-lalla-prasad" ||
-        product.slug === "ayodhya-ram-lalla-prasad" ||
-        (product.destination === "ayodhya" && !product.templeName.toLowerCase().includes("hanuman"))
-      );
-    }
-    if (tabId === "vrindavan-bihari") {
-      return (
-        product.id === "vrindavan-banke-bihari-chhappan-bhog" ||
-        product.slug === "vrindavan-banke-bihari-chhappan-bhog" ||
-        (product.destination === "vrindavan" && !product.templeName.toLowerCase().includes("radha"))
-      );
-    }
-    if (tabId === "hanuman-garhi") {
-      return (
-        product.id === "ayodhya-hanuman-garhi-sindoor-laddoo" ||
-        product.slug === "ayodhya-hanuman-garhi-sindoor-laddoo" ||
-        product.templeName.toLowerCase().includes("hanuman")
-      );
-    }
-    if (tabId === "radha-vallabh") {
-      return (
-        product.id === "vrindavan-radha-vallabh-peda" ||
-        product.slug === "vrindavan-radha-vallabh-peda" ||
-        product.templeName.toLowerCase().includes("radha")
-      );
-    }
-    return true;
-  };
-
-  const dhamTabs = useMemo(
-    () =>
-      DHAM_TABS.map((tab) => ({
-        ...tab,
-        count: prasadProducts.filter((p) => matchesDhamTab(p, tab.id)).length,
-      })),
-    [prasadProducts]
-  );
-
-  // Filter States
-  const [activeDhamTab, setActiveDhamTab] = useState<string>("all");
+  const [activeDham, setActiveDham] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [selectedSweetType, setSelectedSweetType] = useState<string>("all");
-  const [selectedPriceRange, setSelectedPriceRange] = useState<string>("all");
-  const [sortBy, setSortBy] = useState<string>("featured");
-  const [showAllProducts, setShowAllProducts] = useState<boolean>(false);
+  const [sortBy, setSortBy] = useState<SortOrder>("featured");
+  const [addedId, setAddedId] = useState<string | null>(null);
 
-  // Visual Animation & Feedback States
-  const [addedProductId, setAddedProductId] = useState<string | null>(null);
-  const [lastAddedProductName, setLastAddedProductName] = useState<string | null>(null);
-  const [activeFaqIndex, setActiveFaqIndex] = useState<number | null>(0);
-  const [activeUnboxingTab, setActiveUnboxingTab] = useState<string>("gangajal");
-
-  // Filter & Search Logic
   const filteredProducts = useMemo(() => {
-    return prasadProducts.filter((product) => {
-      // 1. Dham Switcher Filter
-      if (!matchesDhamTab(product, activeDhamTab)) return false;
-
-      // 2. Search Query (Name, Hindi Name, Temple, Inclusions, Ingredients)
-      if (searchQuery.trim()) {
-        const query = searchQuery.toLowerCase().trim();
-        const matchesName = product.name.toLowerCase().includes(query);
-        const matchesHindi = product.hindiName.toLowerCase().includes(query);
-        const matchesTemple = product.templeName.toLowerCase().includes(query);
-        const matchesDesc = product.shortDesc.toLowerCase().includes(query);
-        const matchesInclusions = product.inclusions.some((inc) =>
-          inc.title.toLowerCase().includes(query) || inc.desc.toLowerCase().includes(query)
-        );
-
-        if (!matchesName && !matchesHindi && !matchesTemple && !matchesDesc && !matchesInclusions) {
-          return false;
-        }
-      }
-
-      // 3. Sweet Type Filter
-      if (selectedSweetType !== "all") {
-        const pName = (product.name + " " + product.shortDesc).toLowerCase();
-        if (selectedSweetType === "laddoo" && !pName.includes("laddoo")) return false;
-        if (selectedSweetType === "peda" && !pName.includes("peda")) return false;
-        if (selectedSweetType === "bhog" && !pName.includes("bhog") && !pName.includes("mahaprasad")) return false;
-        if (selectedSweetType === "akshat" && !pName.includes("akshat") && !pName.includes("grain")) return false;
-      }
-
-      // 4. Price Filter
-      if (selectedPriceRange !== "all") {
-        if (selectedPriceRange === "under-500" && product.price > 500) return false;
-        if (selectedPriceRange === "501-550" && (product.price <= 500 || product.price > 550)) return false;
-        if (selectedPriceRange === "above-550" && product.price <= 550) return false;
-      }
-
-      return true;
-    }).sort((a, b) => {
-      if (sortBy === "price-low") return a.price - b.price;
-      if (sortBy === "price-high") return b.price - a.price;
-      if (sortBy === "rating") return b.rating - a.rating;
-      // Default: featured / popularity
-      return b.reviewCount - a.reviewCount;
+    const q = searchQuery.trim().toLowerCase();
+    const list = products.filter((item) => {
+      const matchDham = activeDham === "all" || item.destination === activeDham;
+      const matchQuery =
+        !q ||
+        item.name.toLowerCase().includes(q) ||
+        item.templeName.toLowerCase().includes(q) ||
+        item.shortDesc.toLowerCase().includes(q);
+      return matchDham && matchQuery;
     });
-  }, [prasadProducts, activeDhamTab, searchQuery, selectedSweetType, selectedPriceRange, sortBy]);
 
-  // Handle Add to Cart with Instant Visual Feedback
-  const handleAddToCart = (product: PrasadItem, e?: React.MouseEvent) => {
-    if (e) e.stopPropagation();
-    addToCart(product, 1);
-    setAddedProductId(product.id);
-    setLastAddedProductName(product.name);
-    toast.success(`Consecrated ${product.name} added to Sacred Thali`);
-    setTimeout(() => {
-      setAddedProductId(null);
-    }, 2000);
-    setTimeout(() => {
-      setLastAddedProductName(null);
-    }, 4000);
-  };
+    if (sortBy === "price-asc") return [...list].sort((a, b) => a.price - b.price);
+    if (sortBy === "price-desc") return [...list].sort((a, b) => b.price - a.price);
+    return list;
+  }, [products, activeDham, searchQuery, sortBy]);
 
-  const resetAllFilters = () => {
-    setActiveDhamTab("all");
-    setSearchQuery("");
-    setSelectedSweetType("all");
-    setSelectedPriceRange("all");
-    setSortBy("featured");
-  };
-
-  const getDhamPill = (dest: string, id: string) => {
-    if (id === "ayodhya-hanuman-garhi-sindoor-laddoo") {
-      return { label: "Hanuman Garhi", color: "bg-[#FFFFFF] text-[#111111] border-[#E5E5E5]" };
-    }
-    if (id === "kashi-annapurna-akshat-seva") {
-      return { label: "Maa Annapurna", color: "bg-[#FFFFFF] text-[#111111] border-[#E5E5E5]" };
-    }
-    if (id === "vrindavan-radha-vallabh-peda") {
-      return { label: "Radha Vallabh", color: "bg-[#FFFFFF] text-[#111111] border-[#E5E5E5]" };
-    }
-    if (dest === "kashi") {
-      return { label: "Kashi Vishwanath", color: "bg-[#FFFFFF] text-[#111111] border-[#E5E5E5]" };
-    }
-    if (dest === "ayodhya") {
-      return { label: "Ram Janmabhoomi", color: "bg-[#FFFFFF] text-[#111111] border-[#E5E5E5]" };
-    }
-    return { label: "Banke Bihari", color: "bg-[#FFFFFF] text-[#111111] border-[#E5E5E5]" };
+  const handleAdd = (item: PrasadItem) => {
+    addToCart(item, 1);
+    setAddedId(item.id);
+    toast.success(`${item.name} added to your Thali`);
+    setTimeout(() => setAddedId(null), 1500);
+    setIsCartOpen(true);
   };
 
   return (
-    <main className="min-h-screen bg-[#FFFFFF] flex flex-col selection:bg-amber-900 selection:text-[#111111]">
-      {/* Schema JSON-LD for Search Engines */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA_JSON_LD) }}
-      />
-
-      {/* Global Navbar */}
+    <main className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#2A1A12]">
       <Navbar />
 
-      {/* 1. Auspicious Top Sacred Mantra Ribbon & Elder Hotline Quick Strip */}
-      <div className="bg-[#FFF8DB] text-[#111111] border-b border-[#D9A441]/40 py-2 px-3 sm:px-4 shadow-inner">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[14px] sm:text-sm">
-          {/* Breadcrumb Navigation */}
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[#111111] text-[14px] sm:text-[14px]">
-            <Link href="/" className="hover:text-[#111111] hover:underline transition">
-              Home / मुख्य पृष्ठ
-            </Link>
-            <span className="text-[#555555] font-bold">›</span>
-            <span className="text-[#111111] font-bold tracking-wide">
-              Sacred Prasad Store / सिद्ध महाप्रसाद
-            </span>
-          </nav>
+      <PageHero
+        title="Sacred Temple Prasad Store"
+        hindiEyebrow="॥ पावन मंदिर महाप्रसाद ॥"
+        description="Vacuum-sealed, consecrated prasad from Kashi Vishwanath, Ayodhya Ram Mandir, and Vrindavan delivered to your doorstep."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Prasad", href: "/prasad" },
+        ]}
+        imageSrc="/banner_prasad_hero.jpg"
+        imageAlt="Consecrated Temple Prasad Thali"
+      />
 
-          {/* Sacred Taittiriya Upanishad Shloka */}
-          <div className="inline-flex items-center gap-2 text-[14px] sm:text-[14px] font-devanagari font-bold text-[#111111] text-center">
-            <DiyaIcon className="w-3.5 h-3.5 text-[#D9A441] flex-shrink-0 animate-pulse" />
-            <span>॥ अन्नं ब्रह्मेति व्यजानात् • अन्नाद्ध्येव खल्विमानि भूतानि जायन्ते ॥</span>
+      <PincodeDeliveryBar />
+
+      {/* Filters & Search */}
+      <section className="bg-[#FFF9EF] border-b border-[#F1DDBB]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
+          <div className="flex items-center gap-2 overflow-x-auto veda-noscroll">
+            {DHAM_TABS.map((tab) => {
+              const active = activeDham === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveDham(tab.id)}
+                  className={`min-h-[40px] px-4 rounded-full text-sm font-semibold whitespace-nowrap border transition-colors ${
+                    active
+                      ? "bg-[#7E0F15] text-white border-[#7E0F15]"
+                      : "bg-white text-[#2A1A12] border-[#E3D3B3] hover:border-[#B8893A]"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
           </div>
 
-          {/* Elder Helpline & Daily Dispatch Pill */}
-          <div className="flex items-center gap-2">
-            <a
-              href="tel:+919621340116"
-              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[8px] bg-[#FFD21F] hover:bg-[#D9A441] border border-[#D9A441]/60 text-[14px] font-bold text-[#111111] transition"
-              title="Senior Devotee Helpline"
-            >
-              <PhoneCall className="w-3 h-3 text-[#111111]" />
-              <span>Seva Helpline: +91 96213 40116</span>
-            </a>
-            <div className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[8px] bg-[#FFFFFF] border border-[#E5E5E5] text-[14px] font-semibold text-[#111111]">
-              <span>Pan-India Delivery</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Floating Instant Thali Added Confirmation Notification */}
-      {lastAddedProductName && (
-        <aside
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-6 right-4 sm:right-8 z-50 bg-gradient-to-r from-[#2A0808] to-[#450C0C] text-[#111111] border-2 border-[#D9A441] px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 animate-in fade-in slide-in-from-bottom-4 duration-300 max-w-sm"
-        >
-          <div className="w-9 h-9 rounded-[8px] bg-emerald-500/20 border border-emerald-400 flex items-center justify-center flex-shrink-0">
-            <CheckCircle2 className="w-5 h-5 text-emerald-400" />
-          </div>
-          <div className="text-[14px]">
-            <p className="font-bold text-[#111111]">Added to Sacred Thali!</p>
-            <p className="text-[14px] text-[#555555] truncate max-w-[210px]">
-              {lastAddedProductName}
-            </p>
-          </div>
-          <span className="text-[14px] bg-[#D9A441] text-[#111111] font-extrabold px-2 py-0.5 rounded-md ml-auto">
-            ॐ
-          </span>
-        </aside>
-      )}
-
-      {/* 2. Shorter Page Hero Banner Section */}
-      <section className="relative text-white py-8 sm:py-10 px-4 sm:px-6 lg:px-8 border-b border-[#EAEAEA] overflow-hidden bg-[#1E0C08]">
-        <img
-          src="/banner_prasad_hero.jpg"
-          alt="Tirth Prasad"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-95"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/45 to-black/60" />
-
-        <div className="max-w-4xl mx-auto relative z-10 text-center space-y-2.5">
-          <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-white">
-            Tirth Prasad
-          </h1>
-
-          <p className="text-white/90 text-[16px] leading-[1.6] max-w-2xl mx-auto">
-            Temple Prasad prepared in pure Desi Cow Ghee and sealed with Gangajal and Raksha Kalava, dispatched from Kashi, Ayodhya, Vrindavan, and Haridwar.
-          </p>
-        </div>
-      </section>
-
-      {/* 4. Compact Dham Switcher Tabs Navigation */}
-      <section className="relative z-10 bg-[#FAF4E6] border-y border-[#D9A441]/60 shadow-xs my-2">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2">
-          <div className="overflow-x-auto no-scrollbar">
-            <div className="flex items-center gap-1.5 sm:gap-2 min-w-max">
-              <span className="text-[14px] font-bold text-[#555555] uppercase tracking-wider hidden lg:inline-flex items-center gap-1 mr-1">
-                <MandirIcon className="w-3.5 h-3.5 text-[#C62828]" /> Select Dham:
-              </span>
-              {dhamTabs.map((tab) => {
-                const isActive = activeDhamTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveDhamTab(tab.id)}
-                    className={`inline-flex items-center gap-2 pl-2 pr-3 py-2 min-h-[40px] rounded-[8px] text-[14px] font-semibold transition-colors cursor-pointer border whitespace-nowrap ${
-                      isActive
-                        ? "bg-[#FFD21F] text-[#111111] border-[#D9A441]"
-                        : "bg-[#FFFFFF] text-[#111111] hover:bg-[#FFF8DB] border-[#EAEAEA]"
-                    }`}
-                  >
-                    <img
-                      src={tab.image}
-                      alt={tab.label}
-                      className="w-5 h-5 rounded-[4px] object-cover shrink-0 border border-[#EAEAEA]"
-                    />
-                    <span>{tab.label}</span>
-                    <span
-                      className={`ml-0.5 px-1.5 py-0.5 rounded-[4px] text-[14px] font-semibold ${
-                        isActive
-                          ? "bg-[#111111]/10 text-[#111111]"
-                          : "bg-[#FFF8DB] text-[#555555]"
-                      }`}
-                    >
-                      {tab.count}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Elder-Friendly Search, Category Filters & Sorting Bar */}
-      <section className="bg-[#FFFFFF] py-5 px-4 sm:px-6 lg:px-8 border-b border-[#EAEAEA]">
-        <div className="max-w-7xl mx-auto space-y-4">
-          <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
-            {/* Realtime Search Input */}
-            <div className="relative flex-1 max-w-xl">
-              <Search className="w-4 h-4 sm:w-5 sm:h-5 text-[#555555] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <div className="flex items-center gap-2.5">
+            <div className="relative flex-1 sm:w-64">
+              <Search
+                className="w-4 h-4 text-[#6B5A4A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
               <input
-                type="text"
+                type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search prasad (e.g., Besan Laddoo, Banarasi Peda, Ram Lalla, Chhappan Bhog)..."
-                className="w-full pl-10 sm:pl-11 pr-9 py-2.5 sm:py-3 bg-white rounded-xl border-2 border-[#D9A441]/50 focus:border-[#C62828] focus:ring-2 focus:ring-[#D9A441]/40 text-[14px] sm:text-sm text-[#111111] placeholder:text-[#555555] font-medium transition outline-none shadow-xs"
+                placeholder="Search prasad..."
+                aria-label="Search prasad"
+                className={`${inputBaseClass} pl-10 pr-8`}
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#555555] hover:text-[#555555] text-[14px] font-bold p-1 cursor-pointer"
-                  title="Clear search"
+                  aria-label="Clear search"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-[#6B5A4A] hover:text-[#7E0F15] p-1"
                 >
-                  ✕
+                  <X className="w-4 h-4" />
                 </button>
               )}
             </div>
 
-            {/* Quick Filter Controls with High Contrast */}
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-              {/* Sweet Category Filter */}
-              <div className="flex items-center gap-1 bg-white p-1 rounded-xl border-2 border-[#D9A441]/60 shadow-xs">
-                <span className="text-[14px] font-bold text-[#555555] pl-2 pr-1 hidden sm:inline">Type:</span>
-                <select
-                  value={selectedSweetType}
-                  onChange={(e) => setSelectedSweetType(e.target.value)}
-                  className="bg-transparent text-[14px] sm:text-sm font-bold text-[#111111] pr-3 py-1.5 focus:outline-none cursor-pointer"
-                >
-                  <option value="all">All Sweets & Offerings (समस्त प्रकार)</option>
-                  <option value="laddoo">Desi Ghee Laddoos (देसी घी लड्डू)</option>
-                  <option value="peda">Traditional Peda (पारंपरिक पेड़ा)</option>
-                  <option value="bhog">Chhappan Bhog (छप्पन भोग)</option>
-                  <option value="akshat">Sacred Akshat & Coins (अक्षत एवं सिक्के)</option>
-                </select>
-              </div>
-
-              {/* Price Filter */}
-              <div className="flex items-center gap-1 bg-white p-1 rounded-xl border-2 border-[#D9A441]/60 shadow-xs">
-                <span className="text-[14px] font-bold text-[#555555] pl-2 pr-1 hidden sm:inline">Dakshina:</span>
-                <select
-                  value={selectedPriceRange}
-                  onChange={(e) => setSelectedPriceRange(e.target.value)}
-                  className="bg-transparent text-[14px] sm:text-sm font-bold text-[#111111] pr-3 py-1.5 focus:outline-none cursor-pointer"
-                >
-                  <option value="all">All Prices (समस्त दक्षिणा)</option>
-                  <option value="under-500">Under ₹500 (₹500 तक)</option>
-                  <option value="501-550">₹501 to ₹550</option>
-                  <option value="above-550">Above ₹550 (₹550 से अधिक)</option>
-                </select>
-              </div>
-
-              {/* Sort By */}
-              <div className="flex items-center gap-1 bg-white p-1 rounded-xl border-2 border-[#D9A441]/60 shadow-xs">
-                <SlidersHorizontal className="w-3.5 h-3.5 text-[#C62828] ml-2" />
-                <select
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value)}
-                  className="bg-transparent text-[14px] sm:text-sm font-bold text-[#111111] pr-3 py-1.5 focus:outline-none cursor-pointer"
-                >
-                  <option value="featured">Featured (सर्वाधिक पूजित)</option>
-                  <option value="price-low">Price: Low to High (कम से ज्यादा)</option>
-                  <option value="price-high">Price: High to Low (ज्यादा से कम)</option>
-                  <option value="rating">Top Rated (उच्चतम रेटिंग)</option>
-                </select>
-              </div>
-
-              {/* Reset Filter Button */}
-              {(searchQuery || selectedSweetType !== "all" || selectedPriceRange !== "all" || activeDhamTab !== "all") && (
-                <button
-                  type="button"
-                  onClick={resetAllFilters}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-[14px] font-bold text-[#C62828] bg-red-50 hover:bg-red-100 border border-red-300 transition cursor-pointer"
-                >
-                  <RefreshCw className="w-3.5 h-3.5" />
-                  <span>Reset All</span>
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* Quick-Tap Sweet Type Chips for Elders */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1">
-            <span className="text-[14px] font-bold text-[#555555] mr-1 uppercase">Quick Select:</span>
-            {[
-              { id: "all", label: "All Prasad • समस्त" },
-              { id: "laddoo", label: "Desi Ghee Laddoos • लड्डू" },
-              { id: "peda", label: "Banarasi & Mathura Peda • पेड़ा" },
-              { id: "bhog", label: "Chhappan Bhog • छप्पन भोग" },
-              { id: "akshat", label: "Maa Annapurna Akshat • अक्षत" },
-            ].map((chip) => {
-              const active = selectedSweetType === chip.id;
-              return (
-                <button
-                  key={chip.id}
-                  type="button"
-                  onClick={() => setSelectedSweetType(chip.id)}
-                  className={`px-3 py-1.5 min-h-[38px] rounded-[8px] text-[14px] font-semibold transition whitespace-nowrap cursor-pointer border ${
-                    active
-                      ? "bg-[#FFD21F] text-[#111111] border-[#D9A441]"
-                      : "bg-[#FFFFFF] text-[#111111] hover:bg-[#FFF8DB] border-[#EAEAEA]"
-                  }`}
-                >
-                  {chip.label}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Results Summary & Delivery PIN info */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pt-2 border-t border-[#EAEAEA] text-[14px] sm:text-sm text-[#555555]">
-            <div className="flex items-center gap-2">
-              <span className="font-bold text-[#111111]">
-                Showing {showAllProducts ? filteredProducts.length : Math.min(6, filteredProducts.length)} of {filteredProducts.length}
-              </span>
-              {activeDhamTab !== "all" && (
-                <span className="px-2 py-0.5 rounded-[8px] bg-[#FFF8DB] text-[#C62828] font-bold text-[14px] border border-[#D9A441]">
-                  Filtered by Dham
-                </span>
-              )}
-            </div>
-
-            {pincodeCity && (
-              <div className="flex items-center gap-2 text-[14px] text-[#555555]">
-                <MapPin className="w-3.5 h-3.5 text-[#111111]" />
-                <span>
-                  Delivering to <strong className="text-[#111111]">{pincodeCity}</strong>
-                </span>
-              </div>
-            )}
+            <label htmlFor="prasad-sort" className="sr-only">
+              Sort prasad
+            </label>
+            <select
+              id="prasad-sort"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as SortOrder)}
+              className={`${inputBaseClass} w-auto text-sm font-medium`}
+            >
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
           </div>
         </div>
       </section>
 
-      {/* 6. Main Product Cards Grid Section (With Single-Row Section Title Requirement) */}
-      <section className="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full flex-1">
-        {/* Section Heading */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 border-b border-[#EAEAEA] pb-4">
-          <div>
-            <h2 className="font-sans text-[22px] sm:text-[28px] leading-[1.25] font-semibold tracking-[-0.01em] text-[#111111]">
-              Prasad Offerings
-            </h2>
-            <p className="text-[14px] leading-[1.5] text-[#555555] mt-1">
-              Select your tirth offering to receive daily morning Aarti blessings.
-            </p>
-          </div>
-        </div>
+      {/* Product Grid (2 cols mobile, 4 cols desktop) */}
+      <SectionShell className="flex-1">
+        <OrnateHeading
+          title="Consecrated Prasad Boxes"
+          subtitle={`Showing ${filteredProducts.length} ${
+            filteredProducts.length === 1 ? "item" : "items"
+          }`}
+        />
 
-        {filteredProducts.length === 0 ? (
-          <div className="text-center py-8 sm:py-10 bg-[#FFF8DB] rounded-3xl border-2 border-dashed border-[#D9A441] p-5 sm:p-6 space-y-3 max-w-lg mx-auto">
-            <div className="w-16 h-16 rounded-[8px] bg-[#FFF8DB] text-[#111111] flex items-center justify-center mx-auto text-2xl font-semibold">
-              ॐ
-            </div>
-            <h3 className="font-sans text-[18px] leading-[1.35] font-semibold text-[#111111]">
-              No Prasad Found
-            </h3>
-            <p className="text-[#555555] text-[14px] sm:text-sm">
-              We couldn't find any prasad matching your selected search or filters. Please reset your filters to explore all holy offerings.
-            </p>
-            <button
-              type="button"
-              onClick={resetAllFilters}
-              className="bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] text-[14px] sm:text-sm font-semibold px-6 py-2.5 rounded-[10px] transition cursor-pointer"
-            >
-              Reset All Filters • सभी प्रसाद देखें
-            </button>
-          </div>
+        {isLoading && products.length === 0 ? (
+          <CardGridSkeleton count={8} cols={4} />
+        ) : filteredProducts.length === 0 ? (
+          <EmptyState
+            icon={Package}
+            title="No Prasad Found"
+            description="Try clearing the temple filter or searching with another keyword."
+            actionLabel="Show All Prasad"
+            onAction={() => {
+              setActiveDham("all");
+              setSearchQuery("");
+            }}
+          />
         ) : (
-          <div className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {(showAllProducts ? filteredProducts : filteredProducts.slice(0, 6)).map((product) => {
-              const dhamPill = getDhamPill(product.destination, product.id);
-              const discountPercent = Math.round(
-                ((product.originalPrice - product.price) / product.originalPrice) * 100
-              );
-              const isAdded = addedProductId === product.id;
-
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+            {filteredProducts.map((item) => {
+              const isAdded = addedId === item.id;
               return (
                 <article
-                  key={product.id}
-                  id={`product-${product.id}`}
-                  className="veda-card rounded-2xl overflow-hidden flex flex-col transition-all duration-200 group hover:-translate-y-1 scroll-mt-24 shadow-xs hover:shadow-md"
+                  key={item.id}
+                  className={`${cardBase} bg-white overflow-hidden flex flex-col justify-between group`}
                 >
-                  {/* Card Visual Header with Public Image - Links to Dedicated Page */}
-                  <Link
-                    href={`/prasad/${product.slug}`}
-                    className="relative h-44 sm:h-48 w-full overflow-hidden bg-stone-900 block"
-                  >
-                    <img
-                      src={product.images[0]}
-                      alt={`${product.name} - Consecrated Mandir Prasad`}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                    />
-
-                    {/* Gradient Overlay for Text Legibility */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none" />
-
-                    {/* Top Badge */}
-                    <div className="absolute top-2.5 left-2.5 pointer-events-none">
-                      <span className={`px-2.5 py-0.5 rounded-md text-[14px] font-bold border  shadow-xs ${dhamPill.color}`}>
-                        {dhamPill.label}
-                      </span>
-                    </div>
-
-                    {/* Weight Badge */}
-                    <div className="absolute bottom-2 left-2.5 text-[#111111] text-[14px]">
-                      <div className="flex items-center gap-1 bg-[#FFFFFF] px-2 py-0.5 rounded-[6px] border border-[#E5E5E5]">
-                        <Scale className="w-3.5 h-3.5 text-[#111111]" />
-                        <span className="font-semibold">{product.packageWeight}</span>
+                  <div>
+                    <Link
+                      href={`/prasad/${item.slug}`}
+                      className="relative aspect-[4/3] bg-[#FBEFD6] overflow-hidden block"
+                    >
+                      <img
+                        src={item.images[0]}
+                        alt={`${item.name} from ${item.templeName}`}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                      <div className="hidden sm:block absolute top-2.5 left-2.5">
+                        <VedaBadge tone="parchment">{item.packageWeight}</VedaBadge>
                       </div>
-                    </div>
-                  </Link>
+                    </Link>
 
-                  {/* Card Body Information - Clean & Concise */}
-                  <div className="p-4 flex-1 flex flex-col justify-between space-y-3 bg-white">
-                    <div className="space-y-1.5">
-                      <p className="text-[14px] leading-[1.5] font-normal text-[#555555] truncate flex items-center gap-1">
-                        <MapPin className="w-3.5 h-3.5 text-[#555555] shrink-0" />
-                        <span className="truncate">{product.templeName}</span>
-                      </p>
-
-                      {/* Dual-Language Titles - Links to Dedicated Page */}
-                      <Link href={`/prasad/${product.slug}`} className="block group/title">
-                        <h3 className="font-sans text-[17px] sm:text-[18px] leading-[1.35] font-semibold text-[#111111] group-hover/title:text-[#C62828] transition line-clamp-2">
-                          {product.name}
+                    <div className="p-3 sm:p-4 space-y-1.5">
+                      <Link href={`/prasad/${item.slug}`} className="block">
+                        <h3 className="font-veda-serif text-[15px] sm:text-lg font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors line-clamp-2">
+                          {item.name}
                         </h3>
-                        <p className="font-devanagari text-[14px] font-medium text-[#555555] mt-0.5">
-                          {product.hindiName}
-                        </p>
                       </Link>
-
-                      {/* Short Description */}
-                      <p className="text-[#555555] text-[14px] line-clamp-2 leading-[1.5] font-normal">
-                        {product.shortDesc}
+                      <p className="text-xs font-medium text-[#7E0F15] flex items-center gap-1 truncate">
+                        <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span className="truncate">{item.templeName}</span>
+                      </p>
+                      <p className="hidden sm:block text-sm text-[#6B5A4A] line-clamp-2">
+                        {item.shortDesc}
                       </p>
                     </div>
+                  </div>
 
-                    {/* High-Contrast Pricing Row & Instant Action Button */}
-                    <div className="pt-2 border-t border-[#EAEAEA] space-y-2">
-                      {/* Price & Savings Row - Strictly Single Line */}
-                      <div className="flex items-center justify-between gap-1">
-                        <div className="flex items-baseline gap-1.5">
-                          <span className="text-[18px] sm:text-[20px] font-bold text-[#111111]">
-                            ₹{product.price}
-                          </span>
-                          <span className="text-[14px] text-[#555555] line-through font-medium">
-                            ₹{product.originalPrice}
-                          </span>
-                        </div>
-                        <span className="text-[14px] font-medium text-[#C62828] whitespace-nowrap">
-                          Save ₹{product.originalPrice - product.price} ({discountPercent}%)
+                  <div className="p-3 sm:p-4 pt-2.5 border-t border-[#F1DDBB] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-base sm:text-lg font-bold text-[#7E0F15] tabular-nums">
+                        {formatINR(item.price)}
+                      </span>
+                      {item.originalPrice > item.price && (
+                        <span className="text-xs text-[#6B5A4A] line-through tabular-nums">
+                          {formatINR(item.originalPrice)}
                         </span>
-                      </div>
-
-                      {/* Interactive Actions: Instant One-Click 'Add to Sacred Thali' - Strictly Single-Row */}
-                      <div className="space-y-1.5">
-                        <button
-                          type="button"
-                          onClick={(e) => handleAddToCart(product, e)}
-                          className={`w-full py-2.5 px-3 rounded-[10px] font-semibold text-[15px] transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 whitespace-nowrap min-h-[42px] ${
-                            isAdded
-                              ? "bg-[#FFD21F] text-[#111111]"
-                              : "bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111]"
-                          }`}
-                        >
-                          {isAdded ? (
-                            <>
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#FFD21F] shrink-0" />
-                              <span className="whitespace-nowrap font-semibold">
-                                Added to cart
-                              </span>
-                            </>
-                          ) : (
-                            <>
-                              <ShoppingBag className="w-3.5 h-3.5 text-[#111111] shrink-0" />
-                              <span className="whitespace-nowrap">
-                                Add to cart
-                              </span>
-                            </>
-                          )}
-                        </button>
-
-                        <Link
-                          href={`/prasad/${product.slug}`}
-                          className="w-full py-2 px-3 rounded-lg font-semibold text-[14px] bg-[#FFF8DB] hover:bg-[#FFF8DB] text-[#C62828] border border-[#EAEAEA] transition flex items-center justify-center gap-1.5 whitespace-nowrap min-h-[38px]"
-                        >
-                          <span className="whitespace-nowrap">View Details</span>
-                          <ArrowRight className="w-3.5 h-3.5 text-[#111111] shrink-0" />
-                        </Link>
-                      </div>
+                      )}
                     </div>
+
+                    <button
+                      type="button"
+                      onClick={() => handleAdd(item)}
+                      disabled={!item.inStock}
+                      className="min-h-[40px] px-3.5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] disabled:opacity-50 text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                    >
+                      {isAdded ? (
+                        <>
+                          <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Added</span>
+                        </>
+                      ) : (
+                        <>
+                          <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>{item.inStock ? "Add to Cart" : "Out of Stock"}</span>
+                        </>
+                      )}
+                    </button>
                   </div>
                 </article>
               );
             })}
           </div>
-          {!showAllProducts && filteredProducts.length > 6 && (
-            <div className="text-center">
-              <button
-                type="button"
-                onClick={() => setShowAllProducts(true)}
-                className="min-h-[44px] px-6 py-2.5 rounded-[10px] bg-[#FFFFFF] hover:bg-[#FFF8DB] border border-[#111111] text-[#111111] font-semibold text-[15px] transition cursor-pointer"
-              >
-                Show more ({filteredProducts.length - 6} more)
-              </button>
-            </div>
-          )}
-          </div>
         )}
-      </section>
+      </SectionShell>
 
-      {/* 7. Dedicated Elder Assistance & Direct Telephone/WhatsApp Ordering Strip */}
-      {/* Compact 1-Row Inside the Aashirwad Box */}
-      <section className="bg-[#FFFFFF] py-6 px-4 sm:px-6 lg:px-8 border-t border-[#EAEAEA]">
-        <div className="max-w-7xl mx-auto space-y-3">
-          <h2 className="font-sans text-[22px] sm:text-[28px] leading-[1.25] font-semibold tracking-[-0.01em] text-[#111111] text-center">
-            Inside the Aashirwad Box
-          </h2>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            {[
-              { icon: Droplets, label: "Holy Gangajal Vial" },
-              { icon: Flame, label: "Bhasma & Chandan" },
-              { icon: Sparkles, label: "Raksha Sutra (Kalava)" },
-              { icon: Gift, label: "Desi Ghee Temple Prasad" },
-            ].map((item) => {
-              const IconComp = item.icon;
-              return (
-                <div
-                  key={item.label}
-                  className="flex items-center gap-3 p-3.5 rounded-xl bg-[#FFF8DB]/60 border border-[#EAEAEA]"
-                >
-                  <div className="w-9 h-9 rounded-lg bg-[#FFD21F] flex items-center justify-center text-[#111111] shrink-0">
-                    <IconComp className="w-4 h-4" />
-                  </div>
-                  <span className="text-[14px] font-medium text-[#111111]">{item.label}</span>
-                </div>
-              );
-            })}
-          </div>
+      {/* FAQs */}
+      <SectionShell tint>
+        <OrnateHeading title="Prasad Delivery FAQs" />
+        <div className="max-w-3xl">
+          <FAQAccordion items={PRASAD_FAQS} includeJsonLd />
         </div>
-      </section>
+      </SectionShell>
 
-      {/* 7. Elder-Friendly Help Strip */}
-      <section className="bg-[#FFF8DB] text-[#111111] py-8 px-4 sm:px-6 lg:px-8 border-t border-b border-[#EAEAEA]">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4 text-center lg:text-left">
-            <div className="w-12 h-12 rounded-[10px] bg-[#FFD21F] flex items-center justify-center flex-shrink-0 text-[#111111]">
-              <PhoneCall className="w-6 h-6 text-[#111111]" />
-            </div>
-            <div className="space-y-1">
-              <span className="inline-block px-2.5 py-0.5 rounded-[6px] bg-[#FFD21F] text-[#111111] text-[14px] leading-[20px] font-semibold">
-                Elder-Friendly Support
-              </span>
-              <h3 className="font-sans text-[20px] leading-[28px] font-semibold text-[#111111]">
-                Difficulty Ordering Online? Call or WhatsApp Our Sevaks
-              </h3>
-              <p className="text-[14px] leading-[22px] text-[#555555] max-w-2xl">
-                Elders can directly connect with our seva team. We will record your family Gotra, preferred prasad box, and delivery address over phone or WhatsApp.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 flex-shrink-0">
-            <a
-              href="tel:+919621340116"
-              className="min-h-[44px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[16px] px-5 py-2.5 rounded-[10px] flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
-            >
-              <PhoneCall className="w-4 h-4 text-[#111111]" />
-              <span>Call: +91 96213 40116</span>
-            </a>
-            <a
-              href="https://wa.me/919621340116?text=Pranam%2C%20I%20would%20like%20assistance%20ordering%20temple%20prasad."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[44px] bg-[#E65100] hover:bg-[#BF360C] text-white font-semibold text-[16px] px-5 py-2.5 rounded-[10px] flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
-            >
-              <svg className="w-4 h-4 text-white" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-                <path d="M16.002 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.352.616 4.648 1.787 6.672L2.667 29.333l6.832-1.792A13.28 13.28 0 0 0 16.002 29.333C23.36 29.333 29.333 23.36 29.333 16c0-7.36-5.973-13.333-13.331-13.333zm0 24.448a11.07 11.07 0 0 1-5.643-1.544l-.405-.24-4.053 1.064 1.083-3.952-.264-.421A11.065 11.065 0 0 1 4.907 16c0-6.117 4.976-11.093 11.095-11.093S27.093 9.883 27.093 16s-4.976 11.115-11.091 11.115zm6.085-8.304c-.333-.168-1.973-.973-2.277-1.085-.304-.112-.528-.168-.752.168-.224.336-.864 1.085-1.059 1.309-.195.224-.389.253-.723.085-.333-.168-1.408-.517-2.683-1.653-.992-.885-1.661-1.979-1.856-2.312-.195-.336-.021-.517.147-.685.152-.149.333-.389.501-.584.168-.195.224-.336.336-.56.112-.224.056-.419-.027-.584-.083-.168-.752-1.811-1.032-2.48-.272-.651-.549-.563-.752-.573-.195-.011-.419-.011-.643-.011-.224 0-.587.083-.893.419-.307.336-1.173 1.147-1.173 2.795s1.203 3.24 1.371 3.464c.168.224 2.368 3.616 5.736 5.069.803.347 1.429.555 1.917.709.805.256 1.539.219 2.117.133.645-.096 1.973-.805 2.253-1.584.28-.779.28-1.445.195-1.584-.083-.141-.307-.224-.64-.392z" />
-              </svg>
-              <span>WhatsApp</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* 10. Prasad FAQs Accordion Section (4 FAQs) */}
-      <section className="bg-[#FFFFFF] py-8 sm:py-10 px-4 sm:px-6 lg:px-8 border-t border-[#EAEAEA]">
-        <div className="max-w-4xl mx-auto space-y-6">
-          <div className="text-center space-y-1.5">
-            <h2 className="font-sans text-[22px] sm:text-[28px] leading-[1.25] font-semibold tracking-[-0.01em] text-[#111111]">
-              Prasad ordering &amp; purity FAQs
-            </h2>
-            <p className="text-[#555555] text-[14px] max-w-xl mx-auto">
-              Clear answers regarding temple preparation, packaging, and courier tracking.
-            </p>
-          </div>
-
-          <div className="space-y-3">
-            {PRASAD_FAQS.slice(0, 4).map((faq, idx) => {
-              const isOpen = activeFaqIndex === idx;
-              return (
-                <div
-                  key={idx}
-                  className="bg-white rounded-2xl border border-[#EAEAEA] overflow-hidden transition"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setActiveFaqIndex(isOpen ? null : idx)}
-                    className="w-full text-left p-4 sm:p-5 flex items-start justify-between gap-4 cursor-pointer hover:bg-[#FFF8DB]/60 transition"
-                  >
-                    <div className="space-y-1">
-                      <p className="text-[16px] font-semibold text-[#111111]">
-                        {faq.q}
-                      </p>
-                      <p className="text-[14px] font-devanagari text-[#555555] font-medium">
-                        {faq.hindiQ}
-                      </p>
-                    </div>
-                    <div className="p-1 rounded-[8px] bg-[#FFF8DB] text-[#111111] flex-shrink-0 mt-0.5">
-                      {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                    </div>
-                  </button>
-
-                  {isOpen && (
-                    <div className="px-4 sm:px-5 pb-5 pt-2 text-[#555555] text-[14px] leading-[1.5] border-t border-[#EAEAEA]">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Global Vedic Footer */}
       <VedicFooter />
-
-      {/* Interactive Drawers */}
       <CartDrawer />
     </main>
   );

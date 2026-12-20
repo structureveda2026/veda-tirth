@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import Link from "next/link";
+import { ArrowRight, Check, MapPin, ShieldCheck, Video } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
@@ -13,16 +14,18 @@ import {
 import { useCart } from "@/context/CartContext";
 import { PrasadItem } from "@/data/tirthData";
 import {
-  Home,
-  MapPin,
-  Flame,
-  ChevronDown,
-  ChevronUp,
-  CheckCircle2,
-  ChevronRight,
-  ArrowRight,
-  AlertCircle,
-} from "lucide-react";
+  PageHero,
+  SectionShell,
+  OrnateHeading,
+  FormField,
+  FAQAccordion,
+  FAQItem,
+  StickyCTA,
+  VedaBadge,
+  formatINR,
+  inputBaseClass,
+  cardBase,
+} from "@/components/page";
 
 interface ChadhavaDetailPageProps {
   offering: ChadhavaOffering;
@@ -46,7 +49,6 @@ export default function ChadhavaDetailPage({ offering }: ChadhavaDetailPageProps
   const [sankalpPurpose, setSankalpPurpose] = useState(SANKALP_PURPOSE_OPTIONS[0]);
   const [errors, setErrors] = useState<{ fullName?: string; phone?: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const formSectionRef = useRef<HTMLDivElement>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
@@ -64,27 +66,17 @@ export default function ChadhavaDetailPage({ offering }: ChadhavaDetailPageProps
     }, 350);
   };
 
-  // Derive included items strictly from offering data without inventing quantities
   const includedItems =
     offering.id === "kashi-bilva-gangajal"
       ? [
-          {
-            name: "Bilva Patra",
-            note: "Fresh three-leaf (tripartite) Bilva Patra",
-          },
-          {
-            name: "Gangajal",
-            note: "Sacred Gangajal for Bhagwan Shiva arpan",
-          },
+          { name: "Bilva Patra", note: "Fresh three-leaf (tripartite) Bilva Patra" },
+          { name: "Gangajal", note: "Sacred Gangajal for Bhagwan Shiva arpan" },
         ]
       : offering.name
           .split(/&|,|\+/)
           .map((part) => part.replace(/\bArpan\b/i, "").trim())
           .filter(Boolean)
-          .map((item) => ({
-            name: item,
-            note: offering.description,
-          }));
+          .map((item) => ({ name: item, note: offering.description }));
 
   const handleProceedToCheckout = (e: React.FormEvent) => {
     e.preventDefault();
@@ -141,435 +133,284 @@ export default function ChadhavaDetailPage({ offering }: ChadhavaDetailPageProps
     updateSankalp("phone", digits);
     updateSankalp("gotra", resolvedGotra);
     updateSankalp("familyMembers", effectiveFamilyMembers.trim());
-    updateSankalp(
-      "occasion",
-      sankalpPurpose === SANKALP_PURPOSE_OPTIONS[0]
-        ? `${offering.name} (${offering.templeName})`
-        : `${offering.name} • ${sankalpPurpose}`
-    );
-    updateSankalp("specialPrayer", sankalpPurpose);
+    updateSankalp("occasion", sankalpPurpose);
 
     addToCart(cartProduct, 1);
     setIsCartOpen(true);
     setIsSubmitting(false);
   };
 
-  const relatedOfferings = [
-    ...CHADHAVA_OFFERINGS.filter(
-      (o) => o.id !== offering.id && o.destination === offering.destination
-    ),
-    ...CHADHAVA_OFFERINGS.filter(
-      (o) => o.id !== offering.id && o.destination !== offering.destination
-    ),
-  ].slice(0, 3);
+  const relatedOfferings = CHADHAVA_OFFERINGS.filter(
+    (c) => c.id !== offering.id && c.destination === offering.destination
+  ).slice(0, 3);
 
-  const faqs = [
+  const faqs: FAQItem[] = [
     {
-      q: "Can I book this offering from home?",
-      a: "Yes. Enter your devotee details on this page and complete your booking through the checkout drawer. No physical delivery address is required for temple offerings.",
+      question: `How is ${offering.name} offered at ${offering.templeName}?`,
+      answer: `Our temple pandit offers ${offering.name} at ${offering.templeName} while reciting your name and Gotra. A short darshan/offering video is shared on your WhatsApp number.`,
     },
     {
-      q: "What if I do not know my Gotra?",
-      a: "Gotra is optional. You can check 'Gotra nahi pata (Don't know Gotra)' or leave the field blank and continue with your booking.",
-    },
-    {
-      q: "Is there any shipping fee or courier delivery for Chadhava?",
-      a: "No. This is a temple offering service, so no ₹49 shipping fee or courier address is applied. You can check your Order ID on the Track Order (/track) page or contact +91 96213 40116.",
+      question: "What if I do not know my family Gotra?",
+      answer: "Select 'Gotra nahi pata' and the Archaka will perform the Sankalp in Kashyap Gotra.",
     },
   ];
 
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: offering.name,
+    description: offering.description,
+    image: `https://vedatirth.com${offering.image}`,
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "INR",
+      price: offering.price,
+      availability: "https://schema.org/InStock",
+      url: `https://vedatirth.com/chadhava/${offering.id}`,
+    },
+  };
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#111111]">
+    <main className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#2A1A12] pb-24 lg:pb-0">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
       <Navbar />
 
-      {/* 1. Breadcrumbs */}
-      <div className="bg-[#FFFFFF] border-b border-[#EAEAEA] py-2.5 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-[14px] text-[#555555] overflow-x-auto no-scrollbar"
-          >
-            <Link
-              href="/"
-              className="hover:text-[#111111] transition flex items-center gap-1 font-medium whitespace-nowrap"
-            >
-              <Home className="w-3.5 h-3.5 text-[#555555]" />
-              <span>Home</span>
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-[#555555] shrink-0" />
-            <Link
-              href="/chadhava"
-              className="hover:text-[#111111] transition font-medium whitespace-nowrap"
-            >
-              Mandir Chadhava
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-[#555555] shrink-0" />
-            <span className="text-[#111111] font-semibold truncate">{offering.name}</span>
-          </nav>
-        </div>
-      </div>
+      <PageHero
+        title={offering.name}
+        hindiEyebrow={offering.hindiName}
+        description={offering.description}
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Chadhava", href: "/chadhava" },
+          { label: offering.name, href: `/chadhava/${offering.id}` },
+        ]}
+        imageSrc={offering.image}
+        imageAlt={`${offering.name} at ${offering.templeName}`}
+        meta={
+          <>
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="w-4 h-4" aria-hidden="true" />
+              {offering.templeName}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>{formatINR(offering.price)}</span>
+          </>
+        }
+      />
 
-      {/* Main Content */}
-      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          {/* LEFT COLUMN (lg:col-span-7): Header, Inclusions, Process, FAQ */}
+      <SectionShell>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+          {/* Left Column: Image & Offering Details */}
           <div className="lg:col-span-7 space-y-6 min-w-0">
-            {/* 2. Offering Title, Hindi Title, Temple/Location, Image, Description & Price */}
-            <div className="space-y-4">
-              <div className="relative h-60 sm:h-72 w-full rounded-2xl overflow-hidden border border-[#EAEAEA] bg-[#FFF8DB]">
-                <img
-                  src={offering.image}
-                  alt={offering.name}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <div className="flex items-start gap-1.5 text-[14px] text-[#555555] font-normal">
-                  <MapPin className="w-4 h-4 text-[#555555] shrink-0 mt-0.5" />
-                  <span>
-                    {offering.templeName}
-                    {offering.templeLocation ? `, ${offering.templeLocation}` : ""}
-                  </span>
-                </div>
-
-                <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#111111] break-words">
-                  {offering.name}
-                </h1>
-
-                <p className="font-devanagari text-[16px] leading-[1.6] font-medium text-[#555555] break-words">
-                  {offering.hindiName}
-                </p>
-
-                <p className="text-[16px] leading-[1.6] text-[#555555] pt-1">
-                  {offering.description}
-                </p>
-
-                <div className="pt-3 flex flex-wrap items-center justify-between gap-4 border-t border-[#EAEAEA] lg:hidden">
-                  <div>
-                    <span className="text-[14px] font-medium text-[#555555] block">Dakshina</span>
-                    <span className="text-[20px] font-bold text-[#111111]">₹{offering.price}</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={scrollToBookingForm}
-                    className="min-h-[46px] px-5 py-2.5 rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] text-[16px] font-semibold transition inline-flex items-center gap-2 cursor-pointer"
-                  >
-                    <Flame className="w-4 h-4 text-[#111111]" />
-                    <span>Book Offering – ₹{offering.price}</span>
-                  </button>
-                </div>
+            <div className="relative aspect-[16/10] rounded-[16px] overflow-hidden border border-[#E3D3B3] bg-[#FBEFD6]">
+              <img
+                src={offering.image}
+                alt={`${offering.name} at ${offering.templeName}`}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute top-3 left-3">
+                <VedaBadge tone="parchment">{offering.deityName || offering.category}</VedaBadge>
               </div>
             </div>
 
-            {/* 3. What's included & 4. How it works */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="bg-[#FFFFFF] rounded-2xl border border-[#EAEAEA] p-5 space-y-3">
-                <h2 className="font-sans text-[22px] sm:text-[28px] leading-[1.25] font-semibold tracking-[-0.01em] text-[#111111]">
-                  What&apos;s included
-                </h2>
-                <ul className="space-y-2.5">
-                  {includedItems.map((item) => (
-                    <li key={item.name} className="flex items-start gap-2.5 text-[16px] leading-[1.6]">
-                      <CheckCircle2 className="w-5 h-5 text-[#166534] shrink-0 mt-0.5" />
-                      <div>
-                        <span className="font-semibold text-[#111111]">{item.name}</span>
-                        <p className="text-[14px] leading-[1.5] text-[#555555]">{item.note}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="bg-[#FFF8DB]/60 rounded-2xl border border-[#EAEAEA] p-5 space-y-3">
-                <h2 className="font-sans text-[22px] sm:text-[28px] leading-[1.25] font-semibold tracking-[-0.01em] text-[#111111]">
-                  How it works
-                </h2>
-                <p className="text-[15px] leading-[1.6] text-[#555555]">
-                  Your devotee name, family members (if added), and optional Gotra are recorded for{" "}
-                  <span className="text-[#111111] font-medium">{offering.templeName}</span>.
-                </p>
-                <p className="text-[14px] leading-[1.5] text-[#555555]">
-                  Fixed ritual dates, priest names, and photo/video delivery timelines are not
-                  configured in the current booking data. After checkout, you receive an Order ID
-                  to view status on Track Order (/track).
-                </p>
-              </div>
-            </div>
-
-            {/* 7. FAQ */}
-            <section className="bg-[#FFFFFF] rounded-2xl border border-[#EAEAEA] p-5 space-y-3">
-              <h2 className="font-sans text-[22px] sm:text-[28px] leading-[1.25] font-semibold tracking-[-0.01em] text-[#111111]">
-                Frequently asked questions
+            <div className="rounded-[12px] border border-[#E3D3B3] bg-white p-5 space-y-3">
+              <h2 className="font-veda-serif text-xl font-bold text-[#7E0F15]">
+                What Is Offered
               </h2>
-
-              <div className="divide-y divide-[#EAEAEA]">
-                {faqs.map((faq, idx) => {
-                  const isOpen = openFaq === idx;
-                  return (
-                    <div key={faq.q} className="py-3">
-                      <button
-                        type="button"
-                        onClick={() => setOpenFaq(isOpen ? null : idx)}
-                        className="w-full text-left flex items-center justify-between gap-4 font-sans text-[16px] font-semibold text-[#111111] cursor-pointer"
-                        aria-expanded={isOpen}
-                      >
-                        <span>{faq.q}</span>
-                        {isOpen ? (
-                          <ChevronUp className="w-4 h-4 text-[#555555] shrink-0" />
-                        ) : (
-                          <ChevronDown className="w-4 h-4 text-[#555555] shrink-0" />
-                        )}
-                      </button>
-                      {isOpen && (
-                        <p className="mt-2 text-[14px] leading-[1.5] text-[#555555]">
-                          {faq.a}
-                        </p>
-                      )}
+              <ul className="space-y-2.5">
+                {includedItems.map((item) => (
+                  <li key={item.name} className="flex items-start gap-2.5 text-[15px]">
+                    <Check className="w-4 h-4 text-[#7E0F15] shrink-0 mt-1" aria-hidden="true" />
+                    <div>
+                      <p className="font-semibold text-[#2A1A12]">{item.name}</p>
+                      <p className="text-sm text-[#6B5A4A]">{item.note}</p>
                     </div>
-                  );
-                })}
+                  </li>
+                ))}
+              </ul>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-[#F1DDBB] text-sm font-medium text-[#2A1A12]">
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-[#7E0F15]" aria-hidden="true" />
+                  <span>Offered in your family Gotra</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Video className="w-4 h-4 text-[#7E0F15]" aria-hidden="true" />
+                  <span>Video proof on WhatsApp</span>
+                </div>
               </div>
-            </section>
+            </div>
           </div>
 
-          {/* RIGHT COLUMN (lg:col-span-5): 5. Devotee Form & 6. Order Summary */}
-          <div
-            ref={formSectionRef}
-            id="chadhava-booking-form"
-            className="lg:col-span-5 lg:sticky lg:top-24 scroll-mt-24 min-w-0"
-          >
+          {/* Right Column: Sankalp Form */}
+          <div ref={formSectionRef} className="lg:col-span-5 lg:sticky lg:top-24">
             <form
               onSubmit={handleProceedToCheckout}
-              noValidate
-              className="bg-[#FFFFFF] rounded-2xl border border-[#EAEAEA] shadow-[0_2px_8px_rgba(17,17,17,0.04)] overflow-hidden"
+              className="rounded-[16px] border border-[#E3D3B3] bg-white p-5 sm:p-6 shadow-[0_6px_24px_rgba(61,10,10,0.06)] space-y-4"
             >
-              {/* Card Header */}
-              <div className="bg-[#FFF8DB] px-5 py-4 border-b border-[#EAEAEA] flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <span className="text-[14px] font-medium text-[#555555] block">
-                    Devotee sankalp details
-                  </span>
-                  <h2 className="font-sans text-[22px] sm:text-[24px] leading-[1.25] font-semibold text-[#111111] truncate">
-                    {offering.name}
+              <div className="flex items-baseline justify-between gap-2 pb-3 border-b border-[#F1DDBB]">
+                <div>
+                  <h2 className="font-veda-serif text-xl font-bold text-[#7E0F15]">
+                    Sankalp Details
                   </h2>
+                  <p className="text-xs text-[#6B5A4A]">For temple offering in your name</p>
                 </div>
-                <span className="text-[20px] font-bold text-[#111111] shrink-0">
-                  ₹{offering.price}
+                <span className="text-2xl font-bold text-[#7E0F15] tabular-nums">
+                  {formatINR(offering.price)}
                 </span>
               </div>
 
-              {/* Form Fields */}
-              <div className="p-5 space-y-4">
-                <div>
-                  <label
-                    htmlFor="chadhava-full-name"
-                    className="block text-[14px] font-medium text-[#555555] mb-1"
-                  >
-                    Devotee full name <span className="text-[#C62828]" aria-hidden="true">*</span>
-                  </label>
+              <FormField
+                id="chadhava-fullName"
+                label="Devotee Full Name"
+                required
+                error={errors.fullName}
+              >
+                <input
+                  ref={nameInputRef}
+                  id="chadhava-fullName"
+                  type="text"
+                  autoComplete="name"
+                  value={effectiveFullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder="Enter full name"
+                  className={inputBaseClass}
+                />
+              </FormField>
+
+              <FormField
+                id="chadhava-phone"
+                label="WhatsApp Number"
+                required
+                error={errors.phone}
+              >
+                <input
+                  id="chadhava-phone"
+                  type="tel"
+                  inputMode="numeric"
+                  autoComplete="tel"
+                  value={effectivePhone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="10-digit mobile number"
+                  className={inputBaseClass}
+                />
+              </FormField>
+
+              <FormField id="chadhava-gotra" label="Family Gotra (Optional)">
+                <input
+                  id="chadhava-gotra"
+                  type="text"
+                  disabled={effectiveGotraUnknown}
+                  value={effectiveGotra}
+                  onChange={(e) => setGotra(e.target.value)}
+                  placeholder="e.g. Kashyap, Bharadwaj"
+                  className={inputBaseClass}
+                />
+                <label className="mt-2 inline-flex items-center gap-2 text-xs text-[#6B5A4A] cursor-pointer">
                   <input
-                    ref={nameInputRef}
-                    id="chadhava-full-name"
-                    type="text"
-                    required
-                    value={effectiveFullName}
-                    onChange={(e) => {
-                      setFullName(e.target.value);
-                      if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: undefined }));
-                    }}
-                    placeholder="Enter devotee full name"
-                    aria-required="true"
-                    aria-invalid={Boolean(errors.fullName)}
-                    aria-describedby={errors.fullName ? "chadhava-name-error" : undefined}
-                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded-[10px] border border-[#EAEAEA] bg-[#FFFFFF] text-[15px] text-[#111111] placeholder:text-[#555555] focus:outline-none focus:ring-2 focus:ring-[#FFD21F] focus:border-[#111111]"
+                    type="checkbox"
+                    checked={effectiveGotraUnknown}
+                    onChange={(e) => setGotraUnknown(e.target.checked)}
+                    className="w-4 h-4 accent-[#7E0F15]"
                   />
-                  {errors.fullName && (
-                    <p
-                      id="chadhava-name-error"
-                      role="alert"
-                      className="mt-1 text-[14px] text-[#C62828] flex items-center gap-1"
-                    >
-                      <AlertCircle className="w-4 h-4 shrink-0" />
-                      <span>{errors.fullName}</span>
-                    </p>
-                  )}
-                </div>
+                  <span>Gotra nahi pata (Use Kashyap Gotra)</span>
+                </label>
+              </FormField>
 
-                <div>
-                  <label
-                    htmlFor="chadhava-phone"
-                    className="block text-[14px] font-medium text-[#555555] mb-1"
-                  >
-                    WhatsApp / mobile number <span className="text-[#C62828]" aria-hidden="true">*</span>
-                  </label>
-                  <div className="flex items-stretch">
-                    <span className="inline-flex items-center px-3 rounded-l-[10px] border border-r-0 border-[#EAEAEA] bg-[#FFF8DB] text-[14px] font-semibold text-[#111111] select-none">
-                      +91
-                    </span>
-                    <input
-                      id="chadhava-phone"
-                      type="tel"
-                      inputMode="numeric"
-                      maxLength={10}
-                      required
-                      value={effectivePhone}
-                      onChange={(e) => {
-                        setPhone(e.target.value.replace(/\D/g, "").slice(0, 10));
-                        if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }));
-                      }}
-                      placeholder="10-digit Indian mobile number"
-                      aria-required="true"
-                      aria-invalid={Boolean(errors.phone)}
-                      aria-describedby={errors.phone ? "chadhava-phone-error" : undefined}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-r-[10px] border border-[#EAEAEA] bg-[#FFFFFF] text-[15px] text-[#111111] placeholder:text-[#555555] focus:outline-none focus:ring-2 focus:ring-[#FFD21F] focus:border-[#111111]"
-                    />
-                  </div>
-                  {errors.phone && (
-                    <p
-                      id="chadhava-phone-error"
-                      role="alert"
-                      className="mt-1 text-[14px] text-[#C62828] flex items-center gap-1"
-                    >
-                      <AlertCircle className="w-4 h-4 shrink-0" />
-                      <span>{errors.phone}</span>
-                    </p>
-                  )}
-                </div>
+              <FormField id="chadhava-family" label="Family Members (Optional)">
+                <input
+                  id="chadhava-family"
+                  type="text"
+                  value={effectiveFamilyMembers}
+                  onChange={(e) => setFamilyMembers(e.target.value)}
+                  placeholder="Names separated by commas"
+                  className={inputBaseClass}
+                />
+              </FormField>
 
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-1">
-                    <label
-                      htmlFor="chadhava-gotra"
-                      className="block text-[14px] font-medium text-[#555555]"
-                    >
-                      Gotra (Optional)
-                    </label>
-                  </div>
-                  <input
-                    id="chadhava-gotra"
-                    type="text"
-                    disabled={effectiveGotraUnknown}
-                    value={effectiveGotraUnknown ? "" : effectiveGotra}
-                    onChange={(e) => setGotra(e.target.value)}
-                    placeholder={effectiveGotraUnknown ? "Gotra nahi pata selected" : "Enter Gotra (optional)"}
-                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded-[10px] border border-[#EAEAEA] bg-[#FFFFFF] disabled:bg-[#F5F5F5] disabled:text-[#555555] text-[15px] text-[#111111] placeholder:text-[#555555] focus:outline-none focus:ring-2 focus:ring-[#FFD21F] focus:border-[#111111]"
-                  />
-                  <label className="mt-2 inline-flex items-center gap-2 text-[14px] text-[#555555] cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={effectiveGotraUnknown}
-                      onChange={(e) => {
-                        setGotraUnknown(e.target.checked);
-                        if (e.target.checked) setGotra("");
-                      }}
-                      className="w-4 h-4 accent-[#111111] rounded cursor-pointer"
-                    />
-                    <span>Gotra nahi pata (Don&apos;t know Gotra)</span>
-                  </label>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="chadhava-family"
-                    className="block text-[14px] font-medium text-[#555555] mb-1"
-                  >
-                    Family members&apos; names (Optional)
-                  </label>
-                  <input
-                    id="chadhava-family"
-                    type="text"
-                    value={effectiveFamilyMembers}
-                    onChange={(e) => setFamilyMembers(e.target.value)}
-                    placeholder="e.g. Rajesh, Sunita (optional)"
-                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded-[10px] border border-[#EAEAEA] bg-[#FFFFFF] text-[15px] text-[#111111] placeholder:text-[#555555] focus:outline-none focus:ring-2 focus:ring-[#FFD21F] focus:border-[#111111]"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="chadhava-purpose"
-                    className="block text-[14px] font-medium text-[#555555] mb-1"
-                  >
-                    Sankalp purpose (Optional)
-                  </label>
-                  <select
-                    id="chadhava-purpose"
-                    value={sankalpPurpose}
-                    onChange={(e) => setSankalpPurpose(e.target.value)}
-                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded-[10px] border border-[#EAEAEA] bg-[#FFFFFF] text-[15px] text-[#111111] focus:outline-none focus:ring-2 focus:ring-[#FFD21F] focus:border-[#111111] cursor-pointer"
-                  >
-                    {SANKALP_PURPOSE_OPTIONS.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                {/* 6. Order Summary Box */}
-                <div className="pt-3 border-t border-[#EAEAEA] space-y-2">
-                  <div className="flex items-start justify-between gap-3 text-[14px]">
-                    <span className="text-[#555555]">{offering.name}</span>
-                    <span className="font-semibold text-[#111111] shrink-0">₹{offering.price}</span>
-                  </div>
-                  <div className="flex items-center justify-between text-[14px] text-[#555555]">
-                    <span>Courier / shipping (Temple offering)</span>
-                    <span className="font-medium text-[#166534] shrink-0">₹0 (Not applicable)</span>
-                  </div>
-                  <div className="flex items-center justify-between pt-2 border-t border-[#EAEAEA]">
-                    <span className="text-[16px] font-semibold text-[#111111]">Total</span>
-                    <span className="text-[20px] font-bold text-[#111111]">₹{offering.price}</span>
-                  </div>
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full min-h-[48px] px-5 py-3 rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] text-[16px] font-semibold transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75"
+              <FormField id="chadhava-purpose" label="Sankalp Purpose">
+                <select
+                  id="chadhava-purpose"
+                  value={sankalpPurpose}
+                  onChange={(e) => setSankalpPurpose(e.target.value)}
+                  className={inputBaseClass}
                 >
-                  <span>{isSubmitting ? "Opening checkout..." : "Continue to checkout"}</span>
-                  <ArrowRight className="w-4 h-4 text-[#111111]" />
-                </button>
-              </div>
+                  {SANKALP_PURPOSE_OPTIONS.map((opt) => (
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
+                  ))}
+                </select>
+              </FormField>
+
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full min-h-[48px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] disabled:opacity-60 text-white text-base font-semibold flex items-center justify-center gap-2 transition-colors"
+              >
+                <span>{isSubmitting ? "Adding..." : `Offer Chadhava · ${formatINR(offering.price)}`}</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
             </form>
           </div>
         </div>
+      </SectionShell>
 
-        {/* 8. Related Offerings */}
-        {relatedOfferings.length > 0 && (
-          <section className="mt-8 pt-6 border-t border-[#EAEAEA] space-y-4">
-            <h2 className="font-sans text-[22px] sm:text-[28px] leading-[1.25] font-semibold tracking-[-0.01em] text-[#111111]">
-              Related offerings
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {relatedOfferings.map((item) => (
-                <Link
-                  key={item.id}
-                  href={`/chadhava/${item.id}`}
-                  className="group bg-[#FFFFFF] rounded-xl border border-[#EAEAEA] hover:border-[#D9A441] p-4 flex items-center gap-3.5 transition"
-                >
+      {/* FAQs */}
+      <SectionShell tint>
+        <OrnateHeading title="Frequently Asked Questions" />
+        <div className="max-w-3xl">
+          <FAQAccordion items={faqs} includeJsonLd />
+        </div>
+      </SectionShell>
+
+      {/* Related Chadhava */}
+      {relatedOfferings.length > 0 && (
+        <SectionShell>
+          <OrnateHeading
+            title={`More Chadhava at ${offering.templeName}`}
+            action={{ href: "/chadhava", label: "All Chadhava" }}
+          />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6">
+            {relatedOfferings.map((item) => (
+              <Link
+                key={item.id}
+                href={`/chadhava/${item.id}`}
+                className={`${cardBase} bg-white overflow-hidden flex flex-col group`}
+              >
+                <div className="relative aspect-[16/10] bg-[#FBEFD6] overflow-hidden">
                   <img
                     src={item.image}
                     alt={item.name}
-                    className="w-16 h-16 rounded-lg object-cover border border-[#EAEAEA] shrink-0"
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
-                  <div className="min-w-0 flex-1 space-y-0.5">
-                    <h3 className="font-sans text-[16px] leading-[1.35] font-semibold text-[#111111] group-hover:text-[#C62828] transition-colors line-clamp-1">
-                      {item.name}
-                    </h3>
-                    <p className="text-[14px] text-[#555555] truncate">{item.templeName}</p>
-                    <span className="text-[16px] font-bold text-[#111111] block">₹{item.price}</span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
-      </main>
+                </div>
+                <div className="p-4 flex items-center justify-between gap-2">
+                  <h3 className="font-veda-serif text-base font-bold text-[#2A1A12] group-hover:text-[#7E0F15] truncate">
+                    {item.name}
+                  </h3>
+                  <span className="text-sm font-bold text-[#7E0F15] tabular-nums shrink-0">
+                    {formatINR(item.price)}
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </SectionShell>
+      )}
+
+      <StickyCTA
+        label="Offer Chadhava"
+        price={offering.price}
+        priceLabel="Offering Dakshina"
+        onAction={scrollToBookingForm}
+      />
 
       <VedicFooter />
       <CartDrawer />
-    </div>
+    </main>
   );
 }
