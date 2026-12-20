@@ -1,54 +1,25 @@
 "use client";
 
 import React, { useState } from "react";
-import { useAccount, SavedAddress } from "@/context/AccountContext";
+import { MapPin, Plus, Star, Trash2 } from "lucide-react";
 import { toast } from "sonner";
-import {
-  MapPin,
-  Plus,
-  Trash2,
-  CheckCircle2,
-  ShieldCheck,
-  Truck,
-  Sparkles,
-  Phone,
-  Home,
-  Building,
-  Star,
-  Check,
-  ChevronDown,
-} from "lucide-react";
-import { DiyaIcon, KalashIcon } from "@/components/icons/VedicIcons";
+import { useAccount, SavedAddress } from "@/context/AccountContext";
+import { EmptyState, FormField, VedaBadge, inputBaseClass } from "@/components/page";
 
-// Real-time Pincode Lookup Table mirroring CartContext
-const PINCODE_MAP: Record<string, { city: string; state: string; days: number; hub: string }> = {
-  "221001": { city: "Varanasi", state: "Uttar Pradesh", days: 2, hub: "Kashi Temple Hub" },
-  "221002": { city: "Varanasi", state: "Uttar Pradesh", days: 2, hub: "Kashi Temple Hub" },
-  "221005": { city: "Varanasi", state: "Uttar Pradesh", days: 2, hub: "BHU / Kashi Hub" },
-  "224123": { city: "Ayodhya", state: "Uttar Pradesh", days: 2, hub: "Ram Janmabhoomi Hub" },
-  "281001": { city: "Mathura", state: "Uttar Pradesh", days: 2, hub: "Braj Mandal Hub" },
-  "281121": { city: "Vrindavan", state: "Uttar Pradesh", days: 2, hub: "Banke Bihari Hub" },
-  "249401": { city: "Haridwar", state: "Uttarakhand", days: 2, hub: "Har Ki Pauri Hub" },
-  "400001": { city: "Mumbai", state: "Maharashtra", days: 3, hub: "Western Air Express" },
-  "400050": { city: "Mumbai", state: "Maharashtra", days: 3, hub: "Western Air Express" },
-  "110001": { city: "New Delhi", state: "Delhi", days: 2, hub: "Northern Air Express" },
-  "110054": { city: "New Delhi", state: "Delhi", days: 2, hub: "Northern Air Express" },
-  "560001": { city: "Bengaluru", state: "Karnataka", days: 3, hub: "Southern Air Express" },
-  "560038": { city: "Bengaluru", state: "Karnataka", days: 3, hub: "Southern Air Express" },
-  "500001": { city: "Hyderabad", state: "Telangana", days: 3, hub: "Deccan Air Hub" },
-  "600001": { city: "Chennai", state: "Tamil Nadu", days: 3, hub: "Southern Coastal Hub" },
-  "700001": { city: "Kolkata", state: "West Bengal", days: 3, hub: "Eastern Hub" },
-  "302001": { city: "Jaipur", state: "Rajasthan", days: 2, hub: "Rajasthan Air Hub" },
-  "380001": { city: "Ahmedabad", state: "Gujarat", days: 3, hub: "Gujarat Express Hub" },
+const PINCODE_MAP: Record<string, { city: string; state: string }> = {
+  "221001": { city: "Varanasi", state: "Uttar Pradesh" },
+  "224123": { city: "Ayodhya", state: "Uttar Pradesh" },
+  "281121": { city: "Vrindavan", state: "Uttar Pradesh" },
+  "249401": { city: "Haridwar", state: "Uttarakhand" },
+  "400001": { city: "Mumbai", state: "Maharashtra" },
+  "110001": { city: "New Delhi", state: "Delhi" },
+  "560001": { city: "Bengaluru", state: "Karnataka" },
 };
 
 export default function AddressesPage() {
   const { addresses, addAddress, deleteAddress, setDefaultAddress, devotee } = useAccount();
 
-  // Form toggle
   const [isFormOpen, setIsFormOpen] = useState(false);
-
-  // Form fields
   const [label, setLabel] = useState<SavedAddress["label"]>("Home");
   const [fullName, setFullName] = useState(devotee?.fullName || "");
   const [phone, setPhone] = useState(devotee?.phone || "");
@@ -58,415 +29,253 @@ export default function AddressesPage() {
   const [city, setCity] = useState("");
   const [state, setState] = useState("");
   const [isDefault, setIsDefault] = useState(addresses.length === 0);
-  const [sanctityPackaging, setSanctityPackaging] = useState(true);
-  const [callBeforeArrival, setCallBeforeArrival] = useState(true);
-  const [deliveryInstructions, setDeliveryInstructions] = useState(
-    "Deliver with Sanctity: Hand over directly to family member, do not place on floor."
-  );
 
-  // Handle Pincode Auto-Detection
   const handlePincodeChange = (val: string) => {
     const cleaned = val.replace(/\D/g, "").slice(0, 6);
     setPincode(cleaned);
-
-    if (cleaned.length === 6) {
-      if (PINCODE_MAP[cleaned]) {
-        setCity(PINCODE_MAP[cleaned].city);
-        setState(PINCODE_MAP[cleaned].state);
-      } else {
-        // Dynamic region heuristics for India 6-digit pin
-        const firstDigit = cleaned[0];
-        if (firstDigit === "1") {
-          setCity("Delhi / NCR Region");
-          setState("Northern Zone");
-        } else if (firstDigit === "2") {
-          setCity("Uttar Pradesh / Uttarakhand");
-          setState("Central Zone");
-        } else if (firstDigit === "3" || firstDigit === "4") {
-          setCity("West India Hub");
-          setState("Western Zone");
-        } else if (firstDigit === "5" || firstDigit === "6") {
-          setCity("South India Hub");
-          setState("Southern Zone");
-        } else if (firstDigit === "7" || firstDigit === "8") {
-          setCity("East India Hub");
-          setState("Eastern Zone");
-        }
-      }
+    if (cleaned.length === 6 && PINCODE_MAP[cleaned]) {
+      setCity(PINCODE_MAP[cleaned].city);
+      setState(PINCODE_MAP[cleaned].state);
     }
   };
 
-  const handleAddAddress = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!fullName.trim() || !phone.trim() || !streetAddress.trim() || pincode.length !== 6) {
-      toast.error("Please fill in all mandatory fields with a 6-digit Pincode.");
+    if (!fullName.trim() || !phone.trim() || !streetAddress.trim() || !/^\d{6}$/.test(pincode) || !city.trim()) {
+      toast.error("Please fill all required address fields.");
       return;
     }
 
     addAddress({
       label,
+      isDefault,
       fullName: fullName.trim(),
       phone: phone.trim(),
       streetAddress: streetAddress.trim(),
       landmark: landmark.trim() || undefined,
-      city: city.trim() || "India",
+      city: city.trim(),
       state: state.trim() || "India",
-      pincode,
-      isDefault,
-      sanctityPackaging,
-      callBeforeArrival,
-      deliveryInstructions: deliveryInstructions.trim() || undefined,
+      pincode: pincode.trim(),
     });
 
-    // Reset Form
+    toast.success("Address saved!");
+    setIsFormOpen(false);
     setStreetAddress("");
     setLandmark("");
     setPincode("");
     setCity("");
     setState("");
-    setIsFormOpen(false);
-    toast.success("New Pavitra Delivery Address saved successfully!");
   };
 
-  const handleDeleteAddress = (id: string, name: string) => {
-    deleteAddress(id);
-    toast.info(`Address for ${name} removed`);
-  };
-
-  const handleSetDefault = (id: string) => {
-    setDefaultAddress(id);
-    toast.success("Default delivery address updated!");
+  const handleDelete = (addr: SavedAddress) => {
+    if (typeof window !== "undefined" && !window.confirm(`Delete "${addr.label}" address for ${addr.fullName}?`)) {
+      return;
+    }
+    deleteAddress(addr.id);
+    toast.success("Address removed");
   };
 
   return (
     <div className="space-y-6">
-      {/* 1. Header Card */}
-      <div className="rounded-2xl bg-white border border-[#D9A441]/40 shadow-sm p-4 sm:p-5">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#C62828] to-[#B33925] text-[#111111] flex items-center justify-center shrink-0 shadow">
-              <MapPin className="w-5 h-5 text-[#111111]" />
-            </div>
-            <div>
-              <h2 className="text-base sm:text-lg font-bold font-sans text-[#111111]">
-                Saved Delivery Addresses • पवित्र पते ({addresses.length})
-              </h2>
-              <p className="text-[14px] text-[#555555] mt-0.5">
-                Manage destination homes and mandir altars for consecrated Prasad shipments and temple prasadam delivery across India.
-              </p>
-            </div>
-          </div>
-
-          <button
-            onClick={() => setIsFormOpen(!isFormOpen)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#C62828] to-[#942718] text-[#111111] text-[14px] font-bold shadow-sm hover:opacity-95 transition-all whitespace-nowrap self-stretch sm:self-auto justify-center"
-          >
-            <Plus className="w-4 h-4 text-[#111111]" />
-            <span className="whitespace-nowrap">
-              {isFormOpen ? "Close Form" : "Add New Pavitra Address (नया पता)"}
-            </span>
-          </button>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 className="font-veda-serif text-2xl md:text-3xl font-bold text-[#7E0F15]">
+            Saved Addresses
+          </h1>
+          <p className="text-sm text-[#6B5A4A]">
+            Manage delivery addresses for consecrated temple prasad.
+          </p>
         </div>
+
+        <button
+          type="button"
+          onClick={() => setIsFormOpen((v) => !v)}
+          className="min-h-[44px] px-5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold inline-flex items-center gap-2 self-start"
+        >
+          <Plus className="w-4 h-4" />
+          <span>{isFormOpen ? "Cancel" : "Add New Address"}</span>
+        </button>
       </div>
 
-      {/* 2. Zero-Modal Inline Collapsible Add Address Form */}
       {isFormOpen && (
-        <div className="rounded-2xl bg-white border-2 border-[#D9A441] shadow-lg p-5 sm:p-6 transition-all">
-          <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#EAEAEA]">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#555555]" />
-              <h3 className="text-sm font-bold font-sans text-[#111111]">
-                Add New Pavitra Delivery Address (नया पावन पता जोड़ें)
-              </h3>
-            </div>
-            <span className="text-[14px] text-[#111111] font-semibold bg-[#FFF8DB] px-2 py-0.5 rounded-md border border-[#E5E5E5]">
-              ⚡ Zero Modal Inline Form
-            </span>
+        <form
+          onSubmit={handleSubmit}
+          className="rounded-[16px] border border-[#E3D3B3] bg-white p-5 sm:p-6 space-y-4"
+        >
+          <h2 className="font-veda-serif text-lg font-bold text-[#7E0F15]">New Delivery Address</h2>
+
+          <div className="flex flex-wrap gap-2">
+            {(["Home", "Office", "Temple/Altar"] as const).map((t) => (
+              <button
+                key={t}
+                type="button"
+                onClick={() => setLabel(t)}
+                className={`min-h-[38px] px-4 rounded-full text-sm font-semibold border ${
+                  label === t
+                    ? "bg-[#7E0F15] text-white border-[#7E0F15]"
+                    : "bg-[#FFF9EF] text-[#2A1A12] border-[#E3D3B3]"
+                }`}
+              >
+                {t}
+              </button>
+            ))}
           </div>
 
-          <form onSubmit={handleAddAddress} className="space-y-4">
-            {/* Address Type Selector */}
-            <div>
-              <label className="block text-[14px] font-bold text-[#555555] uppercase tracking-wider mb-1.5">
-                Address Tag (पते का प्रकार)
-              </label>
-              <div className="flex gap-2">
-                {(["Home", "Temple/Altar", "Office"] as SavedAddress["label"][]).map((tag) => (
-                  <button
-                    key={tag}
-                    type="button"
-                    onClick={() => setLabel(tag)}
-                    className={`px-3 py-1.5 rounded-xl text-[14px] font-semibold border transition-all whitespace-nowrap flex items-center gap-1.5 ${
-                      label === tag
-                        ? "bg-[#FFD21F] text-[#111111] border-[#111111]"
-                        : "bg-white text-[#555555] border-[#EAEAEA] hover:bg-[#FFFFFF]"
-                    }`}
-                  >
-                    {tag === "Home" && <Home className="w-3.5 h-3.5" />}
-                    {tag === "Temple/Altar" && <DiyaIcon className="w-3.5 h-3.5 text-[#111111]" />}
-                    {tag === "Office" && <Building className="w-3.5 h-3.5" />}
-                    <span>{tag}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {/* Full Name */}
-              <div>
-                <label className="block text-[14px] font-bold text-[#555555] mb-1">
-                  Recipient Full Name (प्राप्तकर्ता का नाम) *
-                </label>
-                <input
-                  type="text"
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  placeholder="e.g. Rameshwar Dayal Sharma"
-                  className="w-full px-3 py-2 text-[14px] font-medium rounded-xl border border-[#EAEAEA] bg-[#FFFFFF] outline-none focus:border-[#B33925]"
-                  required
-                />
-              </div>
-
-              {/* Phone */}
-              <div>
-                <label className="block text-[14px] font-bold text-[#555555] mb-1">
-                  WhatsApp / Mobile Number (मोबाइल नंबर) *
-                </label>
-                <input
-                  type="tel"
-                  maxLength={10}
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
-                  placeholder="e.g. 9876543210"
-                  className="w-full px-3 py-2 text-[14px] font-medium rounded-xl border border-[#EAEAEA] bg-[#FFFFFF] outline-none focus:border-[#B33925]"
-                  required
-                />
-              </div>
-            </div>
-
-            {/* Street Address */}
-            <div>
-              <label className="block text-[14px] font-bold text-[#555555] mb-1">
-                Flat, House No., Building, Street (पूरा पता) *
-              </label>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <FormField id="addr-name" label="Recipient Name" required>
               <input
+                id="addr-name"
                 type="text"
-                value={streetAddress}
-                onChange={(e) => setStreetAddress(e.target.value)}
-                placeholder="e.g. Flat 402, Shanti Kunj Apartments, Hill Road"
-                className="w-full px-3 py-2 text-[14px] font-medium rounded-xl border border-[#EAEAEA] bg-[#FFFFFF] outline-none focus:border-[#B33925]"
-                required
+                autoComplete="name"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                className={inputBaseClass}
               />
-            </div>
+            </FormField>
+            <FormField id="addr-phone" label="Mobile Number" required>
+              <input
+                id="addr-phone"
+                type="tel"
+                inputMode="numeric"
+                autoComplete="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                className={inputBaseClass}
+              />
+            </FormField>
+          </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {/* Landmark */}
-              <div>
-                <label className="block text-[14px] font-bold text-[#555555] mb-1">
-                  Landmark (निकटतम पहचान)
-                </label>
-                <input
-                  type="text"
-                  value={landmark}
-                  onChange={(e) => setLandmark(e.target.value)}
-                  placeholder="e.g. Near Shiv Mandir"
-                  className="w-full px-3 py-2 text-[14px] font-medium rounded-xl border border-[#EAEAEA] bg-[#FFFFFF] outline-none focus:border-[#B33925]"
-                />
-              </div>
+          <FormField id="addr-street" label="Street Address / House No." required>
+            <input
+              id="addr-street"
+              type="text"
+              autoComplete="street-address"
+              value={streetAddress}
+              onChange={(e) => setStreetAddress(e.target.value)}
+              className={inputBaseClass}
+            />
+          </FormField>
 
-              {/* Pincode with live engine */}
-              <div>
-                <label className="block text-[14px] font-bold text-[#555555] mb-1">
-                  6-Digit Pincode (पिनकोड) *
-                </label>
-                <input
-                  type="text"
-                  maxLength={6}
-                  value={pincode}
-                  onChange={(e) => handlePincodeChange(e.target.value)}
-                  placeholder="e.g. 221001 or 400050"
-                  className="w-full px-3 py-2 text-[14px] font-mono font-bold rounded-xl border border-[#EAEAEA] bg-[#FFFFFF] outline-none focus:border-[#B33925]"
-                  required
-                />
-              </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <FormField id="addr-pin" label="6-Digit Pincode" required>
+              <input
+                id="addr-pin"
+                type="text"
+                inputMode="numeric"
+                autoComplete="postal-code"
+                maxLength={6}
+                value={pincode}
+                onChange={(e) => handlePincodeChange(e.target.value)}
+                className={inputBaseClass}
+              />
+            </FormField>
+            <FormField id="addr-city" label="City" required>
+              <input
+                id="addr-city"
+                type="text"
+                autoComplete="address-level2"
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                className={inputBaseClass}
+              />
+            </FormField>
+            <FormField id="addr-state" label="State" required>
+              <input
+                id="addr-state"
+                type="text"
+                autoComplete="address-level1"
+                value={state}
+                onChange={(e) => setState(e.target.value)}
+                className={inputBaseClass}
+              />
+            </FormField>
+          </div>
 
-              {/* City / State */}
-              <div>
-                <label className="block text-[14px] font-bold text-[#555555] mb-1">
-                  City & State (शहर / राज्य)
-                </label>
-                <input
-                  type="text"
-                  value={city && state ? `${city}, ${state}` : city || state}
-                  onChange={(e) => {
-                    const parts = e.target.value.split(",");
-                    setCity(parts[0]?.trim() || "");
-                    if (parts[1]) setState(parts[1].trim());
-                  }}
-                  placeholder="Autofilled by Pincode"
-                  className="w-full px-3 py-2 text-[14px] font-medium rounded-xl border border-[#EAEAEA] bg-[#FFFFFF] outline-none focus:border-[#B33925]"
-                />
-              </div>
-            </div>
+          <label className="inline-flex items-center gap-2 text-sm text-[#2A1A12] cursor-pointer">
+            <input
+              type="checkbox"
+              checked={isDefault}
+              onChange={(e) => setIsDefault(e.target.checked)}
+              className="w-4 h-4 accent-[#7E0F15]"
+            />
+            <span>Set as default delivery address</span>
+          </label>
 
-            {/* Serviceability Banner */}
-            {pincode.length === 6 && (
-              <div className="p-2.5 rounded-xl bg-[#FFF8DB] border border-[#E5E5E5] text-[14px] text-[#111111] flex items-center gap-2">
-                <Truck className="w-4 h-4 text-[#111111] shrink-0" />
-                <span>
-                  Delivery available for {city || "your region"}.
-                </span>
-              </div>
-            )}
-
-            {/* Sacred Delivery Checkboxes */}
-            <div className="space-y-2 pt-2 border-t border-[#EAEAEA]">
-              <label className="flex items-start gap-2.5 cursor-pointer text-[14px] text-[#555555]">
-                <input
-                  type="checkbox"
-                  checked={sanctityPackaging}
-                  onChange={(e) => setSanctityPackaging(e.target.checked)}
-                  className="w-4 h-4 mt-0.5 accent-[#C62828] rounded"
-                />
-                <span>
-                  <strong>Deliver with Sanctity:</strong> Hand over directly to family member; do not place on floor or footwear threshold.
-                </span>
-              </label>
-
-              <label className="flex items-start gap-2.5 cursor-pointer text-[14px] text-[#555555]">
-                <input
-                  type="checkbox"
-                  checked={callBeforeArrival}
-                  onChange={(e) => setCallBeforeArrival(e.target.checked)}
-                  className="w-4 h-4 mt-0.5 accent-[#C62828] rounded"
-                />
-                <span>
-                  <strong>WhatsApp Call Prior to Arrival:</strong> Courier executive must call before arrival so family can receive with clean hands.
-                </span>
-              </label>
-
-              <label className="flex items-start gap-2.5 cursor-pointer text-[14px] text-[#555555]">
-                <input
-                  type="checkbox"
-                  checked={isDefault}
-                  onChange={(e) => setIsDefault(e.target.checked)}
-                  className="w-4 h-4 mt-0.5 accent-[#C62828] rounded"
-                />
-                <span>
-                  Set as my primary default delivery address (मुख्य पता बनाएं)
-                </span>
-              </label>
-            </div>
-
-            {/* Actions */}
-            <div className="flex justify-end gap-2.5 pt-3">
-              <button
-                type="button"
-                onClick={() => setIsFormOpen(false)}
-                className="px-3.5 py-2 rounded-xl border border-[#EAEAEA] bg-white text-[#555555] text-[14px] font-semibold whitespace-nowrap hover:bg-[#FFFFFF]"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#C62828] to-[#942718] text-[#111111] text-[14px] font-bold shadow-md hover:opacity-95 whitespace-nowrap"
-              >
-                <Check className="w-3.5 h-3.5" />
-                <span className="whitespace-nowrap">Save Pavitra Address (पता सुरक्षित करें)</span>
-              </button>
-            </div>
-          </form>
-        </div>
+          <div>
+            <button
+              type="submit"
+              className="min-h-[46px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold"
+            >
+              Save Address
+            </button>
+          </div>
+        </form>
       )}
 
-      {/* 3. Saved Addresses List */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {addresses.map((addr) => (
-          <div
-            key={addr.id}
-            className={`rounded-2xl p-4 sm:p-5 border transition-all ${
-              addr.isDefault
-                ? "bg-[#FFFFFF] via-[#FAF6ED] to-[#FFF9EE] border-[#D9A441] shadow-md ring-1 ring-[#D9A441]/50"
-                : "bg-white border-[#EAEAEA] hover:border-[#EAEAEA] shadow-sm"
-            }`}
-          >
-            {/* Top Bar with Badge */}
-            <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#EAEAEA]">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[8px] text-[14px] font-bold bg-[#FFF8DB] text-[#C62828] border border-[#EAEAEA] whitespace-nowrap">
-                  {addr.label === "Home" && <Home className="w-3 h-3" />}
-                  {addr.label === "Temple/Altar" && <DiyaIcon className="w-3 h-3 text-[#111111]" />}
-                  {addr.label === "Office" && <Building className="w-3 h-3" />}
-                  <span>{addr.label}</span>
-                </span>
-
-                {addr.isDefault && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[6px] text-[14px] font-semibold bg-[#FFF8DB] text-[#111111] border border-[#E5E5E5] whitespace-nowrap">
-                    <CheckCircle2 className="w-3 h-3 text-[#111111]" />
-                    Default / मुख्य पता
-                  </span>
-                )}
+      {addresses.length === 0 ? (
+        <EmptyState
+          icon={MapPin}
+          title="No Saved Addresses"
+          description="Add a delivery address for faster prasad and puja bookings."
+          actionLabel="Add Address"
+          onAction={() => setIsFormOpen(true)}
+        />
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {addresses.map((addr) => (
+            <article
+              key={addr.id}
+              className="rounded-[16px] border border-[#E3D3B3] bg-white p-5 flex flex-col justify-between gap-4"
+            >
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <VedaBadge tone="gold">{addr.label}</VedaBadge>
+                  {addr.isDefault && <VedaBadge tone="maroon">Default</VedaBadge>}
+                </div>
+                <h2 className="font-veda-serif text-lg font-bold text-[#2A1A12]">
+                  {addr.fullName}
+                </h2>
+                <p className="text-sm text-[#6B5A4A]">
+                  {addr.streetAddress}
+                  {addr.landmark ? `, ${addr.landmark}` : ""}
+                </p>
+                <p className="text-sm text-[#6B5A4A]">
+                  {addr.city}, {addr.state} — {addr.pincode}
+                </p>
+                <p className="text-xs font-medium text-[#2A1A12]">Phone: {addr.phone}</p>
               </div>
 
-              {/* Delete button */}
-              <button
-                onClick={() => handleDeleteAddress(addr.id, addr.fullName)}
-                className="p-1.5 text-[#555555] hover:text-[#555555] hover:bg-[#FFF8DB] rounded-lg transition-colors"
-                title="Delete this address"
-              >
-                <Trash2 className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Recipient Details */}
-            <div className="pt-3">
-              <h4 className="text-sm font-bold text-[#111111]">
-                {addr.fullName}
-              </h4>
-              <p className="text-[14px] text-[#555555] flex items-center gap-1.5 mt-0.5">
-                <Phone className="w-3 h-3 text-[#555555]" />
-                <span>+91 {addr.phone}</span>
-              </p>
-
-              {/* Address Lines */}
-              <p className="text-[14px] text-[#555555] mt-2 leading-relaxed font-normal">
-                {addr.streetAddress}
-                {addr.landmark && `, Landmark: ${addr.landmark}`}
-              </p>
-              <p className="text-[14px] font-semibold text-[#111111] mt-1">
-                {addr.city}, {addr.state} — <span className="font-mono">{addr.pincode}</span>
-              </p>
-
-              {/* Delivery Instruction Pill */}
-              {addr.deliveryInstructions && (
-                <div className="mt-2.5 p-2 rounded-lg bg-[#FFF8DB] border border-[#EAEAEA] text-[14px] text-[#111111] flex items-start gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#111111] shrink-0 mt-0.5" />
-                  <span className="leading-snug">{addr.deliveryInstructions}</span>
-                </div>
-              )}
-
-              {/* Set Default Button */}
-              {!addr.isDefault && (
-                <div className="pt-3 mt-3 border-t border-[#EAEAEA] flex justify-end">
+              <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#F1DDBB]">
+                {!addr.isDefault ? (
                   <button
-                    onClick={() => handleSetDefault(addr.id)}
-                    className="inline-flex items-center gap-1 px-3 py-1 rounded-lg text-[14px] font-semibold text-[#555555] hover:text-[#C62828] hover:bg-[#FFF8DB] border border-[#EAEAEA] hover:border-[#EAEAEA] transition-all whitespace-nowrap"
+                    type="button"
+                    onClick={() => {
+                      setDefaultAddress(addr.id);
+                      toast.success("Default address updated");
+                    }}
+                    className="min-h-[38px] px-3.5 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] text-xs font-semibold text-[#7E0F15] inline-flex items-center gap-1"
                   >
-                    <Star className="w-3 h-3 text-[#111111]" />
-                    <span>Set as Default (मुख्य बनाएं)</span>
+                    <Star className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Set Default</span>
                   </button>
-                </div>
-              )}
-            </div>
-          </div>
-        ))}
+                ) : (
+                  <span className="text-xs font-semibold text-[#166534]">Primary Address</span>
+                )}
 
-        {addresses.length === 0 && (
-          <div className="md:col-span-2 py-10 rounded-2xl bg-white border border-[#EAEAEA] text-center text-[14px] text-[#555555]">
-            No saved addresses found. Click &quot;Add New Pavitra Address&quot; above to create one.
-          </div>
-        )}
-      </div>
+                <button
+                  type="button"
+                  onClick={() => handleDelete(addr)}
+                  aria-label={`Delete ${addr.label} address`}
+                  className="min-h-[38px] px-3 rounded-full text-xs font-semibold text-[#991B1B] hover:bg-[#FEF2F2] inline-flex items-center gap-1"
+                >
+                  <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Delete</span>
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

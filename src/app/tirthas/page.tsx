@@ -2,11 +2,12 @@
 
 import React from "react";
 import Link from "next/link";
+import { ArrowRight, Clock, MapPin, Plane, Train } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
-import { useTirthDestinations } from "@/hooks/useTirthDestinations";
-import { MapPin, Clock, Train, Plane, ArrowRight, Flame } from "lucide-react";
+import { ALL_PUJAS } from "@/data/pujaData";
+import { PageHero, SectionShell, OrnateHeading, VedaBadge, cardBase } from "@/components/page";
 
 interface TirthGuide {
   id: string;
@@ -16,12 +17,7 @@ interface TirthGuide {
   image: string;
   darshanTimings: string;
   aartiSchedule: { name: string; time: string }[];
-  howToReach: {
-    air: string;
-    rail: string;
-  };
-  pujaHref: string;
-  chadhavaHref: string;
+  howToReach: { air: string; rail: string };
 }
 
 const TIRTH_GUIDES: TirthGuide[] = [
@@ -39,11 +35,9 @@ const TIRTH_GUIDES: TirthGuide[] = [
       { name: "Shayan Aarti", time: "10:30 PM – 11:00 PM" },
     ],
     howToReach: {
-      air: "Lal Bahadur Shastri Airport (VNS) — 26 km (45 mins)",
-      rail: "Varanasi Junction (BSB) — 5 km | Banaras (BSBS) — 6 km",
+      air: "Lal Bahadur Shastri Airport (VNS) — 26 km",
+      rail: "Varanasi Junction (BSB) — 5 km",
     },
-    pujaHref: "/puja-booking?puja=rudrabhishek-kashi",
-    chadhavaHref: "/chadhava?offer=kashi-bilva-gangajal",
   },
   {
     id: "ayodhya",
@@ -62,8 +56,6 @@ const TIRTH_GUIDES: TirthGuide[] = [
       air: "Maharishi Valmiki International Airport (AYJ) — 10 km",
       rail: "Ayodhya Dham Junction (AY) — 2 km",
     },
-    pujaHref: "/puja-booking?puja=ram-lalla-archana",
-    chadhavaHref: "/chadhava?offer=ayodhya-hanuman-sindoor",
   },
   {
     id: "vrindavan",
@@ -82,8 +74,6 @@ const TIRTH_GUIDES: TirthGuide[] = [
       air: "Agra Airport (AGR) — 75 km | Delhi IGI — 160 km",
       rail: "Mathura Junction (MTJ) — 12 km",
     },
-    pujaHref: "/puja-booking?puja=banke-bihari-chhappan-bhog-seva",
-    chadhavaHref: "/chadhava",
   },
   {
     id: "haridwar",
@@ -95,176 +85,119 @@ const TIRTH_GUIDES: TirthGuide[] = [
     aartiSchedule: [
       { name: "Pratah Ganga Aarti", time: "5:30 AM – 6:15 AM" },
       { name: "Madhyahna Snan", time: "12:00 PM" },
-      { name: "Sandhya Maha Aarti", time: "6:00 PM – 7:00 PM (Seasonal)" },
+      { name: "Sandhya Maha Aarti", time: "6:00 PM – 7:00 PM" },
     ],
     howToReach: {
-      air: "Jolly Grant Airport, Dehradun (DED) — 38 km",
-      rail: "Haridwar Junction (HW) — 2.5 km",
+      air: "Jolly Grant Airport, Dehradun (DED) — 35 km",
+      rail: "Haridwar Junction (HW) — 2 km",
     },
-    pujaHref: "/puja-booking?puja=haridwar-ganga-aarti-sankalp",
-    chadhavaHref: "/chadhava?offer=haridwar-ganga-deepdaan",
   },
 ];
 
 export default function TirthasPage() {
-  const { tirthas } = useTirthDestinations();
-  const guides: TirthGuide[] =
-    tirthas.length > 0
-      ? tirthas.map((item) => ({
-          id: item.id,
-          name: item.name,
-          location: item.location || item.state || "",
-          temple: item.temple || item.mainDeity || "",
-          image: item.heroImage || "/hero_kashi_temple.jpg",
-          darshanTimings: item.darshanTimings || "Daily Darshan",
-          aartiSchedule: item.aartiSchedule || [],
-          howToReach: {
-            air: item.howToReach?.air || "Nearest Domestic Airport",
-            rail: item.howToReach?.rail || "Nearest Railway Junction",
-          },
-          pujaHref: item.pujaHref || "/all-pujas",
-          chadhavaHref: item.chadhavaHref || "/chadhava",
-        }))
-      : TIRTH_GUIDES;
-
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFFFF]">
+    <main className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#2A1A12]">
       <Navbar />
 
-      {/* Header with Banner Image */}
-      <section className="relative overflow-hidden bg-[#111111] text-white py-10 sm:py-12 border-b border-[#EAEAEA]">
-        <img
-          src="/hero_haridwar_ganga_aarti_altar.jpg"
-          alt="Sacred Tirth Darshan"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+      <PageHero
+        title="Sacred Tirtha Dhams of India"
+        hindiEyebrow="॥ पावन तीर्थ धाम ॥"
+        description="Darshan timings, Aarti schedules, travel info, and online Pujas across Kashi, Ayodhya, Vrindavan, and Haridwar."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Tirthas", href: "/tirthas" },
+        ]}
+        imageSrc="/hero_kashi_temple.jpg"
+        imageAlt="Sacred Tirthas of India"
+      />
+
+      <SectionShell className="flex-1">
+        <OrnateHeading
+          title="Four Sacred Dhams"
+          subtitle="Select a Tirtha to explore temple timings, pujas, chadhava, and prasad."
         />
-        <div className="absolute inset-0 bg-[#111111]/65 pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-3 sm:px-4 text-center space-y-2 relative z-10">
-          <p className="text-[14px] font-semibold uppercase tracking-wider text-[#FFD21F]">
-            Temple Travel &amp; Darshan Directory
-          </p>
-          <h1 className="font-sans text-[30px] sm:text-[40px] leading-[1.2] font-semibold text-white tracking-[-0.02em]">
-            Tirth Guide &amp; Aarti Timings
-          </h1>
-          <p className="text-[16px] leading-[26px] text-white/90 max-w-2xl mx-auto">
-            Essential darshan timings, daily Aarti schedules, and how-to-reach details for Kashi, Ayodhya, Vrindavan, and Haridwar.
-          </p>
-        </div>
-      </section>
-
-      {/* Tirth Guide Cards */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 py-8 sm:py-10 space-y-6">
-        {guides.map((tirth) => (
-          <div
-            key={tirth.id}
-            className="bg-[#FFFFFF] rounded-[12px] border border-[#EAEAEA] hover:border-[#D9A441] overflow-hidden shadow-[0_2px_8px_rgba(17,17,17,0.04)] grid grid-cols-1 lg:grid-cols-12 transition-colors"
-          >
-            {/* Left Image */}
-            <div className="lg:col-span-4 relative min-h-[220px] bg-[#111111]">
-              <img
-                src={tirth.image}
-                alt={tirth.name}
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-[#111111]/60" />
-              <div className="absolute bottom-4 left-4 right-4 text-white">
-                <p className="text-[14px] font-semibold text-[#FFD21F] flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 shrink-0" />
-                  <span>{tirth.location}</span>
-                </p>
-                <h2 className="font-sans text-[20px] leading-[28px] font-semibold text-white mt-0.5">
-                  {tirth.name}
-                </h2>
-                <p className="text-[14px] text-white/90">{tirth.temple}</p>
-              </div>
-            </div>
-
-            {/* Right Schedule & Travel Details */}
-            <div className="lg:col-span-8 p-5 sm:p-6 flex flex-col justify-between space-y-5">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                {/* Aarti Schedule Table */}
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-sm font-bold text-[#C62828] flex items-center gap-1.5">
-                      <Clock className="w-4 h-4 text-[#C62828]" />
-                      <span>Daily Aarti Schedule</span>
-                    </h3>
-                    <span className="text-[14px] font-semibold bg-[#FFF8DB] text-[#555555] px-2.5 py-0.5 rounded-[8px] border border-[#EAEAEA]">
-                      {tirth.darshanTimings}
-                    </span>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {TIRTH_GUIDES.map((dham) => {
+            const pujaCount = ALL_PUJAS.filter((p) => p.destination === dham.id).length;
+            return (
+              <article key={dham.id} className={`${cardBase} bg-white overflow-hidden flex flex-col`}>
+                <Link href={`/tirthas/${dham.id}`} className="relative aspect-[16/9] bg-[#FBEFD6] block overflow-hidden group">
+                  <img
+                    src={dham.image}
+                    alt={`${dham.name} — ${dham.temple}`}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute top-3 left-3">
+                    <VedaBadge tone="parchment">{pujaCount} Pujas</VedaBadge>
                   </div>
+                </Link>
 
-                  <div className="rounded-xl border border-[#EAEAEA] overflow-hidden text-[14px]">
-                    <table className="w-full text-left">
-                      <tbody className="divide-y divide-[#FFF8DB]">
-                        {tirth.aartiSchedule.map((row) => (
-                          <tr key={row.name} className="bg-white">
-                            <td className="px-3 py-2 font-semibold text-[#111111]">
-                              {row.name}
-                            </td>
-                            <td className="px-3 py-2 text-[#555555] text-right">
-                              {row.time}
-                            </td>
-                          </tr>
+                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+                  <div className="space-y-3">
+                    <div>
+                      <Link href={`/tirthas/${dham.id}`} className="hover:underline underline-offset-4">
+                        <h3 className="font-veda-serif text-xl md:text-2xl font-bold text-[#7E0F15]">
+                          {dham.name}
+                        </h3>
+                      </Link>
+                      <p className="text-sm font-medium text-[#6B5A4A] flex items-center gap-1.5 mt-1">
+                        <MapPin className="w-4 h-4 text-[#7E0F15] shrink-0" aria-hidden="true" />
+                        <span>{dham.temple} · {dham.location}</span>
+                      </p>
+                    </div>
+
+                    <div className="rounded-[10px] border border-[#F1DDBB] bg-[#FFF9EF] p-3.5 space-y-1.5 text-sm">
+                      <p className="font-semibold text-[#2A1A12] flex items-center gap-1.5">
+                        <Clock className="w-4 h-4 text-[#7E0F15]" aria-hidden="true" />
+                        <span>Darshan: {dham.darshanTimings}</span>
+                      </p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs text-[#6B5A4A] pt-1">
+                        {dham.aartiSchedule.map((a) => (
+                          <div key={a.name}>
+                            <strong className="text-[#2A1A12]">{a.name}:</strong> {a.time}
+                          </div>
                         ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-
-                {/* How to Reach */}
-                <div className="space-y-2.5">
-                  <h3 className="text-sm font-bold text-[#C62828]">How to Reach</h3>
-                  <div className="space-y-2.5 text-[14px] text-[#555555] bg-[#FFF8DB] p-3.5 rounded-xl border border-[#EAEAEA]">
-                    <div className="flex items-start gap-2">
-                      <Plane className="w-4 h-4 text-[#C62828] shrink-0 mt-0.5" />
-                      <div>
-                        <p className="font-bold text-[#111111]">By Air</p>
-                        <p>{tirth.howToReach.air}</p>
                       </div>
                     </div>
-                    <div className="flex items-start gap-2 pt-2 border-t border-[#EAEAEA]">
-                      <Train className="w-4 h-4 text-[#C62828] shrink-0 mt-0.5" />
-                      <div>
-                        <p className="font-bold text-[#111111]">By Rail</p>
-                        <p>{tirth.howToReach.rail}</p>
-                      </div>
+
+                    <div className="space-y-1 text-xs text-[#6B5A4A]">
+                      <p className="flex items-center gap-1.5">
+                        <Plane className="w-3.5 h-3.5 text-[#B8893A] shrink-0" aria-hidden="true" />
+                        <span>{dham.howToReach.air}</span>
+                      </p>
+                      <p className="flex items-center gap-1.5">
+                        <Train className="w-3.5 h-3.5 text-[#B8893A] shrink-0" aria-hidden="true" />
+                        <span>{dham.howToReach.rail}</span>
+                      </p>
                     </div>
                   </div>
-                </div>
-              </div>
 
-              {/* Action Buttons (44px touch targets) */}
-              <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-[#EAEAEA]">
-                <Link
-                  href={tirth.pujaHref}
-                  className="min-h-[44px] px-5 py-2.5 rounded-[10px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-[16px] inline-flex items-center gap-2 transition-colors"
-                >
-                  <Flame className="w-4 h-4 text-[#111111]" />
-                  <span>Book Puja Sankalp</span>
-                </Link>
-                <Link
-                  href={tirth.chadhavaHref}
-                  className="min-h-[44px] px-4 py-2.5 rounded-[10px] bg-[#FFFFFF] hover:bg-[#FFF8DB] border border-[#111111] text-[#111111] font-semibold text-[16px] inline-flex items-center gap-1.5 transition-colors"
-                >
-                  <span>Offer Chadhava</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  href={`/tirthas/${tirth.id}`}
-                  className="min-h-[44px] px-2 py-2 text-[#111111] hover:text-[#C62828] font-semibold text-[14px] underline underline-offset-4 inline-flex items-center"
-                >
-                  <span>Temple Details</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        ))}
-      </main>
+                  <div className="pt-3 border-t border-[#F1DDBB] flex flex-wrap gap-2.5">
+                    <Link
+                      href={`/tirthas/${dham.id}`}
+                      className="min-h-[44px] px-5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold inline-flex items-center gap-1.5 transition-colors"
+                    >
+                      <span>Explore {dham.id.charAt(0).toUpperCase() + dham.id.slice(1)}</span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </Link>
+                    <Link
+                      href="/all-pujas"
+                      className="min-h-[44px] px-4 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] hover:bg-[#FBEFD6] text-[#7E0F15] text-sm font-semibold inline-flex items-center"
+                    >
+                      View Pujas
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </SectionShell>
 
       <VedicFooter />
       <CartDrawer />
-    </div>
+    </main>
   );
 }
