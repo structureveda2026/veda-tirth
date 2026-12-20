@@ -1,2 +1,13 @@
+import type { Metadata } from "next";
 import { TirthDetailPage } from "@/components/NavDetailPages";
-export default function Page() { return <TirthDetailPage id="kashi" />; }
+
+export const metadata: Metadata = {
+  title: "Kashi Vishwanath Dham — Pujas, Timings & Prasad | VedaTirth",
+  description:
+    "Explore Kashi Vishwanath darshan timings, Aarti schedule, online Rudrabhishek pujas, Chadhava, and Banarasi Mahaprasad.",
+  alternates: { canonical: "https://vedatirth.com/tirthas/kashi" },
+};
+
+export default function Page() {
+  return <TirthDetailPage id="kashi" />;
+}

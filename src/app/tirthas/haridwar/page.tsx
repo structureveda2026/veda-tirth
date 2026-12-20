@@ -1,2 +1,13 @@
+import type { Metadata } from "next";
 import { TirthDetailPage } from "@/components/NavDetailPages";
-export default function Page() { return <TirthDetailPage id="haridwar" />; }
+
+export const metadata: Metadata = {
+  title: "Haridwar Har Ki Pauri — Ganga Aarti, Pujas & Prasad | VedaTirth",
+  description:
+    "Explore Har Ki Pauri Ganga Aarti timings, online Sankalp pujas, Deepdaan Chadhava, and Haridwar prasad.",
+  alternates: { canonical: "https://vedatirth.com/tirthas/haridwar" },
+};
+
+export default function Page() {
+  return <TirthDetailPage id="haridwar" />;
+}

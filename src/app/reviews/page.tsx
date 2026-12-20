@@ -1,2 +1,13 @@
+import type { Metadata } from "next";
 import { ReviewsPage } from "@/components/NavDetailPages";
-export default function Page() { return <ReviewsPage />; }
+
+export const metadata: Metadata = {
+  title: "Devotee Reviews & Experiences | VedaTirth",
+  description:
+    "Read devotee experiences for online Vedic pujas, temple Chadhava, and consecrated prasad delivery across India.",
+  alternates: { canonical: "https://vedatirth.com/reviews" },
+};
+
+export default function Page() {
+  return <ReviewsPage />;
+}

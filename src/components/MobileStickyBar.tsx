@@ -1,93 +1,91 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ShoppingBag, Flame, Clock, Compass } from "lucide-react";
-import { TempleBellIcon, DiyaIcon, OmIcon } from "@/components/icons/VedicIcons";
+import { Clock, Flame, Package, ShoppingBag, Sparkles } from "lucide-react";
 import { useCart } from "@/context/CartContext";
-import { playTempleBell } from "@/lib/vedicAudio";
 
 export default function MobileStickyBar() {
   const pathname = usePathname();
   const { totalItems, setIsCartOpen } = useCart();
 
-  // Hide bottom nav on detail pages and booking flow where a dedicated sticky booking bar is shown
-  if (pathname.startsWith("/pujas/") || pathname.startsWith("/puja-booking")) {
+  if (
+    pathname.startsWith("/pujas/") ||
+    pathname.startsWith("/puja-booking") ||
+    pathname.startsWith("/chadhava/") ||
+    pathname.startsWith("/prasad/") ||
+    pathname === "/cart" ||
+    pathname === "/checkout"
+  ) {
     return null;
   }
 
   const isPrasadActive = pathname === "/prasad";
   const isPujaActive = pathname.startsWith("/all-pujas");
   const isChadhavaActive = pathname.startsWith("/chadhava");
-  const isTrackActive = pathname.startsWith("/track-order");
+  const isTrackActive = pathname.startsWith("/track");
 
   return (
     <aside
       aria-label="Mobile Navigation Bar"
-      className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-[#FFFFFF] border-t border-[#E5E5E5] shadow-[0_-4px_16px_rgba(17,17,17,0.08)] px-2 py-1.5 safe-area-inset-bottom"
+      className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-[#FFF9EF]/95 backdrop-blur-sm border-t border-[#E3D3B3] px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))]"
     >
       <div className="flex items-center justify-around h-14 max-w-md mx-auto">
         <Link
           href="/all-pujas"
-          className={`flex flex-col items-center justify-center flex-1 py-1 transition-all ${
-            isPujaActive ? "text-[#111111] font-bold" : "text-[#555555] hover:text-[#111111]"
+          className={`flex flex-col items-center justify-center flex-1 py-1 text-xs font-semibold ${
+            isPujaActive ? "text-[#7E0F15]" : "text-[#6B5A4A]"
           }`}
         >
-          <Flame className={`w-5 h-5 ${isPujaActive ? "text-[#C62828]" : "text-[#555555]"}`} />
-          <span className="text-[14px] font-semibold mt-0.5 font-sans">Puja</span>
+          <Flame className="w-5 h-5" aria-hidden="true" />
+          <span className="mt-0.5">Puja</span>
         </Link>
 
         <Link
           href="/prasad"
-          className={`flex flex-col items-center justify-center flex-1 py-1 transition-all ${
-            isPrasadActive ? "text-[#111111] font-bold" : "text-[#555555] hover:text-[#111111]"
+          className={`flex flex-col items-center justify-center flex-1 py-1 text-xs font-semibold ${
+            isPrasadActive ? "text-[#7E0F15]" : "text-[#6B5A4A]"
           }`}
         >
-          <DiyaIcon className={`w-5 h-5 ${isPrasadActive ? "text-[#C62828]" : "text-[#555555]"}`} />
-          <span className="text-[14px] font-semibold mt-0.5 font-sans">Prasad</span>
+          <Package className="w-5 h-5" aria-hidden="true" />
+          <span className="mt-0.5">Prasad</span>
         </Link>
 
         <Link
           href="/chadhava"
-          className="flex flex-col items-center justify-center -mt-4 flex-1"
+          className={`flex flex-col items-center justify-center flex-1 py-1 text-xs font-semibold ${
+            isChadhavaActive ? "text-[#7E0F15]" : "text-[#6B5A4A]"
+          }`}
         >
-          <span
-            className={`w-11 h-11 rounded-[10px] bg-[#FFD21F] border border-[#111111] shadow-sm flex items-center justify-center text-[#111111] transition-transform ${
-              isChadhavaActive ? "ring-2 ring-[#FFD21F]" : ""
-            }`}
-          >
-            <DiyaIcon className="w-5 h-5 text-[#111111]" />
-          </span>
-          <span className="text-[14px] font-semibold text-[#111111] mt-0.5">
-            Chadhava
-          </span>
+          <Sparkles className="w-5 h-5" aria-hidden="true" />
+          <span className="mt-0.5">Chadhava</span>
         </Link>
 
         <button
           type="button"
           onClick={() => setIsCartOpen(true)}
-          className="flex flex-col items-center justify-center flex-1 py-1 text-[#555555] hover:text-[#111111] transition-all cursor-pointer"
+          className="flex flex-col items-center justify-center flex-1 py-1 text-xs font-semibold text-[#6B5A4A] hover:text-[#7E0F15]"
         >
           <div className="relative">
-            <ShoppingBag className="w-5 h-5 text-[#111111]" />
+            <ShoppingBag className="w-5 h-5" aria-hidden="true" />
             {totalItems > 0 && (
-              <span className="absolute -top-1.5 -right-2 min-w-[18px] h-[18px] px-1 rounded-[6px] bg-[#FFD21F] border border-[#111111] text-[#111111] text-[14px] font-bold flex items-center justify-center">
+              <span className="absolute -top-1.5 -right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-[#7E0F15] text-white text-xs font-bold flex items-center justify-center">
                 {totalItems}
               </span>
             )}
           </div>
-          <span className="text-[14px] font-semibold mt-0.5 font-sans">Cart</span>
+          <span className="mt-0.5">Cart</span>
         </button>
 
         <Link
           href="/track-order"
-          className={`flex flex-col items-center justify-center flex-1 py-1 transition-all ${
-            isTrackActive ? "text-[#111111] font-bold" : "text-[#555555] hover:text-[#111111]"
+          className={`flex flex-col items-center justify-center flex-1 py-1 text-xs font-semibold ${
+            isTrackActive ? "text-[#7E0F15]" : "text-[#6B5A4A]"
           }`}
         >
-          <Clock className={`w-5 h-5 ${isTrackActive ? "text-[#C62828]" : "text-[#555555]"}`} />
-          <span className="text-[14px] font-semibold mt-0.5 font-sans">Track</span>
+          <Clock className="w-5 h-5" aria-hidden="true" />
+          <span className="mt-0.5">Track</span>
         </Link>
       </div>
     </aside>

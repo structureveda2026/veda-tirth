@@ -1,2 +1,13 @@
+import type { Metadata } from "next";
 import { TirthDetailPage } from "@/components/NavDetailPages";
-export default function Page() { return <TirthDetailPage id="ayodhya" />; }
+
+export const metadata: Metadata = {
+  title: "Ayodhya Ram Mandir — Pujas, Timings & Prasad | VedaTirth",
+  description:
+    "Explore Ayodhya Ram Janmabhoomi darshan timings, Aarti schedule, online pujas, Chadhava, and Ram Lalla prasad.",
+  alternates: { canonical: "https://vedatirth.com/tirthas/ayodhya" },
+};
+
+export default function Page() {
+  return <TirthDetailPage id="ayodhya" />;
+}
