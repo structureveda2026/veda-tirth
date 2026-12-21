@@ -18,13 +18,13 @@ import {
 
 export default function Home() {
   return (
-    <main className="min-h-screen flex flex-col pb-0 veda-canvas">
+    <main className="min-h-screen flex flex-col pb-0 bg-[#FFF6E8]">
       <Navbar />
 
       {/* 1. Hero: headline, primary actions and the upcoming-puja card */}
       <HomeHero />
 
-      {/* 2. Puja / Chadhava / Prasad entry points */}
+      {/* 2. Puja / Chadhava / Prasad entry points (overlap the hero) */}
       <ServiceDoors />
 
       {/* 3. Popular temple pujas */}

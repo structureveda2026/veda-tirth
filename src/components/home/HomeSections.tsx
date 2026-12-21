@@ -5,18 +5,23 @@ import Link from "next/link";
 import { toast } from "sonner";
 import {
   ArrowRight,
+  CalendarHeart,
   Check,
+  ChevronRight,
   Clock,
+  Droplets,
   Flame,
+  Gift,
+  HandHeart,
   MapPin,
-  MessageCircle,
-  Package,
-  Phone,
+  PhoneCall,
   ScrollText,
+  ShieldCheck,
   ShoppingBag,
-  Sparkles,
-  Truck,
+  Sun,
+  Users,
   Video,
+  type LucideIcon,
 } from "lucide-react";
 import { ALL_PUJAS, PUJA_CATEGORIES, getPujaStartingDakshina } from "@/data/pujaData";
 import { CHADHAVA_OFFERINGS } from "@/data/chadhavaData";
@@ -25,85 +30,61 @@ import { FOUR_DHAMS } from "@/components/DhamSwitcher";
 import { usePrasadProducts } from "@/hooks/usePrasadProducts";
 import { useCart } from "@/context/CartContext";
 import { SITE_CONFIG } from "@/data/siteConfig";
-import { GoldLink, OrnateHeading, SectionShell, btnPrimary, btnSecondary, cardBase } from "./shared";
+import { HomeSection, TempleHeading, maroonBtn, parchmentCard } from "./shared";
 
+const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+
+/* Horizontal swipe row on mobile, grid from md up */
 const scrollRow =
-  "flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 -mx-4 px-4 veda-noscroll md:mx-0 md:px-0 md:grid md:overflow-visible md:pb-0";
-const scrollItem = "w-[80vw] max-w-[300px] shrink-0 snap-start md:w-auto md:max-w-none";
+  "flex gap-3.5 overflow-x-auto snap-x snap-mandatory pb-2 -mx-4 px-4 veda-noscroll md:mx-0 md:px-0 md:grid md:overflow-visible md:pb-0 md:gap-5";
+const scrollItem = "w-[78vw] max-w-[290px] shrink-0 snap-start md:w-auto md:max-w-none";
 
 /* ------------------------------------------------------------------ */
-/* 1. Service doors — Puja / Chadhava / Prasad                         */
+/* 1. Service cards (overlap the bottom of the hero)                    */
 /* ------------------------------------------------------------------ */
 const SERVICES = [
-  {
-    title: "Puja",
-    hindi: "पूजा एवं संकल्प",
-    desc: "Gotra Sankalp by temple Acharyas, with HD video proof",
-    price: "From ₹501",
-    image: "/banner_puja_hero.jpg",
-    href: "/all-pujas",
-    cta: "Explore Pujas",
-    icon: Flame,
-  },
-  {
-    title: "Chadhava",
-    hindi: "मंदिर चढ़ावा",
-    desc: "Bilva, chola, deepdaan and bhog offered at the sanctum",
-    price: "From ₹101",
-    image: "/banner_chadhava_hero.jpg",
-    href: "/chadhava",
-    cta: "Offer Chadhava",
-    icon: Sparkles,
-  },
-  {
-    title: "Prasad",
-    hindi: "पावन प्रसाद",
-    desc: "Temple prasad, vacuum-sealed and delivered home",
-    price: "Home delivery",
-    image: "/banner_prasad_hero.jpg",
-    href: "/prasad",
-    cta: "Order Prasad",
-    icon: Package,
-  },
+  { title: "Puja & Sankalp", price: "From ₹501", image: "/banner_puja_hero.jpg", href: "/all-pujas" },
+  { title: "Temple Chadhava", price: "From ₹101", image: "/banner_chadhava_hero.jpg", href: "/chadhava" },
+  { title: "Sacred Prasad", price: "Home delivery", image: "/hero_prasad_box.jpg", href: "/prasad" },
 ];
 
 export function ServiceDoors() {
   return (
-    <SectionShell id="services" className="[&>div]:!pb-0">
+    <section id="services" className="relative z-10 -mt-12 sm:-mt-16 lg:-mt-20">
       <h2 className="sr-only">Our services</h2>
-      <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
-        {SERVICES.map(({ title, hindi, desc, price, image, href, cta, icon: Icon }) => (
-          <Link key={href} href={href} className={`group overflow-hidden flex flex-col ${cardBase}`}>
-            <div className="relative h-20 sm:h-36 md:h-44 overflow-hidden bg-[#FBEFD6]">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-6">
+          {SERVICES.map((s) => (
+            <Link
+              key={s.href}
+              href={s.href}
+              className="group flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-4 p-1.5 lg:p-2.5 bg-[#FFFBF3] rounded-xl border border-[#EBD7B0] shadow-[0_10px_28px_rgba(126,15,21,0.14)] hover:border-[#D9A441] hover:-translate-y-0.5 transition-all"
+            >
               <img
-                src={image}
-                alt={`${title} — ${hindi}`}
+                src={s.image}
+                alt=""
                 loading="lazy"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                className="w-full h-[64px] sm:h-[110px] lg:w-[120px] lg:h-[88px] rounded-lg object-cover shrink-0"
               />
-            </div>
-            <div className="p-2.5 sm:p-5 flex flex-col gap-0.5 sm:gap-1 min-w-0 flex-1">
-              <div className="flex items-center gap-2">
-                <Icon className="hidden sm:block w-5 h-5 text-[#B8893A] shrink-0" aria-hidden="true" />
-                <h3 className="font-veda-serif text-base sm:text-xl font-bold text-[#7E0F15] tracking-normal">{title}</h3>
-              </div>
-              <p className="font-devanagari text-xs sm:text-sm text-[#5C1412]">{hindi}</p>
-              <p className="hidden sm:block text-sm text-[#5A4634] leading-snug">{desc}</p>
-              <p className="text-xs sm:text-sm font-semibold text-[#9A6B16] mt-auto sm:mt-1 leading-tight">{price}</p>
-              <span className="hidden sm:inline-flex mt-2 items-center gap-1 text-sm font-semibold text-[#7E0F15] group-hover:underline underline-offset-4">
-                {cta}
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <span className="flex-1 min-w-0 px-1 pb-1 sm:px-2 sm:pb-2 lg:p-0">
+                <span className="block font-veda-serif text-[13.5px] sm:text-base lg:text-[19px] font-bold text-[#2A1A12] leading-tight group-hover:text-[#7E0F15]">
+                  {s.title}
+                </span>
+                <span className="block mt-0.5 text-xs sm:text-sm lg:text-base font-semibold text-[#7E0F15]">{s.price}</span>
               </span>
-            </div>
-          </Link>
-        ))}
+              <span className="hidden lg:flex w-8 h-8 mr-1 rounded-full border border-[#7E0F15]/40 text-[#7E0F15] items-center justify-center shrink-0 group-hover:bg-[#7E0F15] group-hover:text-white transition-colors">
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              </span>
+            </Link>
+          ))}
+        </div>
       </div>
-    </SectionShell>
+    </section>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* 2. Popular pujas                                                    */
+/* 2. Popular temple pujas                                             */
 /* ------------------------------------------------------------------ */
 const FEATURED_PUJA_IDS = [
   "rudrabhishek-kashi",
@@ -118,210 +99,166 @@ export function PopularPujas() {
   );
 
   return (
-    <SectionShell id="popular-pujas">
-      <OrnateHeading
-        title="Popular temple pujas"
-        subtitle="Performed in your name and Gotra by the Acharyas of each Dham."
-        action={{ href: "/all-pujas", label: "See all" }}
-      />
+    <HomeSection id="popular-pujas" className="pt-4 sm:pt-6">
+      <TempleHeading title="Popular Temple Pujas" action={{ href: "/all-pujas", label: "View all pujas" }} />
       <div className={`${scrollRow} md:grid-cols-2 lg:grid-cols-4`}>
         {pujas.map((puja) => {
           const online = getPujaStartingDakshina(puja, "online");
           const inPerson = getPujaStartingDakshina(puja, "in-person");
           return (
-            <article key={puja.id} className={`${scrollItem} group overflow-hidden flex flex-col ${cardBase}`}>
-              <Link href={`/pujas/${puja.slug}`} className="relative block h-44 overflow-hidden bg-[#FBEFD6]">
+            <article key={puja.id} className={`${scrollItem} group relative overflow-hidden flex flex-col ${parchmentCard}`}>
+              <div className="relative h-40 overflow-hidden bg-[#FBEFD6]">
                 <img
                   src={puja.image}
-                  alt={puja.title}
+                  alt=""
                   loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF9EF]/95 text-[#5A0A0F] text-sm font-semibold">
-                  <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                  {puja.duration}
-                </span>
-              </Link>
-              <div className="p-4 flex flex-col flex-1">
-                <p className="flex items-center gap-1.5 text-sm text-[#6B5A4A] min-w-0">
-                  <MapPin className="w-3.5 h-3.5 text-[#B8893A] shrink-0" aria-hidden="true" />
-                  <span className="truncate">{puja.temple}</span>
-                </p>
-                <Link href={`/pujas/${puja.slug}`}>
-                  <h3 className="font-veda-serif mt-1 text-lg font-bold text-[#7E0F15] leading-snug line-clamp-2 tracking-normal hover:underline underline-offset-4">
-                    {puja.title}
-                  </h3>
-                </Link>
-                <p className="mt-1.5 text-sm text-[#5A4634] leading-relaxed line-clamp-2">{puja.description}</p>
+              </div>
+              <div className="p-3.5 flex flex-col flex-1">
+                <h3 className="text-[15px] font-bold text-[#2A1A12] leading-snug line-clamp-1">
+                  <Link href={`/pujas/${puja.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none">
+                    {puja.temple}
+                  </Link>
+                </h3>
+                <p className="mt-0.5 text-sm text-[#5A4634] leading-snug line-clamp-2 min-h-[40px]">{puja.title}</p>
 
-                <dl className="mt-3 grid grid-cols-2 rounded-2xl border border-[#F1DDBB] bg-[#FFF9EF] text-center divide-x divide-[#F1DDBB]">
-                  <div className="py-2">
-                    <dt className="text-sm text-[#6B5A4A]">Online</dt>
-                    <dd className="text-base font-bold text-[#2A1A12]">₹{online.toLocaleString("en-IN")}</dd>
+                <dl className="mt-3 grid grid-cols-[1fr_1fr_auto] items-center gap-2 rounded-lg border border-[#F1DDBB] bg-[#FFF6E6] px-2.5 py-2">
+                  <div>
+                    <dt className="text-xs text-[#6B5A4A]">Online</dt>
+                    <dd className="text-[15px] font-bold text-[#2A1A12]">{inr(online)}</dd>
                   </div>
-                  <div className="py-2">
-                    <dt className="text-sm text-[#6B5A4A]">In-person</dt>
-                    <dd className="text-base font-bold text-[#2A1A12]">₹{inPerson.toLocaleString("en-IN")}</dd>
+                  <div>
+                    <dt className="text-xs text-[#6B5A4A] whitespace-nowrap">In-person</dt>
+                    <dd className="text-[15px] font-bold text-[#2A1A12]">{inr(inPerson)}</dd>
+                  </div>
+                  <div className="flex items-center gap-1 text-xs text-[#5A4634] border-l border-[#F1DDBB] pl-2">
+                    <Clock className="w-4 h-4 text-[#7E0F15] shrink-0" aria-hidden="true" />
+                    <dt className="sr-only">Duration</dt>
+                    <dd className="leading-tight">{puja.duration}</dd>
                   </div>
                 </dl>
 
-                <div className="mt-auto pt-3 grid grid-cols-2 gap-2">
-                  <Link href={`/puja-booking?puja=${puja.id}&mode=online`} className={`${btnPrimary} !px-3 !text-sm`}>
-                    <Video className="w-4 h-4" aria-hidden="true" />
-                    Online
-                  </Link>
-                  <Link href={`/puja-booking?puja=${puja.id}&mode=in-person`} className={`${btnSecondary} !px-3 !text-sm`}>
-                    In-person
-                  </Link>
-                </div>
+                <span className={`${maroonBtn} mt-3 w-full`} aria-hidden="true">
+                  View details
+                  <ArrowRight className="w-4 h-4" />
+                </span>
               </div>
             </article>
           );
         })}
       </div>
-    </SectionShell>
+    </HomeSection>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* 3. Browse by purpose (puja categories)                              */
+/* 3. Find a puja by purpose                                           */
 /* ------------------------------------------------------------------ */
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
+  "daily-puja-temple-seva": Sun,
+  "abhishek-special-puja": Droplets,
+  "aarti-havan": Flame,
+  "personalized-sankalp-puja": HandHeart,
+  "dosh-nivaran-tirth-puja": ShieldCheck,
+  "pind-daan-shraddha": Users,
+  "festive-auspicious-occasion": CalendarHeart,
+};
+
 export function PujaCategories() {
   return (
-    <SectionShell id="puja-categories" tint>
-      <OrnateHeading title="Pujas by purpose" action={{ href: "/pujas/category", label: "All categories" }} />
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        {PUJA_CATEGORIES.map((cat) => (
-          <Link
-            key={cat.slug}
-            href={`/pujas/category/${cat.slug}`}
-            className={`group flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 p-2.5 sm:p-3 ${cardBase}`}
-          >
-            <img
-              src={cat.heroImage}
-              alt=""
-              loading="lazy"
-              className="w-full h-20 sm:w-14 sm:h-14 rounded-2xl object-cover shrink-0 border border-[#F1DDBB]"
-            />
-            <div className="min-w-0 flex-1 px-0.5 sm:px-0">
-              <h3 className="font-veda-serif text-sm sm:text-base font-bold text-[#7E0F15] leading-snug tracking-normal">{cat.title}</h3>
-              <p className="font-devanagari text-sm text-[#6B5A4A] truncate">{cat.hindiTitle}</p>
-            </div>
-            <ArrowRight className="hidden sm:block w-4 h-4 text-[#B8893A] shrink-0 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
-          </Link>
-        ))}
+    <HomeSection id="puja-categories">
+      <TempleHeading title="Find a Puja by Purpose" />
+      <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 sm:gap-3">
+        {PUJA_CATEGORIES.map((cat) => {
+          const Icon = CATEGORY_ICONS[cat.slug] ?? Flame;
+          return (
+            <Link
+              key={cat.slug}
+              href={`/pujas/category/${cat.slug}`}
+              className={`group flex flex-col items-center justify-center gap-2 px-2 py-3.5 sm:py-4 text-center ${parchmentCard}`}
+            >
+              <Icon className="w-7 h-7 text-[#C0571B] group-hover:text-[#7E0F15] transition-colors" strokeWidth={1.6} aria-hidden="true" />
+              <span className="text-[13px] sm:text-sm font-semibold text-[#2A1A12] leading-tight">{cat.title}</span>
+            </Link>
+          );
+        })}
       </div>
-    </SectionShell>
+    </HomeSection>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* 4. Chadhava                                                         */
+/* 4. Chadhava at the sanctum                                          */
 /* ------------------------------------------------------------------ */
 export function ChadhavaHighlights() {
   const items = CHADHAVA_OFFERINGS.filter((c) => c.featured).slice(0, 4);
   return (
-    <SectionShell id="chadhava-offerings">
-      <OrnateHeading
-        title="Chadhava at the sanctum"
-        subtitle="Offerings from ₹101, placed before the deity on your behalf."
-        action={{ href: "/chadhava", label: "See all" }}
-      />
-      <div className={`${scrollRow} md:grid-cols-2 lg:grid-cols-4`}>
+    <HomeSection id="chadhava-offerings">
+      <TempleHeading title="Chadhava at the Sanctum" action={{ href: "/chadhava", label: "View all chadhava" }} />
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
         {items.map((item) => (
-          <article key={item.id} className={`${scrollItem} group overflow-hidden flex flex-col ${cardBase}`}>
-            <Link href={`/chadhava/${item.id}`} className="relative block h-40 overflow-hidden bg-[#FBEFD6]">
+          <Link key={item.id} href={`/chadhava/${item.id}`} className={`group overflow-hidden flex flex-col ${parchmentCard}`}>
+            <div className="h-28 sm:h-32 overflow-hidden bg-[#FBEFD6]">
               <img
                 src={item.image}
-                alt={item.name}
+                alt=""
                 loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              {item.deityName && (
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#FFF9EF]/95 text-[#5A0A0F] text-sm font-semibold max-w-[85%] truncate">
-                  {item.deityName}
-                </span>
-              )}
-            </Link>
-            <div className="p-4 flex flex-col flex-1">
-              <h3 className="font-veda-serif text-lg font-bold text-[#7E0F15] leading-snug line-clamp-2 tracking-normal">{item.name}</h3>
-              <p className="font-devanagari text-sm text-[#5C1412]">{item.hindiName}</p>
-              <p className="mt-1 flex items-center gap-1.5 text-sm text-[#6B5A4A] min-w-0">
-                <MapPin className="w-3.5 h-3.5 text-[#B8893A] shrink-0" aria-hidden="true" />
-                <span className="truncate">{item.templeName}</span>
-              </p>
-              <div className="mt-auto pt-4 flex items-center justify-between gap-2">
-                <div>
-                  <span className="block text-sm text-[#6B5A4A]">Dakshina</span>
-                  <span className="text-lg font-bold text-[#2A1A12]">₹{item.price}</span>
-                </div>
-                <Link href={`/chadhava/${item.id}`} className={`${btnPrimary} !min-h-[42px] !px-4 !text-sm`}>
-                  Arpan Karein
-                </Link>
-              </div>
             </div>
-          </article>
+            <div className="p-3 flex flex-col items-center text-center flex-1">
+              <h3 className="text-sm sm:text-[15px] font-semibold text-[#2A1A12] leading-snug line-clamp-2">{item.name}</h3>
+              <p className="mt-auto pt-1.5 text-base font-bold text-[#7E0F15]">{inr(item.price)}</p>
+            </div>
+          </Link>
         ))}
       </div>
-    </SectionShell>
+    </HomeSection>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* 5. Choose your Dham                                                 */
+/* 5. Explore the sacred Dhams                                         */
 /* ------------------------------------------------------------------ */
-const DHAM_HINDI: Record<string, string> = {
-  kashi: "काशी",
-  ayodhya: "अयोध्या",
-  vrindavan: "वृन्दावन",
-  haridwar: "हरिद्वार",
-};
-const DHAM_DEITY: Record<string, string> = {
-  kashi: "Shri Kashi Vishwanath",
-  ayodhya: "Prabhu Shri Ram Lalla",
-  vrindavan: "Shri Banke Bihari",
-  haridwar: "Maa Ganga · Har Ki Pauri",
+const DHAM_IMAGES: Record<string, string> = {
+  kashi: "/hero_kashi_ghat_sunset.jpg",
+  ayodhya: "/hero_ayodhya_mandir.jpg",
+  vrindavan: "/hero_vrindavan_dham.jpg",
+  haridwar: "/hero_haridwar_ganga_aarti_altar.jpg",
 };
 
 export function DhamGrid() {
   return (
-    <SectionShell id="dhams" tint>
-      <OrnateHeading title="Choose a Dham" action={{ href: "/tirthas", label: "All Tirthas" }} />
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+    <HomeSection id="dhams">
+      <TempleHeading title="Explore the Sacred Dhams" action={{ href: "/tirthas", label: "All tirthas" }} />
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
         {FOUR_DHAMS.map((d) => (
           <Link
             key={d.id}
             id={`tirth-${d.id}`}
             href={d.href}
-            className="group relative overflow-hidden rounded-2xl border border-[#E3D3B3] min-h-[180px] sm:min-h-[220px] flex items-end shadow-[0_2px_8px_rgba(120,60,10,0.08)] hover:shadow-[0_8px_20px_rgba(120,60,10,0.16)] transition-shadow"
+            className="group relative overflow-hidden rounded-xl border border-[#EBD7B0] h-36 sm:h-44 lg:h-48 shadow-[0_4px_14px_rgba(126,15,21,0.08)] hover:shadow-[0_10px_24px_rgba(126,15,21,0.16)] transition-shadow"
           >
             <img
-              src={d.image}
+              src={DHAM_IMAGES[d.id] ?? d.image}
               alt={`${d.label} Dham`}
               loading="lazy"
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
-            <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#2A0507]/75 via-[#2A0507]/30 to-transparent" />
-            <div className="relative p-3 sm:p-4 text-white w-full [text-shadow:0_1px_3px_rgba(42,5,7,0.8)]">
-              <p className="font-devanagari text-sm text-[#F3D58A]">{DHAM_HINDI[d.id]}</p>
-              <h3 className="font-veda-serif text-lg sm:text-xl font-bold text-white leading-tight tracking-normal">
-                {d.label}
-              </h3>
-              <p className="text-sm text-white/85 truncate">{DHAM_DEITY[d.id] || d.city}</p>
-              <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[#F3D58A]">
-                Explore
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </span>
-            </div>
+            <span className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/35 to-transparent" aria-hidden="true" />
+            <span className="absolute left-1/2 -translate-x-1/2 bottom-2.5 inline-flex items-center px-5 h-8 rounded-full bg-[#7E0F15] text-white text-sm font-semibold shadow-md">
+              {d.label}
+            </span>
           </Link>
         ))}
       </div>
-    </SectionShell>
+    </HomeSection>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* 6. Prasad (live from the Prasad API)                                */
+/* 6. Temple prasad — banner + live products from the Prasad API       */
 /* ------------------------------------------------------------------ */
 export function PrasadHighlights() {
   const { products, isLoading } = usePrasadProducts();
@@ -332,182 +269,183 @@ export function PrasadHighlights() {
   const handleAdd = (product: PrasadItem) => {
     addToCart(product, 1);
     setAddedId(product.id);
-    toast.success(`${product.name} added to Thali`);
+    toast.success(`${product.name} added to cart`);
     setTimeout(() => setAddedId(null), 1500);
   };
 
   return (
-    <SectionShell id="prasad-store">
-      <OrnateHeading
-        title="Temple prasad"
-        subtitle="Offered at the altar, vacuum-sealed and delivered home."
-        action={{ href: "/prasad", label: "See all" }}
-      />
+    <HomeSection id="prasad-store">
+      <div className="relative overflow-hidden rounded-xl border border-[#EBD7B0] bg-gradient-to-r from-[#FBE3C4] via-[#FCEBD3] to-[#FDF1DE] grid sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center">
+        <img
+          src="/hero_prasad_box_banner.jpg"
+          alt="Veda Structure temple prasad box"
+          loading="lazy"
+          className="w-full h-40 sm:h-full sm:min-h-[180px] object-cover [mask-image:linear-gradient(to_bottom,black_70%,transparent)] sm:[mask-image:linear-gradient(to_right,black_70%,transparent)]"
+        />
+        <div className="p-5 sm:p-7">
+          <h2 className="font-veda-serif text-2xl sm:text-[28px] font-bold text-[#7E0F15] leading-tight">
+            Temple prasad, brought to your doorstep
+          </h2>
+          <p className="mt-2 text-[15px] text-[#3A2A1E] leading-relaxed max-w-[460px]">
+            Offered at the altar, vacuum-sealed and delivered home with devotion.
+          </p>
+          <Link href="/prasad" className={`${maroonBtn} mt-4 !rounded-full !px-5`}>
+            Explore Prasad
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
 
       {isLoading ? (
-        <div className={`${scrollRow} md:grid-cols-2 lg:grid-cols-4`} aria-busy="true">
+        <div className={`mt-5 ${scrollRow} md:grid-cols-2 lg:grid-cols-4`} aria-busy="true">
           {[0, 1, 2, 3].map((i) => (
-            <div key={i} className={`${scrollItem} h-[330px] rounded-2xl bg-[#FBEFD6] animate-pulse`} />
+            <div key={i} className={`${scrollItem} h-[250px] rounded-xl bg-[#FBEFD6] animate-pulse`} />
           ))}
         </div>
-      ) : items.length === 0 ? (
-        <div className="text-center py-8 rounded-2xl border border-dashed border-[#D9A441] bg-[#FFF9EF]">
-          <p className="text-sm text-[#5A4634]">Prasad boxes are being restocked.</p>
-          <div className="mt-3 flex justify-center">
-            <GoldLink href="/prasad">Visit the Prasad page</GoldLink>
-          </div>
-        </div>
       ) : (
-        <div className={`${scrollRow} md:grid-cols-2 lg:grid-cols-4`}>
-          {items.map((product) => {
-            const added = addedId === product.id;
-            const save =
-              product.originalPrice > product.price
-                ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
-                : 0;
-            return (
-              <article key={product.id} className={`${scrollItem} group overflow-hidden flex flex-col ${cardBase}`}>
-                <Link href={`/prasad/${product.slug}`} className="relative block h-44 overflow-hidden bg-[#FBEFD6]">
-                  {product.images?.[0] && (
-                    <img
-                      src={product.images[0]}
-                      alt={product.name}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  )}
-                  {product.badge && (
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#FFF9EF]/95 text-[#5A0A0F] text-sm font-semibold">
-                      {product.badge}
-                    </span>
-                  )}
-                </Link>
-                <div className="p-4 flex flex-col flex-1">
-                  <p className="flex items-center gap-1.5 text-sm text-[#6B5A4A] min-w-0">
-                    <MapPin className="w-3.5 h-3.5 text-[#B8893A] shrink-0" aria-hidden="true" />
-                    <span className="truncate">{product.templeName}</span>
-                  </p>
-                  <Link href={`/prasad/${product.slug}`}>
-                    <h3 className="font-veda-serif mt-1 text-lg font-bold text-[#7E0F15] leading-snug line-clamp-2 tracking-normal hover:underline underline-offset-4">
-                      {product.name}
-                    </h3>
+        items.length > 0 && (
+          <div className={`mt-5 ${scrollRow} md:grid-cols-2 ${items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
+            {items.map((product) => {
+              const added = addedId === product.id;
+              const save =
+                product.originalPrice > product.price
+                  ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
+                  : 0;
+              return (
+                <article key={product.id} className={`${scrollItem} group overflow-hidden flex flex-col ${parchmentCard}`}>
+                  <Link href={`/prasad/${product.slug}`} className="relative block h-40 overflow-hidden bg-[#FBEFD6]">
+                    {product.images?.[0] && (
+                      <img
+                        src={product.images[0]}
+                        alt={product.name}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    )}
+                    {save > 0 && (
+                      <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-[#7E0F15] text-white text-xs font-semibold">
+                        Save {save}%
+                      </span>
+                    )}
                   </Link>
-                  <p className="mt-1 text-sm text-[#6B5A4A]">
-                    {[product.packageWeight, save ? `Save ${save}%` : ""].filter(Boolean).join(" · ")}
-                  </p>
-                  <div className="mt-auto pt-4 flex items-center justify-between gap-2">
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="text-lg font-bold text-[#2A1A12]">₹{product.price}</span>
-                      {save > 0 && <span className="text-sm text-[#6B5A4A] line-through">₹{product.originalPrice}</span>}
+                  <div className="p-3.5 flex flex-col flex-1">
+                    <p className="flex items-center gap-1 text-[13px] text-[#6B5A4A] min-w-0">
+                      <MapPin className="w-3.5 h-3.5 text-[#B8893A] shrink-0" aria-hidden="true" />
+                      <span className="truncate">{product.templeName}</span>
+                    </p>
+                    <h3 className="mt-0.5 text-[15px] font-bold text-[#2A1A12] leading-snug line-clamp-2">
+                      <Link href={`/prasad/${product.slug}`} className="hover:text-[#7E0F15]">
+                        {product.name}
+                      </Link>
+                    </h3>
+                    <div className="mt-auto pt-3 flex items-center justify-between gap-2">
+                      <span className="flex items-baseline gap-1.5">
+                        <span className="text-base font-bold text-[#7E0F15]">{inr(product.price)}</span>
+                        {save > 0 && <span className="text-[13px] text-[#8A7864] line-through">{inr(product.originalPrice)}</span>}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleAdd(product)}
+                        className={`${maroonBtn} !min-h-[38px] !px-3.5`}
+                        aria-label={`Add ${product.name} to cart`}
+                      >
+                        {added ? <Check className="w-4 h-4" aria-hidden="true" /> : <ShoppingBag className="w-4 h-4" aria-hidden="true" />}
+                        {added ? "Added" : "Add"}
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => handleAdd(product)}
-                      className={`${btnPrimary} !min-h-[42px] !px-4 !text-sm`}
-                      aria-label={`Add ${product.name} to Thali`}
-                    >
-                      {added ? <Check className="w-4 h-4" aria-hidden="true" /> : <ShoppingBag className="w-4 h-4" aria-hidden="true" />}
-                      {added ? "Added" : "Add"}
-                    </button>
                   </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+                </article>
+              );
+            })}
+          </div>
+        )
       )}
-    </SectionShell>
+    </HomeSection>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* 7. How it works                                                     */
+/* 7. Your seva, in four simple steps                                  */
 /* ------------------------------------------------------------------ */
 const STEPS = [
-  { title: "Sankalp", hindi: "संकल्प", desc: "Share your name, Gotra and Sankalp wish while booking.", icon: ScrollText },
-  { title: "Puja", hindi: "पूजा", desc: "Temple Acharyas perform the ritual in your family's name at the Mandir.", icon: Flame },
-  { title: "Video", hindi: "दर्शन", desc: "Receive the HD video of your Sankalp on WhatsApp within 24–48 hours.", icon: Video },
-  { title: "Prasad", hindi: "प्रसाद", desc: "Vacuum-sealed prasad, Gangajal and Raksha Sutra reach your home.", icon: Truck },
+  { title: "Sankalp", desc: "Share name, Gotra and wish", icon: ScrollText },
+  { title: "Puja", desc: "Acharyas perform the ritual", icon: Flame },
+  { title: "Video", desc: "HD video on WhatsApp within 24–48 hours", icon: Video },
+  { title: "Prasad", desc: "Prasad, Gangajal and Raksha Sutra delivered", icon: Gift },
 ];
 
 export function HowItWorks() {
   return (
-    <SectionShell id="how-it-works" tint>
-      <OrnateHeading title="How it works" />
-      <ol className="relative grid grid-cols-1 lg:grid-cols-4 gap-0 lg:gap-6">
-        <span className="hidden lg:block absolute top-7 left-[12%] right-[12%] h-px bg-[#D9A441]/70" aria-hidden="true" />
-        {STEPS.map(({ title, hindi, desc, icon: Icon }, i) => (
-          <li key={title} className="relative flex lg:flex-col items-start lg:items-center gap-4 lg:gap-3 lg:text-center pb-6 lg:pb-0 last:pb-0">
+    <HomeSection id="how-it-works">
+      <TempleHeading title="Your Seva, in Four Simple Steps" />
+      <ol className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-6">
+        {STEPS.map(({ title, desc, icon: Icon }, i) => (
+          <li key={title} className="relative flex flex-col items-center text-center px-1">
             {i < STEPS.length - 1 && (
-              <span className="lg:hidden absolute left-7 top-14 bottom-0 w-px bg-[#D9A441]/70" aria-hidden="true" />
+              <ArrowRight className="hidden lg:block absolute top-5 -right-3 w-6 h-6 text-[#C0571B]" aria-hidden="true" />
             )}
-            <span className="relative z-10 w-14 h-14 shrink-0 rounded-full bg-[#7E0F15] text-[#F3D58A] flex items-center justify-center ring-4 ring-[#FBEFD6]">
-              <Icon className="w-6 h-6" aria-hidden="true" />
+            <span className="flex items-center gap-2">
+              <span className="w-7 h-7 rounded-full bg-[#7E0F15] text-white text-sm font-bold flex items-center justify-center">{i + 1}</span>
+              <Icon className="w-8 h-8 text-[#2A1A12]" strokeWidth={1.5} aria-hidden="true" />
             </span>
-            <div>
-              <p className="text-sm font-semibold text-[#9A6B16]">
-                Step {i + 1} · <span className="font-devanagari">{hindi}</span>
-              </p>
-              <h3 className="font-veda-serif text-lg font-bold text-[#7E0F15] tracking-normal">{title}</h3>
-              <p className="mt-1 text-sm sm:text-sm text-[#5A4634] leading-relaxed max-w-[280px] lg:mx-auto">{desc}</p>
-            </div>
+            <h3 className="mt-2 text-base font-bold text-[#2A1A12]">{title}</h3>
+            <p className="mt-0.5 text-sm text-[#5A4634] leading-snug max-w-[220px]">{desc}</p>
           </li>
         ))}
       </ol>
-      <div className="mt-6 flex flex-wrap justify-center lg:justify-start gap-3">
-        <Link href="/sanctity" className={btnSecondary}>
-          Our sanctity process
+      <p className="mt-5 text-center text-sm">
+        <Link href="/sanctity" className="font-semibold text-[#7E0F15] hover:underline underline-offset-4">
+          See our sanctity process
         </Link>
-        <Link href="/track-order" className={btnSecondary}>
+        <span className="mx-2 text-[#D9A441]" aria-hidden="true">·</span>
+        <Link href="/track-order" className="font-semibold text-[#7E0F15] hover:underline underline-offset-4">
           Track an order
         </Link>
-      </div>
-    </SectionShell>
+      </p>
+    </HomeSection>
   );
 }
 
 /* ------------------------------------------------------------------ */
 /* 8. Help band                                                        */
 /* ------------------------------------------------------------------ */
+function WhatsAppGlyph({ className = "w-5 h-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 32 32" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M16.002 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.352.616 4.648 1.787 6.672L2.667 29.333l6.832-1.792A13.28 13.28 0 0 0 16.002 29.333C23.36 29.333 29.333 23.36 29.333 16c0-7.36-5.973-13.333-13.331-13.333zm0 24.448a11.07 11.07 0 0 1-5.643-1.544l-.405-.24-4.053 1.064 1.083-3.952-.264-.421A11.065 11.065 0 0 1 4.907 16c0-6.117 4.976-11.093 11.095-11.093S27.093 9.883 27.093 16s-4.976 11.115-11.091 11.115zm6.085-8.304c-.333-.168-1.973-.973-2.277-1.085-.304-.112-.528-.168-.752.168-.224.336-.864 1.085-1.059 1.309-.195.224-.389.253-.723.085-.333-.168-1.408-.517-2.683-1.653-.992-.885-1.661-1.979-1.856-2.312-.195-.336-.021-.517.147-.685.152-.149.333-.389.501-.584.168-.195.224-.336.336-.56.112-.224.056-.419-.027-.584-.083-.168-.752-1.811-1.032-2.48-.272-.651-.549-.563-.752-.573-.195-.011-.419-.011-.643-.011-.224 0-.587.083-.893.419-.307.336-1.173 1.147-1.173 2.795s1.203 3.24 1.371 3.464c.168.224 2.368 3.616 5.736 5.069.803.347 1.429.555 1.917.709.805.256 1.539.219 2.117.133.645-.096 1.973-.805 2.253-1.584.28-.779.28-1.445.195-1.584-.083-.141-.307-.224-.64-.392z" />
+    </svg>
+  );
+}
+
 export function HelpBand() {
   const { contact } = SITE_CONFIG;
   return (
-    <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-2 pb-8 sm:pb-10">
-      <div className="relative isolate overflow-hidden rounded-2xl bg-[#7E0F15] text-[#FFF9EF] p-5 sm:p-8 grid md:grid-cols-[1.4fr_1fr] gap-6 items-center">
+    <section className="w-full max-w-[1240px] mx-auto px-4 sm:px-6 pt-2 pb-8 sm:pb-10">
+      <div className="overflow-hidden rounded-xl bg-[#7E0F15] text-white grid grid-cols-[88px_1fr] sm:grid-cols-[150px_1fr] lg:grid-cols-[170px_1fr_auto] items-center shadow-[0_10px_28px_rgba(126,15,21,0.22)]">
         <img
-          src="/hero_kashi_ghat_sunset.jpg"
+          src="/help_diya_hands.jpg"
           alt=""
           aria-hidden="true"
           loading="lazy"
-          className="absolute inset-0 -z-20 w-full h-full object-cover object-center"
+          className="h-full w-full min-h-[96px] object-cover row-span-2 lg:row-span-1 [mask-image:linear-gradient(to_right,black_65%,transparent)]"
         />
-        <div
-          className="absolute inset-0 -z-10 bg-gradient-to-r from-[#7E0F15]/90 via-[#7E0F15]/75 to-[#9A4A16]/60"
-          aria-hidden="true"
-        />
-        <div className="relative">
-          <h2 className="font-veda-serif text-xl sm:text-3xl font-bold text-white leading-tight tracking-normal">
-            Not sure which puja to choose?
-          </h2>
-          <p className="mt-2 text-sm sm:text-base leading-relaxed text-[#FFF9EF]/90 max-w-[520px]">
-            Tell our seva desk the occasion or concern. We will suggest the right puja, Dham and muhurat for your Sankalp.
-          </p>
+        <div className="py-4 pr-4 pl-3 sm:pl-5">
+          <h2 className="font-veda-serif text-lg sm:text-2xl font-bold leading-tight text-white">Not sure which puja to choose?</h2>
+          <p className="mt-1 text-sm text-white/85">Ask our seva desk for guidance on occasion, Dham and muhurat.</p>
         </div>
-        <div className="relative flex flex-col sm:flex-row md:flex-col lg:flex-row gap-3 md:justify-self-end">
+        <div className="col-start-2 lg:col-start-3 flex flex-wrap items-center gap-2 sm:gap-4 pb-4 pr-4 pl-3 sm:pl-5 lg:p-0 lg:pr-6">
           <a
             href={contact.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-full bg-[#F3D58A] hover:bg-[#D9A441] text-[#3D0A0A] text-sm font-semibold transition-colors"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full bg-white hover:bg-[#FFF3DA] text-[#2A1A12] text-sm font-semibold transition-colors"
           >
-            <MessageCircle className="w-4 h-4" aria-hidden="true" />
-            WhatsApp us
+            <WhatsAppGlyph className="w-5 h-5 text-[#1F8F4E]" />
+            Chat on WhatsApp
           </a>
-          <a
-            href={`tel:+${contact.phoneRaw}`}
-            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-full border border-[#F3D58A]/60 hover:bg-white/10 text-white text-sm font-semibold transition-colors"
-          >
-            <Phone className="w-4 h-4" aria-hidden="true" />
+          <span className="hidden lg:block w-px h-9 bg-white/30" aria-hidden="true" />
+          <a href={`tel:+${contact.phoneRaw}`} className="inline-flex items-center gap-2 min-h-[44px] px-1 text-base sm:text-lg font-semibold hover:text-[#F3D58A]">
+            <PhoneCall className="w-5 h-5 text-[#F3D58A]" aria-hidden="true" />
             {contact.phoneDisplay}
           </a>
         </div>

@@ -29,31 +29,37 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
   {
     title: "Puja & Seva",
     links: [
-      { href: "/all-pujas", label: "All Vedic Pujas" },
-      { href: "/pujas/rudrabhishek-kashi", label: "Maha Rudrabhishek (Kashi)" },
-      { href: "/pujas/ram-lalla-archana", label: "Ram Lalla Archana (Ayodhya)" },
-      { href: "/pujas/category", label: "Puja Categories" },
+      { href: "/all-pujas", label: "All Pujas" },
+      { href: "/pujas/category", label: "Pujas by Purpose" },
       { href: "/chadhava", label: "Temple Chadhava" },
+      { href: "/puja-booking", label: "Book a Puja" },
     ],
   },
   {
     title: "Prasad & Tirthas",
     links: [
-      { href: "/prasad?destination=kashi", label: "Kashi Vishwanath Prasad" },
-      { href: "/prasad?destination=ayodhya", label: "Ayodhya Ram Lalla Prasad" },
-      { href: "/prasad?destination=vrindavan", label: "Banke Bihari Mathura Peda" },
-      { href: "/prasad?destination=haridwar", label: "Haridwar Gangajal & Prasad" },
-      { href: "/tirthas", label: "Explore Holy Tirthas" },
+      { href: "/prasad", label: "Prasad" },
+      { href: "/tirthas", label: "Tirth Darshan" },
+      { href: "/tirthas/kashi", label: "Kashi Dham" },
+      { href: "/tirthas/ayodhya", label: "Ayodhya Dham" },
     ],
   },
   {
     title: "Help",
     links: [
-      { href: "/track-order", label: "Track Your Order" },
-      { href: "/account", label: "Devotee Account" },
-      { href: "/sanctity", label: "5-Stage Sanctity Process" },
       { href: "/faq", label: "FAQs" },
-      { href: "/support", label: "Help & Support Desk" },
+      { href: "/track-order", label: "Track Order" },
+      { href: "/support", label: "Support" },
+      { href: "/sanctity", label: "Our Sanctity" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { href: "/about", label: "About Us" },
+      { href: "/privacy-policy", label: "Privacy Policy" },
+      { href: "/terms-and-conditions", label: "Terms & Conditions" },
+      { href: "/refund-policy", label: "Refund Policy" },
     ],
   },
 ];
@@ -63,58 +69,67 @@ export default function VedicFooter() {
     `${SITE_CONFIG.contact.whatsappUrl}?text=Jai%20Shri%20Krishna%2C%20I%20would%20like%20assistance%20with%20VedaTirth%20services`;
 
   return (
-    <footer className="relative bg-[#5A0A0F] text-[#F1DDBB] text-sm leading-relaxed overflow-hidden">
-      <div className="h-1.5 bg-gradient-to-r from-[#7E0F15] via-[#D9A441] to-[#7E0F15]" aria-hidden="true" />
+    <footer className="relative bg-[#7A0E14] text-[#F6E3C2] text-sm leading-relaxed overflow-hidden">
+      {/* Temple silhouettes in both bottom corners */}
       <img
         src="/footer_temple_silhouette.jpg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none select-none absolute -right-4 sm:-right-8 -bottom-4 sm:-bottom-6 h-64 sm:h-80 w-auto object-contain object-bottom opacity-65 brightness-110 mix-blend-screen"
+        className="pointer-events-none select-none absolute left-0 bottom-12 h-28 sm:h-36 w-auto opacity-[0.22] mix-blend-screen -scale-x-100"
+      />
+      <img
+        src="/footer_temple_silhouette.jpg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute right-0 bottom-12 h-28 sm:h-36 w-auto opacity-[0.22] mix-blend-screen"
       />
 
-      <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 pt-8 pb-6">
-        <div className="grid grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-x-6 gap-y-8 pb-8 border-b border-white/15">
-          {/* Brand */}
-          <div className="col-span-2 lg:col-span-1 space-y-4">
-            <Link href="/" className="inline-flex items-center focus-visible:outline-none group">
+      <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-6 pt-9 sm:pt-11">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-[1.5fr_repeat(4,1fr)] gap-x-6 gap-y-7 pb-8">
+          {/* Brand + contact */}
+          <div className="col-span-2 sm:col-span-4 lg:col-span-1 lg:pr-6 lg:border-r border-white/20 space-y-4">
+            <Link href="/" className="inline-flex items-center" aria-label="Veda Structure home">
               <img
                 src="/veda-structure-logo-footer.webp"
-                alt="Veda Structure Logo"
+                alt="Veda Structure"
                 width={500}
                 height={138}
-                className="h-12 w-auto object-contain transition-transform group-hover:scale-[1.03]"
+                className="h-12 sm:h-14 w-auto object-contain"
               />
             </Link>
-            <p className="text-[#F1DDBB]/85 max-w-[340px]">
-              Facilitating consecrated temple Prasad and online Vedic Pujas from Kashi, Ayodhya, Vrindavan, and Haridwar.
-            </p>
-            <div className="space-y-2">
-              <a href={`tel:+${SITE_CONFIG.contact.phoneRaw}`} className="flex items-center gap-2.5 text-white hover:text-[#F3D58A] transition-colors">
-                <PhoneCall className="w-4 h-4 text-[#D9A441] shrink-0" aria-hidden="true" />
-                <span className="font-medium">{SITE_CONFIG.contact.phoneDisplay}</span>
-              </a>
-              <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-white hover:text-[#F3D58A] transition-colors">
-                <WhatsAppIcon className="w-4 h-4 text-[#D9A441] shrink-0" />
-                <span className="font-medium">WhatsApp Assistance</span>
-              </a>
-              <a href={`mailto:${SITE_CONFIG.contact.email}`} className="flex items-center gap-2.5 hover:text-[#F3D58A] transition-colors break-all">
-                <Mail className="w-4 h-4 text-[#D9A441] shrink-0" aria-hidden="true" />
-                <span>{SITE_CONFIG.contact.email}</span>
-              </a>
-              <p className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#D9A441] shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Kashi (Varanasi), Uttar Pradesh, India</span>
-              </p>
-            </div>
-            <div className="flex items-center gap-2 pt-1">
+            <ul className="space-y-2">
+              <li>
+                <a href={`tel:+${SITE_CONFIG.contact.phoneRaw}`} className="inline-flex items-center gap-2.5 text-white hover:text-[#F3D58A]">
+                  <PhoneCall className="w-4 h-4 text-[#F3D58A] shrink-0" aria-hidden="true" />
+                  {SITE_CONFIG.contact.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 text-white hover:text-[#F3D58A]">
+                  <WhatsAppIcon className="w-4 h-4 text-[#F3D58A] shrink-0" />
+                  WhatsApp us
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${SITE_CONFIG.contact.email}`} className="inline-flex items-center gap-2.5 hover:text-[#F3D58A] break-all">
+                  <Mail className="w-4 h-4 text-[#F3D58A] shrink-0" aria-hidden="true" />
+                  {SITE_CONFIG.contact.email}
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-[#F3D58A] shrink-0 mt-0.5" aria-hidden="true" />
+                Kashi (Varanasi), Uttar Pradesh, India
+              </li>
+            </ul>
+            <div className="flex items-center gap-2">
               {SOCIALS.map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Veda Structure ${s.label}`}
-                  className="w-10 h-10 rounded-full border border-white/20 bg-white/10 hover:bg-[#D9A441] hover:text-[#5A0A0F] hover:border-[#D9A441] flex items-center justify-center text-[#F3D58A] transition-colors"
+                  aria-label={`Veda Structure on ${s.label}`}
+                  className="w-9 h-9 rounded-full border border-white/25 hover:bg-[#F3D58A] hover:text-[#5A0A0F] hover:border-[#F3D58A] flex items-center justify-center text-[#F3D58A] transition-colors"
                 >
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d={s.d} />
@@ -125,31 +140,27 @@ export default function VedicFooter() {
           </div>
 
           {COLUMNS.map((col, k) => (
-            <div key={col.title} className={k === 2 ? "col-span-2 sm:col-span-1" : ""}>
-              <h2 className="font-veda-serif text-lg font-bold text-[#F3D58A] mb-3 flex items-center gap-2">
-                {col.title}
-              </h2>
-              <ul className={k === 2 ? "grid grid-cols-2 sm:grid-cols-1 gap-x-4" : ""}>
+            <nav key={col.title} aria-label={col.title} className={k > 0 ? "lg:pl-6 lg:border-l border-white/20" : ""}>
+              <h2 className="text-[15px] font-bold text-white mb-2">{col.title}</h2>
+              <ul>
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="inline-flex items-center min-h-[36px] text-[#F1DDBB] hover:text-white hover:translate-x-0.5 transition">
+                    <Link href={l.href} className="inline-flex items-center min-h-[34px] text-[#F6E3C2]/90 hover:text-white transition-colors">
                       {l.label}
                     </Link>
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           ))}
         </div>
+      </div>
 
-        <div className="pt-6 flex flex-col-reverse md:flex-row items-center justify-between gap-4 text-xs text-[#F1DDBB]/75">
-          <p>© 2026 Veda Structure. All rights reserved.</p>
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
-            <Link href="/privacy-policy" className="min-h-[36px] inline-flex items-center hover:text-white transition-colors">Privacy Policy</Link>
-            <Link href="/terms-and-conditions" className="min-h-[36px] inline-flex items-center hover:text-white transition-colors">Terms &amp; Conditions</Link>
-            <Link href="/refund-policy" className="min-h-[36px] inline-flex items-center hover:text-white transition-colors">Refund &amp; Cancellation</Link>
-            <Link href="/about" className="min-h-[36px] inline-flex items-center hover:text-white transition-colors">About</Link>
-          </div>
+      <div className="relative z-10 bg-[#650A10] border-t border-[#D9A441]/30">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-12 flex items-center gap-4">
+          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#D9A441]/60" aria-hidden="true" />
+          <p className="text-[13px] text-[#F6E3C2]/85 whitespace-nowrap">© {new Date().getFullYear()} Veda Structure. All rights reserved.</p>
+          <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#D9A441]/60" aria-hidden="true" />
         </div>
       </div>
     </footer>

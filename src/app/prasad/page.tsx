@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { Check, MapPin, Package, Search, ShoppingBag, X } from "lucide-react";
 import { toast } from "sonner";
@@ -58,6 +58,12 @@ export default function PrasadStorePage() {
   const { addToCart, setIsCartOpen } = useCart();
 
   const [activeDham, setActiveDham] = useState<string>("all");
+
+  // Honour ?destination=kashi links from the navbar and footer
+  useEffect(() => {
+    const d = new URLSearchParams(window.location.search).get("destination");
+    if (d && ["kashi", "ayodhya", "vrindavan", "haridwar"].includes(d)) setActiveDham(d);
+  }, []);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [sortBy, setSortBy] = useState<SortOrder>("featured");
   const [addedId, setAddedId] = useState<string | null>(null);

@@ -2,65 +2,82 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, PlayCircle } from "lucide-react";
+import { ArrowRight, ShieldCheck, Video, House, PlayCircle } from "lucide-react";
+
+const TRUST = [
+  { icon: ShieldCheck, label: "Verified", sub: "Temple Seva" },
+  { icon: Video, label: "Video", sub: "Updates" },
+  { icon: House, label: "Home-Delivered", sub: "Prasad" },
+];
 
 export default function HomeHero() {
   return (
-    <section
-      id="hero-section"
-      className="relative isolate overflow-hidden bg-[#FFF9EF] text-[#2A1A12]"
-    >
-      {/* Background: Golden sunset Kashi ghat temple */}
-      <div className="absolute inset-0  -z-10" aria-hidden="true">
+    <section id="hero-section" className="relative isolate overflow-hidden bg-[#FBEBD3]">
+      {/* Photo: sits on the right and fades into the parchment on the left (no overlay on the photo itself) */}
+      <div className="hidden lg:block absolute inset-0 -z-10" aria-hidden="true">
         <img
-          src="/hero_kashi_ghat_sunset.jpg"
+          src="/hero_home_ghat_aarti.jpg"
           alt=""
           fetchPriority="high"
-          className="absolute inset-0  w-full h-full  object-right md:object-center"
+          className="absolute inset-y-0 right-0 h-full w-[78%] object-cover object-[78%_center] [mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.55)_18%,black_42%)]"
         />
-        {/* Very light warm fade behind text only so the sunset temple stays crystal clear */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FFF9EF]/55 via-[#FFF9EF]/15 to-transparent lg:hidden" />
-        <div className="absolute inset-0 hidden lg:block bg-gradient-to-r from-[#FFF9EF]/65 via-[#FFF9EF]/25 via-[32%] to-transparent" />
       </div>
 
-      <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-24">
-        <div className="max-w-[540px] text-left [text-shadow:0_1px_2px_rgba(255,249,239,0.85)]">
-          <p className="inline-flex items-center gap-3 text-sm sm:text-base font-medium text-[#9A6B16]">
-            <span>|| Spiritual Journey ||</span>
-            <span className="hidden sm:block w-12 h-px bg-[#D9A441]" aria-hidden="true" />
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-7 pb-0 sm:pt-10 lg:pt-16 lg:pb-32">
+        <div className="max-w-[560px]">
+          <p className="inline-flex items-center px-3.5 h-8 rounded-full border border-[#D9A441]/70 bg-[#FFF9EF]/80 text-[12px] sm:text-[13px] font-semibold tracking-[0.08em] uppercase text-[#5A0A0F]">
+            Your devotion, our seva
           </p>
 
-          <h1 className="font-veda-serif mt-3 text-3xl sm:text-4xl lg:text-5xl font-bold text-[#2A1A12] leading-[1.12] tracking-tight">
-            Bring Your Sankalp{" "}
-            <span className="block text-[#7E0F15] mt-1">Closer to the Divine</span>
+          <h1 className="font-veda-serif mt-4 text-[34px] leading-[1.1] sm:text-5xl lg:text-[58px] lg:leading-[1.06] font-bold text-[#7E0F15] tracking-tight">
+            Bring Your Sankalp Closer to the Divine
           </h1>
 
-          <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#3A2A1E] max-w-[460px]">
-            Book sacred puja, tirth darshan and prasad with care — wherever you are.
+          <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#2A1A12] max-w-[440px]">
+            Book sacred puja, tirth darshan and prasad from anywhere in the world.
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+          <div className="mt-6 grid grid-cols-[1.3fr_1fr] sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
             <Link
               href="/all-pujas"
-              className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm sm:text-base font-semibold shadow-sm transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-4 sm:px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[15px] font-semibold shadow-[0_6px_16px_rgba(126,15,21,0.28)] transition-colors"
             >
-              <span>Explore Puja &amp; Seva</span>
+              Explore Puja &amp; Seva
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <Link
-              id="hero-cta-chadhava"
-              href="/sanctity"
-              className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-full border border-[#E3D3B3] bg-[#FFF9EF]/90 hover:bg-[#FBEFD6] text-[#2A1A12] text-sm sm:text-base font-semibold transition-colors"
+              href="#how-it-works"
+              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-4 sm:px-5 rounded-full border border-[#7E0F15]/35 bg-[#FFF9EF]/90 hover:bg-white text-[#2A1A12] text-[15px] font-semibold transition-colors"
             >
-              <PlayCircle className="w-4 h-4 text-[#7E0F15]" aria-hidden="true" />
-              <span>Watch Our Journey</span>
+              <PlayCircle className="w-5 h-5 text-[#7E0F15]" aria-hidden="true" />
+              How it works
             </Link>
           </div>
+
+          <ul className="mt-6 sm:mt-7 grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-y-3">
+            {TRUST.map(({ icon: Icon, label, sub }, i) => (
+              <li
+                key={label}
+                className={`flex items-center gap-2 sm:gap-2.5 pr-2 sm:pr-5 ${i > 0 ? "pl-2.5 sm:pl-5 border-l border-[#D9A441]/60" : ""}`}
+              >
+                <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-[#7E0F15] shrink-0" aria-hidden="true" />
+                <span className="text-[12px] sm:text-[13px] leading-tight font-semibold text-[#2A1A12]">
+                  {label}
+                  <span className="block font-normal text-[#5A4634]">{sub}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
-      {/* Subtle gold ornamental edge */}
-      <div className="h-1 bg-gradient-to-r from-[#7E0F15] via-[#D9A441] to-[#7E0F15]" aria-hidden="true" />
+      {/* Mobile / tablet photo, shown in full below the text */}
+      <img
+        src="/hero_home_ghat_aarti.jpg"
+        alt="Priest performing Ganga aarti at the Kashi ghats"
+        fetchPriority="high"
+        className="lg:hidden mt-6 w-full h-[230px] sm:h-[340px] object-cover object-[80%_center] [mask-image:linear-gradient(to_bottom,transparent_0%,black_22%)]"
+      />
     </section>
   );
 }

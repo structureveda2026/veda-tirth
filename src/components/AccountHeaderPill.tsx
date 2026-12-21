@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronDown, LogIn, LogOut, Package, User } from "lucide-react";
+import { ChevronDown, LogOut, Package, User } from "lucide-react";
 import { useAccount } from "@/context/AccountContext";
 
 interface AccountHeaderPillProps {
@@ -54,13 +54,13 @@ export default function AccountHeaderPill({
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-expanded={menuOpen}
           aria-label="Profile menu"
-          className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] hover:bg-[#FBEFD6] text-[#7E0F15] text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-1.5 h-10 px-2.5 rounded-full hover:bg-[#FBEFD6] text-[#7E0F15] text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
         >
-          <User className="w-4 h-4 text-[#7E0F15] shrink-0" />
+          <User className="w-5 h-5 text-[#7E0F15] shrink-0" />
           {!compact ? (
             <span>{getFirstName(devotee.fullName)}</span>
           ) : (
-            <span className="hidden sm:inline">{getFirstName(devotee.fullName)}</span>
+            <span className="hidden xl:inline">{getFirstName(devotee.fullName)}</span>
           )}
           <ChevronDown
             className={`w-3.5 h-3.5 text-[#7E0F15]/70 transition-transform ${
@@ -70,15 +70,15 @@ export default function AccountHeaderPill({
         </button>
 
         {menuOpen && (
-          <div className="absolute right-0 top-12 w-52 bg-white rounded-xl border border-[#EAEAEA] shadow-lg py-1.5 z-50">
-            <div className="px-3.5 py-2 border-b border-[#F2F2F2]">
-              <p className="text-xs font-bold text-[#111111] truncate">{devotee.fullName}</p>
-              <p className="text-xs text-[#555555] truncate">{devotee.phone}</p>
+          <div className="absolute right-0 top-12 w-52 bg-[#FFFBF3] rounded-xl border border-[#EBD7B0] shadow-[0_18px_40px_rgba(61,10,10,0.18)] py-1.5 z-50">
+            <div className="px-3.5 py-2 border-b border-[#F1DDBB]">
+              <p className="text-xs font-bold text-[#2A1A12] truncate">{devotee.fullName}</p>
+              <p className="text-xs text-[#6B5A4A] truncate">{devotee.phone}</p>
             </div>
             <Link
               href="/account"
               onClick={() => setMenuOpen(false)}
-              className="flex items-center gap-2 px-3.5 py-2 text-sm font-medium text-[#111111] hover:bg-[#FFF9EF] transition-colors"
+              className="flex items-center gap-2 px-3.5 py-2 text-sm font-medium text-[#2A1A12] hover:bg-[#FBEFD6] transition-colors"
             >
               <User className="w-4 h-4 text-[#7E0F15]" />
               <span>My Profile</span>
@@ -86,7 +86,7 @@ export default function AccountHeaderPill({
             <Link
               href="/account/orders"
               onClick={() => setMenuOpen(false)}
-              className="flex items-center gap-2 px-3.5 py-2 text-sm font-medium text-[#111111] hover:bg-[#FFF9EF] transition-colors"
+              className="flex items-center gap-2 px-3.5 py-2 text-sm font-medium text-[#2A1A12] hover:bg-[#FBEFD6] transition-colors"
             >
               <Package className="w-4 h-4 text-[#7E0F15]" />
               <span>My Orders</span>
@@ -98,7 +98,7 @@ export default function AccountHeaderPill({
                 logout?.();
                 router.push("/account/login");
               }}
-              className="w-full flex items-center gap-2 px-3.5 py-2 text-sm font-semibold text-[#C62828] hover:bg-red-50 transition-colors border-t border-[#F2F2F2] mt-1 cursor-pointer text-left"
+              className="w-full flex items-center gap-2 px-3.5 py-2 text-sm font-semibold text-[#C62828] hover:bg-red-50 transition-colors border-t border-[#F1DDBB] mt-1 cursor-pointer text-left"
             >
               <LogOut className="w-4 h-4" />
               <span>Logout</span>
@@ -114,10 +114,9 @@ export default function AccountHeaderPill({
       href="/account/login"
       title="Login"
       aria-label="Login"
-      className={`inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] hover:bg-[#FBEFD6] text-[#7E0F15] text-sm font-semibold transition-colors whitespace-nowrap ${className}`}
+      className={`items-center justify-center w-10 h-10 rounded-full hover:bg-[#FBEFD6] text-[#7E0F15] transition-colors ${className}`}
     >
-      <LogIn className="w-4 h-4 text-[#7E0F15] shrink-0" />
-      <span>Login</span>
+      <User className="w-5 h-5 shrink-0" aria-hidden="true" />
     </Link>
   );
 }
