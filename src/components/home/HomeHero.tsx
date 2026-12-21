@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, ShieldCheck, Video, House, PlayCircle } from "lucide-react";
 
 const TRUST = [
@@ -15,12 +16,16 @@ export default function HomeHero() {
     <section id="hero-section" className="relative isolate overflow-hidden bg-[#FBEBD3]">
       {/* Photo: sits on the right and fades into the parchment on the left (no overlay on the photo itself) */}
       <div className="hidden lg:block absolute inset-0 -z-10" aria-hidden="true">
-        <img
-          src="/hero_home_ghat_aarti.jpg"
-          alt=""
-          fetchPriority="high"
-          className="absolute inset-y-0 right-0 h-full w-[78%] object-cover object-[100%_center] [mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.55)_18%,black_42%)]"
-        />
+        <div className="absolute inset-y-0 right-0 h-full w-[78%]">
+          <Image
+            src="/hero_home_ghat_aarti.jpg"
+            alt=""
+            fill
+            priority
+            sizes="(min-width: 1024px) 78vw, 100vw"
+            className="object-cover object-[100%_center] [mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.55)_18%,black_42%)]"
+          />
+        </div>
       </div>
 
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-6 pb-0 sm:pt-9 lg:pt-12 lg:pb-24">
@@ -72,12 +77,16 @@ export default function HomeHero() {
       </div>
 
       {/* Mobile / tablet photo, shown in full below the text */}
-      <img
-        src="/hero_home_ghat_aarti.jpg"
-        alt="Priest performing Ganga aarti at the Kashi ghats"
-        fetchPriority="high"
-        className="lg:hidden mt-6 w-full h-[230px] sm:h-[340px] object-cover object-[80%_center] [mask-image:linear-gradient(to_bottom,transparent_0%,black_22%)]"
-      />
+      <div className="lg:hidden relative mt-6 w-full h-[230px] sm:h-[340px]">
+        <Image
+          src="/hero_home_ghat_aarti.jpg"
+          alt="Priest performing Ganga aarti at the Kashi ghats"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[80%_center] [mask-image:linear-gradient(to_bottom,transparent_0%,black_22%)]"
+        />
+      </div>
     </section>
   );
 }

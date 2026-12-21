@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { toast } from "sonner";
 import {
   ArrowRight,
@@ -60,12 +61,15 @@ export function ServiceDoors() {
               href={s.href}
               className="group flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-3.5 p-1.5 lg:p-2 bg-gradient-to-br from-[#FFF9ED] via-[#FDF0D7] to-[#F9E3BE] rounded-xl border border-[#E7CCA0] shadow-[0_10px_24px_rgba(126,15,21,0.13)] hover:border-[#D9A441] hover:-translate-y-0.5 transition-all"
             >
-              <img
-                src={s.image}
-                alt=""
-                loading="lazy"
-                className="w-full aspect-[4/3] lg:w-[100px] lg:h-[75px] rounded-lg object-cover shrink-0"
-              />
+              <span className="relative block w-full aspect-[4/3] lg:w-[100px] lg:h-[75px] rounded-lg overflow-hidden shrink-0">
+                <Image
+                  src={s.image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 100px, 33vw"
+                  className="object-cover"
+                />
+              </span>
               <span className="flex-1 min-w-0 px-1 pb-1 sm:px-2 sm:pb-1.5 lg:p-0">
                 <span className="block font-veda-serif text-[13px] sm:text-[15px] lg:text-[17px] font-bold text-[#2A1A12] leading-tight group-hover:text-[#7E0F15]">
                   {s.title}
@@ -115,11 +119,12 @@ export function PopularPujas() {
           return (
             <article key={puja.id} className={`${scrollItem} group relative overflow-hidden flex flex-col ${parchmentCard}`}>
               <div className="relative aspect-video overflow-hidden bg-[#FBEFD6]">
-                <img
+                <Image
                   src={FEATURED_TEMPLE_IMAGES[puja.id] ?? puja.image}
                   alt=""
-                  loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  fill
+                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 290px"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
               <div className="p-3.5 flex flex-col flex-1">
@@ -206,12 +211,13 @@ export function ChadhavaHighlights() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
         {items.map((item) => (
           <Link key={item.id} href={`/chadhava/${item.id}`} className={`group overflow-hidden flex flex-col ${parchmentCard}`}>
-            <div className="aspect-[16/10] overflow-hidden bg-[#FBEFD6]">
-              <img
+            <div className="relative aspect-[16/10] overflow-hidden bg-[#FBEFD6]">
+              <Image
                 src={item.image}
                 alt=""
-                loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                fill
+                sizes="(min-width: 1024px) 25vw, 50vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </div>
             <div className="p-3 flex flex-col items-center text-center flex-1">
@@ -247,11 +253,12 @@ export function DhamGrid() {
             href={d.href}
             className="group relative overflow-hidden rounded-xl border border-[#EBD7B0] aspect-video shadow-[0_4px_14px_rgba(126,15,21,0.08)] hover:shadow-[0_10px_24px_rgba(126,15,21,0.16)] transition-shadow"
           >
-            <img
+            <Image
               src={DHAM_IMAGES[d.id] ?? d.image}
               alt={`${d.label} Dham`}
-              loading="lazy"
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              fill
+              sizes="(min-width: 1024px) 25vw, 50vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
             <span className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/35 to-transparent" aria-hidden="true" />
             <span className="absolute left-1/2 -translate-x-1/2 bottom-2.5 inline-flex items-center px-5 h-8 rounded-full bg-[#7E0F15] text-white text-sm font-semibold shadow-md">
@@ -284,17 +291,19 @@ export function PrasadHighlights() {
     <HomeSection id="prasad-store">
       <div className="relative overflow-hidden rounded-xl border border-[#EBD7B0] bg-gradient-to-r from-[#FBE3C4] via-[#FCEBD3] to-[#F9E1BE] grid sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center">
         {/* Intricate Nagara temple line-art on the right edge matching the reference */}
-        <img
+        <Image
           src="/prasad_banner_temple_art.jpg"
           alt=""
           aria-hidden="true"
-          loading="lazy"
+          width={420}
+          height={240}
           className="hidden sm:block pointer-events-none select-none absolute right-0 bottom-0 h-[105%] w-auto object-contain object-right-bottom opacity-45 mix-blend-multiply [mask-image:linear-gradient(to_left,black_65%,transparent)]"
         />
-        <img
+        <Image
           src="/hero_prasad_box_banner.jpg"
           alt="Veda Structure temple prasad box"
-          loading="lazy"
+          width={560}
+          height={320}
           className="relative z-10 w-full h-40 sm:h-full sm:min-h-[180px] object-cover [mask-image:linear-gradient(to_bottom,black_70%,transparent)] sm:[mask-image:linear-gradient(to_right,black_70%,transparent)]"
         />
         <div className="relative z-10 p-5 sm:p-7">
@@ -467,13 +476,16 @@ export function HelpBand({
   return (
     <section className="w-full max-w-[1240px] mx-auto px-4 sm:px-6 pt-2 pb-8 sm:pb-10">
       <div className="overflow-hidden rounded-xl bg-[#7E0F15] text-white grid grid-cols-[88px_1fr] sm:grid-cols-[150px_1fr] lg:grid-cols-[170px_1fr_auto] items-center shadow-[0_10px_28px_rgba(126,15,21,0.22)]">
-        <img
-          src="/help_diya_hands.jpg"
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          className="h-full w-full min-h-[96px] object-cover row-span-2 lg:row-span-1 [mask-image:linear-gradient(to_right,black_65%,transparent)]"
-        />
+        <div className="relative h-full w-full min-h-[96px] row-span-2 lg:row-span-1">
+          <Image
+            src="/help_diya_hands.jpg"
+            alt=""
+            aria-hidden="true"
+            fill
+            sizes="170px"
+            className="object-cover [mask-image:linear-gradient(to_right,black_65%,transparent)]"
+          />
+        </div>
         <div className="py-4 pr-4 pl-3 sm:pl-5">
           <h2 className="font-veda-serif text-lg sm:text-2xl font-bold leading-tight text-white">{title}</h2>
           <p className="mt-1 text-sm text-white/85">{subtitle}</p>
