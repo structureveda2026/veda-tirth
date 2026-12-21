@@ -767,7 +767,7 @@ export const ALL_PUJAS: PujaOffering[] = [
     shastriAuthority: "11 Rigvedic Matha Shastris (Kashi Vidwat Parishad)",
     whatsappProofTime: "Within 2 Hours of Maha Aarti",
     mantraCount: "1008 Sacred Bilva Patra Arpan & Namakam-Chamakam Recitation",
-    image: "/hero_kashi_temple.jpg",
+    image: "/hero_pandit_puja_source.jpg",
     tags: ["Most Popular Puja", "Kashi Vishwanath", "Lord Shiva"],
     tag: "Most Popular Puja",
     faqs: [
@@ -898,7 +898,7 @@ export const ALL_PUJAS: PujaOffering[] = [
     shastriAuthority: "Senior Tirth Purohits of Har Ki Pauri & Neelkanth",
     whatsappProofTime: "Within 3 Hours of Noon Aarti",
     mantraCount: "Mahamrityunjaya Stotram & 108 Shiva Namavali",
-    image: "/hero_haridwar_dham.jpg",
+    image: "/card_puja_shivling.jpg",
     tags: ["Haridwar", "Neelkanth", "Healing Puja"],
     tag: "Healing & Amrit Snan",
     faqs: [
@@ -1018,7 +1018,7 @@ export const ALL_PUJAS: PujaOffering[] = [
     shastriAuthority: "11 Senior Archaks of Kashi Vidwat Parishad",
     whatsappProofTime: "Within 3 Hours of Anushthan",
     mantraCount: "121 Full Avartans of Sri Rudra Namakam & Chamakam",
-    image: "/hero_kashi_temple.jpg",
+    image: "/puja_shivratri_rudra_aarti.jpg",
     tags: ["Grand Ritual", "Kashi Vishwanath", "Laghu Rudra"],
     tag: "Grand Vedic Ritual",
     faqs: [
@@ -1389,7 +1389,7 @@ export const ALL_PUJAS: PujaOffering[] = [
     shastriAuthority: "Siddh Peeth Tantrik & Vedic Archakas of Chandi Devi",
     whatsappProofTime: "Within 3 Hours of Purna Ahuti",
     mantraCount: "Complete 700 Slokas of Sri Durga Saptashati",
-    image: "/hero_haridwar_dham.jpg",
+    image: "/puja_durga_maa.jpg",
     tags: ["Haridwar", "Chandi Devi", "Protection Havan"],
     tag: "Supreme Protection",
     faqs: [
@@ -1753,7 +1753,7 @@ export const ALL_PUJAS: PujaOffering[] = [
     shastriAuthority: "Rigvedic Purohits of Kashi Vishwanath Temple",
     whatsappProofTime: "Within 2 Hours of Morning Aarti",
     mantraCount: "Rigvedic Ayushya Suktam & 108 Mahamrityunjaya Ahutis",
-    image: "/hero_kashi_temple.jpg",
+    image: "/hero_pandit_aarti_source.jpg",
     tags: ["Kashi", "Birthday Puja", "Ayushya Homa"],
     tag: "Birthday & Longevity",
     faqs: [
@@ -2004,7 +2004,7 @@ export const ALL_PUJAS: PujaOffering[] = [
     shastriAuthority: "Vedic Jyotish Archaks of Kashi Vidwat Parishad",
     whatsappProofTime: "Within 3 Hours of Visarjan Vidhi",
     mantraCount: "Rahu-Ketu Bija Mantras & Mahamrityunjaya Stotram",
-    image: "/hero_kashi_temple.jpg",
+    image: "/banner_puja_hero.jpg",
     tags: ["Kashi", "Kaal Sarp Dosh", "Astrology"],
     tag: "Astrological Dosha Shanti",
     faqs: [
@@ -2124,7 +2124,7 @@ export const ALL_PUJAS: PujaOffering[] = [
     shastriAuthority: "Senior Archaks of Hanuman Garhi Mandir",
     whatsappProofTime: "Within 2 Hours of Tuesday Aarti",
     mantraCount: "Mangal Gayatri & 108 Bhauma Bija Mantras",
-    image: "/hero_ayodhya_mandir.jpg",
+    image: "/banner_chadhava_hero.jpg",
     tags: ["Ayodhya", "Mangal Dosh", "Marriage Blessing"],
     tag: "Marriage Obstacle Relief",
     faqs: [
@@ -2248,7 +2248,7 @@ export const ALL_PUJAS: PujaOffering[] = [
     shastriAuthority: "Senior Tirth Purohits of Manikarnika Ghat, Kashi",
     whatsappProofTime: "Within 3 Hours of Tarpan Vidhi",
     mantraCount: "Garuda Purana Pitru Suktam & 108 Tarpan Oblations",
-    image: "/hero_kashi_temple.jpg",
+    image: "/puja_tarpan_pind_daan.jpg",
     tags: ["Kashi", "Pind Daan", "Pitru Moksha"],
     tag: "Ancestral Moksha",
     faqs: [
@@ -2732,7 +2732,7 @@ export const ALL_PUJAS: PujaOffering[] = [
     shastriAuthority: "Senior Acharyas of Kashi Vishwanath Mandir Trust",
     whatsappProofTime: "Within 3 Hours of Morning Bhasma Aarti",
     mantraCount: "Full Sri Rudram 44 Anuvakas across all 4 Prahars",
-    image: "/hero_kashi_temple.jpg",
+    image: "/temple_kashi_home.jpg",
     tags: ["Kashi", "Maha Shivratri", "4 Prahar Seva"],
     tag: "Maha Shivratri Special",
     faqs: [
