@@ -35,7 +35,7 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
     { href: "/account/orders", label: "Orders & Videos", icon: Package, exact: false },
     { href: "/account/addresses", label: "Address Book", icon: MapPin, exact: false },
     { href: "/account/family-gotra", label: "Family & Gotra", icon: Users, exact: false },
-    { href: "/support", label: "Support", icon: Headphones, exact: false },
+    { href: "/account/support", label: "Support", icon: Headphones, exact: false },
   ];
 
   const getCurrentViewLabel = () => {
@@ -43,6 +43,7 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
     if (pathname.startsWith("/account/orders")) return "Orders & Videos";
     if (pathname.startsWith("/account/family-gotra")) return "Family & Gotra";
     if (pathname.startsWith("/account/addresses")) return "Address Book";
+    if (pathname.startsWith("/account/support")) return "Support";
     if (pathname.startsWith("/account/login")) return "Login";
     return "Account";
   };

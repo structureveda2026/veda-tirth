@@ -43,36 +43,36 @@ const scrollItem = "w-[78vw] max-w-[290px] shrink-0 snap-start md:w-auto md:max-
 /* 1. Service cards (overlap the bottom of the hero)                    */
 /* ------------------------------------------------------------------ */
 const SERVICES = [
-  { title: "Puja & Sankalp", price: "From ₹501", image: "/banner_puja_hero.jpg", href: "/all-pujas" },
-  { title: "Temple Chadhava", price: "From ₹101", image: "/banner_chadhava_hero.jpg", href: "/chadhava" },
-  { title: "Sacred Prasad", price: "Home delivery", image: "/hero_prasad_box.jpg", href: "/prasad" },
+  { title: "Puja & Sankalp", price: "From ₹501", image: "/card_puja_shivling.jpg", href: "/all-pujas" },
+  { title: "Temple Chadhava", price: "From ₹101", image: "/card_chadhava_flowers.jpg", href: "/chadhava" },
+  { title: "Sacred Prasad", price: "Home delivery", image: "/card_prasad_laddoos.jpg", href: "/prasad" },
 ];
 
 export function ServiceDoors() {
   return (
-    <section id="services" className="relative z-10 -mt-12 sm:-mt-16 lg:-mt-20">
+    <section id="services" className="relative z-10 -mt-10 sm:-mt-12 lg:-mt-14">
       <h2 className="sr-only">Our services</h2>
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-6">
+        <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-5">
           {SERVICES.map((s) => (
             <Link
               key={s.href}
               href={s.href}
-              className="group flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-4 p-1.5 lg:p-2.5 bg-gradient-to-br from-[#FFF9ED] via-[#FDF0D7] to-[#F9E3BE] rounded-xl border border-[#E7CCA0] shadow-[0_12px_28px_rgba(126,15,21,0.14)] hover:border-[#D9A441] hover:-translate-y-0.5 transition-all"
+              className="group flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-3.5 p-1.5 lg:p-2 bg-gradient-to-br from-[#FFF9ED] via-[#FDF0D7] to-[#F9E3BE] rounded-xl border border-[#E7CCA0] shadow-[0_10px_24px_rgba(126,15,21,0.13)] hover:border-[#D9A441] hover:-translate-y-0.5 transition-all"
             >
               <img
                 src={s.image}
                 alt=""
                 loading="lazy"
-                className="w-full h-[64px] sm:h-[110px] lg:w-[120px] lg:h-[88px] rounded-lg object-cover shrink-0"
+                className="w-full aspect-[4/3] lg:w-[100px] lg:h-[75px] rounded-lg object-cover shrink-0"
               />
-              <span className="flex-1 min-w-0 px-1 pb-1 sm:px-2 sm:pb-2 lg:p-0">
-                <span className="block font-veda-serif text-[13.5px] sm:text-base lg:text-[19px] font-bold text-[#2A1A12] leading-tight group-hover:text-[#7E0F15]">
+              <span className="flex-1 min-w-0 px-1 pb-1 sm:px-2 sm:pb-1.5 lg:p-0">
+                <span className="block font-veda-serif text-[13px] sm:text-[15px] lg:text-[17px] font-bold text-[#2A1A12] leading-tight group-hover:text-[#7E0F15]">
                   {s.title}
                 </span>
-                <span className="block mt-0.5 text-xs sm:text-sm lg:text-base font-semibold text-[#7E0F15]">{s.price}</span>
+                <span className="block mt-0.5 text-xs sm:text-sm font-semibold text-[#7E0F15]">{s.price}</span>
               </span>
-              <span className="hidden lg:flex w-8 h-8 mr-1 rounded-full border border-[#7E0F15]/40 text-[#7E0F15] items-center justify-center shrink-0 group-hover:bg-[#7E0F15] group-hover:text-white transition-colors">
+              <span className="hidden lg:flex w-7 h-7 mr-1 rounded-full border border-[#7E0F15]/40 text-[#7E0F15] items-center justify-center shrink-0 group-hover:bg-[#7E0F15] group-hover:text-white transition-colors">
                 <ChevronRight className="w-4 h-4" aria-hidden="true" />
               </span>
             </Link>
@@ -93,6 +93,13 @@ const FEATURED_PUJA_IDS = [
   "ganga-aarti-sankalp-haridwar",
 ];
 
+const FEATURED_TEMPLE_IMAGES: Record<string, string> = {
+  "rudrabhishek-kashi": "/temple_kashi_home.jpg",
+  "ram-lalla-archana": "/hero_ayodhya_mandir.jpg",
+  "banke-bihari-chhappan-bhog-seva": "/temple_vrindavan_home.jpg",
+  "ganga-aarti-sankalp-haridwar": "/temple_haridwar_home.jpg",
+};
+
 export function PopularPujas() {
   const pujas = FEATURED_PUJA_IDS.map((id) => ALL_PUJAS.find((p) => p.id === id)).filter(
     (p): p is NonNullable<typeof p> => Boolean(p)
@@ -107,9 +114,9 @@ export function PopularPujas() {
           const inPerson = getPujaStartingDakshina(puja, "in-person");
           return (
             <article key={puja.id} className={`${scrollItem} group relative overflow-hidden flex flex-col ${parchmentCard}`}>
-              <div className="relative h-40 overflow-hidden bg-[#FBEFD6]">
+              <div className="relative aspect-video overflow-hidden bg-[#FBEFD6]">
                 <img
-                  src={puja.image}
+                  src={FEATURED_TEMPLE_IMAGES[puja.id] ?? puja.image}
                   alt=""
                   loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -199,7 +206,7 @@ export function ChadhavaHighlights() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
         {items.map((item) => (
           <Link key={item.id} href={`/chadhava/${item.id}`} className={`group overflow-hidden flex flex-col ${parchmentCard}`}>
-            <div className="h-28 sm:h-32 overflow-hidden bg-[#FBEFD6]">
+            <div className="aspect-[16/10] overflow-hidden bg-[#FBEFD6]">
               <img
                 src={item.image}
                 alt=""
@@ -223,9 +230,9 @@ export function ChadhavaHighlights() {
 /* ------------------------------------------------------------------ */
 const DHAM_IMAGES: Record<string, string> = {
   kashi: "/hero_kashi_ghat_sunset.jpg",
-  ayodhya: "/hero_ayodhya_mandir.jpg",
+  ayodhya: "/hero_ayodhya_ram_mandir_altar.jpg",
   vrindavan: "/hero_vrindavan_dham.jpg",
-  haridwar: "/hero_haridwar_ganga_aarti_altar.jpg",
+  haridwar: "/hero_haridwar_dham.jpg",
 };
 
 export function DhamGrid() {
@@ -238,7 +245,7 @@ export function DhamGrid() {
             key={d.id}
             id={`tirth-${d.id}`}
             href={d.href}
-            className="group relative overflow-hidden rounded-xl border border-[#EBD7B0] h-36 sm:h-44 lg:h-48 shadow-[0_4px_14px_rgba(126,15,21,0.08)] hover:shadow-[0_10px_24px_rgba(126,15,21,0.16)] transition-shadow"
+            className="group relative overflow-hidden rounded-xl border border-[#EBD7B0] aspect-video shadow-[0_4px_14px_rgba(126,15,21,0.08)] hover:shadow-[0_10px_24px_rgba(126,15,21,0.16)] transition-shadow"
           >
             <img
               src={DHAM_IMAGES[d.id] ?? d.image}
@@ -276,13 +283,13 @@ export function PrasadHighlights() {
   return (
     <HomeSection id="prasad-store">
       <div className="relative overflow-hidden rounded-xl border border-[#EBD7B0] bg-gradient-to-r from-[#FBE3C4] via-[#FCEBD3] to-[#F9E1BE] grid sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center">
-        {/* Intricate Nagara temple illustration on the right edge matching the reference */}
+        {/* Intricate Nagara temple line-art on the right edge matching the reference */}
         <img
-          src="/footer_temple_silhouette.jpg"
+          src="/prasad_banner_temple_art.jpg"
           alt=""
           aria-hidden="true"
           loading="lazy"
-          className="hidden sm:block pointer-events-none select-none absolute right-0 bottom-0 h-[108%] w-auto object-contain object-right-bottom opacity-[0.32] invert sepia saturate-[1.6] contrast-110 mix-blend-multiply [mask-image:linear-gradient(to_left,black_55%,transparent)]"
+          className="hidden sm:block pointer-events-none select-none absolute right-0 bottom-0 h-[105%] w-auto object-contain object-right-bottom opacity-45 mix-blend-multiply [mask-image:linear-gradient(to_left,black_65%,transparent)]"
         />
         <img
           src="/hero_prasad_box_banner.jpg"

@@ -49,10 +49,13 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalPageTemplate
       title="Privacy & Devotee Confidentiality Policy"
+      introTitle="Our Commitment to Privacy"
       description="Respecting your family lineage and personal data with complete confidentiality."
       lastUpdated="October 2026"
       canonicalPath="/privacy-policy"
       sections={SECTIONS}
+      variant="icon"
+      footerNote="For any privacy-related queries, please contact us at support@vedastructure.com"
     />
   );
 }

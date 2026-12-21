@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useMemo, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Flame, ShieldCheck, Users } from "lucide-react";
 import { toast } from "sonner";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
@@ -41,10 +41,10 @@ const SANKALP_WISHES = [
 ];
 
 const STEP_LABELS = [
-  { num: 1, label: "Puja & Slot" },
-  { num: 2, label: "Sankalp" },
+  { num: 1, label: "Puja & Date" },
+  { num: 2, label: "Devotee Details" },
   { num: 3, label: "Prasad & Add-ons" },
-  { num: 4, label: "Review" },
+  { num: 4, label: "Review & Payment" },
 ] as const;
 
 function formatBookingDate(dateStr: string): string {
@@ -399,18 +399,23 @@ function PujaBookingContent() {
   };
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12] pb-24 lg:pb-0">
+    <main className="min-h-screen flex flex-col bg-[#FFF6E8] text-[#2A1A12] pb-24 lg:pb-0">
       <Navbar />
 
       <PageHero
-        title={bookingConfirmed ? "Sankalp Confirmed" : `Book ${selectedPuja.title}`}
-        hindiEyebrow="॥ पूजा संकल्प बुकिंग ॥"
-        description={selectedPuja.temple}
+        title={bookingConfirmed ? "Sankalp Confirmed" : "Book Your Sacred Puja"}
+        description={
+          bookingConfirmed
+            ? selectedPuja.temple
+            : `Experience divine blessings at ${selectedPuja.temple}`
+        }
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Pujas", href: "/all-pujas" },
           { label: "Book Puja", href: "/puja-booking" },
         ]}
+        imageSrc={selectedPuja.image || "/hero_kashi_ghat_sunset.jpg"}
+        imageAlt={selectedPuja.title}
       />
 
       {bookingConfirmed ? (
@@ -422,35 +427,49 @@ function PujaBookingContent() {
           totalDakshina={totalDakshina}
         />
       ) : (
-        <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 md:py-12 flex-1">
-          {/* Progress Stepper */}
-          <nav aria-label="Booking progress" className="mb-8">
-            <ol className="grid grid-cols-4 gap-2 sm:gap-4 max-w-3xl">
-              {STEP_LABELS.map((s) => {
+        <div className="max-w-[1240px] mx-auto w-full px-4 sm:px-6 py-7 md:py-10 flex-1">
+          {/* Connected Step Indicator */}
+          <nav aria-label="Booking progress" className="mb-7">
+            <ol className="grid grid-cols-4 gap-2 sm:gap-4 max-w-4xl mx-auto">
+              {STEP_LABELS.map((s, idx) => {
                 const done = step > s.num;
                 const active = step === s.num;
                 return (
-                  <li key={s.num}>
+                  <li key={s.num} className="relative flex flex-col items-center text-center">
+                    {idx < STEP_LABELS.length - 1 && (
+                      <span
+                        aria-hidden="true"
+                        className={`hidden sm:block absolute top-4 left-[calc(50%+20px)] right-[calc(-50%+20px)] h-[2px] ${
+                          done ? "bg-[#7E0F15]" : "bg-[#E7CCA0]"
+                        }`}
+                      />
+                    )}
                     <button
                       type="button"
                       disabled={s.num > step}
                       onClick={() => {
                         if (s.num < step) setStep(s.num as 1 | 2 | 3 | 4);
                       }}
-                      className={`w-full text-left p-2.5 sm:p-3 rounded-2xl border transition-colors ${
-                        active
-                          ? "border-[#7E0F15] bg-[#FBEFD6]"
-                          : done
-                          ? "border-[#B8893A] bg-white"
-                          : "border-[#F1DDBB] bg-white/60 opacity-70"
-                      }`}
+                      className="group relative z-10 flex flex-col items-center gap-1.5 focus-visible:outline-none disabled:cursor-default"
                     >
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#7E0F15]">
-                        {done ? <Check className="w-3.5 h-3.5" /> : <span>Step {s.num}</span>}
+                      <span
+                        className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold border transition-colors ${
+                          active
+                            ? "bg-[#7E0F15] text-white border-[#7E0F15] shadow-[0_4px_12px_rgba(126,15,21,0.28)]"
+                            : done
+                            ? "bg-[#7E0F15] text-white border-[#7E0F15]"
+                            : "bg-[#FFFBF3] text-[#6B5A4A] border-[#D9C29A]"
+                        }`}
+                      >
+                        {done ? <Check className="w-4 h-4" aria-hidden="true" /> : s.num}
                       </span>
-                      <p className="text-xs sm:text-sm font-semibold text-[#2A1A12] truncate mt-0.5">
+                      <span
+                        className={`text-[11px] sm:text-xs font-semibold leading-tight ${
+                          active ? "text-[#7E0F15]" : done ? "text-[#2A1A12]" : "text-[#6B5A4A]"
+                        }`}
+                      >
                         {s.label}
-                      </p>
+                      </span>
                     </button>
                   </li>
                 );
@@ -458,8 +477,25 @@ function PujaBookingContent() {
             </ol>
           </nav>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-            <div className="lg:col-span-7 rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 sm:p-7 space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            <div className="lg:col-span-7 rounded-2xl border border-[#EBD7B0] bg-gradient-to-b from-[#FFFDF8] to-[#FDF2DF] p-5 sm:p-7 space-y-6 shadow-[0_8px_24px_rgba(126,15,21,0.06)]">
+              {/* Selected Puja Quick Banner */}
+              <div className="rounded-xl border border-[#EFE0C4] bg-[#FFF8EB] p-3.5 flex items-center gap-3.5">
+                <img
+                  src={selectedPuja.image}
+                  alt={selectedPuja.title}
+                  className="w-20 h-16 sm:w-24 sm:h-20 rounded-lg object-cover border border-[#EBD7B0] shrink-0"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="font-veda-serif text-base sm:text-lg font-bold text-[#2A1A12] truncate">
+                    {selectedPuja.title}
+                  </p>
+                  <p className="text-xs text-[#5A4634] truncate">{selectedPuja.temple}</p>
+                  <p className="mt-1 text-base sm:text-lg font-bold text-[#7E0F15] tabular-nums">
+                    ₹{totalDakshina.toLocaleString("en-IN")}
+                  </p>
+                </div>
+              </div>
               {step === 1 && (
                 <BookingStep1Puja
                   isPreselectedPuja={isPreselectedPuja}
@@ -579,15 +615,15 @@ function PujaBookingContent() {
               )}
 
               {/* Desktop Navigation Controls */}
-              <div className="hidden lg:flex items-center justify-between gap-3 pt-4 border-t border-[#F1DDBB]">
+              <div className="hidden lg:flex items-center justify-between gap-3 pt-4 border-t border-[#EFE0C4]">
                 {step > 1 ? (
                   <button
                     type="button"
                     onClick={() => setStep((s) => (s - 1) as 1 | 2 | 3 | 4)}
-                    className="inline-flex items-center gap-2 min-h-[46px] px-5 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] hover:bg-[#FBEFD6] text-sm font-semibold text-[#7E0F15]"
+                    className="inline-flex items-center gap-2 min-h-[46px] px-5 rounded-full border border-[#D9A441] bg-[#FFF9EF] hover:bg-[#FBEFD6] text-sm font-semibold text-[#7E0F15] transition-colors"
                   >
                     <ArrowLeft className="w-4 h-4" />
-                    <span>Back</span>
+                    <span>Previous</span>
                   </button>
                 ) : (
                   <span />
@@ -596,15 +632,15 @@ function PujaBookingContent() {
                 <button
                   type="button"
                   onClick={handleContinue}
-                  className="inline-flex items-center gap-2 min-h-[46px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[15px] font-semibold shadow-[0_6px_16px_rgba(126,15,21,0.24)] transition-colors"
                 >
-                  <span>{step === 4 ? "Confirm Puja Booking" : "Continue"}</span>
+                  <span>{step === 4 ? "Confirm Puja Booking" : "Proceed to Next Step"}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </div>
 
-            <aside className="lg:col-span-5 lg:sticky lg:top-24">
+            <aside className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
               <BookingSummaryCard
                 puja={selectedPuja}
                 mode={mode}
@@ -616,11 +652,30 @@ function PujaBookingContent() {
                 pujaDate={formatBookingDate(pujaDate)}
                 pujaSlot={pujaSlot}
               />
+
+              {/* 3 Trust Cards matching reference */}
+              <div className="grid grid-cols-3 gap-2.5">
+                {[
+                  { icon: Flame, label: "Sacred Rituals" },
+                  { icon: Users, label: "Verified Purohits" },
+                  { icon: ShieldCheck, label: "Trusted Service" },
+                ].map(({ icon: Icon, label }) => (
+                  <div
+                    key={label}
+                    className="rounded-xl border border-[#EBD1A7] bg-gradient-to-b from-[#FCECD2] to-[#F8E0BA] p-3 text-center flex flex-col items-center gap-1.5"
+                  >
+                    <Icon className="w-5 h-5 text-[#B84A14]" strokeWidth={1.7} aria-hidden="true" />
+                    <span className="text-[11px] sm:text-xs font-bold text-[#2A1A12] leading-tight">
+                      {label}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </aside>
           </div>
 
           <StickyCTA
-            label={step === 4 ? "Confirm Booking" : "Continue"}
+            label={step === 4 ? "Confirm Booking" : "Proceed to Next Step"}
             price={totalDakshina}
             priceLabel={`Step ${step} of 4`}
             onAction={handleContinue}

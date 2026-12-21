@@ -102,8 +102,8 @@ export default function SupportPage() {
           { label: "Home", href: "/" },
           { label: "Support", href: "/support" },
         ]}
-        imageSrc="/hero_pandit_aarti_source.jpg"
-        imageAlt="Devotee and Acharya at the sacred ghat"
+        imageSrc="/hero_support_consultation.jpg"
+        imageAlt="Devotee consulting with Vedic Acharya at the sacred ghat"
         primaryCta={{ label: "Contact Us Today", href: "#support-form" }}
       />
 
@@ -288,11 +288,11 @@ export default function SupportPage() {
           {/* Right: Quick Help */}
           <div className="lg:col-span-6 relative overflow-hidden rounded-2xl border border-[#EBD7B0] bg-gradient-to-b from-[#FFFDF8] to-[#FDF2DF] p-5 sm:p-6 shadow-[0_8px_24px_rgba(126,15,21,0.08)] flex flex-col">
             <img
-              src="/footer_temple_silhouette.jpg"
+              src="/prasad_banner_temple_art.jpg"
               alt=""
               aria-hidden="true"
               loading="lazy"
-              className="hidden sm:block pointer-events-none select-none absolute right-0 bottom-0 h-44 w-auto object-contain object-right-bottom opacity-[0.22] invert sepia saturate-[1.5] mix-blend-multiply [mask-image:linear-gradient(to_left,black_55%,transparent)]"
+              className="hidden sm:block pointer-events-none select-none absolute right-0 bottom-0 h-44 w-auto object-contain object-right-bottom opacity-35 mix-blend-multiply [mask-image:linear-gradient(to_left,black_65%,transparent)]"
             />
 
             <div className="relative z-10 flex items-center gap-3 pb-4 border-b border-[#EBD7B0]">

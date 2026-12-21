@@ -80,7 +80,7 @@ export default function AccountOverviewPage() {
     {
       title: "My Orders",
       icon: ShoppingBag,
-      image: "/hero_prasad_box.jpg",
+      image: "/prasad_kashi_annapurna.jpg",
       heading: "Prasad Orders",
       desc: "Track your prasad orders and delivery status.",
       cta: "View All",
@@ -89,7 +89,7 @@ export default function AccountOverviewPage() {
     {
       title: "Address Book",
       icon: MapPin,
-      image: "/hero_kashi_ghat_sunset.jpg",
+      image: "/hero_haridwar_dham.jpg",
       heading: "Delivery Addresses",
       desc: "Manage your addresses for prasad delivery.",
       cta: "Manage",
@@ -107,11 +107,11 @@ export default function AccountOverviewPage() {
     {
       title: "Support",
       icon: Headphones,
-      image: "/help_diya_hands.jpg",
+      image: "/hero_support_consultation.jpg",
       heading: "Help & Support",
       desc: "Raise a ticket or contact our seva desk.",
       cta: "Get Help",
-      href: "/support",
+      href: "/account/support",
     },
   ];
 
@@ -199,7 +199,7 @@ export default function AccountOverviewPage() {
             {upcomingPuja ? (
               <div className="rounded-xl border border-[#F1DDBB] bg-[#FFF8EB] p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center gap-4">
                 <img
-                  src="/hero_kashi_ghat_sunset.jpg"
+                  src={upcomingPuja.templeImage || "/temple_kashi_home.jpg"}
                   alt={upcomingPuja.templeName}
                   className="w-full sm:w-32 h-24 rounded-lg object-cover shrink-0 border border-[#EBD7B0]"
                 />

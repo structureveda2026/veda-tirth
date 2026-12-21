@@ -42,6 +42,8 @@ export default function RefundPolicyPage() {
       lastUpdated="October 2026"
       canonicalPath="/refund-policy"
       sections={SECTIONS}
+      variant="icon"
+      footerNote="Your satisfaction and devotion are our priority."
     />
   );
 }

@@ -205,11 +205,11 @@ export default function SanctityClientView() {
       <section className="max-w-[1240px] mx-auto w-full px-4 sm:px-6 pb-8">
         <div className="relative overflow-hidden rounded-2xl border border-[#EBD7B0] bg-gradient-to-r from-[#FBE3C4] via-[#FCEBD3] to-[#F9E1BE] grid md:grid-cols-[1.05fr_0.95fr] items-center">
           <img
-            src="/footer_temple_silhouette.jpg"
+            src="/prasad_banner_temple_art.jpg"
             alt=""
             aria-hidden="true"
             loading="lazy"
-            className="hidden md:block pointer-events-none select-none absolute right-0 bottom-0 h-[105%] w-auto object-contain object-right-bottom opacity-[0.25] invert sepia saturate-[1.5] mix-blend-multiply [mask-image:linear-gradient(to_left,black_55%,transparent)]"
+            className="hidden md:block pointer-events-none select-none absolute right-0 bottom-0 h-[105%] w-auto object-contain object-right-bottom opacity-40 mix-blend-multiply [mask-image:linear-gradient(to_left,black_65%,transparent)]"
           />
           <img
             src="/hero_pandit_aarti_source.jpg"

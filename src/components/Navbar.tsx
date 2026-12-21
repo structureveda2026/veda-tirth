@@ -259,7 +259,7 @@ export default function Navbar() {
     prefixes.some((p) => pathname === p || (p !== "/" && pathname?.startsWith(p)));
 
   const navLinkCls = (active: boolean) =>
-    `relative inline-flex items-center gap-1 h-11 px-2.5 xl:px-3 text-[14.5px] font-medium whitespace-nowrap transition-colors after:absolute after:left-2.5 after:right-2.5 after:bottom-1.5 after:h-[2px] after:rounded-full after:transition-colors ${
+    `relative inline-flex items-center gap-1 h-10 px-2.5 xl:px-3 text-[14.5px] font-medium whitespace-nowrap transition-colors after:absolute after:left-2.5 after:right-2.5 after:bottom-1 after:h-[2px] after:rounded-full after:transition-colors ${
       active ? "text-[#7E0F15] after:bg-[#7E0F15]" : "text-[#2A1A12] hover:text-[#7E0F15] after:bg-transparent"
     }`;
 
@@ -274,8 +274,8 @@ export default function Navbar() {
   return (
     <>
       {/* Announcement bar */}
-      <div className="bg-[#7E0F15] text-[#FFF3DA] text-[12.5px] sm:text-[13px]">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-8 flex items-center justify-center lg:justify-between gap-4">
+      <div className="bg-[#7E0F15] text-[#FFF3DA] text-[12px] sm:text-[12.5px]">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-7 flex items-center justify-center lg:justify-between gap-4">
           <span className="hidden lg:block w-[160px]" aria-hidden="true" />
           <p className="flex items-center gap-2 sm:gap-3 min-w-0">
             <Landmark className="hidden sm:block w-3.5 h-3.5 text-[#F3D58A] shrink-0" aria-hidden="true" />
@@ -301,14 +301,14 @@ export default function Navbar() {
       >
         <nav aria-label="Main">
           <div className="max-w-[1240px] mx-auto px-3 sm:px-6">
-            <div className="flex items-center justify-between gap-3 h-16 lg:h-[72px]">
+            <div className="flex items-center justify-between gap-3 h-14 lg:h-[60px]">
               <Link href="/" className="flex items-center shrink-0" aria-label="Veda Structure home">
                 <img
                   src="/veda-structure-logo.avif"
                   alt="Veda Structure"
                   width={500}
                   height={138}
-                  className="h-10 sm:h-12 lg:h-[52px] w-auto object-contain mix-blend-multiply"
+                  className="h-9 sm:h-10 lg:h-[44px] w-auto object-contain mix-blend-multiply"
                 />
               </Link>
 
@@ -366,7 +366,7 @@ export default function Navbar() {
 
                 <Link
                   href="/all-pujas"
-                  className="hidden md:inline-flex items-center h-11 ml-1 px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[15px] font-semibold shadow-[0_4px_12px_rgba(126,15,21,0.25)] transition-colors"
+                  className="hidden md:inline-flex items-center h-10 ml-1 px-5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold shadow-[0_4px_12px_rgba(126,15,21,0.25)] transition-colors"
                 >
                   Book a Puja
                 </Link>

@@ -1,8 +1,19 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { ChevronDown, Mail, MessageCircle, Phone } from "lucide-react";
+import {
+  FileText,
+  HandHeart,
+  Lock,
+  Mail,
+  MessageCircle,
+  Phone,
+  RefreshCw,
+  ShieldCheck,
+  Sparkles,
+  UserCheck,
+} from "lucide-react";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
@@ -16,23 +27,29 @@ export interface LegalSection {
   bullets?: string[];
 }
 
+const SECTION_ICONS = [UserCheck, FileText, Lock, ShieldCheck, RefreshCw, HandHeart];
+
 export function LegalPageTemplate({
   title,
   description,
   lastUpdated,
   canonicalPath,
   sections,
+  introTitle,
+  variant = "icon",
+  footerNote,
 }: {
   title: string;
   description: string;
   lastUpdated: string;
   canonicalPath: string;
   sections: LegalSection[];
+  introTitle?: string;
+  variant?: "icon" | "numbered";
+  footerNote?: string;
 }) {
-  const [tocOpen, setTocOpen] = useState(false);
-
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
+    <main className="min-h-screen flex flex-col bg-[#FFF6E8] text-[#2A1A12]">
       <Navbar />
       <PageHero
         title={title}
@@ -41,109 +58,104 @@ export function LegalPageTemplate({
           { label: "Home", href: "/" },
           { label: title, href: canonicalPath },
         ]}
+        imageSrc="/hero_kashi_temple.jpg"
+        imageAlt="Sacred Kashi Vishwanath temple architecture"
         meta={<span>Last updated: {lastUpdated}</span>}
       />
 
-      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 md:py-14 flex-1">
-        {/* Mobile collapsible Table of Contents */}
-        <div className="lg:hidden mb-6 rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] overflow-hidden">
-          <button
-            type="button"
-            aria-expanded={tocOpen}
-            onClick={() => setTocOpen((v) => !v)}
-            className="w-full min-h-[48px] px-4 flex items-center justify-between text-sm font-semibold text-[#7E0F15]"
-          >
-            <span>Table of Contents</span>
-            <ChevronDown className={`w-4 h-4 transition-transform ${tocOpen ? "rotate-180" : ""}`} />
-          </button>
-          {tocOpen && (
-            <nav aria-label="Legal sections" className="px-4 pb-3 pt-1 border-t border-[#F1DDBB] space-y-1">
-              {sections.map((s) => (
-                <a
-                  key={s.id}
-                  href={`#${s.id}`}
-                  onClick={() => setTocOpen(false)}
-                  className="block py-1.5 text-sm text-[#6B5A4A] hover:text-[#7E0F15]"
-                >
-                  {s.title}
-                </a>
-              ))}
-            </nav>
-          )}
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-          {/* Desktop sticky TOC */}
-          <aside className="hidden lg:block lg:col-span-4">
-            <div className="sticky top-24 rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5">
-              <h2 className="font-veda-serif text-lg font-bold text-[#7E0F15] mb-3">Contents</h2>
-              <nav aria-label="Legal sections" className="space-y-1.5">
-                {sections.map((s) => (
-                  <a
-                    key={s.id}
-                    href={`#${s.id}`}
-                    className="block py-1 text-sm text-[#6B5A4A] hover:text-[#7E0F15] hover:underline underline-offset-4"
-                  >
-                    {s.title}
-                  </a>
-                ))}
-              </nav>
+      <div className="max-w-4xl mx-auto w-full px-4 sm:px-6 py-8 md:py-12 flex-1">
+        <div className="rounded-2xl border border-[#EBD7B0] bg-gradient-to-b from-[#FFFDF8] to-[#FDF2DF] p-5 sm:p-8 shadow-[0_8px_24px_rgba(126,15,21,0.06)] space-y-5">
+          {introTitle && (
+            <div className="pb-2 border-b border-[#EFE0C4]">
+              <h2 className="font-veda-serif text-xl sm:text-2xl font-bold text-[#7E0F15]">
+                {introTitle}
+              </h2>
+              <p className="mt-1 text-sm text-[#5A4634] leading-relaxed">{description}</p>
             </div>
-          </aside>
+          )}
 
-          {/* Main legal prose */}
-          <div className="lg:col-span-8 space-y-8">
-            {sections.map((section) => (
-              <section key={section.id} id={section.id} className="scroll-mt-24">
-                <h2 className="font-veda-serif text-xl md:text-2xl font-bold text-[#7E0F15] mb-3">
-                  {section.title}
-                </h2>
-                <div className="space-y-3 max-w-prose text-sm md:text-base text-[#2A1A12] leading-relaxed">
-                  {section.paragraphs.map((p, i) => (
-                    <p key={i}>{p}</p>
-                  ))}
-                  {section.bullets && (
-                    <ul className="list-disc pl-5 space-y-1.5 text-[#2A1A12]">
-                      {section.bullets.map((b, i) => (
-                        <li key={i}>{b}</li>
-                      ))}
-                    </ul>
+          {/* Section Cards */}
+          <div className="space-y-3.5">
+            {sections.map((section, idx) => {
+              const Icon = SECTION_ICONS[idx % SECTION_ICONS.length];
+              return (
+                <section
+                  key={section.id}
+                  id={section.id}
+                  className="scroll-mt-24 rounded-xl border border-[#EFE0C4] bg-[#FFF8EB] p-4 sm:p-5 flex items-start gap-3.5 sm:gap-4"
+                >
+                  {variant === "numbered" ? (
+                    <span className="w-9 h-9 rounded-full bg-[#FCECD2] border border-[#D9A441]/60 text-[#7E0F15] font-veda-serif text-base font-bold flex items-center justify-center shrink-0">
+                      {idx + 1}.
+                    </span>
+                  ) : (
+                    <span className="w-10 h-10 rounded-full bg-[#FCECD2] border border-[#EBD1A7] text-[#7E0F15] flex items-center justify-center shrink-0">
+                      <Icon className="w-5 h-5" strokeWidth={1.7} aria-hidden="true" />
+                    </span>
                   )}
-                </div>
-              </section>
-            ))}
 
-            {/* Contact block */}
-            <section className="rounded-2xl border border-[#E3D3B3] bg-[#FBEFD6] p-6">
-              <h2 className="font-veda-serif text-xl font-bold text-[#7E0F15]">Questions about this policy?</h2>
-              <p className="mt-1.5 text-sm text-[#6B5A4A] max-w-prose">
-                Reach out to our devotee support desk for any clarification.
-              </p>
-              <div className="mt-4 flex flex-wrap gap-3">
-                <a
-                  href={`mailto:${SITE_CONFIG.contact.email}`}
-                  className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full bg-white border border-[#E3D3B3] text-sm font-semibold text-[#7E0F15] hover:border-[#B8893A]"
-                >
-                  <Mail className="w-4 h-4" aria-hidden="true" />
-                  {SITE_CONFIG.contact.email}
-                </a>
-                <a
-                  href={`tel:+${SITE_CONFIG.contact.phoneRaw}`}
-                  className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full bg-white border border-[#E3D3B3] text-sm font-semibold text-[#7E0F15] hover:border-[#B8893A]"
-                >
-                  <Phone className="w-4 h-4" aria-hidden="true" />
-                  {SITE_CONFIG.contact.phoneDisplay}
-                </a>
-                <Link
-                  href="/support"
-                  className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full bg-[#7E0F15] text-white text-sm font-semibold hover:bg-[#5A0A0F]"
-                >
-                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                  Seva Support Desk
-                </Link>
-              </div>
-            </section>
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <h2 className="font-veda-serif text-lg sm:text-xl font-bold text-[#7E0F15] leading-snug">
+                      {section.title}
+                    </h2>
+                    <div className="space-y-2.5 text-sm sm:text-[15px] text-[#3A2A1E] leading-relaxed">
+                      {section.paragraphs.map((p, i) => (
+                        <p key={i}>{p}</p>
+                      ))}
+                      {section.bullets && (
+                        <ul className="list-disc pl-5 space-y-1.5 text-[#3A2A1E]">
+                          {section.bullets.map((b, i) => (
+                            <li key={i}>{b}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </div>
+                </section>
+              );
+            })}
           </div>
+
+          {/* Warm Bottom Callout */}
+          {footerNote && (
+            <div className="rounded-xl border border-[#EBD1A7] bg-gradient-to-r from-[#FCECD2] to-[#F8E0BA] px-5 py-3.5 flex items-center justify-center gap-2 text-center text-xs sm:text-sm font-semibold text-[#5A0A0F]">
+              <Sparkles className="w-4 h-4 text-[#B8893A] shrink-0" aria-hidden="true" />
+              <span>{footerNote}</span>
+            </div>
+          )}
+
+          {/* Contact block */}
+          <section className="rounded-xl border border-[#EBD1A7] bg-[#FBEFD6] p-5 sm:p-6">
+            <h2 className="font-veda-serif text-lg sm:text-xl font-bold text-[#7E0F15]">
+              Questions about this policy?
+            </h2>
+            <p className="mt-1 text-sm text-[#5A4634] max-w-prose">
+              Reach out to our devotee support desk for any clarification.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2.5">
+              <a
+                href={`mailto:${SITE_CONFIG.contact.email}`}
+                className="inline-flex items-center gap-2 min-h-[42px] px-4 rounded-full bg-white border border-[#E3D3B3] text-xs sm:text-sm font-semibold text-[#7E0F15] hover:border-[#B8893A]"
+              >
+                <Mail className="w-4 h-4" aria-hidden="true" />
+                {SITE_CONFIG.contact.email}
+              </a>
+              <a
+                href={`tel:+${SITE_CONFIG.contact.phoneRaw}`}
+                className="inline-flex items-center gap-2 min-h-[42px] px-4 rounded-full bg-white border border-[#E3D3B3] text-xs sm:text-sm font-semibold text-[#7E0F15] hover:border-[#B8893A]"
+              >
+                <Phone className="w-4 h-4" aria-hidden="true" />
+                {SITE_CONFIG.contact.phoneDisplay}
+              </a>
+              <Link
+                href="/support"
+                className="inline-flex items-center gap-2 min-h-[42px] px-5 rounded-full bg-[#7E0F15] text-white text-xs sm:text-sm font-semibold hover:bg-[#5A0A0F]"
+              >
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                Seva Support Desk
+              </Link>
+            </div>
+          </section>
         </div>
       </div>
 

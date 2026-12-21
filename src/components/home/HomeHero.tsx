@@ -23,38 +23,38 @@ export default function HomeHero() {
         />
       </div>
 
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-7 pb-0 sm:pt-10 lg:pt-16 lg:pb-32">
-        <div className="max-w-[560px]">
-          <p className="inline-flex items-center px-3.5 h-8 rounded-full border border-[#D9A441]/70 bg-[#FFF9EF]/80 text-[12px] sm:text-[13px] font-semibold tracking-[0.08em] uppercase text-[#5A0A0F]">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-6 pb-0 sm:pt-9 lg:pt-12 lg:pb-24">
+        <div className="max-w-[540px]">
+          <p className="inline-flex items-center px-3.5 h-7 rounded-full border border-[#D9A441]/70 bg-[#FFF9EF]/80 text-[11.5px] sm:text-[12.5px] font-semibold tracking-[0.08em] uppercase text-[#5A0A0F]">
             Your devotion, our seva
           </p>
 
-          <h1 className="font-veda-serif mt-4 text-[34px] leading-[1.1] sm:text-5xl lg:text-[58px] lg:leading-[1.06] font-bold text-[#7E0F15] tracking-tight">
+          <h1 className="font-veda-serif mt-3.5 text-[30px] leading-[1.12] sm:text-[42px] lg:text-[48px] lg:leading-[1.08] font-bold text-[#7E0F15] tracking-tight">
             Bring Your Sankalp Closer to the Divine
           </h1>
 
-          <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#2A1A12] max-w-[440px]">
+          <p className="mt-3.5 text-[15px] sm:text-base leading-relaxed text-[#2A1A12] max-w-[430px]">
             Book sacred puja, tirth darshan and prasad from anywhere in the world.
           </p>
 
-          <div className="mt-6 grid grid-cols-[1.3fr_1fr] sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
+          <div className="mt-5 grid grid-cols-[1.3fr_1fr] sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
             <Link
               href="/all-pujas"
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-4 sm:px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[15px] font-semibold shadow-[0_6px_16px_rgba(126,15,21,0.28)] transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 sm:px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm sm:text-[15px] font-semibold shadow-[0_6px_16px_rgba(126,15,21,0.28)] transition-colors"
             >
               Explore Puja &amp; Seva
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <Link
               href="#how-it-works"
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-4 sm:px-5 rounded-full border border-[#7E0F15]/35 bg-[#FFF9EF]/90 hover:bg-white text-[#2A1A12] text-[15px] font-semibold transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 sm:px-5 rounded-full border border-[#7E0F15]/35 bg-[#FFF9EF]/90 hover:bg-white text-[#2A1A12] text-sm sm:text-[15px] font-semibold transition-colors"
             >
-              <PlayCircle className="w-5 h-5 text-[#7E0F15]" aria-hidden="true" />
+              <PlayCircle className="w-4 h-4 text-[#7E0F15]" aria-hidden="true" />
               How it works
             </Link>
           </div>
 
-          <ul className="mt-6 sm:mt-7 grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-y-3">
+          <ul className="mt-5 sm:mt-6 grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-y-3">
             {TRUST.map(({ icon: Icon, label, sub }, i) => (
               <li
                 key={label}

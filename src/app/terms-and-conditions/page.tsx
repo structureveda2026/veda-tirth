@@ -48,6 +48,8 @@ export default function TermsAndConditionsPage() {
       lastUpdated="October 2026"
       canonicalPath="/terms-and-conditions"
       sections={SECTIONS}
+      variant="numbered"
+      footerNote="By using our services, you agree to these Terms & Conditions."
     />
   );
 }
