@@ -171,7 +171,7 @@ export default function ChadhavaDetailPage({ offering }: ChadhavaDetailPageProps
   };
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12] pb-24 lg:pb-0">
+    <main className="min-h-screen flex flex-col bg-[#FFF6E8] text-[#2A1A12] pb-24 lg:pb-0">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
@@ -205,7 +205,7 @@ export default function ChadhavaDetailPage({ offering }: ChadhavaDetailPageProps
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
           {/* Left Column: Image & Offering Details */}
           <div className="lg:col-span-7 space-y-6 min-w-0">
-            <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#E3D3B3] bg-[#FBEFD6]">
+            <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#EBD7B0] bg-[#FBEFD6] shadow-[0_6px_20px_rgba(126,15,21,0.08)]">
               <img
                 src={offering.image}
                 alt={`${offering.name} at ${offering.templeName}`}
@@ -216,7 +216,7 @@ export default function ChadhavaDetailPage({ offering }: ChadhavaDetailPageProps
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 space-y-3">
+            <div className="rounded-2xl border border-[#EBD7B0] bg-gradient-to-b from-[#FFFDF8] to-[#FDF2DF] p-5 sm:p-6 space-y-3 shadow-[0_6px_20px_rgba(126,15,21,0.05)]">
               <h2 className="font-veda-serif text-xl font-bold text-[#7E0F15]">
                 What Is Offered
               </h2>

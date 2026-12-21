@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import Link from "next/link";
 import { Search, X } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
@@ -70,21 +71,22 @@ export default function FaqPage() {
   }, [activeCat, search]);
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
+    <main className="min-h-screen flex flex-col bg-[#FFF6E8] text-[#2A1A12]">
       <Navbar />
 
       <PageHero
         title="Frequently Asked Questions"
-        hindiEyebrow="॥ जिज्ञासा एवं समाधान ॥"
-        description="Answers about Gotra rules, Prasad shelf-life, WhatsApp video delivery, and Chadhava."
+        description="Find answers to your questions about Gotra rules, Prasad shelf-life, WhatsApp video delivery, and Chadhava."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "FAQ", href: "/faq" },
         ]}
+        imageSrc="/hero_support_consultation.jpg"
+        imageAlt="Devotee consulting with Vedic Acharya"
       />
 
       <SectionShell className="flex-1">
-        <div className="max-w-3xl space-y-6">
+        <div className="max-w-4xl mx-auto rounded-2xl border border-[#EBD7B0] bg-gradient-to-b from-[#FFFDF8] to-[#FDF2DF] p-5 sm:p-7 space-y-6 shadow-[0_8px_24px_rgba(126,15,21,0.06)]">
           <div className="flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
             <div className="flex flex-wrap gap-2">
               {CATEGORIES.map((cat) => (
@@ -94,8 +96,8 @@ export default function FaqPage() {
                   onClick={() => setActiveCat(cat)}
                   className={`min-h-[38px] px-4 rounded-full text-sm font-semibold border transition-colors ${
                     activeCat === cat
-                      ? "bg-[#7E0F15] text-white border-[#7E0F15]"
-                      : "bg-white text-[#2A1A12] border-[#E3D3B3]"
+                      ? "bg-[#7E0F15] text-white border-[#7E0F15] shadow-sm"
+                      : "bg-[#FFF9EF] text-[#2A1A12] border-[#E7CCA0] hover:border-[#D9A441]"
                   }`}
                 >
                   {cat}
@@ -103,18 +105,18 @@ export default function FaqPage() {
               ))}
             </div>
 
-            <div className="relative sm:w-60">
+            <div className="relative sm:w-64">
               <Search
-                className="w-4 h-4 text-[#6B5A4A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-4 h-4 text-[#7E0F15] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
               <input
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search questions..."
+                placeholder="Search FAQs..."
                 aria-label="Search FAQs"
-                className={`${inputBaseClass} pl-10 pr-8`}
+                className={`${inputBaseClass} pl-10 pr-8 bg-[#FFFDF8]`}
               />
               {search && (
                 <button
@@ -143,6 +145,19 @@ export default function FaqPage() {
           ) : (
             <FAQAccordion items={filtered} includeJsonLd />
           )}
+
+          <div className="rounded-xl border border-[#EBD1A7] bg-gradient-to-r from-[#FCECD2] to-[#F8E0BA] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 className="font-veda-serif text-lg font-bold text-[#7E0F15]">Still have questions?</h2>
+              <p className="text-sm text-[#3A2A1E]">Contact our support team for guidance.</p>
+            </div>
+            <Link
+              href="/support"
+              className="min-h-[42px] px-5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center transition-colors shrink-0"
+            >
+              Contact Us
+            </Link>
+          </div>
         </div>
       </SectionShell>
 

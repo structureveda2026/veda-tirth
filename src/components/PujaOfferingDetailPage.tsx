@@ -195,7 +195,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
   };
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12] pb-24 lg:pb-0">
+    <main className="min-h-screen flex flex-col bg-[#FFF6E8] text-[#2A1A12] pb-24 lg:pb-0">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
@@ -235,10 +235,33 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
 
       {/* Main Detail & Booking Configurator */}
       <SectionShell>
+        {/* Quick-Jump Section Tabs */}
+        <nav aria-label="Puja sections" className="mb-6 flex items-center gap-2 overflow-x-auto veda-noscroll pb-1 border-b border-[#EBD7B0]">
+          {[
+            { href: "#overview", label: "Overview" },
+            { href: "#packages", label: "Packages" },
+            { href: "#chadhava", label: "Chadhava Add-ons" },
+            { href: "#process", label: "Procedure" },
+            { href: "#faq", label: "FAQ" },
+          ].map((tab, i) => (
+            <a
+              key={tab.href}
+              href={tab.href}
+              className={`px-4 py-2 text-sm font-semibold whitespace-nowrap rounded-t-xl border-b-2 transition-colors ${
+                i === 0
+                  ? "border-[#7E0F15] text-[#7E0F15] bg-[#FCECD2]/70"
+                  : "border-transparent text-[#5A4634] hover:text-[#7E0F15]"
+              }`}
+            >
+              {tab.label}
+            </a>
+          ))}
+        </nav>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
           {/* Left Column: Image, Mode, Packages, Chadhava Add-ons */}
-          <div className="lg:col-span-7 space-y-8 min-w-0">
-            <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#E3D3B3] bg-[#FBEFD6]">
+          <div id="overview" className="lg:col-span-7 space-y-8 min-w-0 scroll-mt-24">
+            <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#EBD7B0] bg-[#FBEFD6] shadow-[0_6px_20px_rgba(126,15,21,0.08)]">
               <img
                 src={offering.image}
                 alt={`${offering.title} at ${offering.temple}`}
@@ -255,7 +278,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
             </div>
 
             {/* Key Facts Summary (GEO-friendly plain HTML) */}
-            <div className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 space-y-3">
+            <div className="rounded-2xl border border-[#EBD7B0] bg-gradient-to-b from-[#FFFDF8] to-[#FDF2DF] p-5 sm:p-6 space-y-3 shadow-[0_6px_20px_rgba(126,15,21,0.05)]">
               <h2 className="font-veda-serif text-xl font-bold text-[#7E0F15]">
                 About {offering.title}
               </h2>
@@ -328,7 +351,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
 
             {/* Selectable Packages */}
             {offering.packages && offering.packages.length > 0 && (
-              <div className="space-y-3">
+              <div id="packages" className="space-y-3 scroll-mt-24">
                 <h2 className="font-veda-serif text-xl font-bold text-[#7E0F15]">
                   2. Select Seva Package
                 </h2>
@@ -380,7 +403,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
 
             {/* Optional Chadhava Add-ons */}
             {templeChadhava.length > 0 && (
-              <div className="space-y-3">
+              <div id="chadhava" className="space-y-3 scroll-mt-24">
                 <h2 className="font-veda-serif text-xl font-bold text-[#7E0F15]">
                   3. Add Temple Chadhava (Optional)
                 </h2>

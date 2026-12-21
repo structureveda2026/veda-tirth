@@ -124,27 +124,28 @@ export default function TrackOrderClient() {
       <Navbar />
 
       <PageHero
-        title="Track Your Puja & Prasad Order"
-        hindiEyebrow="॥ आर्डर एवं संकल्प ट्रैकिंग ॥"
-        description="Enter your Booking / Order ID or registered mobile number to view live status."
+        title="Track Your Order"
+        description="Know the status of your booking, Sankalp video, and prasad delivery."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Track Order", href: "/track-order" },
         ]}
+        imageSrc="/hero_kashi_ghat_sunset.jpg"
+        imageAlt="Kashi ghat temples at golden sunset"
       />
 
       <SectionShell className="flex-1">
         {/* Search Form */}
         <form
           onSubmit={handleSubmit}
-          className="max-w-2xl mx-auto rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-4 sm:p-5 flex flex-col sm:flex-row gap-3 mb-8"
+          className="max-w-3xl mx-auto rounded-2xl border border-[#EBD7B0] bg-gradient-to-b from-[#FFFDF8] to-[#FDF2DF] p-4 sm:p-5 flex flex-col sm:flex-row gap-3 mb-8 shadow-[0_6px_20px_rgba(126,15,21,0.06)]"
         >
           <div className="relative flex-1">
             <label htmlFor="track-input" className="sr-only">
               Order ID or 10-digit Mobile Number
             </label>
             <Search
-              className="w-4 h-4 text-[#6B5A4A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-4 h-4 text-[#7E0F15] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -152,13 +153,13 @@ export default function TrackOrderClient() {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Enter Order ID (e.g. VT-123456) or Mobile"
-              className={`${inputBaseClass} pl-10`}
+              placeholder="Enter Booking ID (e.g. VT-123456) or Mobile"
+              className={`${inputBaseClass} pl-10 bg-[#FFFDF8]`}
             />
           </div>
           <button
             type="submit"
-            className="min-h-[44px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold shrink-0 transition-colors"
+            className="min-h-[44px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold shrink-0 shadow-[0_4px_12px_rgba(126,15,21,0.22)] transition-colors"
           >
             Track Order
           </button>
@@ -166,103 +167,110 @@ export default function TrackOrderClient() {
 
         {matchedOrder ? (
           <div className="max-w-4xl mx-auto space-y-6">
-            {/* Order Header Card */}
-            <div className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 sm:p-6 space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#F1DDBB]">
+            {/* Order Header + Progress Timeline Card */}
+            <div className="rounded-2xl border border-[#EBD7B0] bg-gradient-to-b from-[#FFFDF8] to-[#FDF2DF] p-5 sm:p-7 space-y-6 shadow-[0_8px_24px_rgba(126,15,21,0.06)]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#EFE0C4]">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-bold text-[#7E0F15] tabular-nums">
-                      {matchedOrder.orderId}
+                    <span className="font-veda-serif text-base sm:text-lg font-bold text-[#7E0F15] tabular-nums">
+                      Booking ID: {matchedOrder.orderId}
                     </span>
                     <VedaBadge tone="gold">{matchedOrder.orderType.toUpperCase()}</VedaBadge>
                     <VedaBadge tone="success">{matchedOrder.currentStatus}</VedaBadge>
                   </div>
-                  <h2 className="font-veda-serif text-xl font-bold text-[#2A1A12] mt-1">
-                    {matchedOrder.templeName}
-                  </h2>
-                  <p className="text-xs text-[#6B5A4A]">
-                    Ordered on {matchedOrder.orderDate} · Devotee: {matchedOrder.devoteeName} (
-                    {matchedOrder.gotra})
+                  <p className="text-xs text-[#6B5A4A] mt-1">
+                    Ordered on {matchedOrder.orderDate} · Devotee: {matchedOrder.devoteeName} ({matchedOrder.gotra})
                   </p>
                 </div>
 
-                <div className="text-sm text-[#6B5A4A] flex items-center gap-1.5">
+                <div className="text-sm font-semibold text-[#5A4634] flex items-center gap-1.5">
                   <Clock className="w-4 h-4 text-[#7E0F15]" aria-hidden="true" />
                   <span>Est. {matchedOrder.estimatedDelivery}</span>
                 </div>
               </div>
 
-              {/* 4-Step Timeline */}
-              <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {/* 4-Step Connected Timeline */}
+              <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {STEPS.map((s) => {
                   const completed = matchedOrder.currentStepIndex >= s.num;
                   const active = matchedOrder.currentStepIndex === s.num;
                   return (
                     <li
                       key={s.num}
-                      className={`p-3.5 rounded-2xl border ${
+                      className={`p-4 rounded-xl border transition-colors ${
                         active
-                          ? "border-[#7E0F15] bg-[#FBEFD6]"
+                          ? "border-[#7E0F15] bg-[#FCECD2]"
                           : completed
-                          ? "border-[#B8893A] bg-[#FFF9EF]"
-                          : "border-[#F1DDBB] bg-white opacity-60"
+                          ? "border-[#D9A441] bg-[#FFF8EB]"
+                          : "border-[#EFE0C4] bg-[#FFFDF8] opacity-70"
                       }`}
                     >
-                      <div className="flex items-center gap-2 text-xs font-bold text-[#7E0F15]">
-                        {completed ? (
-                          <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
-                        ) : (
-                          <span>Step {s.num}</span>
-                        )}
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${
+                            completed || active
+                              ? "bg-[#7E0F15] text-white"
+                              : "bg-[#FBEFD6] text-[#6B5A4A] border border-[#E3CCA6]"
+                          }`}
+                        >
+                          {completed ? <CheckCircle2 className="w-4 h-4" aria-hidden="true" /> : s.num}
+                        </span>
+                        <span className="font-veda-serif text-sm font-bold text-[#2A1A12]">
+                          {s.title}
+                        </span>
                       </div>
-                      <p className="font-veda-serif text-sm font-bold text-[#2A1A12] mt-1">
-                        {s.title}
-                      </p>
-                      <p className="text-xs text-[#6B5A4A] mt-0.5">{s.desc}</p>
+                      <p className="text-xs text-[#5A4634] mt-2 leading-snug">{s.desc}</p>
                     </li>
                   );
                 })}
               </ol>
 
-              {/* Delivery / Courier Details */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-[#F1DDBB] text-sm">
-                <div className="flex items-start gap-2">
-                  <MapPin className="w-4 h-4 text-[#7E0F15] shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
-                    <p className="text-xs text-[#6B5A4A]">Destination</p>
-                    <p className="font-medium text-[#2A1A12]">{matchedOrder.address}</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-2">
-                  <Truck className="w-4 h-4 text-[#7E0F15] shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
-                    <p className="text-xs text-[#6B5A4A]">Dispatch / Courier</p>
-                    <p className="font-medium text-[#2A1A12]">
-                      {matchedOrder.courierName} (Ref: {matchedOrder.awbNumber})
+              {/* Order Details + Courier Card */}
+              <div className="rounded-xl border border-[#EFE0C4] bg-[#FFF8EB] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <img
+                    src={matchedOrder.templeImage || "/temple_kashi_home.jpg"}
+                    alt={matchedOrder.templeName}
+                    className="w-20 h-16 rounded-lg object-cover border border-[#EBD7B0] shrink-0"
+                  />
+                  <div className="min-w-0">
+                    <h2 className="font-veda-serif text-base sm:text-lg font-bold text-[#2A1A12] truncate">
+                      {matchedOrder.templeName}
+                    </h2>
+                    <p className="text-xs text-[#5A4634] mt-0.5 flex items-center gap-1">
+                      <MapPin className="w-3.5 h-3.5 text-[#7E0F15] shrink-0" aria-hidden="true" />
+                      <span className="truncate">{matchedOrder.address}</span>
+                    </p>
+                    <p className="text-xs text-[#5A4634] mt-0.5 flex items-center gap-1">
+                      <Truck className="w-3.5 h-3.5 text-[#7E0F15] shrink-0" aria-hidden="true" />
+                      <span>{matchedOrder.courierName} (Ref: {matchedOrder.awbNumber})</span>
                     </p>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Help Bar */}
-            <div className="rounded-2xl border border-[#E3D3B3] bg-[#FBEFD6] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <p className="text-sm font-medium text-[#2A1A12]">
-                Need an update on your puja video or parcel?
-              </p>
+            {/* Need Help Card */}
+            <div className="rounded-2xl border border-[#EBD1A7] bg-gradient-to-r from-[#FCECD2] to-[#F8E0BA] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 className="font-veda-serif text-lg font-bold text-[#7E0F15]">Need Help?</h3>
+                <p className="text-sm text-[#3A2A1E]">
+                  Contact our support team for any queries on your puja video or parcel.
+                </p>
+              </div>
               <div className="flex flex-wrap gap-2.5">
                 <a
                   href={SITE_CONFIG.contact.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[40px] px-4 rounded-full bg-[#7E0F15] text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                  className="min-h-[42px] px-5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden="true" />
                   <span>WhatsApp Desk</span>
                 </a>
                 <a
                   href={`tel:+${SITE_CONFIG.contact.phoneRaw}`}
-                  className="min-h-[40px] px-4 rounded-full border border-[#E3D3B3] bg-white text-[#7E0F15] text-xs font-semibold inline-flex items-center gap-1.5"
+                  className="min-h-[42px] px-5 rounded-full border border-[#7E0F15]/35 bg-[#FFF9EF] hover:bg-white text-[#7E0F15] text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 transition-colors"
                 >
                   <Phone className="w-4 h-4" aria-hidden="true" />
                   <span>{SITE_CONFIG.contact.phoneDisplay}</span>

@@ -126,6 +126,8 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
           { label: "Prasad", href: "/prasad" },
           { label: product.name, href: `/prasad/${product.slug}` },
         ]}
+        imageSrc={product.images?.[0] || "/hero_prasad_box.jpg"}
+        imageAlt={`${product.name} from ${product.templeName}`}
         meta={
           <>
             <span className="inline-flex items-center gap-1.5">
@@ -171,7 +173,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
 
           {/* Buy Box */}
           <div className="lg:col-span-6 space-y-5">
-            <div className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 sm:p-6 space-y-5">
+            <div className="rounded-2xl border border-[#EBD7B0] bg-gradient-to-b from-[#FFFDF8] to-[#FDF2DF] p-5 sm:p-6 space-y-5 shadow-[0_8px_24px_rgba(126,15,21,0.06)]">
               <div className="flex flex-wrap items-baseline justify-between gap-3">
                 <div className="flex items-baseline gap-2.5">
                   <span className="text-3xl font-bold text-[#7E0F15] tabular-nums">

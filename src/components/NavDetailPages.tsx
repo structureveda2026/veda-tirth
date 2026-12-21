@@ -115,7 +115,7 @@ export function TirthDetailPage({ id }: { id: string }) {
   };
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
+    <main className="min-h-screen flex flex-col bg-[#FFF6E8] text-[#2A1A12]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(placeJsonLd) }}
@@ -295,7 +295,7 @@ export function PujaDetailPage({ id }: { id: string }) {
 
 export function ReviewsPage() {
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
+    <main className="min-h-screen flex flex-col bg-[#FFF6E8] text-[#2A1A12]">
       <Navbar />
       <PageHero
         title="Devotee Experiences & Reviews"

@@ -39,13 +39,12 @@ const PILLARS = [
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
+    <main className="min-h-screen flex flex-col bg-[#FFF6E8] text-[#2A1A12]">
       <Navbar />
 
       <PageHero
-        title="Bringing India's Revered Mandirs to Your Home Altar"
-        hindiEyebrow="॥ हमारा संकल्प एवं उद्देश्य ॥"
-        description="VedaTirth enables devotees everywhere to participate in authentic Vedic Pujas, offer Chadhava, and receive temple Prasad with complete transparency."
+        title="About VedaTirth"
+        description="Our Mission, Our Commitment — connecting devotees everywhere with authentic Vedic Pujas, Chadhava, and temple Prasad."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "About", href: "/about" },
@@ -54,49 +53,74 @@ export default function AboutPage() {
         imageAlt="Vedic Puja Altar"
       />
 
-      <SectionShell className="flex-1">
+      {/* Our Sacred Mission Split Card */}
+      <SectionShell>
+        <div className="rounded-2xl border border-[#EBD7B0] bg-gradient-to-r from-[#FFFDF8] via-[#FDF2DF] to-[#FCECD2] overflow-hidden grid md:grid-cols-[1.1fr_0.9fr] items-center shadow-[0_6px_20px_rgba(126,15,21,0.06)]">
+          <div className="p-6 sm:p-8 space-y-3">
+            <h2 className="font-veda-serif text-2xl sm:text-[28px] font-bold text-[#7E0F15]">
+              Our Sacred Mission
+            </h2>
+            <p className="text-sm sm:text-base text-[#3A2A1E] leading-relaxed">
+              VedaTirth enables devotees everywhere to participate in authentic Vedic Pujas, offer Chadhava, and receive consecrated temple Prasad with complete transparency and devotion.
+            </p>
+          </div>
+          <img
+            src="/hero_pandit_aarti_source.jpg"
+            alt="Priest performing Vedic Aarti"
+            className="w-full h-56 md:h-full object-cover [mask-image:linear-gradient(to_bottom,black_70%,transparent)] md:[mask-image:linear-gradient(to_left,black_72%,transparent)]"
+          />
+        </div>
+      </SectionShell>
+
+      <SectionShell className="flex-1 pt-0">
         <OrnateHeading
-          title="How VedaTirth Serves Devotees"
+          title="Our Values"
           subtitle="Simple, scriptural, and transparent sevas across Kashi, Ayodhya, Vrindavan, and Haridwar."
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
           {PILLARS.map(({ icon: Icon, title, desc }) => (
             <div
               key={title}
-              className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 space-y-3"
+              className="rounded-xl border border-[#EBD1A7] bg-gradient-to-b from-[#FCECD2] to-[#F8E0BA] p-5 text-center flex flex-col items-center space-y-2.5 shadow-[0_4px_12px_rgba(126,15,21,0.05)]"
             >
-              <div className="w-10 h-10 rounded-full bg-[#FBEFD6] border border-[#E3D3B3] flex items-center justify-center text-[#7E0F15]">
+              <div className="w-11 h-11 rounded-full bg-[#FFF9EF] border border-[#EBD1A7] flex items-center justify-center text-[#7E0F15]">
                 <Icon className="w-5 h-5" aria-hidden="true" />
               </div>
               <h3 className="font-veda-serif text-lg font-bold text-[#2A1A12]">{title}</h3>
-              <p className="text-sm text-[#6B5A4A] leading-relaxed">{desc}</p>
+              <p className="text-xs sm:text-sm text-[#5A4634] leading-relaxed">{desc}</p>
             </div>
           ))}
         </div>
       </SectionShell>
 
-      <SectionShell tint>
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
+      <SectionShell className="pt-0">
+        <div className="relative overflow-hidden rounded-2xl border border-[#EBD7B0] bg-gradient-to-r from-[#FBE3C4] via-[#FCEBD3] to-[#F9E1BE] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <img
+            src="/prasad_banner_temple_art.jpg"
+            alt=""
+            aria-hidden="true"
+            className="hidden sm:block pointer-events-none select-none absolute right-0 bottom-0 h-full w-auto opacity-35 mix-blend-multiply [mask-image:linear-gradient(to_left,black_65%,transparent)]"
+          />
+          <div className="relative z-10">
             <h2 className="font-veda-serif text-2xl font-bold text-[#7E0F15]">
-              Ready to Book a Sankalp?
+              Our Journey — Ready to Book a Sankalp?
             </h2>
-            <p className="text-sm text-[#6B5A4A] mt-1 max-w-prose">
+            <p className="text-sm text-[#3A2A1E] mt-1 max-w-prose">
               Explore pujas by temple or purpose, or reach out to our seva support desk.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="relative z-10 flex flex-wrap gap-3">
             <Link
               href="/all-pujas"
-              className="min-h-[46px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+              className="min-h-[46px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold inline-flex items-center gap-2 shadow-[0_6px_16px_rgba(126,15,21,0.22)] transition-colors"
             >
-              <span>Browse Pujas</span>
+              <span>Explore Pujas</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <Link
               href="/support"
-              className="min-h-[46px] px-6 rounded-full border border-[#E3D3B3] bg-white hover:bg-[#FFF9EF] text-[#7E0F15] text-sm font-semibold inline-flex items-center"
+              className="min-h-[46px] px-6 rounded-full border border-[#7E0F15]/35 bg-[#FFF9EF] hover:bg-white text-[#7E0F15] text-sm font-semibold inline-flex items-center transition-colors"
             >
               Contact Support
             </Link>

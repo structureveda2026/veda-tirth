@@ -56,7 +56,7 @@ export default function PujaCategoryPage({ category, offerings }: PujaCategoryPa
   const otherCategories = PUJA_CATEGORIES.filter((c) => c.slug !== category.slug).slice(0, 3);
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
+    <main className="min-h-screen flex flex-col bg-[#FFF6E8] text-[#2A1A12]">
       <Navbar />
 
       <PageHero
@@ -76,6 +76,32 @@ export default function PujaCategoryPage({ category, offerings }: PujaCategoryPa
 
       {/* Offerings Grid */}
       <SectionShell className="flex-1">
+        {/* Category Filter Bar */}
+        <div className="mb-6 flex items-center gap-2 overflow-x-auto veda-noscroll pb-1">
+          <Link
+            href="/all-pujas"
+            className="min-h-[38px] px-4 rounded-full border border-[#E7CCA0] bg-[#FFFBF3] hover:border-[#D9A441] text-sm font-semibold text-[#2A1A12] inline-flex items-center whitespace-nowrap transition-colors"
+          >
+            All Pujas
+          </Link>
+          {PUJA_CATEGORIES.map((c) => {
+            const active = c.slug === category.slug;
+            return (
+              <Link
+                key={c.slug}
+                href={`/pujas/category/${c.slug}`}
+                className={`min-h-[38px] px-4 rounded-full border text-sm font-semibold inline-flex items-center whitespace-nowrap transition-colors ${
+                  active
+                    ? "bg-[#7E0F15] text-white border-[#7E0F15] shadow-sm"
+                    : "bg-[#FFFBF3] text-[#2A1A12] border-[#E7CCA0] hover:border-[#D9A441]"
+                }`}
+              >
+                {c.title}
+              </Link>
+            );
+          })}
+        </div>
+
         <OrnateHeading
           title={`${offerings.length} ${offerings.length === 1 ? "Puja" : "Pujas"} in ${category.title}`}
           subtitle="Select a puja to view packages, dakshina, and book with Gotra Sankalp."
@@ -103,8 +129,8 @@ export default function PujaCategoryPage({ category, offerings }: PujaCategoryPa
         <OrnateHeading title="What Every Booking Includes" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
           {INCLUDED.map(({ icon: Icon, title, desc }) => (
-            <div key={title} className="rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-5 flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-full bg-[#FBEFD6] border border-[#E3D3B3] flex items-center justify-center text-[#7E0F15] shrink-0">
+            <div key={title} className="rounded-2xl border border-[#EBD1A7] bg-gradient-to-b from-[#FCECD2] to-[#F8E0BA] p-5 flex items-start gap-3.5 shadow-[0_4px_12px_rgba(126,15,21,0.05)]">
+              <div className="w-10 h-10 rounded-full bg-[#FFF9EF] border border-[#EBD1A7] flex items-center justify-center text-[#7E0F15] shrink-0">
                 <Icon className="w-5 h-5" aria-hidden="true" />
               </div>
               <div>
