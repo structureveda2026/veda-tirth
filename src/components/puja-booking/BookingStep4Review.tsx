@@ -17,6 +17,8 @@ interface BookingStep4ReviewProps {
   needsPrasadAddress: boolean;
   addressSummary: string;
   totalDakshina: number;
+  packageDakshina: number;
+  chadhavaTotal: number;
 }
 
 export function BookingStep4Review({
@@ -33,6 +35,8 @@ export function BookingStep4Review({
   needsPrasadAddress,
   addressSummary,
   totalDakshina,
+  packageDakshina,
+  chadhavaTotal,
 }: BookingStep4ReviewProps) {
   return (
     <div className="space-y-5">
@@ -85,8 +89,20 @@ export function BookingStep4Review({
           </div>
         )}
 
-        <div className="pt-3 border-t border-[#F1DDBB] flex items-baseline justify-between">
-          <span className="font-semibold text-[#2A1A12]">Total Dakshina</span>
+        <div className="pt-3 border-t border-[#F1DDBB] space-y-1.5">
+          <div className="flex justify-between gap-3">
+            <span className="text-[#6B5A4A]">Selected package</span>
+            <span className="font-medium tabular-nums">{formatINR(packageDakshina)}</span>
+          </div>
+          {chadhavaTotal > 0 && (
+            <div className="flex justify-between gap-3">
+              <span className="text-[#6B5A4A]">Optional chadhava</span>
+              <span className="font-medium tabular-nums">{formatINR(chadhavaTotal)}</span>
+            </div>
+          )}
+        </div>
+        <div className="pt-2 border-t border-[#F1DDBB] flex items-baseline justify-between">
+          <span className="font-semibold text-[#2A1A12]">Total due after confirmation</span>
           <span className="text-xl font-bold text-[#7E0F15] tabular-nums">
             {formatINR(totalDakshina)}
           </span>
@@ -96,8 +112,9 @@ export function BookingStep4Review({
       <div className="rounded-2xl border border-[#E3D3B3] bg-[#FBEFD6] p-4 flex items-start gap-3 text-sm text-[#2A1A12]">
         <ShieldCheck className="w-5 h-5 text-[#7E0F15] shrink-0 mt-0.5" aria-hidden="true" />
         <p>
-          Once you submit, our temple seva desk will confirm your Muhurat slot and share payment
-          &amp; Sankalp details on WhatsApp.
+          Submitting sends a booking request; it does not charge you. Our temple seva desk will
+          confirm your preferred time and contact you on WhatsApp with next steps and payment
+          options. Your booking is confirmed after the seva desk completes that process.
         </p>
       </div>
     </div>

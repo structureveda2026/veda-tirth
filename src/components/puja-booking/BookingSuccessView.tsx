@@ -29,11 +29,12 @@ export function BookingSuccessView({
             ॥ शुभ संकल्प स्वीकृत ॥
           </p>
           <h1 className="font-veda-serif text-2xl md:text-3xl font-bold text-[#7E0F15] mt-1">
-            Puja Booking Request Received
+            Puja Request Received
           </h1>
           <p className="mt-2 text-sm text-[#6B5A4A]">
             Thank you, <strong className="text-[#2A1A12]">{devoteeName}</strong>. Our temple seva
-            desk will confirm your Sankalp details on WhatsApp shortly.
+            desk will confirm your preferred time and Sankalp details on WhatsApp. No payment has
+            been taken yet; they will share the next steps with you.
           </p>
         </div>
 
@@ -51,7 +52,7 @@ export function BookingSuccessView({
             <span className="font-semibold text-[#2A1A12] text-right">{templeName}</span>
           </div>
           <div className="flex justify-between gap-2 pt-2 border-t border-[#F1DDBB]">
-            <span className="text-[#6B5A4A]">Total Dakshina</span>
+            <span className="text-[#6B5A4A]">Amount due after confirmation</span>
             <span className="font-bold text-[#7E0F15] tabular-nums">
               {formatINR(totalDakshina)}
             </span>

@@ -44,7 +44,7 @@ const STEP_LABELS = [
   { num: 1, label: "Puja & Date" },
   { num: 2, label: "Devotee Details" },
   { num: 3, label: "Prasad & Add-ons" },
-  { num: 4, label: "Review & Payment" },
+  { num: 4, label: "Review & Submit" },
 ] as const;
 
 function formatBookingDate(dateStr: string): string {
@@ -63,10 +63,17 @@ function formatBookingDate(dateStr: string): string {
 }
 
 function getTodayIso(): string {
-  const now = new Date();
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(
-    now.getDate()
-  ).padStart(2, "0")}`;
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit",
+  }).formatToParts(new Date());
+  const part = (type: string) => parts.find((item) => item.type === type)?.value ?? "";
+  return `${part("year")}-${part("month")}-${part("day")}`;
+}
+
+function getIndiaHour(): number {
+  return Number(new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata", hour: "2-digit", hourCycle: "h23",
+  }).format(new Date()));
 }
 
 function PujaBookingContent() {
@@ -245,7 +252,7 @@ function PujaBookingContent() {
   ]);
 
   const todayIso = getTodayIso();
-  const currentHour = new Date().getHours();
+  const currentHour = getIndiaHour();
   const isSlotDisabled = (_slotId: string, cutoffHour: number) =>
     ritualType !== "festival" && pujaDate === todayIso && currentHour >= cutoffHour;
 
@@ -403,7 +410,7 @@ function PujaBookingContent() {
       <Navbar />
 
       <PageHero
-        title={bookingConfirmed ? "Sankalp Confirmed" : "Book Your Sacred Puja"}
+        title={bookingConfirmed ? "Puja Request Received" : "Request Your Sacred Puja"}
         description={
           bookingConfirmed
             ? selectedPuja.temple
@@ -611,6 +618,8 @@ function PujaBookingContent() {
                   needsPrasadAddress={needsPrasadAddress}
                   addressSummary={`${recipientName}, ${addressLine}, ${city} - ${pincode}`}
                   totalDakshina={totalDakshina}
+                  packageDakshina={packageDakshina}
+                  chadhavaTotal={chadhavaTotal}
                 />
               )}
 
@@ -634,7 +643,7 @@ function PujaBookingContent() {
                   onClick={handleContinue}
                   className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[15px] font-semibold shadow-[0_6px_16px_rgba(126,15,21,0.24)] transition-colors"
                 >
-                  <span>{step === 4 ? "Confirm Puja Booking" : "Proceed to Next Step"}</span>
+                  <span>{step === 4 ? "Submit Booking Request" : "Continue"}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -675,10 +684,12 @@ function PujaBookingContent() {
           </div>
 
           <StickyCTA
-            label={step === 4 ? "Confirm Booking" : "Proceed to Next Step"}
+            label={step === 4 ? "Submit Request" : "Continue"}
             price={totalDakshina}
-            priceLabel={`Step ${step} of 4`}
+            priceLabel={`Estimated total · Step ${step} of 4`}
             onAction={handleContinue}
+            secondaryLabel={step > 1 ? "Back" : undefined}
+            onSecondaryAction={step > 1 ? () => setStep((s) => (s - 1) as 1 | 2 | 3 | 4) : undefined}
           />
         </div>
       )}

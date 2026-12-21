@@ -70,19 +70,19 @@ export function BookingStep1Puja({
 
       {/* Participation Mode */}
       <div className="space-y-2">
-        <p className="text-sm font-semibold text-[#2A1A12]">Participation Mode</p>
+        <p className="text-sm font-semibold text-[#2A1A12]">How would you like to participate?</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {(
             [
               {
                 id: "online" as const,
                 title: "Online Sankalp",
-                desc: "Performed in your Gotra with WhatsApp HD video & prasad.",
+                desc: "Your Sankalp is recited at the temple. We share a WhatsApp video; prasad is shipped when included in your package.",
               },
               {
                 id: "in-person" as const,
                 title: "In-Person at Temple",
-                desc: "Attend personally at the mandir with pandit coordination.",
+                desc: "Attend the temple in person. Our seva desk coordinates your visit; home delivery is optional when prasad is included.",
               },
             ] as const
           ).map((opt) => {
@@ -91,6 +91,7 @@ export function BookingStep1Puja({
               <button
                 key={opt.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => onSelectMode(opt.id)}
                 className={`p-4 rounded-2xl border text-left transition-colors ${
                   active
@@ -123,6 +124,7 @@ export function BookingStep1Puja({
                 <button
                   key={pkg.id}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => onSelectPackage(pkg.id)}
                   className={`w-full p-4 rounded-2xl border text-left flex items-start justify-between gap-3 transition-colors ${
                     active
@@ -175,7 +177,7 @@ export function BookingStep1Puja({
       {/* Muhurat Slot */}
       <FormField
         id="field-pujaSlot"
-        label="Muhurat Time Slot"
+        label="Preferred time (India Standard Time)"
         required
         error={errors.pujaSlot}
       >
@@ -201,6 +203,7 @@ export function BookingStep1Puja({
             );
           })}
         </div>
+        <p className="mt-1 text-xs text-[#6B5A4A]">This is your preferred time. The seva desk will confirm availability on WhatsApp.</p>
       </FormField>
     </div>
   );

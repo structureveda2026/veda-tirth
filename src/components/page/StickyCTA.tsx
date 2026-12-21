@@ -10,6 +10,8 @@ interface StickyCTAProps {
   onAction: () => void;
   disabled?: boolean;
   secondaryNote?: string;
+  secondaryLabel?: string;
+  onSecondaryAction?: () => void;
 }
 
 export function StickyCTA({
@@ -19,6 +21,8 @@ export function StickyCTA({
   onAction,
   disabled = false,
   secondaryNote,
+  secondaryLabel,
+  onSecondaryAction,
 }: StickyCTAProps) {
   return (
     <div className="lg:hidden fixed inset-x-0 bottom-0 z-40 border-t border-[#E3D3B3] bg-[#FFF9EF]/95 backdrop-blur-sm px-4 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-[0_-6px_20px_rgba(61,10,10,0.08)]">
@@ -32,14 +36,25 @@ export function StickyCTA({
             <p className="text-xs text-[#6B5A4A] truncate">{secondaryNote}</p>
           )}
         </div>
-        <button
-          type="button"
-          onClick={onAction}
-          disabled={disabled}
-          className="shrink-0 min-h-[46px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] disabled:opacity-60 text-white text-sm font-semibold shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8893A]"
-        >
-          {label}
-        </button>
+        <div className="flex items-center gap-2 shrink-0">
+          {secondaryLabel && onSecondaryAction && (
+            <button
+              type="button"
+              onClick={onSecondaryAction}
+              className="min-h-[44px] px-3 rounded-full border border-[#D9A441] bg-[#FFF9EF] text-[#7E0F15] text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8893A]"
+            >
+              {secondaryLabel}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onAction}
+            disabled={disabled}
+            className="min-h-[46px] px-5 sm:px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] disabled:opacity-60 text-white text-sm font-semibold shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8893A]"
+          >
+            {label}
+          </button>
+        </div>
       </div>
     </div>
   );

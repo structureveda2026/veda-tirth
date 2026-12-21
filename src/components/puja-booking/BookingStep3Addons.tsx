@@ -67,6 +67,7 @@ export function BookingStep3Addons({
                 <button
                   key={item.id}
                   type="button"
+                    aria-pressed={checked}
                   onClick={() => onToggleChadhava(item.id)}
                   className={`p-3.5 rounded-2xl border text-left flex items-center justify-between gap-3 transition-colors ${
                     checked
