@@ -499,43 +499,44 @@ export default function CartDrawer() {
                     return (
                       <div
                         key={item.product.id}
-                        className="bg-[#FFFFFF] p-3 rounded-2xl border border-[#E5E5E5] flex items-start gap-3"
+                        className="bg-[#FFFDF8] p-3.5 rounded-2xl border border-[#EBD7B0] shadow-[0_4px_12px_rgba(126,15,21,0.05)] flex items-start gap-3"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={item.product.images[0]}
                           alt={item.product.name}
-                          className="w-16 h-16 rounded-2xl object-cover border border-[#E5E5E5] flex-shrink-0"
+                          className="w-16 h-16 rounded-xl object-cover border border-[#EBD7B0] flex-shrink-0"
                         />
                         <div className="flex-1 min-w-0 space-y-1">
-                          <h3 className="font-sans text-sm font-semibold text-[#111111] truncate">
+                          <h3 className="font-veda-serif text-sm font-bold text-[#2A1A12] truncate">
                             {item.product.name}
                           </h3>
-                          <p className="text-sm text-[#555555] truncate">
-                            {item.product.templeName}
+                          <p className="text-xs text-[#6B5A4A] truncate flex items-center gap-1">
+                            <MapPin className="w-3 h-3 text-[#B8893A] shrink-0" aria-hidden="true" />
+                            <span className="truncate">{item.product.templeName}</span>
                           </p>
-                          <p className="text-sm font-semibold text-[#111111]">
+                          <p className="text-sm font-bold text-[#7E0F15] tabular-nums">
                             ₹{item.product.price.toLocaleString("en-IN")} × {item.quantity} = ₹{lineTotal.toLocaleString("en-IN")}
                           </p>
 
                           {/* Quantity controls & remove */}
                           <div className="pt-1 flex items-center justify-between">
-                            <div className="inline-flex items-center border border-[#E5E5E5] rounded-[8px] bg-[#FFFFFF]">
+                            <div className="inline-flex items-center border border-[#E3CCA6] rounded-full bg-[#FFF9EF]">
                               <button
                                 type="button"
                                 onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
-                                className="px-2.5 py-1 text-[#111111] hover:bg-[#F5F5F5] font-semibold text-sm cursor-pointer"
+                                className="w-8 h-8 flex items-center justify-center text-[#7E0F15] hover:bg-[#FCECD2] rounded-l-full transition cursor-pointer"
                                 aria-label={`Decrease quantity of ${item.product.name}`}
                               >
                                 <Minus className="w-3.5 h-3.5" />
                               </button>
-                              <span className="px-2.5 py-1 text-sm font-semibold text-[#111111]">
+                              <span className="px-2.5 text-sm font-bold text-[#2A1A12] tabular-nums">
                                 {item.quantity}
                               </span>
                               <button
                                 type="button"
                                 onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
-                                className="px-2.5 py-1 text-[#111111] hover:bg-[#F5F5F5] font-semibold text-sm cursor-pointer"
+                                className="w-8 h-8 flex items-center justify-center text-[#7E0F15] hover:bg-[#FCECD2] rounded-r-full transition cursor-pointer"
                                 aria-label={`Increase quantity of ${item.product.name}`}
                               >
                                 <Plus className="w-3.5 h-3.5" />
@@ -545,7 +546,7 @@ export default function CartDrawer() {
                             <button
                               type="button"
                               onClick={() => removeFromCart(item.product.id)}
-                              className="text-[#555555] hover:text-[#C62828] p-1.5 transition cursor-pointer"
+                              className="text-[#9A3412] hover:text-[#7E0F15] p-1.5 rounded-full hover:bg-[#FEF2F2] transition cursor-pointer"
                               aria-label={`Remove ${item.product.name}`}
                             >
                               <Trash2 className="w-4 h-4" />
@@ -557,10 +558,35 @@ export default function CartDrawer() {
                   })
                 )}
 
+                {/* Add Chadhava Banner matching reference */}
+                {items.length > 0 && (
+                  <div className="rounded-xl border border-[#EBD1A7] bg-gradient-to-r from-[#FCECD2] to-[#F8E0BA] p-3 flex items-center justify-between gap-2.5">
+                    <div className="min-w-0">
+                      <p className="text-xs sm:text-sm font-bold text-[#2A1A12]">
+                        Add Chadhava for your Puja
+                      </p>
+                      <p className="text-[11px] text-[#5A4634]">
+                        Complete your offering with devotion
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        handleClose();
+                        router.push("/chadhava");
+                      }}
+                      className="shrink-0 min-h-[34px] px-3.5 rounded-full border border-[#7E0F15]/40 bg-[#FFF9EF] hover:bg-[#7E0F15] hover:text-white text-[#7E0F15] text-xs font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer"
+                    >
+                      <span>Add Now</span>
+                      <ArrowRight className="w-3 h-3" />
+                    </button>
+                  </div>
+                )}
+
                 {/* Add-ons (optional) · ऐच्छिक अर्पण (max 3 rows) */}
                 {items.length > 0 && (
-                  <div className="p-3 bg-[#FFFFFF] rounded-2xl border border-[#E5E5E5] space-y-2">
-                    <h4 className="text-sm font-semibold text-[#111111]">
+                  <div className="p-3.5 bg-[#FFFDF8] rounded-2xl border border-[#EBD7B0] space-y-2">
+                    <h4 className="font-veda-serif text-sm font-bold text-[#7E0F15]">
                       Add-ons (optional) · ऐच्छिक अर्पण
                     </h4>
 
@@ -570,10 +596,10 @@ export default function CartDrawer() {
                         return (
                           <label
                             key={addon.id}
-                            className={`w-full p-2.5 rounded-2xl border text-left transition cursor-pointer flex items-start justify-between gap-2.5 ${
+                            className={`w-full p-2.5 rounded-xl border text-left transition cursor-pointer flex items-start justify-between gap-2.5 ${
                               isSelected
-                                ? "bg-[#FFF8DB] border-[#111111]"
-                                : "bg-[#FFFFFF] border-[#E5E5E5] hover:border-[#D9A441]"
+                                ? "bg-[#FCECD2]/80 border-[#7E0F15]"
+                                : "bg-[#FFF8EB] border-[#EFE0C4] hover:border-[#D9A441]"
                             }`}
                           >
                             <div className="flex items-start gap-2.5 flex-1 min-w-0">
@@ -581,18 +607,18 @@ export default function CartDrawer() {
                                 type="checkbox"
                                 checked={isSelected}
                                 onChange={() => handleToggleAddOn(addon.id)}
-                                className="mt-0.5 w-4 h-4 accent-[#111111] shrink-0 cursor-pointer"
+                                className="mt-0.5 w-4 h-4 accent-[#7E0F15] shrink-0 cursor-pointer"
                               />
                               <div className="min-w-0">
-                                <span className="text-sm font-semibold text-[#111111] block truncate">
+                                <span className="text-xs sm:text-sm font-semibold text-[#2A1A12] block truncate">
                                   {addon.name}
                                 </span>
-                                <span className="text-sm text-[#555555] block truncate">
+                                <span className="text-xs text-[#6B5A4A] block truncate">
                                   {addon.description}
                                 </span>
                               </div>
                             </div>
-                            <span className="text-sm font-semibold text-[#111111] shrink-0">
+                            <span className="text-xs sm:text-sm font-bold text-[#7E0F15] shrink-0 tabular-nums">
                               +₹{addon.price}
                             </span>
                           </label>
@@ -604,10 +630,10 @@ export default function CartDrawer() {
 
                 {/* Gau Seva Contribution (Default: None) */}
                 {items.length > 0 && (
-                  <div className="p-3 bg-[#FFFFFF] rounded-2xl border border-[#E5E5E5] space-y-2">
+                  <div className="p-3.5 bg-[#FFFDF8] rounded-2xl border border-[#EBD7B0] space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-sm font-semibold text-[#111111] flex items-center gap-1.5">
-                        <Heart className="w-4 h-4 text-[#C62828]" /> Gau Seva (Optional)
+                      <span className="font-veda-serif text-sm font-bold text-[#7E0F15] flex items-center gap-1.5">
+                        <Heart className="w-4 h-4 text-[#7E0F15]" /> Gau Seva (Optional)
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5 flex-wrap">
@@ -616,10 +642,10 @@ export default function CartDrawer() {
                           key={amt}
                           type="button"
                           onClick={() => setGauSevaAmount(amt)}
-                          className={`text-sm font-semibold py-1.5 px-3 rounded-[8px] border transition cursor-pointer ${
+                          className={`text-xs font-semibold py-1.5 px-3 rounded-full border transition cursor-pointer ${
                             gauSevaAmount === amt
-                              ? "bg-[#FFD21F] text-[#111111] border-[#111111]"
-                              : "bg-[#FFFFFF] text-[#555555] border-[#E5E5E5] hover:border-[#111111]"
+                              ? "bg-[#7E0F15] text-white border-[#7E0F15]"
+                              : "bg-[#FFF8EB] text-[#2A1A12] border-[#E7CCA0] hover:border-[#D9A441]"
                           }`}
                         >
                           {amt === 0 ? "None" : `₹${amt}`}
@@ -630,40 +656,37 @@ export default function CartDrawer() {
                 )}
               </div>
 
-              {/* Sticky Footer — max ~150px */}
+              {/* Sticky Footer */}
               {items.length > 0 && (
-                <div className="p-4 bg-[#FFFFFF] border-t border-[#E5E5E5] space-y-2.5 flex-shrink-0">
+                <div className="p-4 bg-[#FFFDF8] border-t border-[#EBD7B0] space-y-2.5 flex-shrink-0">
                   {showBreakdown && (
-                    <div className="space-y-1 text-sm text-[#555555] pb-2 border-b border-[#E5E5E5]">
+                    <div className="space-y-1 text-xs sm:text-sm text-[#5A4634] pb-2 border-b border-[#EFE0C4]">
                       <div className="flex justify-between">
                         <span>Subtotal</span>
-                        <span className="font-semibold text-[#111111]">₹{subtotal.toLocaleString("en-IN")}</span>
+                        <span className="font-semibold text-[#2A1A12] tabular-nums">₹{subtotal.toLocaleString("en-IN")}</span>
                       </div>
                       {addOnsTotal > 0 && (
                         <div className="flex justify-between">
                           <span>Add-ons</span>
-                          <span className="font-semibold text-[#111111]">+₹{addOnsTotal.toLocaleString("en-IN")}</span>
+                          <span className="font-semibold text-[#2A1A12] tabular-nums">+₹{addOnsTotal.toLocaleString("en-IN")}</span>
                         </div>
                       )}
                       {gauSevaAmount > 0 && (
                         <div className="flex justify-between">
                           <span>Gau Seva</span>
-                          <span className="font-semibold text-[#111111]">₹{gauSevaAmount.toLocaleString("en-IN")}</span>
+                          <span className="font-semibold text-[#2A1A12] tabular-nums">₹{gauSevaAmount.toLocaleString("en-IN")}</span>
                         </div>
                       )}
                       <div className="flex justify-between items-center">
-                        <span>{hasPhysicalPrasad ? "Delivery" : "Shipping"}</span>
+                        <span>{hasPhysicalPrasad ? "Delivery Charges" : "Shipping"}</span>
                         {!hasPhysicalPrasad ? (
-                          <span className="text-[#166534] font-semibold">
-                            Not applicable (₹0)
-                          </span>
+                          <span className="text-[#166534] font-semibold">Free (₹0)</span>
                         ) : shippingFee === 0 ? (
-                          <span className="inline-flex items-center gap-1 text-[#111111] font-semibold">
-                            <Check className="w-4 h-4 text-[#111111]" />
-                            Free delivery
+                          <span className="inline-flex items-center gap-1 text-[#166534] font-semibold">
+                            <Check className="w-3.5 h-3.5" /> Free
                           </span>
                         ) : (
-                          <span className="font-semibold text-[#111111]">₹{shippingFee}</span>
+                          <span className="font-semibold text-[#2A1A12] tabular-nums">₹{shippingFee}</span>
                         )}
                       </div>
                     </div>
@@ -671,39 +694,44 @@ export default function CartDrawer() {
 
                   <div className="flex items-center justify-between gap-2">
                     <div>
-                      <span className="text-base font-bold text-[#111111]">
-                        Total ₹{effectiveGrandTotal.toLocaleString("en-IN")}
+                      <span className="text-base font-bold text-[#7E0F15] tabular-nums">
+                        Total Amount: ₹{effectiveGrandTotal.toLocaleString("en-IN")}
                       </span>
-                      {!hasPhysicalPrasad && !showBreakdown && (
-                        <span className="ml-2 inline-flex items-center gap-1 text-sm text-[#555555]">
-                          No shipping fee
-                        </span>
-                      )}
-                      {hasPhysicalPrasad && shippingFee === 0 && !showBreakdown && (
-                        <span className="ml-2 inline-flex items-center gap-1 text-sm text-[#111111]">
-                          <Check className="w-3.5 h-3.5 text-[#111111]" /> Free delivery
-                        </span>
-                      )}
                     </div>
                     <button
                       type="button"
                       onClick={() => setShowBreakdown((v) => !v)}
                       aria-expanded={showBreakdown}
-                      className="inline-flex items-center gap-1 text-sm font-semibold text-[#555555] hover:text-[#111111] underline underline-offset-2 cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#5A4634] hover:text-[#7E0F15] underline underline-offset-2 cursor-pointer"
                     >
-                      <span>{showBreakdown ? "Hide breakdown" : "View breakdown"}</span>
-                      <ChevronDown className={`w-4 h-4 transition-transform ${showBreakdown ? "rotate-180" : ""}`} />
+                      <span>{showBreakdown ? "Hide details" : "View breakdown"}</span>
+                      <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showBreakdown ? "rotate-180" : ""}`} />
                     </button>
                   </div>
 
                   <button
                     type="button"
                     onClick={handleProceedToSankalp}
-                    className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 bg-[#7E0F15] hover:bg-[#5A0A0F] text-white font-semibold text-base py-2.5 px-4 rounded-full shadow-[0_6px_16px_rgba(126,15,21,0.24)] transition cursor-pointer"
+                    className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#7E0F15] hover:bg-[#5A0A0F] text-white font-semibold text-sm sm:text-base py-2.5 px-4 rounded-full shadow-[0_6px_16px_rgba(126,15,21,0.24)] transition cursor-pointer"
                   >
-                    <span>Continue · आगे बढ़ें</span>
+                    <span>Proceed to Checkout</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
+
+                  <button
+                    type="button"
+                    onClick={handleClose}
+                    className="w-full min-h-[40px] inline-flex items-center justify-center gap-2 border border-[#D9A441] bg-[#FFF9EF] hover:bg-[#FCECD2] text-[#7E0F15] font-semibold text-xs sm:text-sm py-2 px-4 rounded-full transition cursor-pointer"
+                  >
+                    <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Continue Shopping</span>
+                  </button>
+
+                  <div className="grid grid-cols-3 gap-1.5 pt-1 text-center text-[10px] font-semibold text-[#5A4634]">
+                    <span className="rounded-lg bg-[#FCECD2]/60 py-1.5 px-1">Secure Payments</span>
+                    <span className="rounded-lg bg-[#FCECD2]/60 py-1.5 px-1">10K+ Devotees</span>
+                    <span className="rounded-lg bg-[#FCECD2]/60 py-1.5 px-1">24×7 Support</span>
+                  </div>
                 </div>
               )}
             </>
