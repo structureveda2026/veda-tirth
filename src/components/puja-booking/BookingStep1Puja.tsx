@@ -55,29 +55,29 @@ export function BookingStep1Puja({
         <FormField id="field-pujaSelect" label="Select Vedic Puja" required>
           <select
             id="field-pujaSelect"
+            name="puja"
             value={selectedPujaId}
             onChange={(e) => onSelectPuja(e.target.value)}
             className={inputBaseClass}
           >
             {ALL_PUJAS.map((p) => (
               <option key={p.id} value={p.id}>
-                {p.title} — {p.temple}
+                {p.title} · {p.temple}
               </option>
             ))}
           </select>
         </FormField>
       )}
 
-      {/* Participation Mode */}
-      <div className="space-y-2">
-        <p className="text-sm font-semibold text-[#2A1A12]">Participation Mode</p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <fieldset className="space-y-2">
+        <legend className="text-sm font-semibold text-[#2A1A12]">Participation mode</legend>
+        <div role="radiogroup" aria-label="Participation mode" className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {(
             [
               {
                 id: "online" as const,
                 title: "Online Sankalp",
-                desc: "Performed in your Gotra with WhatsApp HD video & prasad.",
+                desc: "Performed in your Gotra with WhatsApp HD video and prasad.",
               },
               {
                 id: "in-person" as const,
@@ -91,31 +91,33 @@ export function BookingStep1Puja({
               <button
                 key={opt.id}
                 type="button"
+                role="radio"
+                aria-checked={active}
+                aria-describedby={`mode-${opt.id}-description`}
                 onClick={() => onSelectMode(opt.id)}
-                className={`p-4 rounded-2xl border text-left transition-colors ${
+                className={`p-4 rounded-2xl border text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8893A] ${
                   active
                     ? "border-[#7E0F15] bg-[#FBEFD6]"
                     : "border-[#E3D3B3] bg-white hover:border-[#B8893A]"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-veda-serif text-base font-bold text-[#2A1A12]">
-                    {opt.title}
-                  </span>
+                  <span className="font-veda-serif text-base font-bold text-[#2A1A12]">{opt.title}</span>
                   {active && <VedaBadge tone="maroon">Selected</VedaBadge>}
                 </div>
-                <p className="mt-1 text-sm text-[#6B5A4A]">{opt.desc}</p>
+                <p id={`mode-${opt.id}-description`} className="mt-1 text-sm text-[#6B5A4A]">
+                  {opt.desc}
+                </p>
               </button>
             );
           })}
         </div>
-      </div>
+      </fieldset>
 
-      {/* Packages */}
       {packages.length > 0 && (
-        <div className="space-y-2">
-          <p className="text-sm font-semibold text-[#2A1A12]">Select Seva Package</p>
-          <div className="space-y-2.5">
+        <fieldset className="space-y-2">
+          <legend className="text-sm font-semibold text-[#2A1A12]">Select seva package</legend>
+          <div role="radiogroup" aria-label="Seva package" className="space-y-2.5">
             {packages.map((pkg) => {
               const active = selectedPackage?.id === pkg.id;
               const price = getPackagePrice(pkg, mode);
@@ -123,63 +125,63 @@ export function BookingStep1Puja({
                 <button
                   key={pkg.id}
                   type="button"
+                  role="radio"
+                  aria-checked={active}
+                  aria-describedby={`package-${pkg.id}-description`}
                   onClick={() => onSelectPackage(pkg.id)}
-                  className={`w-full p-4 rounded-2xl border text-left flex items-start justify-between gap-3 transition-colors ${
+                  className={`w-full p-4 rounded-2xl border text-left flex items-start justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8893A] ${
                     active
                       ? "border-[#7E0F15] bg-[#FBEFD6]"
                       : "border-[#E3D3B3] bg-white hover:border-[#B8893A]"
                   }`}
                 >
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-veda-serif text-base font-bold text-[#2A1A12]">
-                        {pkg.name}
-                      </span>
+                  <span className="min-w-0">
+                    <span className="flex flex-wrap items-center gap-2">
+                      <span className="font-veda-serif text-base font-bold text-[#2A1A12] break-words">{pkg.name}</span>
                       {pkg.recommended && <VedaBadge tone="gold">Recommended</VedaBadge>}
-                    </div>
-                    <p className="mt-0.5 text-sm text-[#6B5A4A]">{pkg.description}</p>
-                  </div>
-                  <span className="text-base font-bold text-[#7E0F15] tabular-nums shrink-0">
-                    {formatINR(price)}
+                    </span>
+                    <span id={`package-${pkg.id}-description`} className="mt-0.5 block text-sm text-[#6B5A4A]">
+                      {pkg.description}
+                    </span>
                   </span>
+                  <span className="text-base font-bold text-[#7E0F15] tabular-nums shrink-0">{formatINR(price)}</span>
                 </button>
               );
             })}
           </div>
-        </div>
+        </fieldset>
       )}
 
-      {/* Date */}
       {ritualType === "festival" ? (
         <div className="rounded-2xl border border-[#E3D3B3] bg-[#FBEFD6] p-4 text-sm text-[#2A1A12]">
           <strong>Festival Tithi:</strong> {selectedPuja.fixedFestivalDate || "Auspicious Festival Date"}
         </div>
       ) : (
-        <FormField
-          id="field-pujaDate"
-          label="Preferred Puja Date"
-          required
-          error={errors.pujaDate}
-        >
+        <FormField id="field-pujaDate" label="Preferred puja date" required error={errors.pujaDate}>
           <input
             id="field-pujaDate"
+            name="pujaDate"
             type="date"
+            autoComplete="off"
             min={todayIso}
             value={pujaDate}
             onChange={(e) => onChangeDate(e.target.value)}
+            aria-invalid={Boolean(errors.pujaDate)}
+            aria-describedby={errors.pujaDate ? "field-pujaDate-error" : undefined}
             className={inputBaseClass}
           />
         </FormField>
       )}
 
-      {/* Muhurat Slot */}
-      <FormField
-        id="field-pujaSlot"
-        label="Muhurat Time Slot"
-        required
-        error={errors.pujaSlot}
-      >
-        <div id="field-pujaSlot" className="grid grid-cols-1 gap-2.5">
+      <FormField id="field-pujaSlot" label="Muhurat time slot" required error={errors.pujaSlot}>
+        <div
+          id="field-pujaSlot"
+          role="radiogroup"
+          aria-label="Muhurat time slot"
+          aria-invalid={Boolean(errors.pujaSlot)}
+          aria-describedby={errors.pujaSlot ? "field-pujaSlot-error" : undefined}
+          className="grid grid-cols-1 gap-2.5"
+        >
           {timeSlots.map((slot) => {
             const disabled = isSlotDisabled(slot.id, slot.cutoffHour);
             const active = pujaSlot === slot.id;
@@ -187,20 +189,23 @@ export function BookingStep1Puja({
               <button
                 key={slot.id}
                 type="button"
+                role="radio"
+                aria-checked={active}
                 disabled={disabled}
                 onClick={() => onChangeSlot(slot.id)}
-                className={`min-h-[48px] px-4 py-3 rounded-2xl border text-left flex items-center justify-between gap-3 transition-colors disabled:opacity-50 ${
+                className={`min-h-[48px] px-4 py-3 rounded-2xl border text-left flex items-center justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8893A] disabled:opacity-50 ${
                   active
                     ? "border-[#7E0F15] bg-[#FBEFD6]"
                     : "border-[#E3D3B3] bg-white hover:border-[#B8893A]"
                 }`}
               >
                 <span className="text-sm font-medium text-[#2A1A12]">{slot.label}</span>
-                {active && <Check className="w-4 h-4 text-[#7E0F15] shrink-0" />}
+                {active && <Check className="w-4 h-4 text-[#7E0F15] shrink-0" aria-hidden="true" />}
               </button>
             );
           })}
         </div>
+        <p className="mt-1 text-xs text-[#6B5A4A]">The seva desk will confirm availability on WhatsApp.</p>
       </FormField>
     </div>
   );

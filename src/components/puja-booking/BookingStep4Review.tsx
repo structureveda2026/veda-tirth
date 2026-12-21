@@ -37,69 +37,19 @@ export function BookingStep4Review({
   return (
     <div className="space-y-5">
       <div className="rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-5 space-y-3 text-sm">
-        <h2 className="font-veda-serif text-lg font-bold text-[#7E0F15]">
-          Review Your Sankalp &amp; Booking
-        </h2>
-
+        <h2 className="font-veda-serif text-lg font-bold text-[#7E0F15]">Review your Sankalp &amp; booking</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          <div>
-            <p className="text-xs text-[#6B5A4A]">Puja &amp; Temple</p>
-            <p className="font-semibold text-[#2A1A12]">{puja.title}</p>
-            <p className="text-xs text-[#6B5A4A]">{puja.temple}</p>
-          </div>
-          <div>
-            <p className="text-xs text-[#6B5A4A]">Package &amp; Mode</p>
-            <p className="font-semibold text-[#2A1A12]">
-              {selectedPackage?.name} ({mode === "in-person" ? "In-Person" : "Online"})
-            </p>
-          </div>
-          <div>
-            <p className="text-xs text-[#6B5A4A]">Date &amp; Muhurat</p>
-            <p className="font-semibold text-[#2A1A12]">
-              {formattedDate || "Festival Tithi"} · <span className="capitalize">{pujaSlot}</span>
-            </p>
-          </div>
-          <div>
-            <p className="text-xs text-[#6B5A4A]">Devotee &amp; Gotra</p>
-            <p className="font-semibold text-[#2A1A12]">
-              {devoteeName} ({gotra || "Kashyap"})
-            </p>
-            <p className="text-xs text-[#6B5A4A]">WhatsApp: {devoteePhone}</p>
-          </div>
-          <div>
-            <p className="text-xs text-[#6B5A4A]">Sankalp Purpose</p>
-            <p className="font-semibold text-[#2A1A12]">{sankalpWish}</p>
-          </div>
-          {familyList.length > 0 && (
-            <div>
-              <p className="text-xs text-[#6B5A4A]">Family Members</p>
-              <p className="font-semibold text-[#2A1A12]">{familyList.join(", ")}</p>
-            </div>
-          )}
+          <div className="min-w-0"><p className="text-xs text-[#6B5A4A]">Puja &amp; temple</p><p className="font-semibold text-[#2A1A12] break-words">{puja.title}</p><p className="text-xs text-[#6B5A4A] break-words">{puja.temple}</p></div>
+          <div className="min-w-0"><p className="text-xs text-[#6B5A4A]">Package &amp; mode</p><p className="font-semibold text-[#2A1A12] break-words">{selectedPackage?.name} ({mode === "in-person" ? "In-Person" : "Online"})</p></div>
+          <div><p className="text-xs text-[#6B5A4A]">Date &amp; muhurat</p><p className="font-semibold text-[#2A1A12] break-words">{formattedDate || "Festival Tithi"} · <span className="capitalize">{pujaSlot}</span></p></div>
+          <div className="min-w-0"><p className="text-xs text-[#6B5A4A]">Devotee &amp; Gotra</p><p className="font-semibold text-[#2A1A12] break-words">{devoteeName} ({gotra || "Not specified"})</p><p className="text-xs text-[#6B5A4A] break-words">WhatsApp: {devoteePhone}</p></div>
+          <div><p className="text-xs text-[#6B5A4A]">Sankalp purpose</p><p className="font-semibold text-[#2A1A12] break-words">{sankalpWish}</p></div>
+          {familyList.length > 0 && <div className="min-w-0"><p className="text-xs text-[#6B5A4A]">Family members</p><p className="font-semibold text-[#2A1A12] break-words">{familyList.join(", ")}</p></div>}
         </div>
-
-        {needsPrasadAddress && (
-          <div className="pt-2 border-t border-[#F1DDBB]">
-            <p className="text-xs text-[#6B5A4A]">Prasad Delivery Address</p>
-            <p className="font-semibold text-[#2A1A12]">{addressSummary}</p>
-          </div>
-        )}
-
-        <div className="pt-3 border-t border-[#F1DDBB] flex items-baseline justify-between">
-          <span className="font-semibold text-[#2A1A12]">Total Dakshina</span>
-          <span className="text-xl font-bold text-[#7E0F15] tabular-nums">
-            {formatINR(totalDakshina)}
-          </span>
-        </div>
+        {needsPrasadAddress && <div className="pt-2 border-t border-[#F1DDBB]"><p className="text-xs text-[#6B5A4A]">Prasad delivery address</p><p className="font-semibold text-[#2A1A12] break-words">{addressSummary}</p></div>}
+        <div className="pt-3 border-t border-[#F1DDBB] flex items-baseline justify-between gap-3"><span className="font-semibold text-[#2A1A12]">Estimated total</span><span className="text-xl font-bold text-[#7E0F15] tabular-nums">{formatINR(totalDakshina)}</span></div>
       </div>
-
-      <div className="rounded-2xl border border-[#E3D3B3] bg-[#FBEFD6] p-4 flex items-start gap-3 text-sm text-[#2A1A12]">
-        <ShieldCheck className="w-5 h-5 text-[#7E0F15] shrink-0 mt-0.5" aria-hidden="true" />
-        <p>
-          Once you submit, our temple seva desk will confirm your Muhurat slot and share payment
-          &amp; Sankalp details on WhatsApp.
-        </p>
-      </div>
+      <div className="rounded-2xl border border-[#E3D3B3] bg-[#FBEFD6] p-4 flex items-start gap-3 text-sm text-[#2A1A12]"><ShieldCheck className="w-5 h-5 text-[#7E0F15] shrink-0 mt-0.5" aria-hidden="true" /><p>Once you submit, our temple seva desk will confirm your Muhurat slot and share payment &amp; Sankalp details on WhatsApp.</p></div>
     </div>
   );
 }
