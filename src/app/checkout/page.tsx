@@ -70,6 +70,9 @@ export default function CheckoutPage() {
   const [pincode, setPincode] = useState("");
   const [editingAddress, setEditingAddress] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("upi");
+  const [cashfreeTestOpen, setCashfreeTestOpen] = useState(false);
+  const [isProcessingPayment, setIsProcessingPayment] = useState(false);
+  const [lastOrderPaid, setLastOrderPaid] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [confirmedId, setConfirmedId] = useState<string | null>(null);
 
@@ -111,61 +114,86 @@ export default function CheckoutPage() {
     return true;
   };
 
+  const finalizeOrder = (paidViaCashfree: boolean) => {
+    setIsProcessingPayment(true);
+    setTimeout(() => {
+      const orderId = `VT-${Math.floor(100000 + Math.random() * 900000)}`;
+      updateSankalp("devoteeName", fullName.trim());
+      updateSankalp("phone", phone.trim());
+      updateSankalp("gotra", gotra.trim() || "Kashyap");
+
+      addOrder({
+        orderId,
+        orderType: hasPhysicalPrasad ? "prasad" : "chadhava",
+        paymentStatus: paidViaCashfree ? "paid" : "pending",
+        templeName: items[0]?.product.templeName || "VedaTirth Mandir",
+        templeHindi: items[0]?.product.hindiTempleName || "",
+        deityName: "Sacred Offering",
+        templeImage: items[0]?.product.images[0] || "/banner_prasad_hero.jpg",
+        orderDate: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }),
+        devoteeName: fullName.trim(),
+        devoteePhone: phone.trim(),
+        gotra: gotra.trim() || "Kashyap",
+        occasion: sankalp.occasion || "General",
+        destinationCity: city.trim() || "Online",
+        destinationPincode: pincode.trim() || "000000",
+        address: hasPhysicalPrasad ? `${address.trim()}, ${city.trim()} - ${pincode.trim()}` : "Temple Sanctum",
+        currentStatus: paidViaCashfree ? "Paid via Cashfree (Test)" : "Order Placed (COD)",
+        currentStatusHindi: paidViaCashfree ? "भुगतान सफल • आर्डर प्राप्त" : "आर्डर प्राप्त",
+        currentStepIndex: paidViaCashfree ? 2 : 1,
+        courierName: "Express Sacred Dispatch",
+        awbNumber: orderId,
+        courierTrackingUrl: "/track-order",
+        estimatedDelivery: "3-5 Business Days",
+        tamperSealId: `SEAL-${orderId}`,
+        amount: grandTotal,
+        paymentBreakdown: {
+          subtotal,
+          gauSeva: gauSevaAmount,
+          shippingFee: hasPhysicalPrasad ? shippingFee : 0,
+          total: grandTotal,
+          method: paidViaCashfree ? `Cashfree Test (${paymentMethod.toUpperCase()})` : "COD",
+        },
+        items: items.map((i) => ({
+          name: i.product.name,
+          hindiName: i.product.hindiName,
+          quantity: i.quantity,
+          weight: i.product.packageWeight,
+          image: i.product.images[0],
+        })),
+      });
+
+      setActiveOrder({
+        orderId,
+        items,
+        totalAmount: grandTotal,
+        devoteeName: fullName.trim(),
+        gotra: gotra.trim() || "Kashyap",
+        destinationCity: city.trim() || "Online",
+        pincode: pincode.trim() || "000000",
+        date: new Date().toISOString(),
+      });
+
+      clearCart();
+      setIsProcessingPayment(false);
+      setCashfreeTestOpen(false);
+      setLastOrderPaid(paidViaCashfree);
+      setConfirmedId(orderId);
+      toast.success(
+        paidViaCashfree
+          ? `Cashfree Test Payment Successful! Order ${orderId}`
+          : "Order placed successfully (COD)!"
+      );
+    }, 500);
+  };
+
   const handlePlaceOrder = () => {
     if (!validateDetails()) return;
-
-    const orderId = `VT-${Math.floor(100000 + Math.random() * 900000)}`;
-    updateSankalp("devoteeName", fullName.trim());
-    updateSankalp("phone", phone.trim());
-    updateSankalp("gotra", gotra.trim() || "Kashyap");
-
-    addOrder({
-      orderId,
-      orderType: hasPhysicalPrasad ? "prasad" : "chadhava",
-      templeName: items[0]?.product.templeName || "VedaTirth Mandir",
-      templeHindi: items[0]?.product.hindiTempleName || "",
-      deityName: "Sacred Offering",
-      templeImage: items[0]?.product.images[0] || "/banner_prasad_hero.jpg",
-      orderDate: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }),
-      devoteeName: fullName.trim(),
-      devoteePhone: phone.trim(),
-      gotra: gotra.trim() || "Kashyap",
-      occasion: sankalp.occasion || "General",
-      destinationCity: city.trim() || "Online",
-      destinationPincode: pincode.trim() || "000000",
-      address: hasPhysicalPrasad ? `${address.trim()}, ${city.trim()} - ${pincode.trim()}` : "Temple Sanctum",
-      currentStatus: "Order Placed",
-      currentStatusHindi: "आर्डर प्राप्त",
-      currentStepIndex: 1,
-      courierName: "Express Sacred Dispatch",
-      awbNumber: orderId,
-      courierTrackingUrl: "/track-order",
-      estimatedDelivery: "3-5 Business Days",
-      tamperSealId: `SEAL-${orderId}`,
-      amount: grandTotal,
-      items: items.map((i) => ({
-        name: i.product.name,
-        hindiName: i.product.hindiName,
-        quantity: i.quantity,
-        weight: i.product.packageWeight,
-        image: i.product.images[0],
-      })),
-    });
-
-    setActiveOrder({
-      orderId,
-      items,
-      totalAmount: grandTotal,
-      devoteeName: fullName.trim(),
-      gotra: gotra.trim() || "Kashyap",
-      destinationCity: city.trim() || "Online",
-      pincode: pincode.trim() || "000000",
-      date: new Date().toISOString(),
-    });
-
-    clearCart();
-    setConfirmedId(orderId);
-    toast.success("Order placed successfully!");
+    if (paymentMethod === "cod") {
+      finalizeOrder(false);
+      return;
+    }
+    setCashfreeTestOpen(true);
   };
 
   const applySavedAddress = (addrId: string) => {
@@ -207,10 +235,13 @@ export default function CheckoutPage() {
               <CheckCircle2 className="w-8 h-8" aria-hidden="true" />
             </div>
             <h2 className="font-veda-serif text-2xl font-bold text-[#7E0F15]">
-              Order Placed Successfully
+              {lastOrderPaid ? "Payment Successful & Order Confirmed" : "Order Placed Successfully"}
             </h2>
             <p className="text-sm text-[#5A4634]">
-              Order ID: <strong className="text-[#2A1A12] tabular-nums">{confirmedId}</strong>
+              Order ID: <strong className="text-[#2A1A12] tabular-nums">{confirmedId}</strong> ·{" "}
+              <span className={lastOrderPaid ? "font-semibold text-[#166534]" : "font-semibold text-[#7E0F15]"}>
+                {lastOrderPaid ? "Paid (Cashfree Test)" : "Pending (COD)"}
+              </span>
             </p>
             <div className="flex flex-wrap justify-center gap-3 pt-2">
               <Link
@@ -536,6 +567,74 @@ export default function CheckoutPage() {
           priceLabel="Total Amount"
           onAction={handlePlaceOrder}
         />
+      )}
+
+      {cashfreeTestOpen && (
+        <div
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 p-4"
+          onClick={() => {
+            if (!isProcessingPayment) setCashfreeTestOpen(false);
+          }}
+        >
+          <div
+            className="w-full max-w-md rounded-2xl border border-[#EBD7B0] bg-[#FFFDF8] shadow-2xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-5 py-4 bg-[#FCECD2] border-b border-[#EBD7B0] flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="w-5 h-5 text-[#7E0F15]" aria-hidden="true" />
+                <div>
+                  <p className="text-sm font-bold text-[#2A1A12]">Cashfree Payments • Sandbox Test</p>
+                  <p className="text-xs text-[#5A4634]">VedaTirth Checkout Simulator</p>
+                </div>
+              </div>
+              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white">
+                TEST MODE
+              </span>
+            </div>
+
+            <div className="p-5 space-y-4">
+              <div className="p-3.5 rounded-xl bg-[#FFF8EB] border border-[#EBD1A7] flex items-center justify-between">
+                <span className="text-xs font-semibold text-[#5A4634]">Payable Amount</span>
+                <span className="text-lg font-bold text-[#7E0F15] tabular-nums">
+                  {formatINR(grandTotal)}
+                </span>
+              </div>
+
+              <div className="text-xs text-[#5A4634] space-y-1">
+                <p>
+                  <strong className="text-[#2A1A12]">Devotee:</strong> {fullName} ({phone})
+                </p>
+                <p>
+                  <strong className="text-[#2A1A12]">Payment Mode:</strong>{" "}
+                  {paymentMethod.toUpperCase()} (Cashfree Sandbox)
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 gap-2.5 pt-1">
+                <button
+                  type="button"
+                  disabled={isProcessingPayment}
+                  onClick={() => finalizeOrder(true)}
+                  className="w-full min-h-[44px] py-2.5 px-4 rounded-full bg-[#166534] hover:bg-[#14532D] text-white text-sm font-semibold transition cursor-pointer disabled:opacity-60"
+                >
+                  {isProcessingPayment ? "Verifying Cashfree Payment..." : "Simulate Payment Success (Paid)"}
+                </button>
+                <button
+                  type="button"
+                  disabled={isProcessingPayment}
+                  onClick={() => {
+                    setCashfreeTestOpen(false);
+                    toast.error("Cashfree Test Payment cancelled / failed.");
+                  }}
+                  className="w-full min-h-[40px] py-2 px-4 rounded-full border border-[#EBD1A7] bg-[#FFF9EF] hover:bg-[#FCECD2] text-xs font-semibold text-[#7E0F15] transition cursor-pointer"
+                >
+                  Cancel / Simulate Failed Payment
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       )}
 
       <VedicFooter />
