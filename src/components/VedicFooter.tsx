@@ -88,7 +88,7 @@ export default function VedicFooter() {
       <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-6 pt-9 sm:pt-11">
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-[1.5fr_repeat(4,1fr)] gap-x-6 gap-y-7 pb-8">
           {/* Brand + contact */}
-          <div className="col-span-2 sm:col-span-4 lg:col-span-1 lg:pr-6 lg:border-r border-white/15 space-y-4">
+          <div className="col-span-2 sm:col-span-4 lg:col-span-1 lg:pr-4 space-y-4">
             <Link href="/" className="inline-flex items-center" aria-label="Veda Structure home">
               <img
                 src="/veda-structure-logo-footer.webp"
