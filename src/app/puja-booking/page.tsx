@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useMemo, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check, Flame, ShieldCheck, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { toast } from "sonner";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
@@ -15,12 +15,11 @@ import {
   getPujaRitualType,
 } from "@/data/pujaData";
 import { getChadhavaByDestination } from "@/data/chadhavaData";
-import { PageHero, StickyCTA, CardGridSkeleton } from "@/components/page";
+import { PageHero, StickyCTA, CardGridSkeleton, formatINR } from "@/components/page";
 import { BookingStep1Puja } from "@/components/puja-booking/BookingStep1Puja";
 import { BookingStep2Devotee } from "@/components/puja-booking/BookingStep2Devotee";
 import { BookingStep3Addons } from "@/components/puja-booking/BookingStep3Addons";
 import { BookingStep4Review } from "@/components/puja-booking/BookingStep4Review";
-import { BookingSummaryCard } from "@/components/puja-booking/BookingSummaryCard";
 import { BookingSuccessView } from "@/components/puja-booking/BookingSuccessView";
 
 const DRAFT_STORAGE_KEY = "vedatirth_puja_booking_draft_v1";
@@ -484,8 +483,8 @@ function PujaBookingContent() {
             </ol>
           </nav>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-            <div className="lg:col-span-7 rounded-2xl border border-[#EBD7B0] bg-gradient-to-b from-[#FFFDF8] to-[#FDF2DF] p-5 sm:p-7 space-y-6 shadow-[0_8px_24px_rgba(126,15,21,0.06)]">
+          <div className="max-w-4xl mx-auto">
+            <div className="rounded-2xl border border-[#EBD7B0] bg-gradient-to-b from-[#FFFDF8] to-[#FDF2DF] p-5 sm:p-7 space-y-6 shadow-[0_8px_24px_rgba(126,15,21,0.06)]">
               {/* Selected Puja Quick Banner */}
               <div className="rounded-xl border border-[#EFE0C4] bg-[#FFF8EB] p-3.5 flex items-center gap-3.5">
                 <img
@@ -498,9 +497,6 @@ function PujaBookingContent() {
                     {selectedPuja.title}
                   </p>
                   <p className="text-xs text-[#5A4634] truncate">{selectedPuja.temple}</p>
-                  <p className="mt-1 text-base sm:text-lg font-bold text-[#7E0F15] tabular-nums">
-                    ₹{totalDakshina.toLocaleString("en-IN")}
-                  </p>
                 </div>
               </div>
               {step === 1 && (
@@ -638,49 +634,23 @@ function PujaBookingContent() {
                   <span />
                 )}
 
-                <button
-                  type="button"
-                  onClick={handleContinue}
-                  className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[15px] font-semibold shadow-[0_6px_16px_rgba(126,15,21,0.24)] transition-colors"
-                >
-                  <span>{step === 4 ? "Submit Booking Request" : "Continue"}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+                <div className="flex items-center gap-5">
+                  <div className="text-right">
+                    <p className="text-xs text-[#6B5A4A]">Estimated total</p>
+                    <p className="text-lg font-bold text-[#7E0F15] tabular-nums">{formatINR(totalDakshina)}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleContinue}
+                    className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[15px] font-semibold shadow-[0_6px_16px_rgba(126,15,21,0.24)] transition-colors"
+                  >
+                    <span>{step === 4 ? "Submit Booking Request" : "Continue"}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             </div>
 
-            <aside className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
-              <BookingSummaryCard
-                puja={selectedPuja}
-                mode={mode}
-                selectedPackage={selectedPackage}
-                packageDakshina={packageDakshina}
-                chadhavaCount={selectedChadhavaIds.length}
-                chadhavaTotal={chadhavaTotal}
-                totalDakshina={totalDakshina}
-                pujaDate={formatBookingDate(pujaDate)}
-                pujaSlot={pujaSlot}
-              />
-
-              {/* 3 Trust Cards matching reference */}
-              <div className="grid grid-cols-3 gap-2.5">
-                {[
-                  { icon: Flame, label: "Sacred Rituals" },
-                  { icon: Users, label: "Verified Purohits" },
-                  { icon: ShieldCheck, label: "Trusted Service" },
-                ].map(({ icon: Icon, label }) => (
-                  <div
-                    key={label}
-                    className="rounded-xl border border-[#EBD1A7] bg-gradient-to-b from-[#FCECD2] to-[#F8E0BA] p-3 text-center flex flex-col items-center gap-1.5"
-                  >
-                    <Icon className="w-5 h-5 text-[#B84A14]" strokeWidth={1.7} aria-hidden="true" />
-                    <span className="text-[11px] sm:text-xs font-bold text-[#2A1A12] leading-tight">
-                      {label}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </aside>
           </div>
 
           <StickyCTA
