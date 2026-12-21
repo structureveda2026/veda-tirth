@@ -162,7 +162,7 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search puja, chadhava, deity or temple…"
             aria-label="Search puja, chadhava, deity or temple"
-            className="flex-1 h-14 bg-transparent text-base text-[#2A1A12] placeholder:text-[#8A7864] outline-none focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+            className="flex-1 h-14 bg-transparent text-base text-[#2A1A12] placeholder:text-[#8A7864] !outline-none focus:!outline-none focus-visible:!outline-none [&::-webkit-search-cancel-button]:appearance-none"
           />
           <button type="button" onClick={onClose} className="w-10 h-10 -mr-2 rounded-full hover:bg-[#FBEFD6] flex items-center justify-center text-[#6B5A4A]" aria-label="Close search">
             <X className="w-5 h-5" />
