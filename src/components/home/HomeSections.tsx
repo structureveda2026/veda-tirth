@@ -44,7 +44,7 @@ const scrollItem = "w-[78vw] max-w-[290px] shrink-0 snap-start md:w-auto md:max-
 /* ------------------------------------------------------------------ */
 const SERVICES = [
   { title: "Puja & Sankalp", price: "From ₹501", image: "/card_puja_shivling.jpg", href: "/all-pujas" },
-  { title: "Temple Chadhava", price: "From ₹101", image: "/card_chadhava_flowers.jpg", href: "/chadhava" },
+  { title: "Temple Chadhava", price: "From ₹101", image: "/banner_puja_hero.jpg", href: "/chadhava" },
   { title: "Sacred Prasad", price: "Home delivery", image: "/card_prasad_laddoos.jpg", href: "/prasad" },
 ];
 

@@ -150,9 +150,9 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
   }, [q]);
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-start justify-center px-3 pt-16 sm:pt-24" role="dialog" aria-modal="true" aria-label="Search">
-      <div className="fixed inset-0 bg-[#2A0507]/55" onClick={onClose} />
-      <div className="relative w-full max-w-xl bg-[#FFFBF3] rounded-xl border border-[#EBD7B0] shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-[9999] flex items-start justify-center px-3 pt-24 sm:pt-28 pb-6 overflow-y-auto" role="dialog" aria-modal="true" aria-label="Search">
+      <div className="fixed inset-0 bg-[#2A0507]/55 backdrop-blur-[2px]" onClick={onClose} />
+      <div className="relative z-10 w-full max-w-xl bg-[#FFFBF3] rounded-2xl border border-[#EBD7B0] shadow-2xl overflow-hidden">
         <div className="flex items-center gap-2 px-4 border-b border-[#F1DDBB]">
           <Search className="w-5 h-5 text-[#7E0F15] shrink-0" aria-hidden="true" />
           <input
@@ -162,7 +162,7 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search puja, chadhava, deity or temple…"
             aria-label="Search puja, chadhava, deity or temple"
-            className="flex-1 h-14 bg-transparent text-base text-[#2A1A12] placeholder:text-[#8A7864] outline-hidden focus-visible:outline-hidden [&::-webkit-search-cancel-button]:appearance-none"
+            className="flex-1 h-14 bg-transparent text-base text-[#2A1A12] placeholder:text-[#8A7864] outline-none focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
           />
           <button type="button" onClick={onClose} className="w-10 h-10 -mr-2 rounded-full hover:bg-[#FBEFD6] flex items-center justify-center text-[#6B5A4A]" aria-label="Close search">
             <X className="w-5 h-5" />
