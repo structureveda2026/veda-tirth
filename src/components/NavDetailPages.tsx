@@ -298,13 +298,14 @@ export function ReviewsPage() {
     <main className="min-h-screen flex flex-col bg-[#FFF6E8] text-[#2A1A12]">
       <Navbar />
       <PageHero
-        title="Devotee Experiences & Reviews"
-        hindiEyebrow="॥ भक्तों के अनुभव ॥"
-        description="Read verified feedback from devotees who booked Pujas, Chadhava, and Prasad across India."
+        title="Devotee Reviews"
+        description="Real stories & divine experiences from devotees across India."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Reviews", href: "/reviews" },
         ]}
+        imageSrc="/hero_pandit_aarti_source.jpg"
+        imageAlt="Devotees and priest performing sacred aarti"
       />
       <div className="flex-1">
         <DevoteeReviews />

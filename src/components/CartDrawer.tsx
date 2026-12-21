@@ -365,43 +365,91 @@ export default function CartDrawer() {
           aria-modal="true"
           aria-labelledby="cart-drawer-title"
           onClick={(e) => e.stopPropagation()}
-          className="w-screen max-w-full sm:max-w-md bg-[#FFFFFF] shadow-2xl border-l border-[#E5E5E5] flex flex-col h-full"
+          className="w-screen max-w-full sm:max-w-md bg-[#FFF6E8] shadow-2xl border-l border-[#EBD7B0] flex flex-col h-full"
         >
-          {/* Drawer Header — White bg, 1px #E5E5E5 border */}
-          <div className="px-4 py-3.5 bg-[#FFFFFF] text-[#111111] flex items-center justify-between border-b border-[#E5E5E5] flex-shrink-0">
-            <div className="flex items-center gap-2 min-w-0">
+          {/* Drawer Header — VedaTirth Parchment & Maroon */}
+          <div className="px-4 py-3.5 bg-[#FFFDF8] text-[#2A1A12] flex items-center justify-between border-b border-[#EBD7B0] flex-shrink-0">
+            <div className="flex items-center gap-2.5 min-w-0">
               {step !== "thali" && step !== "confirmed" ? (
                 <button
                   type="button"
                   onClick={() => setStep(step === "payment" ? "sankalp" : "thali")}
-                  className="p-1.5 rounded-[8px] hover:bg-[#F5F5F5] text-[#111111] transition cursor-pointer"
+                  className="p-1.5 rounded-full hover:bg-[#FCECD2] text-[#7E0F15] transition cursor-pointer"
                   aria-label="Back"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
               ) : (
-                <ShoppingBag className="w-5 h-5 text-[#111111] shrink-0" />
+                <span className="w-9 h-9 rounded-full bg-[#FCECD2] border border-[#EBD1A7] flex items-center justify-center text-[#7E0F15] shrink-0">
+                  <ShoppingBag className="w-4 h-4" />
+                </span>
               )}
-              <h2
-                id="cart-drawer-title"
-                className="font-sans text-lg font-semibold text-[#111111] truncate"
-              >
-                {step === "thali" && "Your cart · आपकी थाली"}
-                {step === "sankalp" && "Sankalp & Address"}
-                {step === "payment" && "Dakshina & Payment"}
-                {step === "confirmed" && "Booking Confirmed"}
-              </h2>
+              <div className="min-w-0">
+                <h2
+                  id="cart-drawer-title"
+                  className="font-veda-serif text-lg font-bold text-[#7E0F15] truncate leading-tight"
+                >
+                  {step === "thali" && "Your Sacred Cart"}
+                  {step === "sankalp" && "Sankalp & Address"}
+                  {step === "payment" && "Dakshina & Payment"}
+                  {step === "confirmed" && "Booking Confirmed"}
+                </h2>
+                {step === "thali" && items.length > 0 && (
+                  <p className="text-xs text-[#6B5A4A]">
+                    {items.reduce((s, i) => s + i.quantity, 0)} items in your thali
+                  </p>
+                )}
+              </div>
             </div>
             <button
               ref={closeButtonRef}
               type="button"
               onClick={handleClose}
-              className="p-2 rounded-[8px] hover:bg-[#F5F5F5] text-[#111111] transition cursor-pointer"
+              className="p-2 rounded-full hover:bg-[#FCECD2] text-[#7E0F15] transition cursor-pointer"
               aria-label="Close cart"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
+
+          {/* 4-Step Progress Indicator */}
+          {items.length > 0 && (
+            <div className="px-4 py-2.5 bg-[#FFF9EF] border-b border-[#EFE0C4] flex-shrink-0">
+              <ol className="grid grid-cols-4 gap-1 text-center">
+                {[
+                  { id: "thali", num: 1, label: "Cart" },
+                  { id: "sankalp", num: 2, label: "Sankalp" },
+                  { id: "payment", num: 3, label: "Payment" },
+                  { id: "confirmed", num: 4, label: "Confirm" },
+                ].map((s) => {
+                  const order = { thali: 1, sankalp: 2, payment: 3, confirmed: 4 } as const;
+                  const currentNum = order[step];
+                  const done = currentNum > s.num;
+                  const active = currentNum === s.num;
+                  return (
+                    <li key={s.id} className="flex flex-col items-center gap-1">
+                      <span
+                        className={`w-6 h-6 rounded-full text-[11px] font-bold flex items-center justify-center border ${
+                          active || done
+                            ? "bg-[#7E0F15] text-white border-[#7E0F15]"
+                            : "bg-white text-[#6B5A4A] border-[#D9C29A]"
+                        }`}
+                      >
+                        {done ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : s.num}
+                      </span>
+                      <span
+                        className={`text-[11px] font-semibold ${
+                          active ? "text-[#7E0F15]" : "text-[#6B5A4A]"
+                        }`}
+                      >
+                        {s.label}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          )}
 
           {/* ======================================================== */}
           {/* STEP 1: CART ITEMS                                       */}
@@ -429,7 +477,7 @@ export default function CartDrawer() {
                           handleClose();
                           router.push("/prasad");
                         }}
-                        className="min-h-[44px] bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] text-sm font-semibold px-5 py-2.5 rounded-2xl transition cursor-pointer"
+                        className="min-h-[44px] bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold px-5 py-2.5 rounded-full transition cursor-pointer"
                       >
                         Browse Prasad
                       </button>
@@ -439,7 +487,7 @@ export default function CartDrawer() {
                           handleClose();
                           router.push("/all-pujas");
                         }}
-                        className="min-h-[44px] bg-[#FFFFFF] hover:bg-[#FFF8DB] text-[#111111] border border-[#111111] text-sm font-semibold px-5 py-2.5 rounded-2xl transition cursor-pointer"
+                        className="min-h-[44px] bg-[#FFFDF8] hover:bg-[#FCECD2] text-[#7E0F15] border border-[#D9A441] text-sm font-semibold px-5 py-2.5 rounded-full transition cursor-pointer"
                       >
                         Book a Puja
                       </button>
@@ -651,7 +699,7 @@ export default function CartDrawer() {
                   <button
                     type="button"
                     onClick={handleProceedToSankalp}
-                    className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] font-semibold text-base py-2.5 px-4 rounded-2xl transition cursor-pointer"
+                    className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 bg-[#7E0F15] hover:bg-[#5A0A0F] text-white font-semibold text-base py-2.5 px-4 rounded-full shadow-[0_6px_16px_rgba(126,15,21,0.24)] transition cursor-pointer"
                   >
                     <span>Continue · आगे बढ़ें</span>
                     <ArrowRight className="w-4 h-4" />
