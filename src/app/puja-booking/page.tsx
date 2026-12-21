@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useMemo, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
@@ -83,6 +83,8 @@ function PujaBookingContent() {
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [bookingConfirmed, setBookingConfirmed] = useState(false);
   const [confirmedOrderId, setConfirmedOrderId] = useState("");
+  const [cashfreeTestOpen, setCashfreeTestOpen] = useState(false);
+  const [isProcessingPayment, setIsProcessingPayment] = useState(false);
 
   const [mode, setMode] = useState<"online" | "in-person">("online");
   const [selectedPujaId, setSelectedPujaId] = useState<string>(ALL_PUJAS[0].id);
@@ -348,60 +350,74 @@ function PujaBookingContent() {
     setFamilyMemberInput("");
   };
 
+  const finalizeBooking = (paidViaCashfree: boolean) => {
+    setIsProcessingPayment(true);
+    setTimeout(() => {
+      const orderId = `VT-${Math.floor(100000 + Math.random() * 900000)}`;
+      setConfirmedOrderId(orderId);
+
+      addOrder({
+        orderId,
+        orderType: "puja",
+        paymentStatus: paidViaCashfree ? "paid" : "pending",
+        templeName: selectedPuja.temple,
+        templeHindi: selectedPuja.hindiTitle,
+        deityName: selectedPuja.deity,
+        templeImage: selectedPuja.image,
+        orderDate: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }),
+        devoteeName: devoteeName.trim(),
+        devoteePhone: devoteePhone.trim(),
+        gotra: gotra.trim() || "Kashyap",
+        occasion: sankalpWish,
+        destinationCity: needsPrasadAddress ? city.trim() : selectedPuja.destination,
+        destinationPincode: needsPrasadAddress ? pincode.trim() : "000000",
+        address: needsPrasadAddress
+          ? `${addressLine.trim()}, ${city.trim()} - ${pincode.trim()}`
+          : `In-Person Temple Visit (${selectedPuja.temple})`,
+        currentStatus: paidViaCashfree ? "Paid via Cashfree (Test) • Sankalp Confirmed" : "Request Received",
+        currentStatusHindi: paidViaCashfree ? "भुगतान सफल • संकल्प पक्का" : "अनुरोध प्राप्त",
+        currentStepIndex: paidViaCashfree ? 2 : 1,
+        courierName: mode === "online" ? "WhatsApp & Prasad Courier" : "In-Person Temple Seva",
+        awbNumber: orderId,
+        courierTrackingUrl: "/track-order",
+        estimatedDelivery:
+          ritualType === "festival" ? selectedPuja.fixedFestivalDate || "Festival Tithi" : pujaDate,
+        tamperSealId: `SEAL-${orderId}`,
+        amount: totalDakshina,
+        pujaMode: mode,
+        sankalpTierName: selectedPackage?.name,
+        muhuratSlot: pujaSlot,
+        familyMembersList: familyList,
+        items: [
+          {
+            name: `${selectedPuja.title} (${selectedPackage?.name || "Sankalp"})`,
+            hindiName: selectedPuja.hindiTitle,
+            quantity: 1,
+            weight: mode === "online" ? "Online Sankalp" : `In-Person (${attendeeCount} Devotees)`,
+            image: selectedPuja.image,
+          },
+        ],
+      });
+
+      try {
+        sessionStorage.removeItem(DRAFT_STORAGE_KEY);
+      } catch {
+        // ignore
+      }
+
+      setIsProcessingPayment(false);
+      setCashfreeTestOpen(false);
+      setBookingConfirmed(true);
+      toast.success(
+        paidViaCashfree
+          ? `Cashfree Test Payment Successful! Booking ${orderId}`
+          : "Booking request submitted! Our team will contact you on WhatsApp."
+      );
+    }, 500);
+  };
+
   const handleConfirmBooking = () => {
-    const orderId = `VT-${Math.floor(100000 + Math.random() * 900000)}`;
-    setConfirmedOrderId(orderId);
-
-    addOrder({
-      orderId,
-      orderType: "puja",
-      templeName: selectedPuja.temple,
-      templeHindi: selectedPuja.hindiTitle,
-      deityName: selectedPuja.deity,
-      templeImage: selectedPuja.image,
-      orderDate: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }),
-      devoteeName: devoteeName.trim(),
-      devoteePhone: devoteePhone.trim(),
-      gotra: gotra.trim() || "Kashyap",
-      occasion: sankalpWish,
-      destinationCity: needsPrasadAddress ? city.trim() : selectedPuja.destination,
-      destinationPincode: needsPrasadAddress ? pincode.trim() : "000000",
-      address: needsPrasadAddress
-        ? `${addressLine.trim()}, ${city.trim()} - ${pincode.trim()}`
-        : `In-Person Temple Visit (${selectedPuja.temple})`,
-      currentStatus: "Request Received",
-      currentStatusHindi: "अनुरोध प्राप्त",
-      currentStepIndex: 1,
-      courierName: mode === "online" ? "WhatsApp & Prasad Courier" : "In-Person Temple Seva",
-      awbNumber: orderId,
-      courierTrackingUrl: "/track-order",
-      estimatedDelivery:
-        ritualType === "festival" ? selectedPuja.fixedFestivalDate || "Festival Tithi" : pujaDate,
-      tamperSealId: `SEAL-${orderId}`,
-      amount: totalDakshina,
-      pujaMode: mode,
-      sankalpTierName: selectedPackage?.name,
-      muhuratSlot: pujaSlot,
-      familyMembersList: familyList,
-      items: [
-        {
-          name: `${selectedPuja.title} (${selectedPackage?.name || "Sankalp"})`,
-          hindiName: selectedPuja.hindiTitle,
-          quantity: 1,
-          weight: mode === "online" ? "Online Sankalp" : `In-Person (${attendeeCount} Devotees)`,
-          image: selectedPuja.image,
-        },
-      ],
-    });
-
-    try {
-      sessionStorage.removeItem(DRAFT_STORAGE_KEY);
-    } catch {
-      // ignore
-    }
-
-    setBookingConfirmed(true);
-    toast.success("Booking request submitted! Our team will contact you on WhatsApp.");
+    setCashfreeTestOpen(true);
   };
 
   return (
@@ -661,6 +677,70 @@ function PujaBookingContent() {
             secondaryLabel={step > 1 ? "Back" : undefined}
             onSecondaryAction={step > 1 ? () => setStep((s) => (s - 1) as 1 | 2 | 3 | 4) : undefined}
           />
+        </div>
+      )}
+
+      {cashfreeTestOpen && (
+        <div
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 p-4"
+          onClick={() => {
+            if (!isProcessingPayment) setCashfreeTestOpen(false);
+          }}
+        >
+          <div
+            className="w-full max-w-md rounded-2xl border border-[#EBD7B0] bg-[#FFFDF8] shadow-2xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-5 py-4 bg-[#FCECD2] border-b border-[#EBD7B0] flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="w-5 h-5 text-[#7E0F15]" aria-hidden="true" />
+                <div>
+                  <p className="text-sm font-bold text-[#2A1A12]">Cashfree Payments • Sandbox Test</p>
+                  <p className="text-xs text-[#5A4634]">VedaTirth Puja Dakshina</p>
+                </div>
+              </div>
+              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white">
+                TEST MODE
+              </span>
+            </div>
+
+            <div className="p-5 space-y-4">
+              <div className="p-3.5 rounded-xl bg-[#FFF8EB] border border-[#EBD1A7] flex items-center justify-between">
+                <span className="text-xs font-semibold text-[#5A4634]">Total Dakshina</span>
+                <span className="text-lg font-bold text-[#7E0F15] tabular-nums">
+                  {formatINR(totalDakshina)}
+                </span>
+              </div>
+
+              <div className="text-xs text-[#5A4634] space-y-1">
+                <p>
+                  <strong className="text-[#2A1A12]">Puja:</strong> {selectedPuja.title}
+                </p>
+                <p>
+                  <strong className="text-[#2A1A12]">Devotee:</strong> {devoteeName} ({devoteePhone})
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 gap-2.5 pt-1">
+                <button
+                  type="button"
+                  disabled={isProcessingPayment}
+                  onClick={() => finalizeBooking(true)}
+                  className="w-full min-h-[44px] py-2.5 px-4 rounded-full bg-[#166534] hover:bg-[#14532D] text-white text-sm font-semibold transition cursor-pointer disabled:opacity-60"
+                >
+                  {isProcessingPayment ? "Verifying Cashfree Payment..." : "Simulate Payment Success (Paid)"}
+                </button>
+                <button
+                  type="button"
+                  disabled={isProcessingPayment}
+                  onClick={() => finalizeBooking(false)}
+                  className="w-full min-h-[40px] py-2 px-4 rounded-full border border-[#D9A441] bg-[#FFF9EF] hover:bg-[#FCECD2] text-xs font-semibold text-[#7E0F15] transition cursor-pointer"
+                >
+                  Submit Request &amp; Pay Later
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       )}
 
