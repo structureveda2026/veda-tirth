@@ -72,7 +72,7 @@ function DevoteeLoginContent() {
   if (isAuthenticated && user) {
     return (
       <div className="max-w-md mx-auto py-8 text-center">
-        <div className="rounded-2xl border border-[#E3D3B3] bg-white p-6 space-y-3">
+        <div className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-6 space-y-3">
           <CheckCircle2 className="w-8 h-8 text-[#166534] mx-auto" />
           <p className="font-veda-serif text-lg font-bold text-[#2A1A12]">
             Signed in as {user.fullName}
@@ -92,7 +92,7 @@ function DevoteeLoginContent() {
 
   return (
     <div className="max-w-md mx-auto py-4 sm:py-8">
-      <div className="rounded-2xl border border-[#E3D3B3] bg-white p-6 sm:p-8 shadow-[0_6px_24px_rgba(61,10,10,0.06)] space-y-6">
+      <div className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-6 sm:p-8 shadow-[0_6px_24px_rgba(61,10,10,0.06)] space-y-6">
         <div className="text-center space-y-1">
           <p className="font-devanagari text-sm font-semibold text-[#9A6B16]">
             ॥ यजमान प्रवेश ॥

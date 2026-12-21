@@ -45,12 +45,12 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#2A1A12]">
+    <div className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
       <Navbar />
       <CartDrawer />
 
       <main className="flex-1 w-full pb-16 md:pb-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-6 md:py-8">
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
@@ -64,7 +64,7 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
             {/* Desktop Sidebar */}
             {isAuthenticated && devotee && !pathname.startsWith("/account/login") && (
               <aside className="lg:col-span-3 space-y-4">
-                <div className="rounded-2xl border border-[#E3D3B3] bg-white p-5 space-y-3">
+                <div className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 space-y-3">
                   <div>
                     <p className="font-veda-serif text-lg font-bold text-[#7E0F15] truncate">
                       {devotee.fullName}
@@ -149,12 +149,12 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
               }
             >
               {!isLoaded ? (
-                <div className="rounded-2xl border border-[#E3D3B3] bg-white p-8 animate-pulse motion-reduce:animate-none">
+                <div className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-8 animate-pulse motion-reduce:animate-none">
                   <div className="h-6 w-48 bg-[#FBEFD6] rounded mb-3" />
                   <div className="h-4 w-72 bg-[#F1DDBB] rounded" />
                 </div>
               ) : !isAuthenticated && !pathname.startsWith("/account/login") ? (
-                <div className="max-w-md mx-auto rounded-2xl border border-[#E3D3B3] bg-white p-8 text-center space-y-4">
+                <div className="max-w-md mx-auto rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-8 text-center space-y-4">
                   <h1 className="font-veda-serif text-2xl font-bold text-[#7E0F15]">
                     Sign in to Your Account
                   </h1>

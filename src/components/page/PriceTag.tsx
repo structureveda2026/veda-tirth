@@ -38,7 +38,7 @@ type BadgeTone = "maroon" | "gold" | "parchment" | "success" | "danger";
 const TONE_MAP: Record<BadgeTone, string> = {
   maroon: "bg-[#7E0F15] text-white border-[#7E0F15]",
   gold: "bg-[#FBEFD6] text-[#7E0F15] border-[#D9A441]/60",
-  parchment: "bg-[#FFF9EF] text-[#2A1A12] border-[#E3D3B3]",
+  parchment: "bg-[#FFF8EC] text-[#2A1A12] border-[#E3D3B3]",
   success: "bg-[#ECFDF5] text-[#166534] border-[#BBF7D0]",
   danger: "bg-[#FEF2F2] text-[#991B1B] border-[#FECACA]",
 };

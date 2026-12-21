@@ -50,7 +50,7 @@ export function EmptyState({
   onAction?: () => void;
 }) {
   return (
-    <div className="rounded-2xl border border-[#E3D3B3] bg-white p-8 md:p-12 text-center max-w-lg mx-auto my-6">
+    <div className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-8 md:p-12 text-center max-w-lg mx-auto my-6">
       <div className="w-12 h-12 mx-auto rounded-full bg-[#FBEFD6] border border-[#E3D3B3] flex items-center justify-center text-[#7E0F15] mb-4">
         <Icon className="w-6 h-6" aria-hidden="true" />
       </div>

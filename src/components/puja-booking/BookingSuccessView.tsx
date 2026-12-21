@@ -19,7 +19,7 @@ export function BookingSuccessView({
 }) {
   return (
     <div className="max-w-2xl mx-auto px-4 py-10 md:py-14">
-      <div className="rounded-2xl border border-[#E3D3B3] bg-white p-6 sm:p-8 text-center space-y-5 shadow-[0_6px_24px_rgba(61,10,10,0.06)]">
+      <div className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-6 sm:p-8 text-center space-y-5 shadow-[0_6px_24px_rgba(61,10,10,0.06)]">
         <div className="w-14 h-14 mx-auto rounded-full bg-[#ECFDF5] border border-[#BBF7D0] flex items-center justify-center text-[#166534]">
           <CheckCircle2 className="w-8 h-8" aria-hidden="true" />
         </div>

@@ -56,7 +56,7 @@ export default function PujaCategoryPage({ category, offerings }: PujaCategoryPa
   const otherCategories = PUJA_CATEGORIES.filter((c) => c.slug !== category.slug).slice(0, 3);
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#2A1A12]">
+    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
       <Navbar />
 
       <PageHero
@@ -135,7 +135,7 @@ export default function PujaCategoryPage({ category, offerings }: PujaCategoryPa
             <Link
               key={cat.id}
               href={`/pujas/category/${cat.slug}`}
-              className={`${cardBase} bg-white p-4 sm:p-5 flex items-center justify-between gap-3 group`}
+              className={`${cardBase} p-4 sm:p-5 flex items-center justify-between gap-3 group`}
             >
               <div className="min-w-0">
                 <p className="font-devanagari text-xs font-semibold text-[#B8893A]">{cat.hindiTitle}</p>

@@ -36,24 +36,22 @@ export default function AccountOverviewPage() {
   return (
     <div className="space-y-6">
       {/* Greeting & Profile Summary */}
-      <section className="rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section className="relative overflow-hidden rounded-xl bg-gradient-to-br from-[#7E0F15] to-[#4A070B] text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <p className="font-devanagari text-sm font-semibold text-[#9A6B16]">
-            ॥ यजमान डैशबोर्ड ॥
-          </p>
-          <h1 className="font-veda-serif text-2xl md:text-3xl font-bold text-[#7E0F15] mt-0.5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#F2C46D]">My Dashboard</p>
+          <h1 className="font-veda-serif text-2xl md:text-3xl font-bold mt-0.5">
             Namaste, {devotee?.fullName || "Devotee"}
           </h1>
-          <p className="text-sm text-[#6B5A4A] mt-1">
-            Gotra: <strong className="text-[#2A1A12]">{devotee?.primaryGotra || "Not set"}</strong> ·
-            Phone: <strong className="text-[#2A1A12]">{devotee?.phone || "—"}</strong>
+          <p className="text-sm text-white/80 mt-1">
+            Gotra: <strong className="text-white">{devotee?.primaryGotra || "Not set"}</strong> ·
+            Phone: <strong className="text-white tabular-nums">{devotee?.phone || "—"}</strong>
           </p>
         </div>
 
         <button
           type="button"
           onClick={handleDownloadSampleCertificate}
-          className="shrink-0 min-h-[44px] px-4 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] hover:bg-[#FBEFD6] text-[#7E0F15] text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+          className="shrink-0 min-h-[44px] px-4 rounded-full bg-[#D9A441] hover:bg-[#E6B455] text-[#3A0609] text-sm font-semibold inline-flex items-center gap-2 transition-colors"
         >
           <Award className="w-4 h-4" aria-hidden="true" />
           <span>Sankalp Certificate</span>
@@ -62,7 +60,7 @@ export default function AccountOverviewPage() {
 
       {/* Quick Stats / Links */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <Link href="/account/orders" className={`${cardBase} bg-white p-5 flex items-center justify-between gap-3 group`}>
+        <Link href="/account/orders" className={`${cardBase} p-5 flex items-center justify-between gap-3 group`}>
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-full bg-[#FBEFD6] border border-[#E3D3B3] flex items-center justify-center text-[#7E0F15]">
               <Package className="w-5 h-5" aria-hidden="true" />
@@ -70,14 +68,14 @@ export default function AccountOverviewPage() {
             <div>
               <p className="text-xs text-[#6B5A4A]">Orders &amp; Pujas</p>
               <p className="font-veda-serif text-xl font-bold text-[#2A1A12] tabular-nums">
-                {orders.length} ({totalPujas} Pujas · {totalPrasads} Prasad)
+                {orders.length} <span className="text-sm font-sans font-medium text-[#6B5A4A]">({totalPujas} pujas · {totalPrasads} prasad)</span>
               </p>
             </div>
           </div>
           <ArrowRight className="w-4 h-4 text-[#7E0F15]" aria-hidden="true" />
         </Link>
 
-        <Link href="/account/family-gotra" className={`${cardBase} bg-white p-5 flex items-center justify-between gap-3 group`}>
+        <Link href="/account/family-gotra" className={`${cardBase} p-5 flex items-center justify-between gap-3 group`}>
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-full bg-[#FBEFD6] border border-[#E3D3B3] flex items-center justify-center text-[#7E0F15]">
               <Users className="w-5 h-5" aria-hidden="true" />
@@ -92,7 +90,7 @@ export default function AccountOverviewPage() {
           <ArrowRight className="w-4 h-4 text-[#7E0F15]" aria-hidden="true" />
         </Link>
 
-        <Link href="/account/addresses" className={`${cardBase} bg-white p-5 flex items-center justify-between gap-3 group`}>
+        <Link href="/account/addresses" className={`${cardBase} p-5 flex items-center justify-between gap-3 group`}>
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-full bg-[#FBEFD6] border border-[#E3D3B3] flex items-center justify-center text-[#7E0F15]">
               <MapPin className="w-5 h-5" aria-hidden="true" />
@@ -109,7 +107,7 @@ export default function AccountOverviewPage() {
       </div>
 
       {/* Recent Orders */}
-      <section className="rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-6 space-y-4">
+      <section className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 sm:p-6 space-y-4">
         <div className="flex items-center justify-between gap-3">
           <h2 className="font-veda-serif text-xl font-bold text-[#7E0F15]">Recent Orders</h2>
           <Link href="/account/orders" className="text-sm font-semibold text-[#7E0F15] hover:underline">
@@ -133,7 +131,7 @@ export default function AccountOverviewPage() {
             {recentOrders.map((order) => (
               <div
                 key={order.orderId}
-                className="rounded-2xl border border-[#F1DDBB] bg-[#FFF9EF] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="rounded-lg border border-[#F1DDBB] bg-[#FFF6E6] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">

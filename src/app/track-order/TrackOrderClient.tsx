@@ -120,7 +120,7 @@ export default function TrackOrderClient() {
   };
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#2A1A12]">
+    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
       <Navbar />
 
       <PageHero
@@ -137,7 +137,7 @@ export default function TrackOrderClient() {
         {/* Search Form */}
         <form
           onSubmit={handleSubmit}
-          className="max-w-2xl mx-auto rounded-2xl border border-[#E3D3B3] bg-white p-4 sm:p-5 flex flex-col sm:flex-row gap-3 mb-8"
+          className="max-w-2xl mx-auto rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-4 sm:p-5 flex flex-col sm:flex-row gap-3 mb-8"
         >
           <div className="relative flex-1">
             <label htmlFor="track-input" className="sr-only">
@@ -167,7 +167,7 @@ export default function TrackOrderClient() {
         {matchedOrder ? (
           <div className="max-w-4xl mx-auto space-y-6">
             {/* Order Header Card */}
-            <div className="rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-6 space-y-4">
+            <div className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 sm:p-6 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#F1DDBB]">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">

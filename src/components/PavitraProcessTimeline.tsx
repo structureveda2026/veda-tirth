@@ -32,7 +32,7 @@ export default function PavitraProcessTimeline() {
       id="how-it-works"
       className="py-12 sm:py-16 bg-[#FFFFFF] relative overflow-hidden border-t border-[#EAEAEA]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
           <h2 className="font-sans text-xl sm:text-3xl leading-[1.25] font-semibold tracking-[-0.01em] text-[#111111]">
             How It Works

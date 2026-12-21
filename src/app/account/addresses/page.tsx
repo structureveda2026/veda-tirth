@@ -100,7 +100,7 @@ export default function AddressesPage() {
       {isFormOpen && (
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-6 space-y-4"
+          className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 sm:p-6 space-y-4"
         >
           <h2 className="font-veda-serif text-lg font-bold text-[#7E0F15]">New Delivery Address</h2>
 
@@ -113,7 +113,7 @@ export default function AddressesPage() {
                 className={`min-h-[38px] px-4 rounded-full text-sm font-semibold border ${
                   label === t
                     ? "bg-[#7E0F15] text-white border-[#7E0F15]"
-                    : "bg-[#FFF9EF] text-[#2A1A12] border-[#E3D3B3]"
+                    : "bg-[#FFF8EC] text-[#2A1A12] border-[#E3D3B3]"
                 }`}
               >
                 {t}
@@ -225,7 +225,7 @@ export default function AddressesPage() {
           {addresses.map((addr) => (
             <article
               key={addr.id}
-              className="rounded-2xl border border-[#E3D3B3] bg-white p-5 flex flex-col justify-between gap-4"
+              className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 flex flex-col justify-between gap-4"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">

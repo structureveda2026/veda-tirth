@@ -91,7 +91,7 @@ export default function FamilyGotraPage() {
       {/* Primary Gotra Card */}
       <form
         onSubmit={handleSaveGotra}
-        className="rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-6 space-y-4"
+        className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 sm:p-6 space-y-4"
       >
         <h2 className="font-veda-serif text-lg font-bold text-[#7E0F15]">Primary Family Gotra</h2>
         <div className="flex flex-col sm:flex-row gap-3 sm:items-end">
@@ -122,7 +122,7 @@ export default function FamilyGotraPage() {
       {/* Add Family Member */}
       <form
         onSubmit={handleAddMember}
-        className="rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-6 space-y-4"
+        className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 sm:p-6 space-y-4"
       >
         <h2 className="font-veda-serif text-lg font-bold text-[#7E0F15]">Add Family Member</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -193,7 +193,7 @@ export default function FamilyGotraPage() {
           {familyMembers.map((member) => (
             <div
               key={member.id}
-              className="rounded-2xl border border-[#E3D3B3] bg-white p-4 flex items-center justify-between gap-3"
+              className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-4 flex items-center justify-between gap-3"
             >
               <div className="min-w-0">
                 <div className="flex items-center gap-2">

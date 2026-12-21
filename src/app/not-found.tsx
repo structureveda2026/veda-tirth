@@ -6,7 +6,7 @@ import CartDrawer from "@/components/CartDrawer";
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#2A1A12]">
+    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
       <Navbar />
 
       <div className="flex-1 flex items-center justify-center px-4 py-14 sm:py-20">

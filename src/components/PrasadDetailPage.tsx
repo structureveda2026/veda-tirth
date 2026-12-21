@@ -110,7 +110,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
   };
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#2A1A12] pb-24 lg:pb-0">
+    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12] pb-24 lg:pb-0">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
@@ -171,7 +171,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
 
           {/* Buy Box */}
           <div className="lg:col-span-6 space-y-5">
-            <div className="rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-6 space-y-5">
+            <div className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 sm:p-6 space-y-5">
               <div className="flex flex-wrap items-baseline justify-between gap-3">
                 <div className="flex items-baseline gap-2.5">
                   <span className="text-3xl font-bold text-[#7E0F15] tabular-nums">
@@ -341,7 +341,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
               <Link
                 key={item.id}
                 href={`/prasad/${item.slug}`}
-                className={`${cardBase} bg-white overflow-hidden flex flex-col group`}
+                className={`${cardBase} overflow-hidden flex flex-col group`}
               >
                 <div className="relative aspect-[4/3] bg-[#FBEFD6] overflow-hidden">
                   <img

@@ -31,7 +31,7 @@ const SERVICE_DOORS = [
 export default function QuickCategoryPills() {
   return (
     <section className="bg-[#FFFFFF] border-b border-[#EAEAEA] py-6">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {SERVICE_DOORS.map((door) => {
             const Icon = door.icon;

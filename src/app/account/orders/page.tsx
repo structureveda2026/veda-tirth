@@ -90,7 +90,7 @@ export default function AccountOrdersPage() {
           {filteredOrders.map((order) => (
             <article
               key={order.orderId}
-              className="rounded-2xl border border-[#E3D3B3] bg-white p-5 space-y-4"
+              className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 space-y-4"
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 <div className="space-y-1">

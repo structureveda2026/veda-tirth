@@ -53,58 +53,60 @@ export default function SupportPage() {
   };
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#2A1A12]">
+    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
       <Navbar />
 
       <PageHero
-        title="Seva Desk & Devotee Support"
-        hindiEyebrow="॥ सेवा एवं सहायता केंद्र ॥"
-        description="Need help with a puja booking, Sankalp details, or prasad delivery? Reach us on WhatsApp, phone, or email."
+        eyebrow="Seva Desk"
+        title="How Can We Help You Today?"
+        description="Help with a puja booking, Sankalp details, video or prasad delivery. Reach us on WhatsApp, phone or email, daily 6 AM to 10 PM IST."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Support", href: "/support" },
         ]}
+        imageSrc="/help_diya_hands.jpg"
+        imageAlt="Hands holding a lit diya"
       />
 
       {/* Contact Channels */}
       <SectionShell>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <a
             href={SITE_CONFIG.contact.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-2xl border border-[#E3D3B3] bg-white hover:border-[#B8893A] p-5 space-y-2 transition-colors"
+            className="group rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] hover:border-[#D9A441] hover:shadow-[0_8px_22px_rgba(126,15,21,0.08)] p-4 sm:p-5 flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2 transition-all"
           >
-            <MessageCircle className="w-6 h-6 text-[#7E0F15]" aria-hidden="true" />
-            <h2 className="font-veda-serif text-lg font-bold text-[#2A1A12]">WhatsApp Seva</h2>
-            <p className="text-sm text-[#6B5A4A]">Fastest response for video &amp; order help</p>
+            <span className="w-11 h-11 shrink-0 rounded-full bg-[#FBEFD6] border border-[#EBD7B0] flex items-center justify-center text-[#7E0F15]"><MessageCircle className="w-5 h-5" aria-hidden="true" /></span><span className="min-w-0">
+            <h2 className="font-veda-serif text-base sm:text-lg font-bold text-[#2A1A12] group-hover:text-[#7E0F15]">WhatsApp Seva</h2>
+            <p className="text-sm text-[#5A4634]">Fastest reply for video &amp; order help</p></span>
           </a>
 
           <a
             href={`tel:+${SITE_CONFIG.contact.phoneRaw}`}
-            className="rounded-2xl border border-[#E3D3B3] bg-white hover:border-[#B8893A] p-5 space-y-2 transition-colors"
+            className="group rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] hover:border-[#D9A441] hover:shadow-[0_8px_22px_rgba(126,15,21,0.08)] p-4 sm:p-5 flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2 transition-all"
           >
-            <Phone className="w-6 h-6 text-[#7E0F15]" aria-hidden="true" />
-            <h2 className="font-veda-serif text-lg font-bold text-[#2A1A12]">Call Helpline</h2>
-            <p className="text-sm text-[#6B5A4A]">{SITE_CONFIG.contact.phoneDisplay}</p>
+            <span className="w-11 h-11 shrink-0 rounded-full bg-[#FBEFD6] border border-[#EBD7B0] flex items-center justify-center text-[#7E0F15]"><Phone className="w-5 h-5" aria-hidden="true" /></span><span className="min-w-0">
+            <h2 className="font-veda-serif text-base sm:text-lg font-bold text-[#2A1A12] group-hover:text-[#7E0F15]">Call Helpline</h2>
+            <p className="text-sm text-[#5A4634] tabular-nums">{SITE_CONFIG.contact.phoneDisplay}</p></span>
           </a>
 
           <a
             href={`mailto:${SITE_CONFIG.contact.email}`}
-            className="rounded-2xl border border-[#E3D3B3] bg-white hover:border-[#B8893A] p-5 space-y-2 transition-colors"
+            className="group rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] hover:border-[#D9A441] hover:shadow-[0_8px_22px_rgba(126,15,21,0.08)] p-4 sm:p-5 flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2 transition-all"
           >
-            <Mail className="w-6 h-6 text-[#7E0F15]" aria-hidden="true" />
-            <h2 className="font-veda-serif text-lg font-bold text-[#2A1A12]">Email Desk</h2>
-            <p className="text-sm text-[#6B5A4A] truncate">{SITE_CONFIG.contact.email}</p>
+            <span className="w-11 h-11 shrink-0 rounded-full bg-[#FBEFD6] border border-[#EBD7B0] flex items-center justify-center text-[#7E0F15]"><Mail className="w-5 h-5" aria-hidden="true" /></span><span className="min-w-0">
+            <h2 className="font-veda-serif text-base sm:text-lg font-bold text-[#2A1A12] group-hover:text-[#7E0F15]">Email Desk</h2>
+            <p className="text-sm text-[#5A4634] truncate">{SITE_CONFIG.contact.email}</p></span>
           </a>
 
           <Link
             href="/track-order"
-            className="rounded-2xl border border-[#E3D3B3] bg-white hover:border-[#B8893A] p-5 space-y-2 transition-colors"
+            className="group rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] hover:border-[#D9A441] hover:shadow-[0_8px_22px_rgba(126,15,21,0.08)] p-4 sm:p-5 flex sm:flex-col items-center sm:items-start gap-3 sm:gap-2 transition-all"
           >
-            <Truck className="w-6 h-6 text-[#7E0F15]" aria-hidden="true" />
-            <h2 className="font-veda-serif text-lg font-bold text-[#2A1A12]">Track Order</h2>
-            <p className="text-sm text-[#6B5A4A]">Check live Puja &amp; Prasad status</p>
+            <span className="w-11 h-11 shrink-0 rounded-full bg-[#FBEFD6] border border-[#EBD7B0] flex items-center justify-center text-[#7E0F15]"><Truck className="w-5 h-5" aria-hidden="true" /></span><span className="min-w-0">
+            <h2 className="font-veda-serif text-base sm:text-lg font-bold text-[#2A1A12] group-hover:text-[#7E0F15]">Track Order</h2>
+            <p className="text-sm text-[#5A4634]">Live puja &amp; prasad status</p></span>
           </Link>
         </div>
       </SectionShell>
@@ -112,10 +114,10 @@ export default function SupportPage() {
       {/* Inquiry Form + FAQs */}
       <SectionShell tint className="flex-1">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-6 rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-6">
+          <div className="lg:col-span-6 rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-4 sm:p-6 shadow-[0_6px_20px_rgba(126,15,21,0.06)]">
             <OrnateHeading title="Send a Message" subtitle="We typically reply within 2 hours." />
             {submitted ? (
-              <div className="rounded-2xl border border-[#BBF7D0] bg-[#ECFDF5] p-5 text-sm text-[#166534] space-y-2">
+              <div className="rounded-xl border border-[#BBF7D0] bg-[#ECFDF5] p-5 text-sm text-[#166534] space-y-2">
                 <p className="font-bold">Thank you, {name}!</p>
                 <p>Your inquiry has been logged. Our seva coordinator will contact you on {phone}.</p>
                 <button
@@ -178,7 +180,7 @@ export default function SupportPage() {
 
                 <button
                   type="submit"
-                  className="min-h-[46px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+                  className="w-full sm:w-auto justify-center min-h-[46px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
                 >
                   <Send className="w-4 h-4" aria-hidden="true" />
                   <span>Submit Inquiry</span>

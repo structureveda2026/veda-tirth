@@ -399,7 +399,7 @@ function PujaBookingContent() {
   };
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#2A1A12] pb-24 lg:pb-0">
+    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12] pb-24 lg:pb-0">
       <Navbar />
 
       <PageHero
@@ -459,7 +459,7 @@ function PujaBookingContent() {
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-            <div className="lg:col-span-7 rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-7 space-y-6">
+            <div className="lg:col-span-7 rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 sm:p-7 space-y-6">
               {step === 1 && (
                 <BookingStep1Puja
                   isPreselectedPuja={isPreselectedPuja}

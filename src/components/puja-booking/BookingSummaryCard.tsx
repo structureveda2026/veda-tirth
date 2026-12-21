@@ -27,7 +27,7 @@ export function BookingSummaryCard({
   pujaSlot,
 }: BookingSummaryCardProps) {
   return (
-    <div className="rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-6 shadow-[0_6px_24px_rgba(61,10,10,0.06)] space-y-4">
+    <div className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 sm:p-6 shadow-[0_6px_24px_rgba(61,10,10,0.06)] space-y-4">
       <div className="flex items-start gap-3">
         <img
           src={puja.image}

@@ -124,7 +124,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#2A1A12] antialiased font-sans selection:bg-[#D9A441]/30 selection:text-[#2A1A12]"
+        className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12] antialiased font-sans selection:bg-[#D9A441]/30 selection:text-[#2A1A12]"
       >
         <AccountProvider>
           <CartProvider>

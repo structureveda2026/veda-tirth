@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
-import { ArrowRight, Flame, Package, ShieldCheck, Video } from "lucide-react";
+import { BadgeCheck, Flame, Landmark, Package, RefreshCw, ShieldCheck, Video } from "lucide-react";
+import { HelpBand } from "@/components/home/HomeSections";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
@@ -12,7 +12,17 @@ import {
   OrnateHeading,
   FAQAccordion,
   FAQItem,
+  TrustStrip,
+  cardBase,
 } from "@/components/page";
+
+const PROCESS = [
+  { title: "Booking & Sankalp", desc: "You share names, Gotra and wish." },
+  { title: "Temple Preparation", desc: "Samagri arranged by the pujari." },
+  { title: "Ritual Performed", desc: "Sankalp recited in your name." },
+  { title: "Video Shared", desc: "Recording sent on WhatsApp." },
+  { title: "Prasad Dispatched", desc: "Sealed and tracked to your door." },
+];
 
 const PILLARS = [
   {
@@ -66,58 +76,72 @@ const SANCTITY_FAQS: FAQItem[] = [
 
 export default function SanctityClientView() {
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#2A1A12]">
+    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
       <Navbar />
 
       <PageHero
-        title="Purity & Satvik Sanctity Promise"
-        hindiEyebrow="॥ पवित्रता एवं सात्विक संकल्प ॥"
-        description="Every puja ritual and prasad box follows strict temple traditions from sanctum consecration to sealed doorstep delivery."
+        eyebrow="Sanctity Promise"
+        title="Purity in Every Ritual and Offering"
+        description="From the temple sanctum to your doorstep, every puja, chadhava and prasad box follows temple tradition and is shown to you on video."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Sanctity", href: "/sanctity" },
         ]}
         imageSrc="/hero_consecrated_prasad_thali.jpg"
-        imageAlt="Consecrated Temple Prasad"
+        imageAlt="Consecrated temple prasad thali"
+        primaryCta={{ label: "Explore Temple Pujas", href: "/all-pujas" }}
       />
 
-      <SectionShell className="flex-1">
-        <OrnateHeading
-          title="Four Pillars of Sanctity"
-          subtitle="How we maintain purity across rituals and prasad."
-        />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-          {PILLARS.map(({ badge, title, line, icon: Icon }) => (
-            <div
-              key={title}
-              className="rounded-2xl border border-[#E3D3B3] bg-white p-5 space-y-3"
-            >
-              <p className="font-devanagari text-xs font-semibold text-[#9A6B16]">{badge}</p>
-              <div className="w-10 h-10 rounded-full bg-[#FBEFD6] border border-[#E3D3B3] flex items-center justify-center text-[#7E0F15]">
-                <Icon className="w-5 h-5" aria-hidden="true" />
-              </div>
-              <h3 className="font-veda-serif text-lg font-bold text-[#2A1A12]">{title}</h3>
-              <p className="text-sm text-[#6B5A4A] leading-relaxed">{line}</p>
+      <SectionShell>
+        <OrnateHeading title="Four Pillars of Sanctity" subtitle="How we keep every seva pure and verifiable." />
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+          {PILLARS.map(({ title, line, icon: Icon }, i) => (
+            <div key={title} className={`${cardBase} p-4 sm:p-5 text-center`}>
+              <span className="mx-auto flex w-12 h-12 sm:w-14 sm:h-14 items-center justify-center rounded-full bg-[#FBEFD6] border border-[#EBD7B0] text-[#7E0F15]">
+                <Icon className="w-6 h-6" strokeWidth={1.6} aria-hidden="true" />
+              </span>
+              <p className="mt-3 text-[11px] font-semibold uppercase tracking-wider text-[#B8893A]">Pillar {i + 1}</p>
+              <h3 className="mt-0.5 font-veda-serif text-base sm:text-lg font-bold text-[#2A1A12]">{title}</h3>
+              <p className="mt-1.5 text-xs sm:text-sm text-[#5A4634] leading-relaxed">{line}</p>
             </div>
           ))}
         </div>
       </SectionShell>
 
       <SectionShell tint>
+        <OrnateHeading title="From Sanctum to Your Home" subtitle="What happens after you book." />
+        <ol className="grid grid-cols-1 md:grid-cols-5 gap-3 sm:gap-4">
+          {PROCESS.map((step, i) => (
+            <li key={step.title} className="relative rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-4 flex md:flex-col gap-3 md:gap-2">
+              <span className="w-9 h-9 shrink-0 rounded-full bg-[#7E0F15] text-white font-veda-serif text-lg font-bold flex items-center justify-center">
+                {i + 1}
+              </span>
+              <span>
+                <span className="block font-bold text-[#2A1A12]">{step.title}</span>
+                <span className="block mt-0.5 text-sm text-[#5A4634] leading-snug">{step.desc}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </SectionShell>
+
+      <TrustStrip
+        items={[
+          { icon: Landmark, title: "Temple Trust Partners", desc: "Kashi, Ayodhya, Vrindavan, Haridwar" },
+          { icon: BadgeCheck, title: "FSSAI Compliant", desc: "Food-safe prasad packing" },
+          { icon: Video, title: "Video Proof", desc: "Every sankalp recorded" },
+          { icon: RefreshCw, title: "Seal Guarantee", desc: "Replacement if damaged" },
+        ]}
+      />
+
+      <SectionShell>
         <OrnateHeading title="Sanctity FAQs" />
-        <div className="max-w-3xl">
+        <div className="max-w-3xl mx-auto">
           <FAQAccordion items={SANCTITY_FAQS} includeJsonLd />
         </div>
-        <div className="mt-6">
-          <Link
-            href="/all-pujas"
-            className="min-h-[46px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
-          >
-            <span>Explore Temple Pujas</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
-        </div>
       </SectionShell>
+
+      <HelpBand title="Have a question about purity or process?" subtitle="Talk to our seva desk before you book." />
 
       <VedicFooter />
       <CartDrawer />

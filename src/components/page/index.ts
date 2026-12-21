@@ -10,3 +10,5 @@ export type { FAQItem } from "./FAQAccordion";
 export { LegalPageTemplate } from "./LegalPageTemplate";
 export type { LegalSection } from "./LegalPageTemplate";
 export { OrnateHeading, SectionShell, GoldLink, btnPrimary, btnSecondary, cardBase, VEDA } from "@/components/home/shared";
+export { chipClass, FilterPanel, TrustStrip } from "./ReferenceBlocks";
+export type { TrustItem } from "./ReferenceBlocks";

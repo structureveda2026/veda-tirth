@@ -171,7 +171,7 @@ export default function ChadhavaDetailPage({ offering }: ChadhavaDetailPageProps
   };
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#2A1A12] pb-24 lg:pb-0">
+    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12] pb-24 lg:pb-0">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
@@ -216,7 +216,7 @@ export default function ChadhavaDetailPage({ offering }: ChadhavaDetailPageProps
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#E3D3B3] bg-white p-5 space-y-3">
+            <div className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 space-y-3">
               <h2 className="font-veda-serif text-xl font-bold text-[#7E0F15]">
                 What Is Offered
               </h2>
@@ -248,7 +248,7 @@ export default function ChadhavaDetailPage({ offering }: ChadhavaDetailPageProps
           <div ref={formSectionRef} className="lg:col-span-5 lg:sticky lg:top-24">
             <form
               onSubmit={handleProceedToCheckout}
-              className="rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-6 shadow-[0_6px_24px_rgba(61,10,10,0.06)] space-y-4"
+              className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 sm:p-6 shadow-[0_6px_24px_rgba(61,10,10,0.06)] space-y-4"
             >
               <div className="flex items-baseline justify-between gap-2 pb-3 border-b border-[#F1DDBB]">
                 <div>
@@ -378,7 +378,7 @@ export default function ChadhavaDetailPage({ offering }: ChadhavaDetailPageProps
               <Link
                 key={item.id}
                 href={`/chadhava/${item.id}`}
-                className={`${cardBase} bg-white overflow-hidden flex flex-col group`}
+                className={`${cardBase} overflow-hidden flex flex-col group`}
               >
                 <div className="relative aspect-[16/10] bg-[#FBEFD6] overflow-hidden">
                   <img

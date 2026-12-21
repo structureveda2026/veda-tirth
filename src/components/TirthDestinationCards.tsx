@@ -34,7 +34,7 @@ export default function TirthDestinationCards({
       {/* Subtle Background Watermark */}
       <div className="absolute inset-0 opacity-[0.035] pointer-events-none bg-[radial-gradient(#D9A441_1px,transparent_1px)] [background-size:24px_24px]" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 relative z-10">
         
         {/* Section Header - Compact Spacing */}
         <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-7 space-y-1.5">

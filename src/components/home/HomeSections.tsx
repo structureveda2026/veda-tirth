@@ -374,14 +374,20 @@ const STEPS = [
   { title: "Prasad", desc: "Prasad, Gangajal and Raksha Sutra delivered", icon: Gift },
 ];
 
-export function HowItWorks() {
+export type SevaStep = { title: string; desc: string; icon: React.ComponentType<{ className?: string; strokeWidth?: number }> };
+
+export function HowItWorks({
+  title: heading = "Your Seva, in Four Simple Steps",
+  steps = STEPS as SevaStep[],
+  showLinks = true,
+}: { title?: string; steps?: SevaStep[]; showLinks?: boolean } = {}) {
   return (
     <HomeSection id="how-it-works">
-      <TempleHeading title="Your Seva, in Four Simple Steps" />
+      <TempleHeading title={heading} />
       <ol className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-6">
-        {STEPS.map(({ title, desc, icon: Icon }, i) => (
+        {steps.map(({ title, desc, icon: Icon }, i) => (
           <li key={title} className="relative flex flex-col items-center text-center px-1">
-            {i < STEPS.length - 1 && (
+            {i < steps.length - 1 && (
               <ArrowRight className="hidden lg:block absolute top-5 -right-3 w-6 h-6 text-[#C0571B]" aria-hidden="true" />
             )}
             <span className="flex items-center gap-2">
@@ -393,7 +399,7 @@ export function HowItWorks() {
           </li>
         ))}
       </ol>
-      <p className="mt-5 text-center text-sm">
+      {showLinks && <p className="mt-5 text-center text-sm">
         <Link href="/sanctity" className="font-semibold text-[#7E0F15] hover:underline underline-offset-4">
           See our sanctity process
         </Link>
@@ -401,7 +407,7 @@ export function HowItWorks() {
         <Link href="/track-order" className="font-semibold text-[#7E0F15] hover:underline underline-offset-4">
           Track an order
         </Link>
-      </p>
+      </p>}
     </HomeSection>
   );
 }
@@ -417,7 +423,10 @@ function WhatsAppGlyph({ className = "w-5 h-5" }: { className?: string }) {
   );
 }
 
-export function HelpBand() {
+export function HelpBand({
+  title = "Not sure which puja to choose?",
+  subtitle = "Ask our seva desk for guidance on occasion, Dham and muhurat.",
+}: { title?: string; subtitle?: string } = {}) {
   const { contact } = SITE_CONFIG;
   return (
     <section className="w-full max-w-[1240px] mx-auto px-4 sm:px-6 pt-2 pb-8 sm:pb-10">
@@ -430,8 +439,8 @@ export function HelpBand() {
           className="h-full w-full min-h-[96px] object-cover row-span-2 lg:row-span-1 [mask-image:linear-gradient(to_right,black_65%,transparent)]"
         />
         <div className="py-4 pr-4 pl-3 sm:pl-5">
-          <h2 className="font-veda-serif text-lg sm:text-2xl font-bold leading-tight text-white">Not sure which puja to choose?</h2>
-          <p className="mt-1 text-sm text-white/85">Ask our seva desk for guidance on occasion, Dham and muhurat.</p>
+          <h2 className="font-veda-serif text-lg sm:text-2xl font-bold leading-tight text-white">{title}</h2>
+          <p className="mt-1 text-sm text-white/85">{subtitle}</p>
         </div>
         <div className="col-start-2 lg:col-start-3 flex flex-wrap items-center gap-2 sm:gap-4 pb-4 pr-4 pl-3 sm:pl-5 lg:p-0 lg:pr-6">
           <a

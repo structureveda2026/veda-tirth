@@ -16,39 +16,21 @@ export const VEDA = {
   border: "#E3D3B3",
 };
 
+/** Section heading used across inner pages: centred serif title with thin gold rules. */
 export function OrnateHeading({
   title,
   subtitle,
-  eyebrow,
   id,
   action,
 }: {
   title: string;
   subtitle?: string;
+  /** Kept for API compatibility; no longer rendered. */
   eyebrow?: string;
   id?: string;
   action?: { href: string; label: string };
 }) {
-  return (
-    <div id={id} className="scroll-mt-24 mb-4 sm:mb-5 flex items-end justify-between gap-4">
-      <div className="min-w-0">
-        {eyebrow && <p className="font-devanagari text-sm font-semibold text-[#9A6B16] leading-tight">{eyebrow}</p>}
-        <h2 className="font-veda-serif text-xl sm:text-3xl font-bold text-[#7E0F15] leading-tight tracking-normal">
-          {title}
-        </h2>
-        {subtitle && <p className="mt-1 text-sm sm:text-sm text-[#6B5A4A] leading-snug">{subtitle}</p>}
-      </div>
-      {action && (
-        <Link
-          href={action.href}
-          className="shrink-0 inline-flex items-center gap-1 min-h-[44px] text-sm sm:text-sm font-semibold text-[#7E0F15] hover:underline underline-offset-4"
-        >
-          {action.label}
-          <ArrowRight className="w-4 h-4" aria-hidden="true" />
-        </Link>
-      )}
-    </div>
-  );
+  return <TempleHeading title={title} subtitle={subtitle} action={action} id={id} />;
 }
 
 export function SectionShell({
@@ -65,9 +47,9 @@ export function SectionShell({
   return (
     <section
       id={id}
-      className={`scroll-mt-20 ${tint ? "bg-[#FBEFD6] border-y border-[#F1DDBB]" : ""} ${className}`}
+      className={`scroll-mt-28 ${tint ? "bg-[#FBEDD5] border-y border-[#EBD7B0]" : ""} ${className}`}
     >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-7 sm:py-10">{children}</div>
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-7 sm:py-9">{children}</div>
     </section>
   );
 }
@@ -89,7 +71,7 @@ export const btnPrimary =
 export const btnSecondary =
   "inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-full border border-[#7E0F15]/40 bg-[#FFF9EF] hover:bg-[#FFF9EF] text-[#7E0F15] text-sm font-semibold transition-colors";
 export const cardBase =
-  "bg-[#FFF9EF] rounded-2xl border border-[#E3D3B3] shadow-[0_2px_8px_rgba(120,60,10,0.06)] hover:border-[#B8893A] hover:shadow-[0_8px_20px_rgba(120,60,10,0.12)] transition-all duration-200";
+  "bg-[#FFFBF3] rounded-xl border border-[#EBD7B0] shadow-[0_4px_14px_rgba(126,15,21,0.07)] hover:border-[#D9A441] hover:shadow-[0_10px_24px_rgba(126,15,21,0.13)] transition-all duration-200";
 
 /* ------------------------------------------------------------------ */
 /* Homepage (reference theme) primitives                               */

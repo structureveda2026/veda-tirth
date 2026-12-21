@@ -108,7 +108,7 @@ export default function DevoteeReviews() {
 
   return (
     <section id="reviews" className="py-10 sm:py-12 bg-[#FFF8DB] border-t border-[#EAEAEA] relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-8 space-y-2">
           <h2 className="font-sans text-xl leading-[32px] sm:text-3xl sm:leading-[36px] font-bold tracking-[-0.01em] text-[#111111]">

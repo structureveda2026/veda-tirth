@@ -54,7 +54,7 @@ export default function VedicTrustAndFaqSection() {
 
   return (
     <section className="py-8 sm:py-10 bg-[#FFFFFF] via-[#FFF8DB] to-[#FFFFFF] border-t border-[#D9A441]/40 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
         
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-6 space-y-2">

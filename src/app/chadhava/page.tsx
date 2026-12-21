@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, MapPin, Sparkles } from "lucide-react";
+import { ArrowRight, Flame, HandHeart, Landmark, MapPin, ScrollText, ShieldCheck, Sparkles, Video } from "lucide-react";
+import { HelpBand, HowItWorks } from "@/components/home/HomeSections";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import CartDrawer from "@/components/CartDrawer";
@@ -13,9 +14,11 @@ import {
   OrnateHeading,
   CardGridSkeleton,
   EmptyState,
-  VedaBadge,
   formatINR,
   cardBase,
+  FilterPanel,
+  TrustStrip,
+  chipClass,
 } from "@/components/page";
 
 const TEMPLE_FILTERS = [
@@ -48,43 +51,41 @@ export default function ChadhavaPage() {
       : [{ key: selectedFilter, title: "" }];
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#2A1A12]">
+    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
       <Navbar />
 
       <PageHero
-        title="Mandir Chadhava Offerings"
-        hindiEyebrow="॥ मंदिर चढ़ावा एवं अर्पण ॥"
-        description="Offer Bilva Patra, Sindoor Chola, Ganga Deep Daan, or Shani Tel Abhishek directly at India's revered temples in your Gotra."
+        eyebrow="Temple Chadhava"
+        title="Offer Chadhava at the Sanctum"
+        description="Bilva Patra, Sindoor Chola, Ganga Deep Daan or Shani Tel Abhishek, offered in your name and Gotra at India's revered temples."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Chadhava", href: "/chadhava" },
         ]}
         imageSrc="/banner_chadhava_hero.jpg"
-        imageAlt="Mandir Chadhava Sanctum Offerings"
+        imageAlt="Chadhava offerings placed before the temple sanctum"
       />
 
-      {/* Temple Filter Bar */}
-      <section className="bg-[#FBEFD6] border-b border-[#F1DDBB]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center gap-2 overflow-x-auto veda-noscroll">
+      <FilterPanel>
+        <div className="flex items-center gap-2 overflow-x-auto veda-noscroll -mx-3 sm:-mx-4 px-3 sm:px-4" role="group" aria-label="Filter by temple">
           {TEMPLE_FILTERS.map((tab) => {
             const active = selectedFilter === tab.id;
+            const count = tab.id === "all" ? offerings.length : offerings.filter((i) => i.destination === tab.id).length;
             return (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => setSelectedFilter(tab.id)}
-                className={`min-h-[40px] px-4 rounded-full text-sm font-semibold whitespace-nowrap border transition-colors ${
-                  active
-                    ? "bg-[#7E0F15] text-white border-[#7E0F15]"
-                    : "bg-white text-[#2A1A12] border-[#E3D3B3] hover:border-[#B8893A]"
-                }`}
+                aria-pressed={active}
+                className={chipClass(active)}
               >
                 {tab.label}
+                {offerings.length > 0 && <span className={active ? "text-white/80" : "text-[#8A7864]"}>({count})</span>}
               </button>
             );
           })}
         </div>
-      </section>
+      </FilterPanel>
 
       <SectionShell className="flex-1">
         {isLoading && offerings.length === 0 ? (
@@ -92,13 +93,13 @@ export default function ChadhavaPage() {
         ) : filteredOfferings.length === 0 ? (
           <EmptyState
             icon={Sparkles}
-            title="No Chadhava Offerings Found"
-            description="Try selecting a different temple filter to view available offerings."
-            actionLabel="Show All Mandirs"
+            title="No chadhava offerings here yet"
+            description="Try another temple to see its available offerings."
+            actionLabel="Show all temples"
             onAction={() => setSelectedFilter("all")}
           />
         ) : (
-          <div className="space-y-10">
+          <div className="space-y-8 sm:space-y-10">
             {groups.map((group) => {
               const groupItems =
                 selectedFilter === "all"
@@ -113,69 +114,47 @@ export default function ChadhavaPage() {
 
               return (
                 <div key={group.key}>
-                  {group.title && (
-                    <OrnateHeading
-                      title={group.title}
-                      subtitle={`${groupItems.length} sacred ${
-                        groupItems.length === 1 ? "offering" : "offerings"
-                      }`}
-                    />
-                  )}
+                  {group.title && <OrnateHeading title={group.title} />}
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
                     {groupItems.map((item) => (
-                      <article
-                        key={item.id}
-                        className={`${cardBase} bg-white overflow-hidden flex flex-col justify-between group`}
-                      >
-                        <div>
-                          <Link
-                            href={`/chadhava/${item.id}`}
-                            className="relative aspect-[16/10] bg-[#FBEFD6] overflow-hidden block"
-                          >
-                            <img
-                              src={item.image}
-                              alt={`${item.name} at ${item.templeName}`}
-                              loading="lazy"
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                            />
-                            <div className="absolute top-3 left-3">
-                              <VedaBadge tone="parchment">
-                                {item.deityName || item.category}
-                              </VedaBadge>
-                            </div>
-                          </Link>
-
-                          <div className="p-4 space-y-2">
-                            <Link href={`/chadhava/${item.id}`} className="block">
-                              <h3 className="font-veda-serif text-lg font-bold text-[#2A1A12] group-hover:text-[#7E0F15] transition-colors line-clamp-2">
-                                {item.name}
-                              </h3>
-                            </Link>
-                            <p className="text-xs font-semibold text-[#7E0F15] flex items-start gap-1">
-                              <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
-                              <span className="line-clamp-1">
-                                {item.templeName}
-                                {item.templeLocation ? ` · ${item.templeLocation}` : ""}
-                              </span>
-                            </p>
-                            <p className="text-sm text-[#6B5A4A] leading-relaxed line-clamp-2">
-                              {item.description}
-                            </p>
-                          </div>
+                      <article key={item.id} className={`${cardBase} relative overflow-hidden flex flex-col group`}>
+                        <div className="relative h-32 sm:h-44 bg-[#FBEFD6] overflow-hidden">
+                          <img
+                            src={item.image}
+                            alt=""
+                            loading="lazy"
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                          {(item.deityName || item.category) && (
+                            <span className="absolute top-2 left-2 max-w-[calc(100%-1rem)] truncate rounded-full bg-[#FFFBF3]/95 px-2.5 py-0.5 text-[11px] sm:text-xs font-semibold text-[#7E0F15]">
+                              {item.deityName || item.category}
+                            </span>
+                          )}
                         </div>
 
-                        <div className="px-4 pb-4 pt-3 border-t border-[#F1DDBB] flex items-center justify-between gap-3">
-                          <span className="text-lg font-bold text-[#7E0F15] tabular-nums">
-                            {formatINR(item.price)}
-                          </span>
-                          <Link
-                            href={`/chadhava/${item.id}`}
-                            className="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold transition-colors"
-                          >
-                            <span>Offer Chadhava</span>
-                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                          </Link>
+                        <div className="p-3 sm:p-3.5 flex flex-col flex-1">
+                          <h3 className="text-sm sm:text-[15px] font-bold text-[#2A1A12] leading-snug line-clamp-2">
+                            <Link href={`/chadhava/${item.id}`} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:underline">
+                              {item.name}
+                            </Link>
+                          </h3>
+                          <p className="mt-1 text-xs text-[#6B5A4A] flex items-start gap-1">
+                            <MapPin className="w-3.5 h-3.5 shrink-0 mt-px text-[#B8893A]" aria-hidden="true" />
+                            <span className="line-clamp-1">{item.templeName}</span>
+                          </p>
+                          <p className="hidden sm:block mt-1.5 text-sm text-[#5A4634] leading-snug line-clamp-2">{item.description}</p>
+
+                          <div className="mt-auto pt-3 flex items-center justify-between gap-2">
+                            <span className="text-base sm:text-lg font-bold text-[#7E0F15] tabular-nums">{formatINR(item.price)}</span>
+                            <span
+                              aria-hidden="true"
+                              className="inline-flex items-center gap-1 min-h-[36px] px-3 rounded-lg bg-[#7E0F15] group-hover:bg-[#5A0A0F] text-white text-xs sm:text-sm font-semibold transition-colors"
+                            >
+                              Offer
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </span>
+                          </div>
                         </div>
                       </article>
                     ))}
@@ -186,6 +165,26 @@ export default function ChadhavaPage() {
           </div>
         )}
       </SectionShell>
+
+      <TrustStrip
+        items={[
+          { icon: Landmark, title: "Offered at the Sanctum", desc: "By temple-appointed pujaris" },
+          { icon: ScrollText, title: "Name & Gotra Sankalp", desc: "Taken before every offering" },
+          { icon: Video, title: "Offering Video", desc: "Sent on WhatsApp" },
+          { icon: ShieldCheck, title: "Secure Payment", desc: "UPI, cards and net banking" },
+        ]}
+      />
+      <HowItWorks
+        title="How Chadhava Works"
+        showLinks={false}
+        steps={[
+          { title: "Choose Offering", desc: "Pick a temple and chadhava", icon: HandHeart },
+          { title: "Share Sankalp", desc: "Name, Gotra and wish", icon: ScrollText },
+          { title: "Offered at Mandir", desc: "Placed before the deity", icon: Flame },
+          { title: "Video & Blessings", desc: "Video on WhatsApp within 24–48 hours", icon: Video },
+        ]}
+      />
+      <HelpBand title="Need help choosing a chadhava?" subtitle="Our seva desk can suggest the right offering for your occasion." />
 
       <VedicFooter />
       <CartDrawer />

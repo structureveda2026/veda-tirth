@@ -29,9 +29,9 @@ export default function PincodeDeliveryBar() {
   };
 
   return (
-    <section className="py-5 bg-[#FBEFD6] border-b border-[#F1DDBB]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl bg-white border border-[#E3D3B3] p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+    <section className="py-3 sm:py-4">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+        <div className="rounded-xl bg-gradient-to-r from-[#FBEBD3] to-[#FDF3E2] border border-[#EBD7B0] p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
           <div className="lg:col-span-4 flex items-center gap-3">
             <div className="w-11 h-11 rounded-full bg-[#FBEFD6] border border-[#E3D3B3] flex items-center justify-center text-[#7E0F15] shrink-0">
               <MapPin className="w-5 h-5" aria-hidden="true" />
@@ -80,7 +80,7 @@ export default function PincodeDeliveryBar() {
                   className={`px-2.5 py-1 rounded-full border text-xs font-semibold transition-colors ${
                     pinInput === sample.pin
                       ? "bg-[#7E0F15] text-white border-[#7E0F15]"
-                      : "bg-[#FFF9EF] text-[#2A1A12] border-[#E3D3B3] hover:border-[#B8893A]"
+                      : "bg-[#FFF8EC] text-[#2A1A12] border-[#E3D3B3] hover:border-[#B8893A]"
                   }`}
                 >
                   {sample.label}

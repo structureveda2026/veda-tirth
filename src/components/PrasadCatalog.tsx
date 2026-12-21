@@ -71,7 +71,7 @@ export default function PrasadCatalog({
         limit ? "bg-[#FFF8DB]" : "bg-[#FFFFFF]"
       )}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 relative z-10">
         {/* Header & Filter Controls */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-7 gap-4 border-b border-[#EAEAEA] pb-5">
           <div className="space-y-1.5">

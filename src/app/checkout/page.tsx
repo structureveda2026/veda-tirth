@@ -137,7 +137,7 @@ export default function CheckoutPage() {
   };
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#2A1A12] pb-24 lg:pb-0">
+    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12] pb-24 lg:pb-0">
       <Navbar />
 
       <PageHero
@@ -153,7 +153,7 @@ export default function CheckoutPage() {
 
       <SectionShell className="flex-1">
         {confirmedId ? (
-          <div className="max-w-xl mx-auto rounded-2xl border border-[#E3D3B3] bg-white p-6 sm:p-8 text-center space-y-4">
+          <div className="max-w-xl mx-auto rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-6 sm:p-8 text-center space-y-4">
             <div className="w-14 h-14 mx-auto rounded-full bg-[#ECFDF5] border border-[#BBF7D0] flex items-center justify-center text-[#166534]">
               <CheckCircle2 className="w-8 h-8" aria-hidden="true" />
             </div>
@@ -215,7 +215,7 @@ export default function CheckoutPage() {
                 ))}
               </ol>
 
-              <div className="rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-6 space-y-4">
+              <div className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 sm:p-6 space-y-4">
                 {step === 1 && (
                   <>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -354,7 +354,7 @@ export default function CheckoutPage() {
               </div>
             </div>
 
-            <aside className="lg:col-span-5 lg:sticky lg:top-24 rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-6 space-y-3">
+            <aside className="lg:col-span-5 lg:sticky lg:top-24 rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 sm:p-6 space-y-3">
               <h2 className="font-veda-serif text-xl font-bold text-[#7E0F15]">
                 Thali Summary ({items.length})
               </h2>

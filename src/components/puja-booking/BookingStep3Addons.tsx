@@ -129,7 +129,7 @@ export function BookingStep3Addons({
 
       {/* Prasad Delivery Address */}
       {needsPrasadAddress && (
-        <div className="rounded-2xl border border-[#E3D3B3] bg-white p-5 space-y-4">
+        <div className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-veda-serif text-lg font-bold text-[#7E0F15]">
               Prasad Delivery Address

@@ -39,7 +39,7 @@ const PILLARS = [
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#2A1A12]">
+    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
       <Navbar />
 
       <PageHero
@@ -64,7 +64,7 @@ export default function AboutPage() {
           {PILLARS.map(({ icon: Icon, title, desc }) => (
             <div
               key={title}
-              className="rounded-2xl border border-[#E3D3B3] bg-white p-5 space-y-3"
+              className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 space-y-3"
             >
               <div className="w-10 h-10 rounded-full bg-[#FBEFD6] border border-[#E3D3B3] flex items-center justify-center text-[#7E0F15]">
                 <Icon className="w-5 h-5" aria-hidden="true" />

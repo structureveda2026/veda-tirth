@@ -32,7 +32,7 @@ export default function CartPage() {
   } = useCart();
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#2A1A12] pb-24 lg:pb-0">
+    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12] pb-24 lg:pb-0">
       <Navbar />
 
       <PageHero
@@ -68,7 +68,7 @@ export default function CartPage() {
               ))}
             </div>
 
-            <aside className="lg:col-span-4 lg:sticky lg:top-24 rounded-2xl border border-[#E3D3B3] bg-white p-5 sm:p-6 space-y-4">
+            <aside className="lg:col-span-4 lg:sticky lg:top-24 rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 sm:p-6 space-y-4">
               <h2 className="font-veda-serif text-xl font-bold text-[#7E0F15]">
                 Order Summary
               </h2>

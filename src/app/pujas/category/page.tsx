@@ -42,7 +42,7 @@ export default function PujaCategoriesIndexPage() {
   };
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#2A1A12]">
+    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -78,7 +78,7 @@ export default function PujaCategoriesIndexPage() {
               <Link
                 key={cat.id}
                 href={`/pujas/category/${cat.slug}`}
-                className={`${cardBase} bg-white overflow-hidden flex flex-col group`}
+                className={`${cardBase} overflow-hidden flex flex-col group`}
               >
                 <div className="relative aspect-[16/10] bg-[#FBEFD6] overflow-hidden">
                   <img

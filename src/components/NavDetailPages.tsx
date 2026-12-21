@@ -70,7 +70,7 @@ export function TirthDetailPage({ id }: { id: string }) {
 
   if (!destination) {
     return (
-      <main className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#2A1A12]">
+      <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
         <Navbar />
         <div className="flex-1 flex items-center justify-center px-4 py-12">
           <EmptyState
@@ -115,7 +115,7 @@ export function TirthDetailPage({ id }: { id: string }) {
   };
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#2A1A12]">
+    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(placeJsonLd) }}
@@ -156,7 +156,7 @@ export function TirthDetailPage({ id }: { id: string }) {
                 {destination.description}
               </p>
             </div>
-            <div className="lg:col-span-5 rounded-2xl border border-[#E3D3B3] bg-white p-5 space-y-3">
+            <div className="lg:col-span-5 rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 space-y-3">
               <h3 className="font-veda-serif text-lg font-bold text-[#7E0F15] flex items-center gap-2">
                 <Clock className="w-4 h-4" aria-hidden="true" />
                 <span>Daily Aarti &amp; Darshan Timings</span>
@@ -202,7 +202,7 @@ export function TirthDetailPage({ id }: { id: string }) {
               <Link
                 key={item.id}
                 href={`/chadhava/${item.id}`}
-                className={`${cardBase} bg-white overflow-hidden flex flex-col group`}
+                className={`${cardBase} overflow-hidden flex flex-col group`}
               >
                 <div className="relative aspect-[16/10] bg-[#FBEFD6] overflow-hidden">
                   <img
@@ -226,7 +226,7 @@ export function TirthDetailPage({ id }: { id: string }) {
               <Link
                 key={item.id}
                 href={`/prasad/${item.slug}`}
-                className={`${cardBase} bg-white overflow-hidden flex flex-col group`}
+                className={`${cardBase} overflow-hidden flex flex-col group`}
               >
                 <div className="relative aspect-[16/10] bg-[#FBEFD6] overflow-hidden">
                   <img
@@ -269,7 +269,7 @@ export function TirthDetailPage({ id }: { id: string }) {
             <Link
               key={d.id}
               href={`/tirthas/${d.id}`}
-              className={`${cardBase} bg-white p-4 flex items-center justify-between gap-3 group`}
+              className={`${cardBase} p-4 flex items-center justify-between gap-3 group`}
             >
               <div className="min-w-0">
                 <p className="font-devanagari text-xs font-semibold text-[#B8893A]">{d.hindiName}</p>
@@ -295,7 +295,7 @@ export function PujaDetailPage({ id }: { id: string }) {
 
 export function ReviewsPage() {
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#2A1A12]">
+    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
       <Navbar />
       <PageHero
         title="Devotee Experiences & Reviews"

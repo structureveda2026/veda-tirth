@@ -19,7 +19,7 @@ export function CartItemRow({
   onRemove,
 }: CartItemRowProps) {
   return (
-    <div className="rounded-2xl border border-[#E3D3B3] bg-white p-3.5 sm:p-4 flex gap-3.5 items-start">
+    <div className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-3.5 sm:p-4 flex gap-3.5 items-start">
       <img
         src={product.images[0]}
         alt={product.name}

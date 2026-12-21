@@ -171,7 +171,7 @@ export default function HeroSection() {
       </button>
 
       {/* Main Hero Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 min-h-[420px] lg:min-h-[500px] flex items-center relative z-20">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-10 sm:py-14 lg:py-16 min-h-[420px] lg:min-h-[500px] flex items-center relative z-20">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           {/* Left: Platform Identity & Headline */}
           <div className="lg:col-span-7 space-y-3.5 text-center lg:text-left">

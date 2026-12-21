@@ -32,7 +32,7 @@ export function LegalPageTemplate({
   const [tocOpen, setTocOpen] = useState(false);
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF9EF] text-[#2A1A12]">
+    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
       <Navbar />
       <PageHero
         title={title}
@@ -46,7 +46,7 @@ export function LegalPageTemplate({
 
       <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 md:py-14 flex-1">
         {/* Mobile collapsible Table of Contents */}
-        <div className="lg:hidden mb-6 rounded-2xl border border-[#E3D3B3] bg-white overflow-hidden">
+        <div className="lg:hidden mb-6 rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] overflow-hidden">
           <button
             type="button"
             aria-expanded={tocOpen}
@@ -75,7 +75,7 @@ export function LegalPageTemplate({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
           {/* Desktop sticky TOC */}
           <aside className="hidden lg:block lg:col-span-4">
-            <div className="sticky top-24 rounded-2xl border border-[#E3D3B3] bg-white p-5">
+            <div className="sticky top-24 rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5">
               <h2 className="font-veda-serif text-lg font-bold text-[#7E0F15] mb-3">Contents</h2>
               <nav aria-label="Legal sections" className="space-y-1.5">
                 {sections.map((s) => (
