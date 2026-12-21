@@ -100,7 +100,7 @@ export default function AddressesPage() {
       {isFormOpen && (
         <form
           onSubmit={handleSubmit}
-          className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 sm:p-6 space-y-4"
+          className="rounded-2xl border border-[#EBD7B0] bg-gradient-to-b from-[#FFFDF8] to-[#FDF2DF] p-5 sm:p-6 space-y-4 shadow-[0_6px_20px_rgba(126,15,21,0.06)]"
         >
           <h2 className="font-veda-serif text-lg font-bold text-[#7E0F15]">New Delivery Address</h2>
 

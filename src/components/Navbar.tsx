@@ -26,7 +26,6 @@ import {
   Search,
   Landmark,
   Package,
-  HelpCircle,
 } from "lucide-react";
 import AccountHeaderPill from "@/components/AccountHeaderPill";
 import { SITE_CONFIG } from "@/data/siteConfig";
@@ -339,9 +338,6 @@ export default function Navbar() {
                     </div>
                   );
                 })}
-                <Link href="/#how-it-works" className={navLinkCls(false)}>
-                  How it works
-                </Link>
               </div>
 
               {/* Actions */}
@@ -462,9 +458,6 @@ export default function Navbar() {
                   );
                 })}
 
-                <Link href="/#how-it-works" onClick={closeMobileMenu} className={mobileLink}>
-                  <HelpCircle className="w-5 h-5 text-[#B8893A]" aria-hidden="true" /> How it works
-                </Link>
                 <Link href="/sanctity" onClick={closeMobileMenu} className={mobileLink}>
                   <ShieldCheck className="w-5 h-5 text-[#B8893A]" aria-hidden="true" /> Our Sanctity
                 </Link>

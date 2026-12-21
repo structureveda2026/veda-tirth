@@ -55,23 +55,23 @@ export default function AccountOrdersPage() {
         <div className="flex flex-wrap gap-2">
           {(
             [
-              { id: "all", label: "All" },
-              { id: "puja", label: "Puja" },
-              { id: "chadhava", label: "Chadhava" },
-              { id: "prasad", label: "Prasad" },
+              { id: "all", label: "All", count: orders.length },
+              { id: "puja", label: "Puja", count: orders.filter((o) => o.orderType === "puja").length },
+              { id: "chadhava", label: "Chadhava", count: orders.filter((o) => o.orderType === "chadhava").length },
+              { id: "prasad", label: "Prasad", count: orders.filter((o) => o.orderType === "prasad").length },
             ] as const
           ).map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => setFilter(tab.id)}
-              className={`min-h-[38px] px-3.5 rounded-full text-sm font-semibold border transition-colors ${
+              className={`min-h-[38px] px-4 rounded-xl text-sm font-semibold border transition-colors ${
                 filter === tab.id
-                  ? "bg-[#7E0F15] text-white border-[#7E0F15]"
-                  : "bg-white text-[#2A1A12] border-[#E3D3B3]"
+                  ? "bg-[#7E0F15] text-white border-[#7E0F15] shadow-sm"
+                  : "bg-[#FFFBF3] text-[#2A1A12] border-[#E7CCA0] hover:border-[#D9A441]"
               }`}
             >
-              {tab.label}
+              {tab.label} ({tab.count})
             </button>
           ))}
         </div>
@@ -90,7 +90,7 @@ export default function AccountOrdersPage() {
           {filteredOrders.map((order) => (
             <article
               key={order.orderId}
-              className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 space-y-4"
+              className="rounded-2xl border border-[#EBD7B0] bg-gradient-to-b from-[#FFFDF8] to-[#FDF2DF] p-5 space-y-4 shadow-[0_4px_14px_rgba(126,15,21,0.06)]"
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 <div className="space-y-1">

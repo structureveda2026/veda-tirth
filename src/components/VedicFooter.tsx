@@ -57,6 +57,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
     title: "Company",
     links: [
       { href: "/about", label: "About Us" },
+      { href: "/reviews", label: "Devotee Reviews" },
       { href: "/privacy-policy", label: "Privacy Policy" },
       { href: "/terms-and-conditions", label: "Terms & Conditions" },
       { href: "/refund-policy", label: "Refund Policy" },
@@ -87,7 +88,7 @@ export default function VedicFooter() {
       <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-6 pt-9 sm:pt-11">
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-[1.5fr_repeat(4,1fr)] gap-x-6 gap-y-7 pb-8">
           {/* Brand + contact */}
-          <div className="col-span-2 sm:col-span-4 lg:col-span-1 lg:pr-6 lg:border-r border-white/20 space-y-4">
+          <div className="col-span-2 sm:col-span-4 lg:col-span-1 lg:pr-6 lg:border-r border-white/15 space-y-4">
             <Link href="/" className="inline-flex items-center" aria-label="Veda Structure home">
               <img
                 src="/veda-structure-logo-footer.webp"
@@ -139,8 +140,8 @@ export default function VedicFooter() {
             </div>
           </div>
 
-          {COLUMNS.map((col, k) => (
-            <nav key={col.title} aria-label={col.title} className={k > 0 ? "lg:pl-6 lg:border-l border-white/20" : ""}>
+          {COLUMNS.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
               <h2 className="text-[15px] font-bold text-white mb-2">{col.title}</h2>
               <ul>
                 {col.links.map((l) => (
@@ -156,11 +157,11 @@ export default function VedicFooter() {
         </div>
       </div>
 
-      <div className="relative z-10 bg-[#650A10] border-t border-[#D9A441]/30">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-12 flex items-center gap-4">
-          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#D9A441]/60" aria-hidden="true" />
-          <p className="text-[13px] text-[#F6E3C2]/85 whitespace-nowrap">© {new Date().getFullYear()} Veda Structure. All rights reserved.</p>
-          <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#D9A441]/60" aria-hidden="true" />
+      <div className="relative z-10 bg-[#650A10] border-t border-[#D9A441]/35">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-12 flex items-center justify-center">
+          <p className="text-[13px] text-[#F6E3C2]/85 whitespace-nowrap">
+            © {new Date().getFullYear()} Veda Structure. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>

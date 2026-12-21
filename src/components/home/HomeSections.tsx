@@ -58,7 +58,7 @@ export function ServiceDoors() {
             <Link
               key={s.href}
               href={s.href}
-              className="group flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-4 p-1.5 lg:p-2.5 bg-[#FFFBF3] rounded-xl border border-[#EBD7B0] shadow-[0_10px_28px_rgba(126,15,21,0.14)] hover:border-[#D9A441] hover:-translate-y-0.5 transition-all"
+              className="group flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-4 p-1.5 lg:p-2.5 bg-gradient-to-br from-[#FFF9ED] via-[#FDF0D7] to-[#F9E3BE] rounded-xl border border-[#E7CCA0] shadow-[0_12px_28px_rgba(126,15,21,0.14)] hover:border-[#D9A441] hover:-translate-y-0.5 transition-all"
             >
               <img
                 src={s.image}
@@ -176,7 +176,7 @@ export function PujaCategories() {
             <Link
               key={cat.slug}
               href={`/pujas/category/${cat.slug}`}
-              className={`group flex flex-col items-center justify-center gap-2 px-2 py-3.5 sm:py-4 text-center ${parchmentCard}`}
+              className="group flex flex-col items-center justify-center gap-2 px-2 py-3.5 sm:py-4 text-center rounded-xl border border-[#EBD1A7] bg-gradient-to-b from-[#FCECD2] to-[#F8E0BA] shadow-[0_4px_12px_rgba(126,15,21,0.06)] hover:border-[#D9A441] hover:shadow-[0_8px_20px_rgba(126,15,21,0.12)] hover:-translate-y-0.5 transition-all duration-200"
             >
               <Icon className="w-7 h-7 text-[#C0571B] group-hover:text-[#7E0F15] transition-colors" strokeWidth={1.6} aria-hidden="true" />
               <span className="text-[13px] sm:text-sm font-semibold text-[#2A1A12] leading-tight">{cat.title}</span>
@@ -275,14 +275,22 @@ export function PrasadHighlights() {
 
   return (
     <HomeSection id="prasad-store">
-      <div className="relative overflow-hidden rounded-xl border border-[#EBD7B0] bg-gradient-to-r from-[#FBE3C4] via-[#FCEBD3] to-[#FDF1DE] grid sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center">
+      <div className="relative overflow-hidden rounded-xl border border-[#EBD7B0] bg-gradient-to-r from-[#FBE3C4] via-[#FCEBD3] to-[#F9E1BE] grid sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center">
+        {/* Intricate Nagara temple illustration on the right edge matching the reference */}
+        <img
+          src="/footer_temple_silhouette.jpg"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="hidden sm:block pointer-events-none select-none absolute right-0 bottom-0 h-[108%] w-auto object-contain object-right-bottom opacity-[0.32] invert sepia saturate-[1.6] contrast-110 mix-blend-multiply [mask-image:linear-gradient(to_left,black_55%,transparent)]"
+        />
         <img
           src="/hero_prasad_box_banner.jpg"
           alt="Veda Structure temple prasad box"
           loading="lazy"
-          className="w-full h-40 sm:h-full sm:min-h-[180px] object-cover [mask-image:linear-gradient(to_bottom,black_70%,transparent)] sm:[mask-image:linear-gradient(to_right,black_70%,transparent)]"
+          className="relative z-10 w-full h-40 sm:h-full sm:min-h-[180px] object-cover [mask-image:linear-gradient(to_bottom,black_70%,transparent)] sm:[mask-image:linear-gradient(to_right,black_70%,transparent)]"
         />
-        <div className="p-5 sm:p-7">
+        <div className="relative z-10 p-5 sm:p-7">
           <h2 className="font-veda-serif text-2xl sm:text-[28px] font-bold text-[#7E0F15] leading-tight">
             Temple prasad, brought to your doorstep
           </h2>
@@ -383,31 +391,52 @@ export function HowItWorks({
 }: { title?: string; steps?: SevaStep[]; showLinks?: boolean } = {}) {
   return (
     <HomeSection id="how-it-works">
-      <TempleHeading title={heading} />
-      <ol className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-6">
-        {steps.map(({ title, desc, icon: Icon }, i) => (
-          <li key={title} className="relative flex flex-col items-center text-center px-1">
-            {i < steps.length - 1 && (
-              <ArrowRight className="hidden lg:block absolute top-5 -right-3 w-6 h-6 text-[#C0571B]" aria-hidden="true" />
-            )}
-            <span className="flex items-center gap-2">
-              <span className="w-7 h-7 rounded-full bg-[#7E0F15] text-white text-sm font-bold flex items-center justify-center">{i + 1}</span>
-              <Icon className="w-8 h-8 text-[#2A1A12]" strokeWidth={1.5} aria-hidden="true" />
-            </span>
-            <h3 className="mt-2 text-base font-bold text-[#2A1A12]">{title}</h3>
-            <p className="mt-0.5 text-sm text-[#5A4634] leading-snug max-w-[220px]">{desc}</p>
-          </li>
-        ))}
-      </ol>
-      {showLinks && <p className="mt-5 text-center text-sm">
-        <Link href="/sanctity" className="font-semibold text-[#7E0F15] hover:underline underline-offset-4">
-          See our sanctity process
-        </Link>
-        <span className="mx-2 text-[#D9A441]" aria-hidden="true">·</span>
-        <Link href="/track-order" className="font-semibold text-[#7E0F15] hover:underline underline-offset-4">
-          Track an order
-        </Link>
-      </p>}
+      <div className="rounded-2xl border border-[#EFE0C4] bg-gradient-to-b from-[#FFF9EF] to-[#FDF2DF] px-4 py-6 sm:px-8 sm:py-8 shadow-[0_6px_22px_rgba(126,15,21,0.05)]">
+        <TempleHeading title={heading} />
+        <ol className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-7">
+          {steps.map(({ title, desc, icon: Icon }, i) => (
+            <li key={title} className="relative flex flex-col items-center text-center px-1">
+              {i < steps.length - 1 && (
+                <svg
+                  viewBox="0 0 64 16"
+                  fill="none"
+                  aria-hidden="true"
+                  className="hidden lg:block absolute top-4 -right-8 xl:-right-9 w-14 xl:w-16 h-4 text-[#C99347]"
+                >
+                  <path
+                    d="M2 8 H58 M52 3 L59 8 L52 13"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              )}
+              <span className="flex items-center gap-2.5">
+                <span className="w-7 h-7 rounded-full bg-[#7E0F15] text-white text-sm font-bold flex items-center justify-center shadow-sm">
+                  {i + 1}
+                </span>
+                <span className="w-11 h-11 rounded-full bg-[#FCEAD0] border border-[#EBD1A7] flex items-center justify-center">
+                  <Icon className="w-6 h-6 text-[#4A1C14]" strokeWidth={1.6} aria-hidden="true" />
+                </span>
+              </span>
+              <h3 className="mt-2.5 text-base sm:text-[17px] font-bold text-[#2A1A12]">{title}</h3>
+              <p className="mt-1 text-sm text-[#5A4634] leading-snug max-w-[220px]">{desc}</p>
+            </li>
+          ))}
+        </ol>
+        {showLinks && (
+          <p className="mt-6 text-center text-sm">
+            <Link href="/sanctity" className="font-semibold text-[#7E0F15] hover:underline underline-offset-4">
+              See our sanctity process
+            </Link>
+            <span className="mx-2 text-[#D9A441]" aria-hidden="true">·</span>
+            <Link href="/track-order" className="font-semibold text-[#7E0F15] hover:underline underline-offset-4">
+              Track an order
+            </Link>
+          </p>
+        )}
+      </div>
     </HomeSection>
   );
 }

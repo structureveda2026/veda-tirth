@@ -19,7 +19,7 @@ export default function HomeHero() {
           src="/hero_home_ghat_aarti.jpg"
           alt=""
           fetchPriority="high"
-          className="absolute inset-y-0 right-0 h-full w-[78%] object-cover object-[78%_center] [mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.55)_18%,black_42%)]"
+          className="absolute inset-y-0 right-0 h-full w-[78%] object-cover object-[100%_center] [mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.55)_18%,black_42%)]"
         />
       </div>
 
