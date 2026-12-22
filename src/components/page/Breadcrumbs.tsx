@@ -19,6 +19,8 @@ export function Breadcrumbs({ items, variant = "light", className = "" }: Breadc
   const linkHover = isDark ? "hover:text-[#F3D58A]" : "hover:text-[#7E0F15]";
   const activeText = isDark ? "text-[#F3D58A] font-semibold" : "text-[#7E0F15] font-semibold";
   const sepColor = isDark ? "text-[#F3D58A]/60" : "text-[#9A6B16]";
+  const parentIndex = items.length - 2;
+  const compactOnMobile = parentIndex > 0 && Boolean(items[parentIndex]?.href);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -41,17 +43,19 @@ export function Breadcrumbs({ items, variant = "light", className = "" }: Breadc
         <ol className="flex flex-wrap items-center gap-1.5">
           {items.map((item, index) => {
             const isLast = index === items.length - 1;
+            const hideOnMobile = compactOnMobile && index < parentIndex;
+            const isMobileParent = compactOnMobile && index === parentIndex;
             return (
-              <li key={`${item.label}-${index}`} className="inline-flex items-center gap-1.5 min-w-0">
-                {index > 0 && <ChevronRight className={`w-3.5 h-3.5 shrink-0 ${sepColor}`} aria-hidden="true" />}
+              <li key={`${item.label}-${index}`} className={`min-w-0 max-w-full items-center gap-1.5 ${hideOnMobile ? "hidden sm:inline-flex" : "inline-flex"}`}>
+                {index > 0 && <ChevronRight className={`w-3.5 h-3.5 shrink-0 ${sepColor} ${isMobileParent ? "hidden sm:block" : ""}`} aria-hidden="true" />}
                 {isLast || !item.href ? (
-                  <span aria-current={isLast ? "page" : undefined} className={`truncate max-w-[220px] sm:max-w-none ${activeText}`}>
+                  <span aria-current={isLast ? "page" : undefined} className={`min-w-0 break-words ${activeText}`}>
                     {item.label}
                   </span>
                 ) : (
                   <Link
                     href={item.href}
-                    className={`transition-colors underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8893A] rounded ${linkHover}`}
+                    className={`min-w-0 truncate transition-colors underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8893A] rounded ${linkHover}`}
                   >
                     {item.label}
                   </Link>

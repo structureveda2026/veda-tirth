@@ -89,7 +89,7 @@ export function BookingStep2Devotee({
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <FormField id="field-gotra" label="Family Gotra (गोत्र)" hint="Leave blank if unknown: the seva desk will confirm the correct handling." error={errors.gotra}>
+        <FormField id="field-gotra" label="Family Gotra (optional)" hint="Leave blank if you are unsure." error={errors.gotra}>
           <input id="field-gotra" name="gotra" type="text" autoComplete="off" value={gotra} onChange={(e) => onChangeGotra(e.target.value)} placeholder="e.g. Bharadwaj, Kashyap" className={inputBaseClass} />
         </FormField>
         <FormField id="field-devoteeEmail" label="Email address (optional)">
@@ -97,43 +97,48 @@ export function BookingStep2Devotee({
         </FormField>
       </div>
 
-      <div className="space-y-2.5">
-        <label htmlFor="field-familyMember" className="block text-sm font-semibold text-[#2A1A12]">Additional family members in Sankalp (optional)</label>
-        {savedFamily.length > 0 && (
-          <div className="flex flex-wrap gap-2">
-            {savedFamily.map((m) => (
-              <button key={m.id} type="button" onClick={() => onQuickAddSavedMember(m)} className="min-h-[44px] px-3 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] hover:bg-[#FBEFD6] text-xs font-semibold text-[#7E0F15]">
-                + {m.name} ({m.relationship})
+      <details className="rounded-xl border border-[#E3D3B3] bg-[#FFF9EF] px-4" open={familyList.length > 0 || undefined}>
+        <summary className="cursor-pointer py-3 font-semibold text-[#7E0F15]">Family and Sankalp details (optional)</summary>
+        <div className="space-y-4 pb-4">
+          <div className="space-y-2.5">
+            <label htmlFor="field-familyMember" className="block text-sm font-semibold text-[#2A1A12]">Additional family members in Sankalp (optional)</label>
+            {savedFamily.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {savedFamily.map((m) => (
+                  <button key={m.id} type="button" onClick={() => onQuickAddSavedMember(m)} className="min-h-[44px] px-3 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] hover:bg-[#FBEFD6] text-xs font-semibold text-[#7E0F15]">
+                    + {m.name} ({m.relationship})
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className="flex gap-2">
+              <input id="field-familyMember" name="familyMember" type="text" autoComplete="off" value={familyMemberInput} onChange={(e) => onChangeFamilyInput(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); onAddFamilyMember(); } }} placeholder="Add spouse, parents, or children" className={inputBaseClass} />
+              <button type="button" onClick={onAddFamilyMember} aria-label="Add family member" className="shrink-0 min-h-[44px] px-4 rounded-2xl bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold inline-flex items-center gap-1">
+                <Plus className="w-4 h-4" aria-hidden="true" />
+                <span>Add</span>
               </button>
-            ))}
+            </div>
+            {familyList.length > 0 && (
+              <div className="flex flex-wrap gap-2 pt-1">
+                {familyList.map((member) => (
+                  <span key={member} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FBEFD6] border border-[#E3D3B3] text-sm font-medium text-[#2A1A12]">
+                    <span className="break-words">{member}</span>
+                    <button type="button" onClick={() => onRemoveFamilyMember(member)} aria-label={`Remove ${member}`} className="min-w-[44px] min-h-[44px] -mr-2 inline-flex items-center justify-center text-[#7E0F15] hover:text-[#5A0A0F]">
+                      <X className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
-        )}
-        <div className="flex gap-2">
-          <input id="field-familyMember" name="familyMember" type="text" autoComplete="off" value={familyMemberInput} onChange={(e) => onChangeFamilyInput(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); onAddFamilyMember(); } }} placeholder="Add spouse, parents, or children" className={inputBaseClass} />
-          <button type="button" onClick={onAddFamilyMember} aria-label="Add family member" className="shrink-0 min-h-[44px] px-4 rounded-2xl bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold inline-flex items-center gap-1">
-            <Plus className="w-4 h-4" aria-hidden="true" />
-            <span>Add</span>
-          </button>
-        </div>
-        {familyList.length > 0 && (
-          <div className="flex flex-wrap gap-2 pt-1">
-            {familyList.map((member) => (
-              <span key={member} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FBEFD6] border border-[#E3D3B3] text-sm font-medium text-[#2A1A12]">
-                <span className="break-words">{member}</span>
-                <button type="button" onClick={() => onRemoveFamilyMember(member)} aria-label={`Remove ${member}`} className="min-w-[44px] min-h-[44px] -mr-2 inline-flex items-center justify-center text-[#7E0F15] hover:text-[#5A0A0F]">
-                  <X className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
-              </span>
-            ))}
-          </div>
-        )}
-      </div>
 
-      <FormField id="field-sankalpWish" label="Sankalp purpose (संकल्प उद्देश्य)">
-        <select id="field-sankalpWish" name="sankalpWish" value={sankalpWish} onChange={(e) => onChangeSankalpWish(e.target.value)} className={inputBaseClass}>
-          {sankalpWishes.map((w) => <option key={w} value={w}>{w}</option>)}
-        </select>
-      </FormField>
+          <FormField id="field-sankalpWish" label="Sankalp purpose (संकल्प उद्देश्य)">
+            <select id="field-sankalpWish" name="sankalpWish" value={sankalpWish} onChange={(e) => onChangeSankalpWish(e.target.value)} className={inputBaseClass}>
+              {sankalpWishes.map((w) => <option key={w} value={w}>{w}</option>)}
+            </select>
+          </FormField>
+        </div>
+      </details>
 
       {ritualType === "pitru" && (
         <div className="rounded-2xl border border-[#E3D3B3] bg-[#FBEFD6] p-4 space-y-4">

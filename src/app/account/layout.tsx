@@ -14,7 +14,6 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import CartDrawer from "@/components/CartDrawer";
 import { HelpBand } from "@/components/home/HomeSections";
 import { AccountProvider, useAccount } from "@/context/AccountContext";
 import { Breadcrumbs } from "@/components/page";
@@ -26,7 +25,7 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (isLoaded && !isAuthenticated && !pathname.startsWith("/account/login")) {
-      router.replace("/account/login");
+      router.replace(`/account/login?redirect=${encodeURIComponent(pathname)}`);
     }
   }, [isLoaded, isAuthenticated, pathname, router]);
 
@@ -53,19 +52,11 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col bg-[#FFF6E8] text-[#2A1A12]">
       <Navbar />
-      <CartDrawer />
+
 
       {/* Reference-style Account Hero + Tab Bar */}
       {isAuthDashboard && (
-        <section className="relative isolate overflow-hidden bg-gradient-to-r from-[#FBEBD3] via-[#FCEFDB] to-[#F8E2C2] border-b border-[#EBD7B0]">
-          <div className="hidden md:block absolute inset-0 -z-10" aria-hidden="true">
-            <img
-              src="/hero_kashi_ghat_sunset.jpg"
-              alt=""
-              className="absolute inset-y-0 right-0 h-full w-[60%] object-cover object-center [mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.55)_25%,black_55%)]"
-            />
-          </div>
-
+        <section className="relative isolate overflow-hidden bg-[#FBEBD3] border-b border-[#EBD7B0]">
           <div className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-5 pb-6 sm:pt-7 sm:pb-7">
             <Breadcrumbs
               items={[
@@ -77,17 +68,14 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
             />
 
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div>
+              {pathname === "/account" && <div>
                 <h1 className="font-veda-serif text-[30px] sm:text-[40px] font-bold text-[#7E0F15] leading-tight">
-                  My Account
+                  My account
                 </h1>
                 <p className="mt-1 text-base sm:text-lg font-semibold text-[#2A1A12]">
                   Welcome back, {devotee.fullName}!
                 </p>
-                <p className="text-sm text-[#5A4634]">
-                  Manage your pujas, orders and profile all in one place.
-                </p>
-              </div>
+              </div>}
 
               <button
                 type="button"
@@ -105,7 +93,7 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
             {/* Horizontal Navigation Tabs */}
             <nav
               aria-label="Account sections"
-              className="mt-5 flex items-center gap-2 overflow-x-auto veda-noscroll pb-1"
+              className="mt-4 flex flex-wrap items-center gap-2"
             >
               {navTabs.map((tab) => {
                 const active = tab.exact
@@ -116,6 +104,7 @@ function AccountLayoutInner({ children }: { children: React.ReactNode }) {
                   <Link
                     key={tab.href}
                     href={tab.href}
+                    aria-current={active ? "page" : undefined}
                     className={`min-h-[42px] px-4 rounded-xl border text-sm font-semibold inline-flex items-center gap-2 whitespace-nowrap transition-all ${
                       active
                         ? "bg-[#7E0F15] text-white border-[#7E0F15] shadow-[0_4px_12px_rgba(126,15,21,0.22)]"

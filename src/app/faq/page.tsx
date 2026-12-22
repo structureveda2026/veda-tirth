@@ -5,7 +5,6 @@ import Link from "next/link";
 import { Search, X } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import CartDrawer from "@/components/CartDrawer";
 import {
   PageHero,
   SectionShell,
@@ -82,19 +81,45 @@ export default function FaqPage() {
           { label: "FAQ", href: "/faq" },
         ]}
         imageSrc="/hero_support_consultation.jpg"
+        compactImage
         imageAlt="Devotee consulting with Vedic Acharya"
-      />
+      >
+        <div className="relative max-w-md">
+          <Search
+            className="w-4 h-4 text-[#7E0F15] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search FAQs..."
+            aria-label="Search FAQs"
+            className={`${inputBaseClass} pl-10 pr-8 bg-[#FFFDF8]`}
+          />
+          {search && (
+            <button
+              type="button"
+              onClick={() => setSearch("")}
+              aria-label="Clear search"
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#6B5A4A]"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+      </PageHero>
 
       <SectionShell className="flex-1">
         <div className="max-w-4xl mx-auto rounded-2xl border border-[#EBD7B0] bg-gradient-to-b from-[#FFFDF8] to-[#FDF2DF] p-5 sm:p-7 space-y-6 shadow-[0_8px_24px_rgba(126,15,21,0.06)]">
-          <div className="flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
-            <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="FAQ categories">
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat}
                   type="button"
                   onClick={() => setActiveCat(cat)}
-                  className={`min-h-[38px] px-4 rounded-full text-sm font-semibold border transition-colors ${
+                  aria-pressed={activeCat === cat}
+                  className={`min-h-[44px] px-4 rounded-full text-sm font-semibold border transition-colors ${
                     activeCat === cat
                       ? "bg-[#7E0F15] text-white border-[#7E0F15] shadow-sm"
                       : "bg-[#FFF9EF] text-[#2A1A12] border-[#E7CCA0] hover:border-[#D9A441]"
@@ -103,32 +128,6 @@ export default function FaqPage() {
                   {cat}
                 </button>
               ))}
-            </div>
-
-            <div className="relative sm:w-64">
-              <Search
-                className="w-4 h-4 text-[#7E0F15] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search FAQs..."
-                aria-label="Search FAQs"
-                className={`${inputBaseClass} pl-10 pr-8 bg-[#FFFDF8]`}
-              />
-              {search && (
-                <button
-                  type="button"
-                  onClick={() => setSearch("")}
-                  aria-label="Clear search"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#6B5A4A]"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              )}
-            </div>
           </div>
 
           {filtered.length === 0 ? (
@@ -153,7 +152,7 @@ export default function FaqPage() {
             </div>
             <Link
               href="/support"
-              className="min-h-[42px] px-5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center transition-colors shrink-0"
+              className="min-h-[42px] px-5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold inline-flex items-center justify-center transition-colors shrink-0"
             >
               Contact Us
             </Link>
@@ -162,7 +161,7 @@ export default function FaqPage() {
       </SectionShell>
 
       <VedicFooter />
-      <CartDrawer />
+
     </main>
   );
 }

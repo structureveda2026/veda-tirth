@@ -59,5 +59,10 @@ scratch/
 *.transcript*
 subagents/
 
+# Playwright
+playwright-report/
+test-results/
+blob-report/
+
 # Markdown docs (keep local, do not push)
 *.md

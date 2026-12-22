@@ -24,7 +24,7 @@ export async function generateMetadata({
 
   if (!offering) {
     return {
-      title: "Chadhava Offering Not Found | VedaTirth",
+      title: "Chadhava Offering Not Found | Veda Structure",
       description: "The requested sacred temple offering could not be found.",
     };
   }
@@ -46,10 +46,10 @@ export async function generateMetadata({
       canonical: `https://vedatirth.com/chadhava/${offering.id}`,
     },
     openGraph: {
-      title: `${offering.name} | VedaTirth Sacred Chadhava`,
+      title: `${offering.name} | Veda Structure Sacred Chadhava`,
       description: offering.description,
       url: `https://vedatirth.com/chadhava/${offering.id}`,
-      siteName: "VedaTirth Seva",
+      siteName: "Veda Structure",
       images: [
         {
           url: offering.image,

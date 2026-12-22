@@ -67,7 +67,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
 
 export default function VedicFooter() {
   const whatsappLink =
-    `${SITE_CONFIG.contact.whatsappUrl}?text=Jai%20Shri%20Krishna%2C%20I%20would%20like%20assistance%20with%20VedaTirth%20services`;
+    `${SITE_CONFIG.contact.whatsappUrl}?text=Jai%20Shri%20Krishna%2C%20I%20would%20like%20assistance%20with%20Veda Structure%20services`;
 
   return (
     <footer className="relative bg-[#7A0E14] text-[#F6E3C2] text-sm leading-relaxed overflow-hidden">
@@ -130,7 +130,7 @@ export default function VedicFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Veda Structure on ${s.label}`}
-                  className="w-9 h-9 rounded-full border border-white/25 hover:bg-[#F3D58A] hover:text-[#5A0A0F] hover:border-[#F3D58A] flex items-center justify-center text-[#F3D58A] transition-colors"
+                  className="w-11 h-11 rounded-full border border-white/25 hover:bg-[#F3D58A] hover:text-[#5A0A0F] hover:border-[#F3D58A] flex items-center justify-center text-[#F3D58A] transition-colors"
                 >
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d={s.d} />
@@ -146,7 +146,7 @@ export default function VedicFooter() {
               <ul>
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="inline-flex items-center min-h-[34px] text-[#F6E3C2]/90 hover:text-white transition-colors">
+                    <Link href={l.href} className="inline-flex items-center min-h-[40px] text-[#F6E3C2]/90 hover:text-white transition-colors">
                       {l.label}
                     </Link>
                   </li>

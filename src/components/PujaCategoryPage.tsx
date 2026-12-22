@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowRight, Package, ShieldCheck, Video, Flame } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import CartDrawer from "@/components/CartDrawer";
 import { PujaCategory, PujaOffering, PUJA_CATEGORIES } from "@/data/pujaData";
 import {
   PageHero,
@@ -70,17 +69,18 @@ export default function PujaCategoryPage({ category, offerings }: PujaCategoryPa
           { label: category.title, href: `/pujas/category/${category.slug}` },
         ]}
         imageSrc={category.heroImage}
+        compactImage
         imageAlt={category.title}
-        primaryCta={{ label: "Browse All Pujas", href: "/all-pujas" }}
+        primaryCta={{ label: "View pujas in this category", href: "#category-offerings" }}
       />
 
       {/* Offerings Grid */}
-      <SectionShell className="flex-1">
+      <SectionShell id="category-offerings" className="flex-1">
         {/* Category Filter Bar */}
         <div className="mb-6 flex items-center gap-2 overflow-x-auto veda-noscroll pb-1">
           <Link
             href="/all-pujas"
-            className="min-h-[38px] px-4 rounded-full border border-[#E7CCA0] bg-[#FFFBF3] hover:border-[#D9A441] text-sm font-semibold text-[#2A1A12] inline-flex items-center whitespace-nowrap transition-colors"
+            className="min-h-[44px] px-4 rounded-full border border-[#E7CCA0] bg-[#FFFBF3] hover:border-[#D9A441] text-sm font-semibold text-[#2A1A12] inline-flex items-center whitespace-nowrap transition-colors"
           >
             All Pujas
           </Link>
@@ -90,7 +90,7 @@ export default function PujaCategoryPage({ category, offerings }: PujaCategoryPa
               <Link
                 key={c.slug}
                 href={`/pujas/category/${c.slug}`}
-                className={`min-h-[38px] px-4 rounded-full border text-sm font-semibold inline-flex items-center whitespace-nowrap transition-colors ${
+                className={`min-h-[44px] px-4 rounded-full border text-sm font-semibold inline-flex items-center whitespace-nowrap transition-colors ${
                   active
                     ? "bg-[#7E0F15] text-white border-[#7E0F15] shadow-sm"
                     : "bg-[#FFFBF3] text-[#2A1A12] border-[#E7CCA0] hover:border-[#D9A441]"
@@ -118,7 +118,7 @@ export default function PujaCategoryPage({ category, offerings }: PujaCategoryPa
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             {offerings.map((puja) => (
-              <PujaCard key={puja.id} puja={puja} />
+              <PujaCard key={puja.id} puja={puja} compactOnMobile />
             ))}
           </div>
         )}
@@ -176,7 +176,7 @@ export default function PujaCategoryPage({ category, offerings }: PujaCategoryPa
       </SectionShell>
 
       <VedicFooter />
-      <CartDrawer />
+
     </main>
   );
 }

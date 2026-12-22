@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   CheckCircle2,
@@ -14,7 +14,6 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import CartDrawer from "@/components/CartDrawer";
 import { useCart } from "@/context/CartContext";
 import { useAccount, DevoteeOrder } from "@/context/AccountContext";
 import { SITE_CONFIG } from "@/data/siteConfig";
@@ -36,38 +35,32 @@ const STEPS = [
 export default function TrackOrderClient() {
   const searchParams = useSearchParams();
   const { activeOrder } = useCart();
-  const { orders } = useAccount();
+  const { orders, isLoaded } = useAccount();
 
   const initialQuery = searchParams.get("id") || searchParams.get("orderId") || "";
-  const [query, setQuery] = useState(initialQuery);
-  const [matchedOrder, setMatchedOrder] = useState<DevoteeOrder | null>(null);
-  const [searched, setSearched] = useState(false);
+  const [input, setInput] = useState<string>();
+  const [submittedQuery, setSubmittedQuery] = useState<string>();
+  const query = input ?? (initialQuery || orders[0]?.orderId || "");
 
-  const findOrder = (q: string) => {
+  const findOrder = (q: string): DevoteeOrder | null => {
     const clean = q.trim().toLowerCase();
-    if (!clean) {
-      setMatchedOrder(null);
-      setSearched(false);
-      return;
-    }
+    if (!clean) return null;
 
+    const phoneDigits = clean.replace(/\D/g, "");
+    const isPhoneLookup = /^\+?[\d\s()-]+$/.test(clean) && /^(?:91)?[6-9]\d{9}$/.test(phoneDigits);
     const fromAccount = orders.find(
       (o) =>
         o.orderId.toLowerCase() === clean ||
-        o.devoteePhone.replace(/\D/g, "").endsWith(clean.replace(/\D/g, ""))
+        (isPhoneLookup && o.devoteePhone.replace(/\D/g, "").slice(-10) === phoneDigits.slice(-10))
     );
 
-    if (fromAccount) {
-      setMatchedOrder(fromAccount);
-      setSearched(true);
-      return;
-    }
+    if (fromAccount) return fromAccount;
 
     if (activeOrder && activeOrder.orderId.toLowerCase() === clean) {
-      setMatchedOrder({
+      return {
         orderId: activeOrder.orderId,
         orderType: "prasad",
-        templeName: activeOrder.items[0]?.product.templeName || "VedaTirth Mandir",
+        templeName: activeOrder.items[0]?.product.templeName || "Veda Structure Mandir",
         templeHindi: "",
         deityName: "Sacred Prasad",
         orderDate: new Date(activeOrder.date).toLocaleDateString("en-IN"),
@@ -94,29 +87,21 @@ export default function TrackOrderClient() {
           weight: i.product.packageWeight,
           image: i.product.images[0],
         })),
-      });
-      setSearched(true);
-      return;
+      };
     }
 
-    setMatchedOrder(null);
-    setSearched(true);
+    return null;
   };
 
-  useEffect(() => {
-    if (initialQuery) {
-      setQuery(initialQuery);
-      findOrder(initialQuery);
-    } else if (orders.length > 0) {
-      setMatchedOrder(orders[0]);
-      setQuery(orders[0].orderId);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialQuery, orders.length]);
+  const lookup = submittedQuery ?? initialQuery;
+  const searched = isLoaded && Boolean(lookup.trim());
+  const matchedOrder = lookup
+    ? findOrder(lookup)
+    : submittedQuery === undefined ? orders[0] ?? null : null;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    findOrder(query);
+    setSubmittedQuery(query.trim());
   };
 
   return (
@@ -124,36 +109,34 @@ export default function TrackOrderClient() {
       <Navbar />
 
       <PageHero
-        title="Track Your Order"
+        title="Track your booking or order"
         description="Know the status of your booking, Sankalp video, and prasad delivery."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Track Order", href: "/track-order" },
         ]}
-        imageSrc="/hero_kashi_ghat_sunset.jpg"
-        imageAlt="Kashi ghat temples at golden sunset"
       />
 
       <SectionShell className="flex-1">
         {/* Search Form */}
         <form
           onSubmit={handleSubmit}
-          className="max-w-3xl mx-auto rounded-2xl border border-[#EBD7B0] bg-gradient-to-b from-[#FFFDF8] to-[#FDF2DF] p-4 sm:p-5 flex flex-col sm:flex-row gap-3 mb-8 shadow-[0_6px_20px_rgba(126,15,21,0.06)]"
+          className="max-w-3xl mx-auto rounded-2xl border border-[#EBD7B0] bg-gradient-to-b from-[#FFFDF8] to-[#FDF2DF] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-end gap-3 mb-6 shadow-[0_6px_20px_rgba(126,15,21,0.06)]"
         >
           <div className="relative flex-1">
-            <label htmlFor="track-input" className="sr-only">
+            <label htmlFor="track-input" className="mb-1.5 block text-sm font-semibold">
               Order ID or 10-digit Mobile Number
             </label>
             <Search
-              className="w-4 h-4 text-[#7E0F15] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-4 h-4 text-[#7E0F15] absolute left-3.5 bottom-3.5 pointer-events-none"
               aria-hidden="true"
             />
             <input
               id="track-input"
               type="text"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Enter Booking ID (e.g. VT-123456) or Mobile"
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="For example, VT-123456"
               className={`${inputBaseClass} pl-10 bg-[#FFFDF8]`}
             />
           </div>
@@ -192,17 +175,18 @@ export default function TrackOrderClient() {
               {/* 4-Step Connected Timeline */}
               <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {STEPS.map((s) => {
-                  const completed = matchedOrder.currentStepIndex >= s.num;
+                  const completed = matchedOrder.currentStepIndex > s.num;
                   const active = matchedOrder.currentStepIndex === s.num;
                   return (
                     <li
                       key={s.num}
+                      aria-current={active ? "step" : undefined}
                       className={`p-4 rounded-xl border transition-colors ${
                         active
                           ? "border-[#7E0F15] bg-[#FCECD2]"
                           : completed
                           ? "border-[#D9A441] bg-[#FFF8EB]"
-                          : "border-[#EFE0C4] bg-[#FFFDF8] opacity-70"
+                          : "border-[#EFE0C4] bg-[#FFFDF8]"
                       }`}
                     >
                       <div className="flex items-center gap-2">
@@ -219,7 +203,7 @@ export default function TrackOrderClient() {
                           {s.title}
                         </span>
                       </div>
-                      <p className="text-xs text-[#5A4634] mt-2 leading-snug">{s.desc}</p>
+                      <p className="text-sm text-[#5A4634] mt-2 leading-snug">{s.desc}</p>
                     </li>
                   );
                 })}
@@ -234,7 +218,7 @@ export default function TrackOrderClient() {
                     className="w-20 h-16 rounded-lg object-cover border border-[#EBD7B0] shrink-0"
                   />
                   <div className="min-w-0">
-                    <h2 className="font-veda-serif text-base sm:text-lg font-bold text-[#2A1A12] truncate">
+                    <h2 className="font-veda-serif text-base sm:text-lg font-bold text-[#2A1A12]">
                       {matchedOrder.templeName}
                     </h2>
                     <p className="text-xs text-[#5A4634] mt-0.5 flex items-center gap-1">
@@ -296,7 +280,7 @@ export default function TrackOrderClient() {
       </SectionShell>
 
       <VedicFooter />
-      <CartDrawer />
+
     </main>
   );
 }

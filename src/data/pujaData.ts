@@ -1,5 +1,5 @@
-﻿/**
- * VedaTirth Centralized Puja Data Store
+/**
+ * Veda Structure Centralized Puja Data Store
  * Canonical definitions for all 7 Puja Categories and 21 Holy Puja Offerings
  * Across Kashi, Ayodhya, Vrindavan, and Haridwar.
  */

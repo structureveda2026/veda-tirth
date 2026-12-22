@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowRight, Clock, MapPin } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import CartDrawer from "@/components/CartDrawer";
 import PujaOfferingDetailPage from "@/components/PujaOfferingDetailPage";
 import DevoteeReviews from "@/components/DevoteeReviews";
 import { DESTINATIONS } from "@/data/tirthData";
@@ -65,6 +64,7 @@ const DHAM_TIMINGS: Record<string, { state: string; timings: { name: string; tim
 
 export function TirthDetailPage({ id }: { id: string }) {
   const { destinations } = useTirthDestinations();
+  const { products: allPrasadProducts } = usePrasadProducts();
   const destination =
     destinations.find((item) => item.id === id) || DESTINATIONS.find((item) => item.id === id);
 
@@ -82,12 +82,11 @@ export function TirthDetailPage({ id }: { id: string }) {
           />
         </div>
         <VedicFooter />
-        <CartDrawer />
+
       </main>
     );
   }
 
-  const { products: allPrasadProducts } = usePrasadProducts();
   const pujas = ALL_PUJAS.filter((item) => item.destination === id);
   const chadhavaList = getChadhavaByDestination(id as TirthDestination);
   const prasadList = allPrasadProducts.filter((item) => item.destination === id);
@@ -132,6 +131,7 @@ export function TirthDetailPage({ id }: { id: string }) {
           { label: destination.name, href: `/tirthas/${destination.id}` },
         ]}
         imageSrc={destination.heroImage}
+        compactImage
         imageAlt={destination.name}
         meta={
           info && (
@@ -141,35 +141,25 @@ export function TirthDetailPage({ id }: { id: string }) {
             </span>
           )
         }
-        primaryCta={{ label: "Book a Puja Here", href: "#tirth-pujas" }}
+        primaryCta={pujas.length > 0 ? { label: "View available pujas", href: "#tirth-pujas" } : undefined}
       />
 
-      {/* About & Aarti Timings */}
+      {/* Aarti and darshan timings */}
       {info && (
         <SectionShell>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div className="lg:col-span-7 space-y-3">
-              <h2 className="font-veda-serif text-2xl font-bold text-[#7E0F15]">
-                About {destination.name}
-              </h2>
-              <p className="text-sm md:text-base text-[#2A1A12] leading-relaxed max-w-prose">
-                {destination.description}
-              </p>
-            </div>
-            <div className="lg:col-span-5 rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 space-y-3">
-              <h3 className="font-veda-serif text-lg font-bold text-[#7E0F15] flex items-center gap-2">
-                <Clock className="w-4 h-4" aria-hidden="true" />
-                <span>Daily Aarti &amp; Darshan Timings</span>
-              </h3>
-              <ul className="space-y-2 text-sm">
-                {info.timings.map((t) => (
-                  <li key={t.name} className="flex justify-between gap-2 pb-1.5 border-b border-[#F1DDBB] last:border-0">
-                    <span className="font-medium text-[#2A1A12]">{t.name}</span>
-                    <span className="text-[#6B5A4A] tabular-nums">{t.time}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] p-5 space-y-3">
+            <h2 className="font-veda-serif text-lg font-bold text-[#7E0F15] flex items-center gap-2">
+              <Clock className="w-4 h-4" aria-hidden="true" />
+              <span>Daily Aarti &amp; Darshan Timings</span>
+            </h2>
+            <ul className="grid gap-x-6 gap-y-2 text-sm md:grid-cols-2">
+              {info.timings.map((t) => (
+                <li key={t.name} className="flex flex-wrap justify-between gap-x-3 gap-y-1 pb-1.5 border-b border-[#F1DDBB]">
+                  <span className="font-medium text-[#2A1A12]">{t.name}</span>
+                  <span className="text-[#6B5A4A] tabular-nums">{t.time}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </SectionShell>
       )}
@@ -180,11 +170,11 @@ export function TirthDetailPage({ id }: { id: string }) {
           <OrnateHeading
             title={`Pujas at ${destination.name}`}
             subtitle="Performed by temple Acharyas with Gotra Sankalp."
-            action={{ href: "/all-pujas", label: "All Pujas" }}
+            action={{ href: `/all-pujas?destination=${destination.id}`, label: "Browse with filters" }}
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             {pujas.map((puja) => (
-              <PujaCard key={puja.id} puja={puja} />
+              <PujaCard key={puja.id} puja={puja} compactOnMobile />
             ))}
           </div>
         </SectionShell>
@@ -284,7 +274,7 @@ export function TirthDetailPage({ id }: { id: string }) {
       </SectionShell>
 
       <VedicFooter />
-      <CartDrawer />
+
     </main>
   );
 }
@@ -304,14 +294,12 @@ export function ReviewsPage() {
           { label: "Home", href: "/" },
           { label: "Reviews", href: "/reviews" },
         ]}
-        imageSrc="/hero_pandit_aarti_source.jpg"
-        imageAlt="Devotees and priest performing sacred aarti"
       />
       <div className="flex-1">
         <DevoteeReviews />
       </div>
       <VedicFooter />
-      <CartDrawer />
+
     </main>
   );
 }

@@ -36,12 +36,12 @@ export function StickyCTA({
             <p className="text-xs text-[#6B5A4A] truncate">{secondaryNote}</p>
           )}
         </div>
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex min-w-0 items-center gap-2">
           {secondaryLabel && onSecondaryAction && (
             <button
               type="button"
               onClick={onSecondaryAction}
-              className="min-h-[44px] px-3 rounded-full border border-[#D9A441] bg-[#FFF9EF] text-[#7E0F15] text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8893A]"
+              className="min-h-[44px] shrink-0 px-3 rounded-full border border-[#D9A441] bg-[#FFF9EF] text-[#7E0F15] text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8893A]"
             >
               {secondaryLabel}
             </button>
@@ -50,7 +50,7 @@ export function StickyCTA({
             type="button"
             onClick={onAction}
             disabled={disabled}
-            className="min-h-[46px] px-5 sm:px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] disabled:opacity-60 text-white text-sm font-semibold shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8893A]"
+            className="min-h-[46px] px-3 py-2 sm:px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] disabled:opacity-60 text-white text-sm font-semibold leading-tight shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8893A]"
           >
             {label}
           </button>

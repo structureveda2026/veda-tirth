@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Breadcrumbs, BreadcrumbItem } from "./Breadcrumbs";
 
@@ -19,6 +20,7 @@ interface PageHeroProps {
   breadcrumbs: BreadcrumbItem[];
   imageSrc?: string;
   imageAlt?: string;
+  compactImage?: boolean;
   primaryCta?: HeroCta;
   secondaryCta?: HeroCta;
   meta?: React.ReactNode;
@@ -61,6 +63,7 @@ export function PageHero({
   breadcrumbs,
   imageSrc,
   imageAlt = "",
+  compactImage = false,
   primaryCta,
   secondaryCta,
   meta,
@@ -98,21 +101,25 @@ export function PageHero({
   return (
     <section className="relative isolate overflow-hidden bg-gradient-to-r from-[#FBEBD3] via-[#FCEFDB] to-[#F8E2C2] border-b border-[#EBD7B0]">
       <div className="hidden lg:block absolute inset-0 -z-10" aria-hidden="true">
-        <img
-          src={imageSrc}
-          alt=""
-          fetchPriority="high"
-          className="absolute inset-y-0 right-0 h-full w-[66%] object-cover object-center [mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.6)_22%,black_45%)]"
-        />
+        <div className="absolute inset-y-0 right-0 h-full w-[80%]">
+          <Image
+            src={imageSrc!}
+            alt=""
+            fill
+            priority
+            sizes="(min-width: 1024px) 80vw, 100vw"
+            className="object-cover object-center [mask-image:linear-gradient(to_right,transparent_0%,transparent_6%,rgba(0,0,0,0.1)_14%,rgba(0,0,0,0.35)_24%,rgba(0,0,0,0.72)_36%,black_48%)]"
+          />
+        </div>
       </div>
 
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-5 sm:pt-7 lg:py-12">
+      <div className={`max-w-[1240px] mx-auto px-4 sm:px-6 ${compactImage ? "pt-3 lg:py-6" : "pt-4 sm:pt-6 lg:py-12"}`}>
         <Breadcrumbs items={breadcrumbs} className="mb-3" />
         <div className="max-w-[560px]">
           {eyebrow && (
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#9A6B16] mb-1.5">{eyebrow}</p>
           )}
-          <h1 className="font-veda-serif text-[28px] sm:text-[38px] lg:text-[44px] font-bold leading-[1.1] text-[#7E0F15] tracking-normal">
+          <h1 className={`font-veda-serif font-bold leading-[1.1] text-[#7E0F15] tracking-normal ${compactImage ? "text-[26px] sm:text-[34px]" : "text-[28px] sm:text-[38px] lg:text-[44px]"}`}>
             {title}
           </h1>
           {description && (
@@ -129,12 +136,16 @@ export function PageHero({
         </div>
       </div>
 
-      <img
-        src={imageSrc}
-        alt={imageAlt}
-        fetchPriority="high"
-        className="lg:hidden mt-5 w-full h-[150px] sm:h-[240px] object-cover object-center [mask-image:linear-gradient(to_bottom,transparent_0%,black_30%)]"
-      />
+      <div className={`lg:hidden relative w-full ${compactImage ? "mt-2 h-16 sm:h-24" : "mt-3 h-[108px] sm:h-[168px]"}`}>
+        <Image
+          src={imageSrc!}
+          alt={imageAlt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center [mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.2)_12%,rgba(0,0,0,0.65)_24%,black_36%)]"
+        />
+      </div>
     </section>
   );
 }

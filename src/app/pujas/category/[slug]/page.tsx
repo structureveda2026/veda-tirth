@@ -23,12 +23,12 @@ export async function generateMetadata({
 
   if (!category) {
     return {
-      title: "Puja Category Not Found | VedaTirth",
+      title: "Puja Category Not Found | Veda Structure",
       description: "The requested sacred Vedic puja category could not be found.",
     };
   }
 
-  const title = `${category.title} (${category.hindiTitle}) | VedaTirth Vedic Sevas`;
+  const title = `${category.title} (${category.hindiTitle}) | Veda Structure Vedic Sevas`;
   const description = `${category.description} Book authentic temple rituals conducted live in your family Gotra across Kashi, Ayodhya, Vrindavan, and Haridwar with HD video proof and doorstep prasad.`;
 
   return {
@@ -41,7 +41,7 @@ export async function generateMetadata({
       title,
       description,
       url: `https://vedatirth.com/pujas/category/${category.slug}`,
-      siteName: "VedaTirth",
+      siteName: "Veda Structure",
       locale: "en_IN",
       type: "website",
       images: [
@@ -89,7 +89,7 @@ export default async function Page({
         "isPartOf": {
           "@type": "WebSite",
           "@id": "https://vedatirth.com/#website",
-          "name": "VedaTirth",
+          "name": "Veda Structure",
           "url": "https://vedatirth.com",
         },
       },

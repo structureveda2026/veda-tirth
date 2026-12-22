@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import TrackOrderClient from "../track-order/TrackOrderClient";
 
 export const metadata: Metadata = {
-  title: "Track Order - Veda Tirth",
+  title: "Track Order - Veda Structure",
   description: "Track your temple prasad parcel and puja status.",
 };
 

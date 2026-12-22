@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { LegalPageTemplate, LegalSection } from "@/components/page";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | VedaTirth",
+  title: "Terms & Conditions | Veda Structure",
   description:
-    "Terms and conditions governing Vedic puja facilitation, temple Chadhava offerings, and consecrated prasad delivery on VedaTirth.",
+    "Terms and conditions governing Vedic puja facilitation, temple Chadhava offerings, and consecrated prasad delivery on Veda Structure.",
   alternates: { canonical: "https://vedatirth.com/terms-and-conditions" },
 };
 
@@ -13,7 +13,7 @@ const SECTIONS: LegalSection[] = [
     id: "nature-of-service",
     title: "1. Nature of Service",
     paragraphs: [
-      "VedaTirth is an independent spiritual seva facilitation platform that coordinates Vedic Pujas, Chadhava offerings, and consecrated prasad dispatch across revered Indian temples.",
+      "Veda Structure is an independent spiritual seva facilitation platform that coordinates Vedic Pujas, Chadhava offerings, and consecrated prasad dispatch across revered Indian temples.",
     ],
   },
   {

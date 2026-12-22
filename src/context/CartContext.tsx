@@ -4,6 +4,7 @@ import React, { createContext, useContext, useState, useEffect } from "react";
 import { PrasadItem, ACTIVE_PUJAS } from "@/data/tirthData";
 import { playTempleBell } from "@/lib/vedicAudio";
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 export interface CartItem {
   product: PrasadItem;
@@ -21,7 +22,8 @@ export interface SankalpInfo {
 
 interface CartContextType {
   items: CartItem[];
-  addToCart: (product: PrasadItem, quantity?: number) => void;
+  isCartReady: boolean;
+  addToCart: (product: PrasadItem, quantity?: number, options?: { stayOnPage?: boolean }) => void;
   removeFromCart: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
   clearCart: () => void;
@@ -45,10 +47,7 @@ interface CartContextType {
   updateSankalp: (field: keyof SankalpInfo, value: string) => void;
 
   // Modals & UI States
-  isCartOpen: boolean;
-  setIsCartOpen: (open: boolean) => void;
-  isCheckoutOpen: boolean;
-  setIsCheckoutOpen: (open: boolean) => void;
+  openCart: () => void;
   isTrackOrderOpen: boolean;
   setIsTrackOrderOpen: (open: boolean) => void;
   selectedProductForDetail: PrasadItem | null;
@@ -80,7 +79,9 @@ interface CartContextType {
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
   const [items, setItems] = useState<CartItem[]>([]);
+  const [isCartReady, setIsCartReady] = useState(false);
   const [gauSevaAmount, setGauSevaAmount] = useState<number>(0);
   const [pincode, setPincode] = useState<string>("");
   const [pincodeCity, setPincodeCity] = useState<string | null>(null);
@@ -96,14 +97,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     specialPrayer: "",
   });
 
-  const [isCartOpen, setIsCartOpen] = useState(false);
-  const [isCheckoutOpen, setIsCheckoutOpenState] = useState(false);
-  const setIsCheckoutOpen = (open: boolean) => {
-    if (open) {
-      setIsCartOpen(true);
-    }
-    setIsCheckoutOpenState(open);
-  };
+  const openCart = () => router.push("/checkout/order");
 
   const [isTrackOrderOpen, setIsTrackOrderOpenState] = useState(false);
   const setIsTrackOrderOpen = (open: boolean) => {
@@ -170,28 +164,32 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       }
     } catch {
       // ignore
+    } finally {
+      setIsCartReady(true);
     }
   }, []);
 
   // Save cart and sankalp to localStorage
   useEffect(() => {
+    if (!isCartReady) return;
     try {
       localStorage.setItem("tirth_cart", JSON.stringify(items));
     } catch {
       // ignore
     }
-  }, [items]);
+  }, [isCartReady, items]);
 
   useEffect(() => {
+    if (!isCartReady) return;
     try {
       localStorage.setItem("tirth_sankalp", JSON.stringify(sankalp));
     } catch {
       // ignore
     }
-  }, [sankalp]);
+  }, [isCartReady, sankalp]);
 
-  const addToCart = (product: PrasadItem, quantity = 1) => {
-    if (typeof window !== "undefined") {
+  const addToCart = (product: PrasadItem, quantity = 1, { stayOnPage = false } = {}) => {
+    if (!stayOnPage && typeof window !== "undefined") {
       const soundPref = localStorage.getItem("vedatirth_sound");
       if (soundPref !== "false") {
         playTempleBell();
@@ -209,7 +207,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       }
       return [...prev, { product, quantity }];
     });
-    toast.success(`Added "${product.name}" to your cart`, { id: "cart-added" });
+    if (!stayOnPage) {
+      toast.success(`Added "${product.name}" to your cart`, { id: "cart-added" });
+      openCart();
+    }
   };
 
   const removeFromCart = (productId: string) => {
@@ -281,6 +282,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     <CartContext.Provider
       value={{
         items,
+        isCartReady,
         addToCart,
         removeFromCart,
         updateQuantity,
@@ -299,10 +301,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         checkPincode,
         sankalp,
         updateSankalp,
-        isCartOpen,
-        setIsCartOpen,
-        isCheckoutOpen,
-        setIsCheckoutOpen,
+        openCart,
         isTrackOrderOpen,
         setIsTrackOrderOpen,
         selectedProductForDetail,

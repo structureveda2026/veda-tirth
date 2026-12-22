@@ -3,14 +3,13 @@ import Link from "next/link";
 import { ArrowRight, Flame, Package, ShieldCheck, Video } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import CartDrawer from "@/components/CartDrawer";
 import { SHOW_UNVERIFIED_CLAIMS } from "@/data/siteConfig";
 import { PageHero, SectionShell, OrnateHeading } from "@/components/page";
 
 export const metadata = {
-  title: "About VedaTirth | Authentic Vedic Puja & Mandir Prasad",
+  title: "About Veda Structure | Authentic Vedic Puja & Mandir Prasad",
   description:
-    "Learn how VedaTirth connects devotees worldwide with temple Acharyas in Kashi, Ayodhya, Vrindavan, and Haridwar.",
+    "Learn how Veda Structure connects devotees worldwide with temple Acharyas in Kashi, Ayodhya, Vrindavan, and Haridwar.",
   alternates: { canonical: "https://vedatirth.com/about" },
 };
 
@@ -43,13 +42,13 @@ export default function AboutPage() {
       <Navbar />
 
       <PageHero
-        title="About VedaTirth"
-        description="Our Mission, Our Commitment — connecting devotees everywhere with authentic Vedic Pujas, Chadhava, and temple Prasad."
+        title="About Veda Structure"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "About", href: "/about" },
         ]}
         imageSrc="/hero_vedic_altar_banner.jpg"
+        compactImage
         imageAlt="Vedic Puja Altar"
       />
 
@@ -60,14 +59,14 @@ export default function AboutPage() {
             <h2 className="font-veda-serif text-2xl sm:text-[28px] font-bold text-[#7E0F15]">
               Our Sacred Mission
             </h2>
-            <p className="text-sm sm:text-base text-[#3A2A1E] leading-relaxed">
-              VedaTirth enables devotees everywhere to participate in authentic Vedic Pujas, offer Chadhava, and receive consecrated temple Prasad with complete transparency and devotion.
+            <p className="text-sm sm:text-base text-[#3A2A1E] leading-7">
+              Veda Structure enables devotees everywhere to participate in authentic Vedic Pujas, offer Chadhava, and receive consecrated temple Prasad with complete transparency and devotion.
             </p>
           </div>
           <img
             src="/hero_pandit_aarti_source.jpg"
             alt="Priest performing Vedic Aarti"
-            className="w-full h-56 md:h-full object-cover [mask-image:linear-gradient(to_bottom,black_70%,transparent)] md:[mask-image:linear-gradient(to_left,black_72%,transparent)]"
+            className="w-full h-32 sm:h-40 md:h-full object-cover [mask-image:linear-gradient(to_bottom,black_70%,transparent)] md:[mask-image:linear-gradient(to_left,black_72%,transparent)]"
           />
         </div>
       </SectionShell>
@@ -88,7 +87,7 @@ export default function AboutPage() {
                 <Icon className="w-5 h-5" aria-hidden="true" />
               </div>
               <h3 className="font-veda-serif text-lg font-bold text-[#2A1A12]">{title}</h3>
-              <p className="text-xs sm:text-sm text-[#5A4634] leading-relaxed">{desc}</p>
+              <p className="text-sm text-[#5A4634] leading-relaxed">{desc}</p>
             </div>
           ))}
         </div>
@@ -104,7 +103,7 @@ export default function AboutPage() {
           />
           <div className="relative z-10">
             <h2 className="font-veda-serif text-2xl font-bold text-[#7E0F15]">
-              Our Journey — Ready to Book a Sankalp?
+              Ready to book a puja?
             </h2>
             <p className="text-sm text-[#3A2A1E] mt-1 max-w-prose">
               Explore pujas by temple or purpose, or reach out to our seva support desk.
@@ -129,7 +128,7 @@ export default function AboutPage() {
       </SectionShell>
 
       <VedicFooter />
-      <CartDrawer />
+
     </main>
   );
 }

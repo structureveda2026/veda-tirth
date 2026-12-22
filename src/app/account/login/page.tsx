@@ -10,7 +10,10 @@ import { FormField, inputBaseClass } from "@/components/page";
 function DevoteeLoginContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirectTarget = searchParams.get("redirect") || "/account";
+  const requestedPath = searchParams.get("redirect");
+  const redirectTarget = requestedPath && /^\/account\/(orders|addresses|family-gotra|support)$/.test(requestedPath)
+    ? requestedPath
+    : "/account";
 
   const { user, isAuthenticated, isLoading, error, login, signup, hydrate, clearError } =
     useAuthStore();
@@ -94,7 +97,7 @@ function DevoteeLoginContent() {
     <div className="max-w-5xl mx-auto py-4 sm:py-8">
       <div className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl border border-[#EBD7B0] bg-gradient-to-b from-[#FFFDF8] to-[#FDF2DF] overflow-hidden shadow-[0_10px_30px_rgba(126,15,21,0.10)]">
         {/* Left: Sacred Kashi Welcome Panel */}
-        <div className="lg:col-span-6 relative min-h-[220px] lg:min-h-[520px] flex flex-col justify-end p-6 sm:p-8 text-white overflow-hidden">
+        <div className="lg:col-span-6 relative h-24 sm:h-32 lg:h-auto lg:min-h-[520px] flex flex-col justify-end lg:p-8 text-white overflow-hidden">
           <img
             src="/hero_kashi_ghat_sunset.jpg"
             alt="Kashi ghat temples at sunset"
@@ -102,11 +105,11 @@ function DevoteeLoginContent() {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#3A0609]/90 via-[#3A0609]/45 to-transparent"
+            className="hidden lg:block absolute inset-0 bg-gradient-to-t from-[#3A0609]/90 via-[#3A0609]/45 to-transparent"
           />
-          <div className="relative z-10 space-y-2">
+          <div className="hidden lg:block relative z-10 space-y-2">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F3D58A]">
-              VedaTirth Seva
+              Veda Structure
             </p>
             <h2 className="font-veda-serif text-2xl sm:text-3xl font-bold text-white leading-tight">
               Welcome Back

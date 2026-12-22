@@ -23,7 +23,6 @@ import {
 import { toast } from "sonner";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import CartDrawer from "@/components/CartDrawer";
 import { useCart, CartItem } from "@/context/CartContext";
 import { useAccount } from "@/context/AccountContext";
 import {
@@ -100,14 +99,12 @@ export default function CartPage() {
       <Navbar />
 
       <PageHero
-        title="Your Sacred Cart"
+        title="Your cart"
         description="Complete your offering with devotion."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Cart", href: "/cart" },
         ]}
-        imageSrc="/hero_consecrated_prasad_thali.jpg"
-        imageAlt="Consecrated temple prasad thali"
       />
 
       <SectionShell className="flex-1">
@@ -415,7 +412,7 @@ export default function CartPage() {
       )}
 
       <VedicFooter />
-      <CartDrawer />
+
     </main>
   );
 }

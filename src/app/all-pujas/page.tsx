@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState, useMemo, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { Flame, Package, ScrollText, Search, ShieldCheck, Video, X } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import CartDrawer from "@/components/CartDrawer";
 import { ALL_PUJAS, PUJA_CATEGORIES, getPujaStartingDakshina } from "@/data/pujaData";
 import {
   PageHero,
@@ -29,14 +29,18 @@ const DHAM_OPTIONS = [
 type SortKey = "featured" | "price-asc" | "price-desc";
 
 function AllPujasContent() {
-  const [activeDham, setActiveDham] = useState<string>("all");
+  const destination = useSearchParams().get("destination");
+  const [activeDham, setActiveDham] = useState(() =>
+    DHAM_OPTIONS.find((dham) => dham.id === destination)?.id ?? "all"
+  );
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [sortBy, setSortBy] = useState<SortKey>("featured");
   const [showAll, setShowAll] = useState<boolean>(false);
 
-  const isFiltering =
-    activeDham !== "all" || activeCategory !== "all" || searchQuery.trim().length > 0;
+  const dhamLabel = DHAM_OPTIONS.find((dham) => dham.id === activeDham)?.label;
+  const categoryLabel = PUJA_CATEGORIES.find((category) => category.slug === activeCategory)?.title;
+  const isFiltering = activeDham !== "all" || activeCategory !== "all" || Boolean(searchQuery.trim());
 
   const filteredPujas = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -75,29 +79,26 @@ function AllPujasContent() {
     setActiveCategory("all");
     setSearchQuery("");
     setSortBy("featured");
+    setShowAll(false);
   };
 
   const selectCls =
     "h-11 w-full rounded-lg border border-[#EBD7B0] bg-white px-3 text-sm font-medium text-[#2A1A12] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441]";
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
+    <main id="main-content" className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
       <Navbar />
 
       <PageHero
-        eyebrow="Temple Puja"
-        title="Book Sacred Pujas at India's Holy Dhams"
-        description="Rituals performed in your name and Gotra at Kashi, Ayodhya, Vrindavan and Haridwar, with a ritual video and prasad at home."
+        title="Find a puja"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "All Pujas", href: "/all-pujas" },
         ]}
-        imageSrc="/banner_puja_hero.jpg"
-        imageAlt="Pandit performing a Vedic puja at a temple altar"
       />
 
       <FilterPanel>
-        <div className="grid grid-cols-2 lg:grid-cols-[1fr_200px_200px] gap-2.5">
+        <div className="grid grid-cols-2 lg:grid-cols-[1fr_200px_200px] items-end gap-2.5">
           <div className="relative col-span-2 lg:col-span-1">
             <Search
               className="w-4 h-4 text-[#6B5A4A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -123,7 +124,7 @@ function AllPujasContent() {
             )}
           </div>
           <div>
-            <label htmlFor="puja-dham" className="sr-only">Filter by Dham</label>
+            <label htmlFor="puja-dham" className="mb-1 block text-sm font-semibold">Temple destination</label>
             <select id="puja-dham" value={activeDham} onChange={(e) => setActiveDham(e.target.value)} className={selectCls}>
               {DHAM_OPTIONS.map((d) => {
                 const count = d.id === "all" ? ALL_PUJAS.length : ALL_PUJAS.filter((p) => p.destination === d.id).length;
@@ -136,14 +137,28 @@ function AllPujasContent() {
             </select>
           </div>
           <div>
-            <label htmlFor="puja-sort" className="sr-only">Sort pujas</label>
+            <label htmlFor="puja-sort" className="mb-1 block text-sm font-semibold">Sort pujas</label>
             <select id="puja-sort" value={sortBy} onChange={(e) => setSortBy(e.target.value as SortKey)} className={selectCls}>
-              <option value="featured">Sort: Featured</option>
+              <option value="featured">Featured</option>
               <option value="price-asc">Price: Low to High</option>
               <option value="price-desc">Price: High to Low</option>
             </select>
           </div>
         </div>
+        {(activeDham !== "all" || categoryLabel) && (
+          <div className="mt-3 flex flex-wrap items-center gap-2" aria-label="Applied filters">
+            {activeDham !== "all" && (
+              <button type="button" className={chipClass(true)} onClick={() => setActiveDham("all")} aria-label={`Remove ${dhamLabel} filter`}>
+                {dhamLabel}<X className="size-4" aria-hidden="true" />
+              </button>
+            )}
+            {categoryLabel && (
+              <button type="button" className={chipClass(true)} onClick={() => setActiveCategory("all")} aria-label={`Remove ${categoryLabel} filter`}>
+                {categoryLabel}<X className="size-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        )}
 
         <div className="mt-3 -mx-3 sm:-mx-4 px-3 sm:px-4 flex items-center gap-2 overflow-x-auto veda-noscroll" role="group" aria-label="Filter by purpose">
           <button type="button" onClick={() => setActiveCategory("all")} aria-pressed={activeCategory === "all"} className={chipClass(activeCategory === "all")}>
@@ -194,7 +209,7 @@ function AllPujasContent() {
           <div className="space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-5">
               {(showAll ? filteredPujas : filteredPujas.slice(0, 12)).map((puja) => (
-                <PujaCard key={puja.id} puja={puja} />
+                <PujaCard key={puja.id} puja={puja} compactOnMobile />
               ))}
             </div>
             {!showAll && filteredPujas.length > 12 && (
@@ -224,7 +239,7 @@ function AllPujasContent() {
       <HelpBand />
 
       <VedicFooter />
-      <CartDrawer />
+
     </main>
   );
 }

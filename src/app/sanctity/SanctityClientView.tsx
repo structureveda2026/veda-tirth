@@ -15,12 +15,10 @@ import {
   ShieldCheck,
   Sparkles,
   Users,
-  Video,
 } from "lucide-react";
 import { HelpBand } from "@/components/home/HomeSections";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import CartDrawer from "@/components/CartDrawer";
 import {
   PageHero,
   SectionShell,
@@ -28,15 +26,6 @@ import {
   FAQAccordion,
   FAQItem,
 } from "@/components/page";
-
-const HIGHLIGHTS = [
-  { icon: Users, label: "Experienced", sub: "Acharyas" },
-  { icon: Landmark, label: "Temple-Connected", sub: "Seva" },
-  { icon: Flame, label: "Authentic", sub: "Samagri" },
-  { icon: ShieldCheck, label: "Transparent", sub: "Booking" },
-  { icon: Video, label: "Video", sub: "Updates" },
-  { icon: Gift, label: "Home-Delivered", sub: "Prasad" },
-];
 
 const COMMITMENTS = [
   {
@@ -107,44 +96,22 @@ export default function SanctityClientView() {
       <Navbar />
 
       <PageHero
-        eyebrow="Our Sanctity"
-        title="Seva with Shraddha. Rituals with Sanctity."
+        title="Our Seva Standards"
         description="We uphold the highest standards of tradition, ensuring every puja and seva is performed with authentic Vedic vidhi and devotion."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Sanctity", href: "/sanctity" },
         ]}
         imageSrc="/hero_pandit_puja_source.jpg"
+        compactImage
         imageAlt="Acharya performing sacred Vedic abhishek ritual"
-        primaryCta={{ label: "Experience Our Sanctity", href: "/all-pujas" }}
+        primaryCta={{ label: "Explore pujas", href: "/all-pujas" }}
       />
-
-      {/* 6-item highlight strip overlapping bottom of hero */}
-      <section className="relative z-10 -mt-7 sm:-mt-9">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
-            {HIGHLIGHTS.map(({ icon: Icon, label, sub }) => (
-              <div
-                key={label}
-                className="flex flex-col items-center text-center gap-1.5 px-3 py-3.5 rounded-xl border border-[#E7CCA0] bg-gradient-to-br from-[#FFF9ED] via-[#FDF0D7] to-[#F9E3BE] shadow-[0_8px_20px_rgba(126,15,21,0.10)]"
-              >
-                <span className="w-10 h-10 rounded-full bg-[#7E0F15]/10 text-[#7E0F15] flex items-center justify-center">
-                  <Icon className="w-5 h-5" strokeWidth={1.7} aria-hidden="true" />
-                </span>
-                <p className="text-[13px] font-bold text-[#2A1A12] leading-tight">
-                  {label}
-                  <span className="block font-semibold text-[#7E0F15]">{sub}</span>
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Our Sacred Commitments */}
       <SectionShell>
         <OrnateHeading title="Our Sacred Commitments" />
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
           {COMMITMENTS.map(({ title, line, icon: Icon }) => (
             <div
               key={title}
@@ -156,7 +123,7 @@ export default function SanctityClientView() {
               <h3 className="mt-3 font-veda-serif text-[15px] font-bold text-[#2A1A12] leading-snug">
                 {title}
               </h3>
-              <p className="mt-1 text-xs text-[#5A4634] leading-relaxed">{line}</p>
+              <p className="mt-1 text-sm text-[#5A4634] leading-relaxed">{line}</p>
             </div>
           ))}
         </div>
@@ -222,7 +189,7 @@ export default function SanctityClientView() {
               Tradition meets thoughtful service
             </h2>
             <p className="mt-3 text-[15px] text-[#3A2A1E] leading-relaxed">
-              At VedaTirth Seva, we blend the timeless wisdom of Sanatan Dharma with modern convenience. Our aim is to bring you closer to the divine, with services rooted in tradition, guided by faith, and delivered with care.
+              At Veda Structure, we blend the timeless wisdom of Sanatan Dharma with modern convenience. Our aim is to bring you closer to the divine, with services rooted in tradition, guided by faith, and delivered with care.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <Link
@@ -255,7 +222,7 @@ export default function SanctityClientView() {
       />
 
       <VedicFooter />
-      <CartDrawer />
+
     </main>
   );
 }

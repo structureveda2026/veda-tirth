@@ -110,7 +110,7 @@ export default function AddressesPage() {
                 key={t}
                 type="button"
                 onClick={() => setLabel(t)}
-                className={`min-h-[38px] px-4 rounded-full text-sm font-semibold border ${
+                className={`min-h-[44px] px-4 rounded-full text-sm font-semibold border ${
                   label === t
                     ? "bg-[#7E0F15] text-white border-[#7E0F15]"
                     : "bg-[#FFF8EC] text-[#2A1A12] border-[#E3D3B3]"
@@ -253,7 +253,7 @@ export default function AddressesPage() {
                       setDefaultAddress(addr.id);
                       toast.success("Default address updated");
                     }}
-                    className="min-h-[38px] px-3.5 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] text-xs font-semibold text-[#7E0F15] inline-flex items-center gap-1"
+                    className="min-h-[44px] px-3.5 rounded-full border border-[#E3D3B3] bg-[#FFF9EF] text-xs font-semibold text-[#7E0F15] inline-flex items-center gap-1"
                   >
                     <Star className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Set Default</span>
@@ -266,7 +266,7 @@ export default function AddressesPage() {
                   type="button"
                   onClick={() => handleDelete(addr)}
                   aria-label={`Delete ${addr.label} address`}
-                  className="min-h-[38px] px-3 rounded-full text-xs font-semibold text-[#991B1B] hover:bg-[#FEF2F2] inline-flex items-center gap-1"
+                  className="min-h-[44px] px-3 rounded-full text-xs font-semibold text-[#991B1B] hover:bg-[#FEF2F2] inline-flex items-center gap-1"
                 >
                   <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Delete</span>

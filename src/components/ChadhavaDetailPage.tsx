@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowRight, Check, MapPin, ShieldCheck, Video } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import CartDrawer from "@/components/CartDrawer";
 import {
   CHADHAVA_OFFERINGS,
   ChadhavaOffering,
@@ -39,7 +38,7 @@ const SANKALP_PURPOSE_OPTIONS = [
 ];
 
 export default function ChadhavaDetailPage({ offering }: ChadhavaDetailPageProps) {
-  const { sankalp, addToCart, updateSankalp, setIsCartOpen } = useCart();
+  const { sankalp, addToCart, updateSankalp } = useCart();
 
   const [fullName, setFullName] = useState<string | null>(null);
   const [phone, setPhone] = useState<string | null>(null);
@@ -136,7 +135,6 @@ export default function ChadhavaDetailPage({ offering }: ChadhavaDetailPageProps
     updateSankalp("occasion", sankalpPurpose);
 
     addToCart(cartProduct, 1);
-    setIsCartOpen(true);
     setIsSubmitting(false);
   };
 
@@ -187,8 +185,6 @@ export default function ChadhavaDetailPage({ offering }: ChadhavaDetailPageProps
           { label: "Chadhava", href: "/chadhava" },
           { label: offering.name, href: `/chadhava/${offering.id}` },
         ]}
-        imageSrc={offering.image}
-        imageAlt={`${offering.name} at ${offering.templeName}`}
         meta={
           <>
             <span className="inline-flex items-center gap-1.5">
@@ -205,7 +201,7 @@ export default function ChadhavaDetailPage({ offering }: ChadhavaDetailPageProps
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
           {/* Left Column: Image & Offering Details */}
           <div className="lg:col-span-7 space-y-6 min-w-0">
-            <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#EBD7B0] bg-[#FBEFD6] shadow-[0_6px_20px_rgba(126,15,21,0.08)]">
+            <div className="relative aspect-[2/1] lg:aspect-[16/10] rounded-2xl overflow-hidden border border-[#EBD7B0] bg-[#FBEFD6] shadow-[0_6px_20px_rgba(126,15,21,0.08)]">
               <img
                 src={offering.image}
                 alt={`${offering.name} at ${offering.templeName}`}
@@ -255,7 +251,7 @@ export default function ChadhavaDetailPage({ offering }: ChadhavaDetailPageProps
                   <h2 className="font-veda-serif text-xl font-bold text-[#7E0F15]">
                     Sankalp Details
                   </h2>
-                  <p className="text-xs text-[#6B5A4A]">For temple offering in your name</p>
+                  <p className="text-sm text-[#6B5A4A]">For temple offering in your name</p>
                 </div>
                 <span className="text-2xl font-bold text-[#7E0F15] tabular-nums">
                   {formatINR(offering.price)}
@@ -403,14 +399,14 @@ export default function ChadhavaDetailPage({ offering }: ChadhavaDetailPageProps
       )}
 
       <StickyCTA
-        label="Offer Chadhava"
+        label="Enter Sankalp details"
         price={offering.price}
         priceLabel="Offering Dakshina"
         onAction={scrollToBookingForm}
       />
 
       <VedicFooter />
-      <CartDrawer />
+
     </main>
   );
 }

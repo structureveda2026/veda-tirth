@@ -19,7 +19,6 @@ import {
 import { toast } from "sonner";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import CartDrawer from "@/components/CartDrawer";
 import {
   PujaOffering,
   ALL_PUJAS,
@@ -99,7 +98,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
           />
         </div>
         <VedicFooter />
-        <CartDrawer />
+
       </main>
     );
   }
@@ -159,7 +158,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
       try {
         await navigator.share({
           title: offering.title,
-          text: `Book ${offering.title} at ${offering.temple} on VedaTirth.`,
+          text: `Book ${offering.title} at ${offering.temple} on Veda Structure.`,
           url: window.location.href,
         });
       } catch {
@@ -184,7 +183,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
     name: offering.title,
     description: offering.description,
     image: `https://vedatirth.com${offering.image}`,
-    brand: { "@type": "Brand", name: "VedaTirth" },
+    brand: { "@type": "Brand", name: "Veda Structure" },
     offers: {
       "@type": "Offer",
       priceCurrency: "INR",
@@ -207,8 +206,6 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
         hindiEyebrow={offering.hindiTitle}
         description={offering.description}
         breadcrumbs={breadcrumbs}
-        imageSrc={offering.image}
-        imageAlt={`${offering.title} at ${offering.temple}`}
         meta={
           <>
             <span className="inline-flex items-center gap-1.5">
@@ -235,33 +232,10 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
 
       {/* Main Detail & Booking Configurator */}
       <SectionShell>
-        {/* Quick-Jump Section Tabs */}
-        <nav aria-label="Puja sections" className="mb-6 flex items-center gap-2 overflow-x-auto veda-noscroll pb-1 border-b border-[#EBD7B0]">
-          {[
-            { href: "#overview", label: "Overview" },
-            { href: "#packages", label: "Packages" },
-            { href: "#chadhava", label: "Chadhava Add-ons" },
-            { href: "#process", label: "Procedure" },
-            { href: "#faq", label: "FAQ" },
-          ].map((tab, i) => (
-            <a
-              key={tab.href}
-              href={tab.href}
-              className={`px-4 py-2 text-sm font-semibold whitespace-nowrap rounded-t-xl border-b-2 transition-colors ${
-                i === 0
-                  ? "border-[#7E0F15] text-[#7E0F15] bg-[#FCECD2]/70"
-                  : "border-transparent text-[#5A4634] hover:text-[#7E0F15]"
-              }`}
-            >
-              {tab.label}
-            </a>
-          ))}
-        </nav>
-
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
           {/* Left Column: Image, Mode, Packages, Chadhava Add-ons */}
-          <div id="overview" className="lg:col-span-7 space-y-8 min-w-0 scroll-mt-24">
-            <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#EBD7B0] bg-[#FBEFD6] shadow-[0_6px_20px_rgba(126,15,21,0.08)]">
+          <div className="lg:col-span-7 space-y-8 min-w-0 scroll-mt-24">
+            <div className="relative h-36 sm:h-56 rounded-2xl overflow-hidden border border-[#EBD7B0] bg-[#FBEFD6] shadow-[0_6px_20px_rgba(126,15,21,0.08)]">
               <img
                 src={offering.image}
                 alt={`${offering.title} at ${offering.temple}`}
@@ -277,37 +251,10 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
               </button>
             </div>
 
-            {/* Key Facts Summary (GEO-friendly plain HTML) */}
-            <div className="rounded-2xl border border-[#EBD7B0] bg-gradient-to-b from-[#FFFDF8] to-[#FDF2DF] p-5 sm:p-6 space-y-3 shadow-[0_6px_20px_rgba(126,15,21,0.05)]">
-              <h2 className="font-veda-serif text-xl font-bold text-[#7E0F15]">
-                About {offering.title}
-              </h2>
-              <p className="text-sm text-[#2A1A12] leading-relaxed max-w-prose">
-                {offering.title} ({offering.hindiTitle}) is performed at {offering.temple} in{" "}
-                {DESTINATION_NAMES[offering.destination] || offering.destination} by initiated
-                Vedic Acharyas. The ritual takes approximately {offering.duration} and is conducted
-                in your family&apos;s Gotra and names.
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                <div className="flex items-center gap-2 text-sm font-medium text-[#2A1A12]">
-                  <ShieldCheck className="w-4 h-4 text-[#7E0F15] shrink-0" aria-hidden="true" />
-                  <span>Gotra Sankalp</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm font-medium text-[#2A1A12]">
-                  <Video className="w-4 h-4 text-[#7E0F15] shrink-0" aria-hidden="true" />
-                  <span>WhatsApp HD Video</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm font-medium text-[#2A1A12]">
-                  <Package className="w-4 h-4 text-[#7E0F15] shrink-0" aria-hidden="true" />
-                  <span>Consecrated Prasad</span>
-                </div>
-              </div>
-            </div>
-
             {/* Participation Mode */}
             <div className="space-y-3">
               <h2 className="font-veda-serif text-xl font-bold text-[#7E0F15]">
-                1. Choose Participation Mode
+                How will you participate?
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {(
@@ -329,6 +276,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                     <button
                       key={mode.id}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => setSelectedMode(mode.id)}
                       className={`p-4 rounded-2xl border text-left transition-colors ${
                         active
@@ -353,7 +301,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
             {offering.packages && offering.packages.length > 0 && (
               <div id="packages" className="space-y-3 scroll-mt-24">
                 <h2 className="font-veda-serif text-xl font-bold text-[#7E0F15]">
-                  2. Select Seva Package
+                  Choose a package
                 </h2>
                 <div className="space-y-3">
                   {offering.packages.map((pkg) => {
@@ -363,6 +311,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                       <button
                         key={pkg.id}
                         type="button"
+                        aria-pressed={active}
                         onClick={() => setSelectedPackageId(pkg.id)}
                         className={`w-full p-4 sm:p-5 rounded-2xl border text-left transition-colors ${
                           active
@@ -405,7 +354,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
             {templeChadhava.length > 0 && (
               <div id="chadhava" className="space-y-3 scroll-mt-24">
                 <h2 className="font-veda-serif text-xl font-bold text-[#7E0F15]">
-                  3. Add Temple Chadhava (Optional)
+                  Add temple Chadhava (optional)
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {templeChadhava.slice(0, 4).map((item) => {
@@ -461,6 +410,33 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                 </ul>
               </div>
             )}
+            {/* Key Facts Summary (GEO-friendly plain HTML) */}
+            <div id="overview" className="scroll-mt-24 rounded-2xl border border-[#EBD7B0] bg-gradient-to-b from-[#FFFDF8] to-[#FDF2DF] p-5 sm:p-6 space-y-3 shadow-[0_6px_20px_rgba(126,15,21,0.05)]">
+              <h2 className="font-veda-serif text-xl font-bold text-[#7E0F15]">
+                About {offering.title}
+              </h2>
+              <p className="text-sm text-[#2A1A12] leading-relaxed max-w-prose">
+                {offering.title} ({offering.hindiTitle}) is performed at {offering.temple} in{" "}
+                {DESTINATION_NAMES[offering.destination] || offering.destination} by initiated
+                Vedic Acharyas. The ritual takes approximately {offering.duration} and is conducted
+                in your family&apos;s Gotra and names.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                <div className="flex items-center gap-2 text-sm font-medium text-[#2A1A12]">
+                  <ShieldCheck className="w-4 h-4 text-[#7E0F15] shrink-0" aria-hidden="true" />
+                  <span>Gotra Sankalp</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm font-medium text-[#2A1A12]">
+                  <Video className="w-4 h-4 text-[#7E0F15] shrink-0" aria-hidden="true" />
+                  <span>WhatsApp HD Video</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm font-medium text-[#2A1A12]">
+                  <Package className="w-4 h-4 text-[#7E0F15] shrink-0" aria-hidden="true" />
+                  <span>Consecrated Prasad</span>
+                </div>
+              </div>
+            </div>
+
           </div>
 
           {/* Right Column: Sticky Booking Summary (Desktop) */}
@@ -511,7 +487,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                 href={bookingHref}
                 className="w-full min-h-[48px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-base font-semibold flex items-center justify-center gap-2 transition-colors"
               >
-                <span>Book Puja</span>
+                <span>Continue to booking</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
 
@@ -572,14 +548,14 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
       )}
 
       <StickyCTA
-        label="Book Puja"
+        label="Continue to booking"
         price={currentPrice}
         priceLabel={selectedPackage.name}
         onAction={() => router.push(bookingHref)}
       />
 
       <VedicFooter />
-      <CartDrawer />
+
     </main>
   );
 }

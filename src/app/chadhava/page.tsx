@@ -6,10 +6,9 @@ import { ArrowRight, Flame, HandHeart, Landmark, MapPin, ScrollText, ShieldCheck
 import { HelpBand, HowItWorks } from "@/components/home/HomeSections";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import CartDrawer from "@/components/CartDrawer";
 import { useChadhavaOfferings } from "@/hooks/useChadhavaOfferings";
 import {
-  PageHero,
+  CompactPhotoHero,
   SectionShell,
   OrnateHeading,
   CardGridSkeleton,
@@ -51,22 +50,23 @@ export default function ChadhavaPage() {
       : [{ key: selectedFilter, title: "" }];
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
+    <main id="main-content" className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
       <Navbar />
 
-      <PageHero
-        eyebrow="Temple Chadhava"
-        title="Offer Chadhava at the Sanctum"
-        description="Bilva Patra, Sindoor Chola, Ganga Deep Daan or Shani Tel Abhishek, offered in your name and Gotra at India's revered temples."
+      <CompactPhotoHero
+        compactMobile
+        headingId="chadhava-heading"
+        imageSrc="/banner_chadhava_hero.jpg"
+        title="Temple Chadhava"
+        description="Bilva Patra, Sindoor Chola, Ganga Deep Daan, or Shani Tel Abhishek, offered in your name and Gotra at India's revered temples."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Chadhava", href: "/chadhava" },
         ]}
-        imageSrc="/banner_chadhava_hero.jpg"
-        imageAlt="Chadhava offerings placed before the temple sanctum"
       />
 
-      <FilterPanel>
+      <FilterPanel className="!mt-2 sm:!mt-3">
+        <p className="mb-2 text-sm font-semibold">Filter by destination</p>
         <div className="flex items-center gap-2 overflow-x-auto veda-noscroll -mx-3 sm:-mx-4 px-3 sm:px-4" role="group" aria-label="Filter by temple">
           {TEMPLE_FILTERS.map((tab) => {
             const active = selectedFilter === tab.id;
@@ -116,33 +116,33 @@ export default function ChadhavaPage() {
                 <div key={group.key}>
                   {group.title && <OrnateHeading title={group.title} />}
 
-                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
                     {groupItems.map((item) => (
-                      <article key={item.id} className={`${cardBase} relative overflow-hidden flex flex-col group`}>
-                        <div className="relative h-32 sm:h-44 bg-[#FBEFD6] overflow-hidden">
+                      <article key={item.id} className={`${cardBase} relative overflow-hidden flex flex-row sm:flex-col group`}>
+                        <div className="relative w-[32%] shrink-0 sm:w-full sm:h-44 bg-[#FBEFD6] overflow-hidden">
                           <img
                             src={item.image}
                             alt=""
                             loading="lazy"
-                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                           />
-                          {(item.deityName || item.category) && (
-                            <span className="absolute top-2 left-2 max-w-[calc(100%-1rem)] truncate rounded-full bg-[#FFFBF3]/95 px-2.5 py-0.5 text-[11px] sm:text-xs font-semibold text-[#7E0F15]">
-                              {item.deityName || item.category}
-                            </span>
-                          )}
                         </div>
 
-                        <div className="p-3 sm:p-3.5 flex flex-col flex-1">
+                        <div className="min-w-0 p-3 sm:p-3.5 flex flex-col flex-1">
                           <h3 className="text-sm sm:text-[15px] font-bold text-[#2A1A12] leading-snug line-clamp-2">
                             <Link href={`/chadhava/${item.id}`} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:underline">
                               {item.name}
                             </Link>
                           </h3>
-                          <p className="mt-1 text-xs text-[#6B5A4A] flex items-start gap-1">
+                          <p className="mt-1 text-sm text-[#6B5A4A] flex items-start gap-1">
                             <MapPin className="w-3.5 h-3.5 shrink-0 mt-px text-[#B8893A]" aria-hidden="true" />
-                            <span className="line-clamp-1">{item.templeName}</span>
+                            <span className="break-words">{item.templeName}</span>
                           </p>
+                          {(item.deityName || item.category) && (
+                            <p className="mt-1 break-words text-xs text-[#7E0F15]">
+                              {item.deityName || item.category}
+                            </p>
+                          )}
                           <p className="hidden sm:block mt-1.5 text-sm text-[#5A4634] leading-snug line-clamp-2">{item.description}</p>
 
                           <div className="mt-auto pt-3 flex items-center justify-between gap-2">
@@ -151,7 +151,7 @@ export default function ChadhavaPage() {
                               aria-hidden="true"
                               className="inline-flex items-center gap-1 min-h-[36px] px-3 rounded-lg bg-[#7E0F15] group-hover:bg-[#5A0A0F] text-white text-xs sm:text-sm font-semibold transition-colors"
                             >
-                              Offer
+                              View offering
                               <ArrowRight className="w-3.5 h-3.5" />
                             </span>
                           </div>
@@ -187,7 +187,7 @@ export default function ChadhavaPage() {
       <HelpBand title="Need help choosing a chadhava?" subtitle="Our seva desk can suggest the right offering for your occasion." />
 
       <VedicFooter />
-      <CartDrawer />
+
     </main>
   );
 }

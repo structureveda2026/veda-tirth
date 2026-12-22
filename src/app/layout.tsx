@@ -11,14 +11,14 @@ import { Toaster } from "sonner";
 export const metadata: Metadata = {
   metadataBase: new URL("https://vedatirth.com"),
   title: {
-    default: "VedaTirth Seva — Sacred Temple Prasad Delivery & Online Vedic Puja Booking",
-    template: "%s | VedaTirth Seva",
+    default: "Veda Structure — Sacred Temple Prasad Delivery & Online Vedic Puja Booking",
+    template: "%s | Veda Structure",
   },
   description:
-    "Receive authentic, sanctified Mahaprasad directly from Kashi Vishwanath, Ayodhya Ram Lalla, and Vrindavan Banke Bihari. 100% pure satvik, vacuum-sealed with Gangajal & sacred Kalava delivered to your doorstep across India.",
+    "Receive authentic, sanctified Mahaprasad directly from Kashi Vishwanath, Ayodhya Ram Lalla, and Vrindavan Banke Bihari. Pure satvik Mahaprasad—vacuum-sealed and sent with Gangajal and sacred Kalava—delivered to your doorstep across India.",
   keywords: [
     "Online Prasad Delivery",
-    "VedaTirth Seva",
+    "Veda Structure",
     "Kashi Vishwanath Prasad",
     "Ayodhya Ram Mandir Prasad",
     "Banke Bihari Prasad Vrindavan",
@@ -28,14 +28,14 @@ export const metadata: Metadata = {
     "Holy Blessings India",
     "Devotional Offerings Delivery",
   ],
-  authors: [{ name: "VedaTirth Seva Platform" }],
-  creator: "VedaTirth",
+  authors: [{ name: "Veda Structure" }],
+  creator: "Veda Structure",
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: "https://vedatirth.com",
-    siteName: "VedaTirth Seva - Sacred Temple Prasad",
-    title: "VedaTirth Seva — Sacred Temple Prasad Delivery & Online Vedic Puja Booking",
+    siteName: "Veda Structure - Sacred Temple Prasad",
+    title: "Veda Structure — Sacred Temple Prasad Delivery & Online Vedic Puja Booking",
     description:
       "Direct from Holy Temples: Kashi, Ayodhya & Vrindavan to your home with Purity & Freshness Guarantee.",
     images: [
@@ -43,13 +43,13 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "VedaTirth Seva Sacred Temple Prasad Delivery",
+        alt: "Veda Structure Sacred Temple Prasad Delivery",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "VedaTirth Seva — Sacred Temple Prasad Delivery",
+    title: "Veda Structure — Sacred Temple Prasad Delivery",
     description: "Receive sanctified Mahaprasad from Kashi, Ayodhya & Vrindavan at your doorstep.",
   },
   robots: {
@@ -83,11 +83,6 @@ export default function RootLayout({
       className={`${inter.variable} ${devanagari.variable} ${vedaSerif.variable} ${vedaSerifDeva.variable}`}
     >
       <head>
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-        <link rel="shortcut icon" href="/favicon.ico" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         {/* Structured Data: Organization & Website Schema */}
         <script
           type="application/ld+json"
@@ -96,7 +91,7 @@ export default function RootLayout({
               {
                 "@context": "https://schema.org",
                 "@type": "ReligiousOrganization",
-                name: "VedaTirth Seva",
+                name: "Veda Structure",
                 url: "https://vedatirth.com",
                 logo: "/veda-structure-logo.avif",
                 description:
@@ -111,7 +106,7 @@ export default function RootLayout({
               {
                 "@context": "https://schema.org",
                 "@type": "WebSite",
-                name: "VedaTirth Seva",
+                name: "Veda Structure",
                 url: "https://vedatirth.com",
                 potentialAction: {
                   "@type": "SearchAction",
@@ -126,6 +121,12 @@ export default function RootLayout({
       <body
         className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12] antialiased font-sans selection:bg-[#D9A441]/30 selection:text-[#2A1A12]"
       >
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[10000] focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-[#7E0F15] focus:text-white focus:text-sm focus:font-semibold focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
         <AccountProvider>
           <CartProvider>
             <SmoothScroll>

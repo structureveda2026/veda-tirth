@@ -7,23 +7,19 @@ import {
   Building2,
   CheckCircle2,
   CreditCard,
-  Flame,
-  HandHeart,
   Lock,
   MapPin,
-  Plus,
+  ChevronDown,
   QrCode,
   ShieldCheck,
   ShoppingBag,
   Trash2,
   Truck,
-  Users,
   Wallet,
 } from "lucide-react";
 import { toast } from "sonner";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import CartDrawer from "@/components/CartDrawer";
 import { useCart } from "@/context/CartContext";
 import { useAccount } from "@/context/AccountContext";
 import {
@@ -108,7 +104,9 @@ export default function CheckoutPage() {
     setErrors(next);
     if (Object.keys(next).length > 0) {
       setEditingAddress(true);
-      toast.error("Please complete the required delivery & Sankalp fields.");
+      const fieldIds = ["co-name", "co-phone", "co-addr", "co-city", "co-pin"];
+      const firstError = ["fullName", "phone", "address", "city", "pincode"].findIndex((key) => next[key]);
+      requestAnimationFrame(() => document.getElementById(fieldIds[firstError])?.focus());
       return false;
     }
     return true;
@@ -126,7 +124,7 @@ export default function CheckoutPage() {
         orderId,
         orderType: hasPhysicalPrasad ? "prasad" : "chadhava",
         paymentStatus: paidViaCashfree ? "paid" : "pending",
-        templeName: items[0]?.product.templeName || "VedaTirth Mandir",
+        templeName: items[0]?.product.templeName || "Veda Structure Mandir",
         templeHindi: items[0]?.product.hindiTempleName || "",
         deityName: "Sacred Offering",
         templeImage: items[0]?.product.images[0] || "/banner_prasad_hero.jpg",
@@ -188,6 +186,7 @@ export default function CheckoutPage() {
   };
 
   const handlePlaceOrder = () => {
+    if (isProcessingPayment) return;
     if (!validateDetails()) return;
     if (paymentMethod === "cod") {
       finalizeOrder(false);
@@ -195,6 +194,12 @@ export default function CheckoutPage() {
     }
     setCashfreeTestOpen(true);
   };
+
+  const paymentLabel = isProcessingPayment
+    ? "Processing…"
+    : paymentMethod === "cod"
+      ? "Place order"
+      : `Pay ${formatINR(grandTotal)}`;
 
   const applySavedAddress = (addrId: string) => {
     const selected = addresses.find((a) => a.id === addrId);
@@ -213,19 +218,12 @@ export default function CheckoutPage() {
       <Navbar />
 
       <PageHero
-        title={confirmedId ? "Order Confirmed" : "Secure Checkout"}
-        description={
-          confirmedId
-            ? "Your sacred offering has been recorded with devotion."
-            : "Complete your order with peace of mind."
-        }
+        title={confirmedId ? "Order Confirmed" : "Checkout"}
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Cart", href: "/cart" },
           { label: "Checkout", href: "/checkout" },
         ]}
-        imageSrc="/hero_vedic_altar_banner.jpg"
-        imageAlt="Sacred Vedic altar for puja and prasad"
       />
 
       <SectionShell className="flex-1">
@@ -270,20 +268,20 @@ export default function CheckoutPage() {
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             {/* Left Column: 1. Delivery Address, 2. Order Items, 3. Payment Method */}
-            <div className="lg:col-span-7 rounded-2xl border border-[#EBD7B0] bg-gradient-to-b from-[#FFFDF8] to-[#FDF2DF] p-5 sm:p-6 space-y-6 shadow-[0_8px_24px_rgba(126,15,21,0.06)]">
+            <div className="lg:col-span-7 rounded-2xl border border-[#EBD7B0] bg-[#FFFDF8] p-4 sm:p-6 space-y-5 shadow-[0_8px_24px_rgba(126,15,21,0.06)]">
               {/* 1. Delivery Address & Sankalp */}
               <section aria-labelledby="checkout-address-heading" className="space-y-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <h2 id="checkout-address-heading" className="font-veda-serif text-lg sm:text-xl font-bold text-[#7E0F15]">
-                    1. Delivery Address &amp; Sankalp
+                    {hasPhysicalPrasad ? "Prasad delivery address" : "Devotee details"}
                   </h2>
                   {!editingAddress && (
                     <button
                       type="button"
                       onClick={() => setEditingAddress(true)}
-                      className="text-xs font-semibold text-[#7E0F15] hover:underline underline-offset-4"
+                      className="min-h-[44px] px-3 rounded-lg border border-[#EBD7B0] text-sm font-semibold text-[#7E0F15] hover:bg-[#FBEFD6]"
                     >
-                      Change
+                      Edit
                     </button>
                   )}
                 </div>
@@ -318,7 +316,7 @@ export default function CheckoutPage() {
                             key={a.id}
                             type="button"
                             onClick={() => applySavedAddress(a.id)}
-                            className="px-3 py-1.5 rounded-full border border-[#E7CCA0] bg-[#FFF8EB] hover:border-[#7E0F15] text-xs font-semibold text-[#2A1A12]"
+                            className="min-h-[44px] px-3 py-1.5 rounded-full border border-[#E7CCA0] bg-[#FFF8EB] hover:border-[#7E0F15] text-sm font-semibold text-[#2A1A12]"
                           >
                             Use {a.label}: {a.city}
                           </button>
@@ -330,6 +328,8 @@ export default function CheckoutPage() {
                       <FormField id="co-name" label="Full Name" required error={errors.fullName}>
                         <input
                           id="co-name"
+                          aria-invalid={Boolean(errors.fullName)}
+                          aria-describedby={errors.fullName ? "co-name-error" : undefined}
                           type="text"
                           autoComplete="name"
                           value={fullName}
@@ -340,6 +340,8 @@ export default function CheckoutPage() {
                       <FormField id="co-phone" label="Mobile Number" required error={errors.phone}>
                         <input
                           id="co-phone"
+                          aria-invalid={Boolean(errors.phone)}
+                          aria-describedby={errors.phone ? "co-phone-error" : undefined}
                           type="tel"
                           inputMode="numeric"
                           autoComplete="tel"
@@ -366,6 +368,8 @@ export default function CheckoutPage() {
                         <FormField id="co-addr" label="Delivery Address" required error={errors.address}>
                           <input
                             id="co-addr"
+                              aria-invalid={Boolean(errors.address)}
+                              aria-describedby={errors.address ? "co-addr-error" : undefined}
                             type="text"
                             autoComplete="street-address"
                             value={address}
@@ -377,6 +381,8 @@ export default function CheckoutPage() {
                           <FormField id="co-city" label="City" required error={errors.city}>
                             <input
                               id="co-city"
+                              aria-invalid={Boolean(errors.city)}
+                              aria-describedby={errors.city ? "co-city-error" : undefined}
                               type="text"
                               autoComplete="address-level2"
                               value={city}
@@ -387,6 +393,8 @@ export default function CheckoutPage() {
                           <FormField id="co-pin" label="Pincode" required error={errors.pincode}>
                             <input
                               id="co-pin"
+                              aria-invalid={Boolean(errors.pincode)}
+                              aria-describedby={errors.pincode ? "co-pin-error" : undefined}
                               type="text"
                               inputMode="numeric"
                               autoComplete="postal-code"
@@ -402,23 +410,17 @@ export default function CheckoutPage() {
                   </div>
                 )}
 
-                <Link
-                  href="/account/addresses"
-                  className="w-full min-h-[40px] rounded-xl border border-dashed border-[#D9A441] bg-[#FFF9EF]/80 hover:bg-[#FBEFD6] text-xs font-semibold text-[#7E0F15] inline-flex items-center justify-center gap-1.5 transition-colors"
-                >
-                  <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Manage Saved Addresses</span>
-                </Link>
               </section>
 
               <hr className="border-[#EFE0C4]" />
 
               {/* 2. Order Items */}
-              <section aria-labelledby="checkout-items-heading" className="space-y-3">
-                <h2 id="checkout-items-heading" className="font-veda-serif text-lg sm:text-xl font-bold text-[#7E0F15]">
-                  2. Order Items
-                </h2>
-                <div className="space-y-2.5">
+              <details className="group">
+                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 font-veda-serif text-lg sm:text-xl font-bold text-[#7E0F15] [&::-webkit-details-marker]:hidden">
+                  <span>Order items ({items.length})</span>
+                  <ChevronDown className="size-5 shrink-0 group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <div className="mt-3 space-y-2.5">
                   {items.map((i) => (
                     <div
                       key={i.product.id}
@@ -451,14 +453,14 @@ export default function CheckoutPage() {
                     </div>
                   ))}
                 </div>
-              </section>
+              </details>
 
               <hr className="border-[#EFE0C4]" />
 
               {/* 3. Payment Method */}
               <section aria-labelledby="checkout-payment-heading" className="space-y-3">
                 <h2 id="checkout-payment-heading" className="font-veda-serif text-lg sm:text-xl font-bold text-[#7E0F15]">
-                  3. Payment Method
+                  Payment method
                 </h2>
                 <div className="rounded-xl border border-[#EBD1A7] bg-[#FFFDF8] divide-y divide-[#F1DDBB] overflow-hidden">
                   {PAYMENT_OPTIONS.map(({ id, label, sub, icon: Icon }) => {
@@ -488,14 +490,6 @@ export default function CheckoutPage() {
                   })}
                 </div>
 
-                <button
-                  type="button"
-                  onClick={handlePlaceOrder}
-                  className="hidden lg:inline-flex w-full min-h-[50px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[15px] font-semibold shadow-[0_8px_20px_rgba(126,15,21,0.25)] items-center justify-center gap-2 transition-colors"
-                >
-                  <Lock className="w-4 h-4 text-[#F3D58A]" aria-hidden="true" />
-                  <span>Pay Securely {formatINR(grandTotal)}</span>
-                </button>
               </section>
             </div>
 
@@ -529,31 +523,15 @@ export default function CheckoutPage() {
                     {formatINR(grandTotal)}
                   </span>
                 </div>
-              </div>
-
-              <div className="rounded-xl border border-[#D4E4C8] bg-[#F5F9EE] p-4 flex items-center gap-3">
-                <span className="w-10 h-10 rounded-full bg-[#E3F1D6] text-[#2F6B2F] flex items-center justify-center shrink-0">
-                  <ShieldCheck className="w-5 h-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-sm font-bold text-[#2A1A12]">100% Secure &amp; Trusted</p>
-                  <p className="text-xs text-[#5A4634]">Your information is safe with us.</p>
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-[#EBD1A7] bg-gradient-to-b from-[#FCECD2] to-[#F8E0BA] p-4 space-y-3">
-                {[
-                  { icon: Users, label: "Trusted by Lakhs of Devotees" },
-                  { icon: Flame, label: "Authentic Rituals & Prasadam" },
-                  { icon: HandHeart, label: "Dedicated Seva Support" },
-                ].map(({ icon: Icon, label }) => (
-                  <div key={label} className="flex items-center gap-3 text-sm font-semibold text-[#2A1A12]">
-                    <span className="w-8 h-8 rounded-full bg-[#FFF9EF] border border-[#EBD1A7] flex items-center justify-center text-[#7E0F15] shrink-0">
-                      <Icon className="w-4 h-4" aria-hidden="true" />
-                    </span>
-                    <span>{label}</span>
-                  </div>
-                ))}
+                <button
+                  type="button"
+                  onClick={handlePlaceOrder}
+                  disabled={isProcessingPayment}
+                  className="hidden lg:inline-flex w-full min-h-[50px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] disabled:opacity-60 text-white text-[15px] font-semibold items-center justify-center gap-2 transition-colors"
+                >
+                  <Lock className="w-4 h-4 text-[#F3D58A]" aria-hidden="true" />
+                  <span>{paymentLabel}</span>
+                </button>
               </div>
             </aside>
           </div>
@@ -562,10 +540,11 @@ export default function CheckoutPage() {
 
       {!confirmedId && items.length > 0 && (
         <StickyCTA
-          label={`Pay Securely ${formatINR(grandTotal)}`}
+          label={paymentLabel}
           price={grandTotal}
           priceLabel="Total Amount"
           onAction={handlePlaceOrder}
+          disabled={isProcessingPayment}
         />
       )}
 
@@ -585,7 +564,7 @@ export default function CheckoutPage() {
                 <ShieldCheck className="w-5 h-5 text-[#7E0F15]" aria-hidden="true" />
                 <div>
                   <p className="text-sm font-bold text-[#2A1A12]">Cashfree Payments • Sandbox Test</p>
-                  <p className="text-xs text-[#5A4634]">VedaTirth Checkout Simulator</p>
+                  <p className="text-xs text-[#5A4634]">Veda Structure Checkout Simulator</p>
                 </div>
               </div>
               <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white">
@@ -638,7 +617,7 @@ export default function CheckoutPage() {
       )}
 
       <VedicFooter />
-      <CartDrawer />
+
     </main>
   );
 }

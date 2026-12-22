@@ -38,7 +38,7 @@ import { CHADHAVA_OFFERINGS } from "@/data/chadhavaData";
 type MenuItem = { href: string; img: string; title: string; desc: string; tag?: string };
 
 const PUJA_LINKS: MenuItem[] = [
-  { href: "/pujas/rudrabhishek-kashi", img: "/hero_kashi_temple.jpg", title: "Maha Rudrabhishek", desc: "Kashi Vishwanath · with your family Gotra", tag: "Kashi" },
+  { href: "/pujas/rudrabhishek-kashi", img: "/hero_kashi_temple.jpg", title: "Maha Rudrabhishek", desc: "Kashi Vishwanath · Family Gotra Sankalp", tag: "Kashi" },
   { href: "/pujas/ram-lalla-archana", img: "/hero_ayodhya_ram_mandir_altar.jpg", title: "Ram Lalla Sahasranama Archana", desc: "1008 holy names with Tulsi & lotus", tag: "Ayodhya" },
   { href: "/pujas/banke-bihari-chhappan-bhog-seva", img: "/hero_vrindavan_banke_bihari_altar.jpg", title: "Banke Bihari Chhappan Bhog", desc: "Rajbhog Darshan offering with video", tag: "Vrindavan" },
 ];
@@ -137,11 +137,34 @@ function DropdownPanel({ menu, onNavigate }: { menu: (typeof MENUS)[MenuKey]; on
   );
 }
 
+function trapFocusInContainer(container: HTMLElement | null, e: KeyboardEvent) {
+  if (e.key !== "Tab" || !container) return;
+  const focusables = Array.from(
+    container.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )
+  ).filter((el) => el.offsetParent !== null);
+  if (focusables.length === 0) return;
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
+}
+
 function SearchDialog({ onClose }: { onClose: () => void }) {
   const [q, setQ] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     inputRef.current?.focus();
+    const onKeyDown = (e: KeyboardEvent) => trapFocusInContainer(dialogRef.current, e);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
   const hits = useMemo(() => {
     const t = q.trim().toLowerCase();
@@ -151,9 +174,9 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
 
   return (
     <div className="fixed inset-0 z-[9999] flex items-start justify-center px-3 pt-24 sm:pt-28 pb-6 overflow-y-auto" role="dialog" aria-modal="true" aria-label="Search">
-      <div className="fixed inset-0 bg-[#2A0507]/55 backdrop-blur-[2px]" onClick={onClose} />
-      <div className="relative z-10 w-full max-w-xl bg-[#FFFBF3] rounded-2xl border border-[#EBD7B0] shadow-2xl overflow-hidden">
-        <div className="flex items-center gap-2 px-4 border-b border-[#F1DDBB]">
+      <div className="fixed inset-0 bg-[#2A0507]/55 backdrop-blur-[2px]" onClick={onClose} aria-hidden="true" />
+      <div ref={dialogRef} className="relative z-10 w-full max-w-xl bg-[#FFFBF3] rounded-2xl border border-[#EBD7B0] shadow-2xl overflow-hidden">
+        <div className="flex items-center gap-2 px-4 border-b border-[#F1DDBB] focus-within:ring-2 focus-within:ring-inset focus-within:ring-[#D9A441]">
           <Search className="w-5 h-5 text-[#7E0F15] shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
@@ -206,7 +229,7 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
 }
 
 export default function Navbar() {
-  const { totalItems, setIsCartOpen } = useCart();
+  const { totalItems } = useCart();
   const { isAuthenticated, devotee, logout } = useAccount();
   const pathname = usePathname();
   const router = useRouter();
@@ -215,8 +238,11 @@ export default function Navbar() {
   const [desktopDropdown, setDesktopDropdown] = useState<MenuKey | null>(null);
   const [mounted, setMounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [mobileSection, setMobileSection] = useState<MenuKey | null>("puja");
+  const [mobileSection, setMobileSection] = useState<MenuKey | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
+  const searchBtnRef = useRef<HTMLButtonElement>(null);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -229,6 +255,12 @@ export default function Navbar() {
   const closeMobileMenu = () => {
     setMobileMenuOpen(false);
     if (typeof document !== "undefined") document.body.style.overflow = "";
+    requestAnimationFrame(() => menuBtnRef.current?.focus());
+  };
+
+  const closeSearch = () => {
+    setSearchOpen(false);
+    requestAnimationFrame(() => searchBtnRef.current?.focus());
   };
 
   useEffect(() => {
@@ -241,11 +273,18 @@ export default function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen || searchOpen ? "hidden" : "";
+    if (mobileMenuOpen) {
+      requestAnimationFrame(() => {
+        drawerRef.current?.querySelector<HTMLElement>("button, a")?.focus();
+      });
+    }
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         if (mobileMenuOpen) closeMobileMenu();
-        setSearchOpen(false);
+        if (searchOpen) closeSearch();
         setDesktopDropdown(null);
+      } else if (mobileMenuOpen) {
+        trapFocusInContainer(drawerRef.current, e);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -264,7 +303,7 @@ export default function Navbar() {
     }`;
 
   const iconBtn =
-    "relative inline-flex items-center justify-center w-10 h-10 rounded-full text-[#7E0F15] hover:bg-[#FBEFD6] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441]";
+    "relative inline-flex items-center justify-center w-11 h-11 rounded-full text-[#7E0F15] hover:bg-[#FBEFD6] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441]";
 
   const mobileLink =
     "flex items-center gap-3 px-3 min-h-[48px] rounded-lg text-[15px] font-semibold text-[#2A1A12] hover:bg-[#FBEFD6] transition-colors";
@@ -329,7 +368,7 @@ export default function Navbar() {
                           aria-expanded={open}
                           aria-haspopup="true"
                           aria-label={`${menu.label} menu`}
-                          className="inline-flex items-center justify-center w-6 h-11 text-[#6B5A4A] hover:text-[#7E0F15]"
+                          className="inline-flex items-center justify-center w-8 h-11 text-[#6B5A4A] hover:text-[#7E0F15]"
                         >
                           <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`} aria-hidden="true" />
                         </button>
@@ -342,7 +381,7 @@ export default function Navbar() {
 
               {/* Actions */}
               <div className="flex items-center gap-0.5 sm:gap-1.5 shrink-0">
-                <button type="button" onClick={() => setSearchOpen(true)} className={iconBtn} aria-label="Search pujas and chadhava">
+                <button ref={searchBtnRef} type="button" onClick={() => setSearchOpen(true)} className={iconBtn} aria-label="Search pujas and chadhava">
                   <Search className="w-5 h-5" aria-hidden="true" />
                 </button>
 
@@ -350,11 +389,11 @@ export default function Navbar() {
                   <AccountHeaderPill compact />
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setIsCartOpen(true)}
+                <Link
+                  href="/checkout/order"
+                  data-cart-trigger
                   className={iconBtn}
-                  aria-label={totalItems > 0 ? `View cart, ${totalItems} items` : "View cart"}
+                  aria-label={totalItems > 0 ? `View cart, ${totalItems} ${totalItems === 1 ? "item" : "items"}` : "View cart"}
                 >
                   <ShoppingBag className="w-5 h-5" aria-hidden="true" />
                   {totalItems > 0 && (
@@ -362,19 +401,20 @@ export default function Navbar() {
                       {totalItems}
                     </span>
                   )}
-                </button>
+                </Link>
 
                 <Link
                   href="/all-pujas"
                   className="hidden md:inline-flex items-center h-10 ml-1 px-5 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold shadow-[0_4px_12px_rgba(126,15,21,0.25)] transition-colors"
                 >
-                  Book a Puja
+                  Book a puja
                 </Link>
 
                 <button
+                  ref={menuBtnRef}
                   type="button"
                   onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                  className="lg:hidden inline-flex items-center justify-center w-10 h-10 ml-1 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441]"
+                  className="lg:hidden inline-flex items-center justify-center w-11 h-11 ml-1 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441]"
                   aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                   aria-expanded={mobileMenuOpen}
                 >
@@ -386,18 +426,18 @@ export default function Navbar() {
         </nav>
       </header>
 
-      {mounted && searchOpen && createPortal(<SearchDialog onClose={() => setSearchOpen(false)} />, document.body)}
+      {mounted && searchOpen && createPortal(<SearchDialog onClose={closeSearch} />, document.body)}
 
       {/* Mobile drawer */}
       {mounted &&
         mobileMenuOpen &&
         createPortal(
           <div className="lg:hidden fixed inset-0 z-[9999] flex" role="dialog" aria-modal="true" aria-label="Menu">
-            <div className="fixed inset-0 bg-[#2A0507]/60" onClick={closeMobileMenu} />
+            <div className="fixed inset-0 bg-[#2A0507]/60" onClick={closeMobileMenu} aria-hidden="true" />
 
-            <div className="relative ml-auto w-full sm:max-w-md h-full bg-[#FFF9EF] shadow-2xl flex flex-col z-10 overflow-y-auto">
+            <div ref={drawerRef} className="relative ml-auto w-full sm:max-w-md h-full bg-[#FFF9EF] shadow-2xl flex flex-col z-10 overflow-y-auto">
               <div className="shrink-0 flex items-center justify-between px-4 h-16 border-b border-[#F1DDBB]">
-                <img src="/veda-structure-logo.avif" alt="Veda Structure" className="h-10 w-auto object-contain mix-blend-multiply" />
+                <img src="/veda-structure-logo.avif" alt="Veda Structure" width={500} height={138} className="h-10 w-auto object-contain mix-blend-multiply" />
                 <button
                   type="button"
                   onClick={closeMobileMenu}
@@ -415,7 +455,7 @@ export default function Navbar() {
                   className="flex items-center justify-center gap-2 min-h-[48px] rounded-full bg-[#7E0F15] text-white text-[15px] font-semibold"
                 >
                   <Flame className="w-4 h-4 text-[#F3D58A]" aria-hidden="true" />
-                  Book a Puja
+                  Book a puja
                 </Link>
               </div>
 

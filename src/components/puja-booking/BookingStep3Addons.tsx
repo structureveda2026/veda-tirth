@@ -54,9 +54,42 @@ export function BookingStep3Addons({
 }: BookingStep3AddonsProps) {
   return (
     <div className="space-y-6">
+      {mode === "in-person" && (
+        <div className="rounded-2xl border border-[#E3D3B3] bg-[#FBEFD6] p-4 space-y-3">
+          <FormField id="field-attendeeCount" label="Number of attendees at temple">
+            <input id="field-attendeeCount" name="attendeeCount" type="number" inputMode="numeric" min={1} max={20} value={attendeeCount} onChange={(e) => onChangeAttendeeCount(Math.max(1, Number(e.target.value) || 1))} className={`${inputBaseClass} max-w-[140px]`} />
+          </FormField>
+          {includesPrasad && (
+            <label className="flex items-center gap-2.5 min-h-[44px] text-sm font-medium text-[#2A1A12] cursor-pointer">
+              <input name="prasadShipping" type="checkbox" checked={wantPrasadShipping} onChange={(e) => onTogglePrasadShipping(e.target.checked)} className="w-4 h-4 accent-[#7E0F15]" />
+              <span>Also ship consecrated prasad to my home address</span>
+            </label>
+          )}
+        </div>
+      )}
+
+      {needsPrasadAddress && (
+        <div className="rounded-xl border border-[#E3D3B3] bg-white p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-veda-serif text-lg font-bold text-[#7E0F15]">Prasad delivery address</h2>
+            <button type="button" onClick={onCopySameAsDevotee} className="min-h-[44px] px-2 text-sm font-semibold text-[#7E0F15] underline underline-offset-4">Use devotee name and phone</button>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <FormField id="field-recipientName" label="Recipient name" required error={errors.recipientName}><input id="field-recipientName" name="recipientName" type="text" autoComplete="name" value={recipientName} onChange={(e) => onChangeRecipientName(e.target.value)} className={inputBaseClass} /></FormField>
+            <FormField id="field-recipientPhone" label="Recipient mobile" required error={errors.recipientPhone}><input id="field-recipientPhone" name="recipientPhone" type="tel" inputMode="numeric" autoComplete="tel" spellCheck={false} value={recipientPhone} onChange={(e) => onChangeRecipientPhone(e.target.value)} className={inputBaseClass} /></FormField>
+          </div>
+          <FormField id="field-addressLine" label="Full address (house number, street, landmark)" required error={errors.addressLine}><input id="field-addressLine" name="addressLine" type="text" autoComplete="street-address" value={addressLine} onChange={(e) => onChangeAddressLine(e.target.value)} className={inputBaseClass} /></FormField>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <FormField id="field-city" label="City" required error={errors.city}><input id="field-city" name="city" type="text" autoComplete="address-level2" value={city} onChange={(e) => onChangeCity(e.target.value)} className={inputBaseClass} /></FormField>
+            <FormField id="field-pincode" label="6-digit pincode" required error={errors.pincode}><input id="field-pincode" name="pincode" type="text" inputMode="numeric" autoComplete="postal-code" maxLength={6} value={pincode} onChange={(e) => onChangePincode(e.target.value.replace(/\D/g, ""))} className={inputBaseClass} /></FormField>
+          </div>
+        </div>
+      )}
+
       {templeChadhava.length > 0 && (
         <fieldset className="space-y-3">
           <legend className="font-veda-serif text-lg font-bold text-[#7E0F15]">Add sacred Chadhava (optional)</legend>
+          <p className="text-sm text-[#5A4634]">You can continue without adding Chadhava.</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="group" aria-label="Optional Chadhava">
             {templeChadhava.map((item) => {
               const checked = selectedChadhavaIds.includes(item.id);
@@ -83,37 +116,6 @@ export function BookingStep3Addons({
         </fieldset>
       )}
 
-      {mode === "in-person" && (
-        <div className="rounded-2xl border border-[#E3D3B3] bg-[#FBEFD6] p-4 space-y-3">
-          <FormField id="field-attendeeCount" label="Number of attendees at temple">
-            <input id="field-attendeeCount" name="attendeeCount" type="number" inputMode="numeric" min={1} max={20} value={attendeeCount} onChange={(e) => onChangeAttendeeCount(Math.max(1, Number(e.target.value) || 1))} className={`${inputBaseClass} max-w-[140px]`} />
-          </FormField>
-          {includesPrasad && (
-            <label className="flex items-center gap-2.5 min-h-[44px] text-sm font-medium text-[#2A1A12] cursor-pointer">
-              <input name="prasadShipping" type="checkbox" checked={wantPrasadShipping} onChange={(e) => onTogglePrasadShipping(e.target.checked)} className="w-4 h-4 accent-[#7E0F15]" />
-              <span>Also ship consecrated prasad to my home address</span>
-            </label>
-          )}
-        </div>
-      )}
-
-      {needsPrasadAddress && (
-        <div className="rounded-xl border border-[#E3D3B3] bg-white p-5 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-veda-serif text-lg font-bold text-[#7E0F15]">Prasad delivery address</h2>
-            <button type="button" onClick={onCopySameAsDevotee} className="min-h-[44px] px-2 text-xs font-semibold text-[#7E0F15] underline underline-offset-4">Same as devotee details</button>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <FormField id="field-recipientName" label="Recipient name" required error={errors.recipientName}><input id="field-recipientName" name="recipientName" type="text" autoComplete="name" value={recipientName} onChange={(e) => onChangeRecipientName(e.target.value)} className={inputBaseClass} /></FormField>
-            <FormField id="field-recipientPhone" label="Recipient mobile" required error={errors.recipientPhone}><input id="field-recipientPhone" name="recipientPhone" type="tel" inputMode="numeric" autoComplete="tel" spellCheck={false} value={recipientPhone} onChange={(e) => onChangeRecipientPhone(e.target.value)} className={inputBaseClass} /></FormField>
-          </div>
-          <FormField id="field-addressLine" label="Full address (house number, street, landmark)" required error={errors.addressLine}><input id="field-addressLine" name="addressLine" type="text" autoComplete="street-address" value={addressLine} onChange={(e) => onChangeAddressLine(e.target.value)} className={inputBaseClass} /></FormField>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <FormField id="field-city" label="City" required error={errors.city}><input id="field-city" name="city" type="text" autoComplete="address-level2" value={city} onChange={(e) => onChangeCity(e.target.value)} className={inputBaseClass} /></FormField>
-            <FormField id="field-pincode" label="6-digit pincode" required error={errors.pincode}><input id="field-pincode" name="pincode" type="text" inputMode="numeric" autoComplete="postal-code" maxLength={6} value={pincode} onChange={(e) => onChangePincode(e.target.value.replace(/\D/g, ""))} className={inputBaseClass} /></FormField>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

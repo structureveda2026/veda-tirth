@@ -6,7 +6,6 @@ import { ArrowLeft, ArrowRight, Check, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import CartDrawer from "@/components/CartDrawer";
 import { useAccount } from "@/context/AccountContext";
 import {
   ALL_PUJAS,
@@ -82,6 +81,8 @@ function PujaBookingContent() {
   const [hydrated, setHydrated] = useState(false);
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [bookingConfirmed, setBookingConfirmed] = useState(false);
+  const [editingReview, setEditingReview] = useState(false);
+  const [usedTestPayment, setUsedTestPayment] = useState(false);
   const [confirmedOrderId, setConfirmedOrderId] = useState("");
   const [cashfreeTestOpen, setCashfreeTestOpen] = useState(false);
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
@@ -275,7 +276,11 @@ function PujaBookingContent() {
       if (!pujaDate) nextErrors.pujaDate = "Please select a puja date";
       else if (pujaDate < todayIso) nextErrors.pujaDate = "Past dates cannot be selected";
     }
-    if (!pujaSlot) nextErrors.pujaSlot = "Please select a muhurat slot";
+    const selectedSlot = TIME_SLOTS.find((slot) => slot.id === pujaSlot);
+    if (!selectedSlot) nextErrors.pujaSlot = "Please select a muhurat slot";
+    else if (isSlotDisabled(selectedSlot.id, selectedSlot.cutoffHour)) {
+      nextErrors.pujaSlot = "This time slot has passed. Choose another slot or date.";
+    }
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
       focusFirstError(nextErrors);
@@ -332,12 +337,34 @@ function PujaBookingContent() {
     return true;
   };
 
-  const handleContinue = () => {
-    if (step === 1 && validateStep1()) setStep(2);
-    else if (step === 2 && validateStep2()) setStep(3);
-    else if (step === 3 && validateStep3()) setStep(4);
-    else if (step === 4) handleConfirmBooking();
+  const goToStep = (nextStep: typeof step) => {
+    setStep(nextStep);
+    requestAnimationFrame(() => document.getElementById("booking-step-heading")?.focus());
   };
+
+  const handleContinue = () => {
+    if (editingReview || step === 4) {
+      if (!validateStep1()) setStep(1);
+      else if (!validateStep2()) setStep(2);
+      else if (!validateStep3()) setStep(3);
+      else if (step === 4) handleConfirmBooking();
+      else {
+        setEditingReview(false);
+        goToStep(4);
+      }
+      return;
+    }
+    if (step === 1 && validateStep1()) goToStep(2);
+    else if (step === 2 && validateStep2()) goToStep(3);
+    else if (step === 3 && validateStep3()) goToStep(4);
+  };
+
+  const nextAction = editingReview ? "Back to review" : {
+    1: "Devotee details",
+    2: "Prasad & add-ons",
+    3: "Review booking",
+    4: "Continue to payment options",
+  }[step];
 
   const addFamilyMember = () => {
     const trimmed = familyMemberInput.trim();
@@ -408,6 +435,8 @@ function PujaBookingContent() {
       setIsProcessingPayment(false);
       setCashfreeTestOpen(false);
       setBookingConfirmed(true);
+      setUsedTestPayment(paidViaCashfree);
+      requestAnimationFrame(() => document.getElementById("booking-success-heading")?.focus());
       toast.success(
         paidViaCashfree
           ? `Cashfree Test Payment Successful! Booking ${orderId}`
@@ -425,19 +454,12 @@ function PujaBookingContent() {
       <Navbar />
 
       <PageHero
-        title={bookingConfirmed ? "Puja Request Received" : "Request Your Sacred Puja"}
-        description={
-          bookingConfirmed
-            ? selectedPuja.temple
-            : `Experience divine blessings at ${selectedPuja.temple}`
-        }
+        title={bookingConfirmed ? "Puja Request Received" : "Book a Puja"}
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Pujas", href: "/all-pujas" },
           { label: "Book Puja", href: "/puja-booking" },
         ]}
-        imageSrc={selectedPuja.image || "/hero_kashi_ghat_sunset.jpg"}
-        imageAlt={selectedPuja.title}
       />
 
       {bookingConfirmed ? (
@@ -447,11 +469,12 @@ function PujaBookingContent() {
           templeName={selectedPuja.temple}
           devoteeName={devoteeName}
           totalDakshina={totalDakshina}
+          usedTestPayment={usedTestPayment}
         />
       ) : (
         <div className="max-w-[1240px] mx-auto w-full px-4 sm:px-6 py-7 md:py-10 flex-1">
           {/* Connected Step Indicator */}
-          <nav aria-label="Booking progress" className="mb-7">
+          <nav aria-label="Booking progress" className="mb-5">
             <ol className="grid grid-cols-4 gap-2 sm:gap-4 max-w-4xl mx-auto">
               {STEP_LABELS.map((s, idx) => {
                 const done = step > s.num;
@@ -468,11 +491,12 @@ function PujaBookingContent() {
                     )}
                     <button
                       type="button"
+                      aria-current={active ? "step" : undefined}
                       disabled={s.num > step}
                       onClick={() => {
-                        if (s.num < step) setStep(s.num as 1 | 2 | 3 | 4);
+                        if (s.num < step) goToStep(s.num as typeof step);
                       }}
-                      className="group relative z-10 flex flex-col items-center gap-1.5 focus-visible:outline-none disabled:cursor-default"
+                      className="group relative z-10 flex flex-col items-center gap-1.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7E0F15] disabled:cursor-default"
                     >
                       <span
                         className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold border transition-colors ${
@@ -486,7 +510,7 @@ function PujaBookingContent() {
                         {done ? <Check className="w-4 h-4" aria-hidden="true" /> : s.num}
                       </span>
                       <span
-                        className={`text-[11px] sm:text-xs font-semibold leading-tight ${
+                        className={`text-xs sm:text-sm font-semibold leading-tight ${
                           active ? "text-[#7E0F15]" : done ? "text-[#2A1A12]" : "text-[#6B5A4A]"
                         }`}
                       >
@@ -500,7 +524,10 @@ function PujaBookingContent() {
           </nav>
 
           <div className="max-w-4xl mx-auto">
-            <div className="rounded-2xl border border-[#EBD7B0] bg-gradient-to-b from-[#FFFDF8] to-[#FDF2DF] p-5 sm:p-7 space-y-6 shadow-[0_8px_24px_rgba(126,15,21,0.06)]">
+            <div className="rounded-2xl border border-[#EBD7B0] bg-[#FFFDF8] p-4 sm:p-7 space-y-5 shadow-[0_8px_24px_rgba(126,15,21,0.06)]">
+              <h2 id="booking-step-heading" tabIndex={-1} className="scroll-mt-28 font-veda-serif text-xl sm:text-2xl font-bold text-[#7E0F15]">
+                {STEP_LABELS[step - 1].label}
+              </h2>
               {/* Selected Puja Quick Banner */}
               <div className="rounded-xl border border-[#EFE0C4] bg-[#FFF8EB] p-3.5 flex items-center gap-3.5">
                 <img
@@ -509,10 +536,11 @@ function PujaBookingContent() {
                   className="w-20 h-16 sm:w-24 sm:h-20 rounded-lg object-cover border border-[#EBD7B0] shrink-0"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="font-veda-serif text-base sm:text-lg font-bold text-[#2A1A12] truncate">
+                  <p className="font-veda-serif text-base sm:text-lg font-bold text-[#2A1A12]">
                     {selectedPuja.title}
                   </p>
-                  <p className="text-xs text-[#5A4634] truncate">{selectedPuja.temple}</p>
+                  <p className="text-sm text-[#5A4634]">{selectedPuja.temple}</p>
+                  {selectedPackage && <p className="mt-1 text-sm font-semibold text-[#7E0F15]">{selectedPackage.name}</p>}
                 </div>
               </div>
               {step === 1 && (
@@ -632,6 +660,10 @@ function PujaBookingContent() {
                   totalDakshina={totalDakshina}
                   packageDakshina={packageDakshina}
                   chadhavaTotal={chadhavaTotal}
+                  onEdit={(editStep) => {
+                    setEditingReview(true);
+                    goToStep(editStep);
+                  }}
                 />
               )}
 
@@ -640,7 +672,7 @@ function PujaBookingContent() {
                 {step > 1 ? (
                   <button
                     type="button"
-                    onClick={() => setStep((s) => (s - 1) as 1 | 2 | 3 | 4)}
+                    onClick={() => goToStep((step - 1) as typeof step)}
                     className="inline-flex items-center gap-2 min-h-[46px] px-5 rounded-full border border-[#D9A441] bg-[#FFF9EF] hover:bg-[#FBEFD6] text-sm font-semibold text-[#7E0F15] transition-colors"
                   >
                     <ArrowLeft className="w-4 h-4" />
@@ -660,7 +692,7 @@ function PujaBookingContent() {
                     onClick={handleContinue}
                     className="inline-flex items-center gap-2 min-h-[48px] px-7 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[15px] font-semibold shadow-[0_6px_16px_rgba(126,15,21,0.24)] transition-colors"
                   >
-                    <span>{step === 4 ? "Submit Booking Request" : "Continue"}</span>
+                    <span>{nextAction}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -670,33 +702,35 @@ function PujaBookingContent() {
           </div>
 
           <StickyCTA
-            label={step === 4 ? "Submit Request" : "Continue"}
+            label={nextAction}
             price={totalDakshina}
             priceLabel={`Estimated total · Step ${step} of 4`}
             onAction={handleContinue}
             secondaryLabel={step > 1 ? "Back" : undefined}
-            onSecondaryAction={step > 1 ? () => setStep((s) => (s - 1) as 1 | 2 | 3 | 4) : undefined}
+            onSecondaryAction={step > 1 ? () => goToStep((step - 1) as typeof step) : undefined}
           />
         </div>
       )}
 
       {cashfreeTestOpen && (
-        <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 p-4"
-          onClick={() => {
-            if (!isProcessingPayment) setCashfreeTestOpen(false);
+        <dialog
+          ref={(dialog) => {
+            if (dialog && !dialog.open) dialog.showModal();
           }}
+          aria-labelledby="booking-payment-heading"
+          className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-md rounded-2xl border border-[#EBD7B0] bg-[#FFFDF8] text-[#2A1A12] shadow-2xl backdrop:bg-black/60"
+          onCancel={(event) => {
+            if (isProcessingPayment) event.preventDefault();
+          }}
+          onClose={() => setCashfreeTestOpen(false)}
         >
-          <div
-            className="w-full max-w-md rounded-2xl border border-[#EBD7B0] bg-[#FFFDF8] shadow-2xl overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div>
             <div className="px-5 py-4 bg-[#FCECD2] border-b border-[#EBD7B0] flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-[#7E0F15]" aria-hidden="true" />
                 <div>
                   <p className="text-sm font-bold text-[#2A1A12]">Cashfree Payments • Sandbox Test</p>
-                  <p className="text-xs text-[#5A4634]">VedaTirth Puja Dakshina</p>
+                  <h2 id="booking-payment-heading" className="text-sm text-[#5A4634]">Choose how to continue</h2>
                 </div>
               </div>
               <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#7E0F15] text-white">
@@ -725,27 +759,35 @@ function PujaBookingContent() {
                 <button
                   type="button"
                   disabled={isProcessingPayment}
-                  onClick={() => finalizeBooking(true)}
-                  className="w-full min-h-[44px] py-2.5 px-4 rounded-full bg-[#166534] hover:bg-[#14532D] text-white text-sm font-semibold transition cursor-pointer disabled:opacity-60"
+                  onClick={() => finalizeBooking(false)}
+                  className="w-full min-h-[44px] py-2 px-4 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-sm font-semibold text-white transition disabled:opacity-60"
                 >
-                  {isProcessingPayment ? "Verifying Cashfree Payment..." : "Simulate Payment Success (Paid)"}
+                  {isProcessingPayment ? "Processing…" : "Submit request and pay later"}
                 </button>
                 <button
                   type="button"
                   disabled={isProcessingPayment}
-                  onClick={() => finalizeBooking(false)}
-                  className="w-full min-h-[40px] py-2 px-4 rounded-full border border-[#D9A441] bg-[#FFF9EF] hover:bg-[#FCECD2] text-xs font-semibold text-[#7E0F15] transition cursor-pointer"
+                  onClick={() => finalizeBooking(true)}
+                  className="w-full min-h-[44px] py-2 px-4 rounded-full border border-[#D9A441] bg-[#FFF9EF] hover:bg-[#FCECD2] text-sm font-semibold text-[#7E0F15] transition disabled:opacity-60"
                 >
-                  Submit Request &amp; Pay Later
+                  Simulate payment (test only)
+                </button>
+                <button
+                  type="button"
+                  disabled={isProcessingPayment}
+                  onClick={(event) => event.currentTarget.closest("dialog")?.close()}
+                  className="min-h-[44px] text-sm font-semibold text-[#7E0F15] underline underline-offset-4 disabled:opacity-60"
+                >
+                  Back to booking review
                 </button>
               </div>
             </div>
           </div>
-        </div>
+        </dialog>
       )}
 
       <VedicFooter />
-      <CartDrawer />
+
     </main>
   );
 }

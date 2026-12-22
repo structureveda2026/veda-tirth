@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { LegalPageTemplate, LegalSection } from "@/components/page";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | VedaTirth",
+  title: "Privacy Policy | Veda Structure",
   description:
-    "How VedaTirth collects, uses, and protects your family Gotra, Sankalp details, contact information, and delivery addresses.",
+    "How Veda Structure collects, uses, and protects your family Gotra, Sankalp details, contact information, and delivery addresses.",
   alternates: { canonical: "https://vedatirth.com/privacy-policy" },
 };
 
@@ -13,7 +13,7 @@ const SECTIONS: LegalSection[] = [
     id: "information-collected",
     title: "1. Information We Collect",
     paragraphs: [
-      "When you book a Vedic Puja, offer Chadhava, or order temple prasad on VedaTirth, we collect only the information needed to fulfill your ritual and deliver your parcel.",
+      "When you book a Vedic Puja, offer Chadhava, or order temple prasad on Veda Structure, we collect only the information needed to fulfill your ritual and deliver your parcel.",
     ],
     bullets: [
       "Devotee name, family Gotra, Nakshatra/Rashi (if provided), and family member names for Sankalp.",

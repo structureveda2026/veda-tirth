@@ -71,7 +71,7 @@ export default function PincodeDeliveryBar() {
             </form>
 
             <div className="flex flex-wrap items-center gap-1.5 text-xs">
-              <span className="text-[#6B5A4A] font-medium mr-1">Quick test:</span>
+              <span className="text-[#6B5A4A] font-medium mr-1">Popular cities</span>
               {QUICK_PINS.map((sample) => (
                 <button
                   key={sample.pin}

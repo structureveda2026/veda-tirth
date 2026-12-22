@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Flame, Home } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import CartDrawer from "@/components/CartDrawer";
 
 export default function NotFound() {
   return (
@@ -39,7 +38,7 @@ export default function NotFound() {
       </div>
 
       <VedicFooter />
-      <CartDrawer />
+
     </main>
   );
 }

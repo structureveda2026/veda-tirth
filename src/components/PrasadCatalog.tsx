@@ -14,7 +14,6 @@ import {
 import { Button } from "@/components/ui/button";
 import DhamSwitcher from "@/components/DhamSwitcher";
 import { cn } from "@/lib/utils";
-import { toast } from "sonner";
 
 interface PrasadCatalogProps {
   selectedDestination?: string;
@@ -57,7 +56,6 @@ export default function PrasadCatalog({
   const handleAddToCart = (product: PrasadItem) => {
     addToCart(product, 1);
     setAddedAnimationId(product.id);
-    toast.success(`${product.name} added to Thali`);
     setTimeout(() => {
       setAddedAnimationId(null);
     }, 1500);

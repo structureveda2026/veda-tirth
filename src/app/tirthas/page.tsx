@@ -7,9 +7,8 @@ import { SITE_CONFIG } from "@/data/siteConfig";
 import { HelpBand, HowItWorks } from "@/components/home/HomeSections";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import CartDrawer from "@/components/CartDrawer";
 import { ALL_PUJAS } from "@/data/pujaData";
-import { PageHero, SectionShell, OrnateHeading, cardBase, FilterPanel, chipClass, inputBaseClass } from "@/components/page";
+import { CompactPhotoHero, SectionShell, OrnateHeading, cardBase, chipClass, inputBaseClass } from "@/components/page";
 
 interface TirthGuide {
   id: string;
@@ -110,40 +109,38 @@ export default function TirthasPage() {
     <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
       <Navbar />
 
-      <PageHero
-        eyebrow="Tirth Darshan"
-        title="Explore the Sacred Tirthas"
+      <CompactPhotoHero
+        compactMobile
+        headingId="tirthas-heading"
+        title="Explore the Tirthas"
         description="Darshan timings, aarti schedules and travel details for Kashi, Ayodhya, Vrindavan and Haridwar, with puja, chadhava and prasad from each Dham."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Tirthas", href: "/tirthas" },
         ]}
         imageSrc="/hero_kashi_ghat_sunset.jpg"
-        imageAlt="Sunset over the Kashi ghats"
       />
 
-      <FilterPanel>
-        <div className="flex flex-col lg:flex-row lg:items-center gap-3">
-          <div className="relative lg:w-[360px] shrink-0">
-            <Search className="w-4 h-4 text-[#6B5A4A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search a Dham or temple…"
-              aria-label="Search tirthas"
-              className={`${inputBaseClass} pl-10`}
-            />
-          </div>
-          <div className="flex items-center gap-2 overflow-x-auto veda-noscroll -mx-3 px-3 sm:-mx-4 sm:px-4 lg:mx-0 lg:px-0" role="group" aria-label="Filter by Dham">
-            {[{ id: "all", label: "All Dhams" }, ...TIRTH_GUIDES.map((d) => ({ id: d.id, label: d.id.charAt(0).toUpperCase() + d.id.slice(1) }))].map((c) => (
-              <button key={c.id} type="button" onClick={() => setActive(c.id)} aria-pressed={active === c.id} className={chipClass(active === c.id)}>
-                {c.label}
-              </button>
-            ))}
-          </div>
+      <div className="mx-auto mt-2 w-full max-w-[1240px] space-y-2 px-4 sm:px-6">
+        <div className="relative">
+          <Search className="w-4 h-4 text-[#6B5A4A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search a Dham or temple…"
+            aria-label="Search tirthas"
+            className={`${inputBaseClass} pl-10`}
+          />
         </div>
-      </FilterPanel>
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by Dham">
+          {[{ id: "all", label: "All Dhams" }, ...TIRTH_GUIDES.map((d) => ({ id: d.id, label: d.id.charAt(0).toUpperCase() + d.id.slice(1) }))].map((c) => (
+            <button key={c.id} type="button" onClick={() => setActive(c.id)} aria-pressed={active === c.id} className={chipClass(active === c.id)}>
+              {c.label}
+            </button>
+          ))}
+        </div>
+      </div>
 
       <SectionShell className="flex-1">
         <OrnateHeading title="The Four Sacred Dhams" />
@@ -161,7 +158,7 @@ export default function TirthasPage() {
               const short = dham.id.charAt(0).toUpperCase() + dham.id.slice(1);
               return (
                 <article key={dham.id} className={`${cardBase} overflow-hidden flex flex-col`}>
-                  <Link href={`/tirthas/${dham.id}`} className="relative h-48 sm:h-56 bg-[#FBEFD6] block overflow-hidden group" aria-label={`Explore ${dham.name}`}>
+                  <Link href={`/tirthas/${dham.id}`} className="relative h-36 sm:h-56 bg-[#FBEFD6] block overflow-hidden group" aria-label={`Explore ${dham.name}`}>
                     <img src={dham.image} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                     <span className="absolute inset-0 bg-gradient-to-t from-[#3A0609]/80 via-transparent to-transparent" aria-hidden="true" />
                     <span className="absolute top-3 left-3 rounded-full bg-[#7E0F15] px-2.5 py-0.5 text-xs font-semibold text-white">{pujaCount} pujas</span>
@@ -202,11 +199,11 @@ export default function TirthasPage() {
                     </div>
 
                     <div className="mt-auto pt-1 grid grid-cols-3 gap-2">
-                      <Link href={`/tirthas/${dham.id}`} className="col-span-3 sm:col-span-1 inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3 rounded-lg bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold transition-colors">
+                      <Link href={`/tirthas/${dham.id}`} className="col-span-3 sm:col-span-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-lg bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold transition-colors">
                         Explore {short}
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </Link>
-                      <Link href={`/all-pujas`} className="inline-flex items-center justify-center min-h-[42px] px-2 rounded-lg border border-[#7E0F15]/35 text-[#7E0F15] text-sm font-semibold hover:bg-[#FBEFD6]">
+                      <Link href={`/all-pujas?destination=${dham.id}`} className="inline-flex items-center justify-center min-h-[44px] px-2 rounded-lg border border-[#7E0F15]/35 text-[#7E0F15] text-sm font-semibold hover:bg-[#FBEFD6]">
                         Pujas
                       </Link>
                       <Link href={`/prasad?destination=${dham.id}`} className="col-span-2 sm:col-span-1 inline-flex items-center justify-center min-h-[42px] px-2 rounded-lg border border-[#7E0F15]/35 text-[#7E0F15] text-sm font-semibold hover:bg-[#FBEFD6]">
@@ -247,7 +244,7 @@ export default function TirthasPage() {
       <HelpBand title="Need help with darshan or travel?" subtitle="Ask our seva desk about timings, crowds and the best day to visit." />
 
       <VedicFooter />
-      <CartDrawer />
+
     </main>
   );
 }

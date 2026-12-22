@@ -3,23 +3,22 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import CartDrawer from "@/components/CartDrawer";
 import { PUJA_CATEGORIES, ALL_PUJAS } from "@/data/pujaData";
 import { PageHero, SectionShell, OrnateHeading, VedaBadge, cardBase } from "@/components/page";
 
 export const metadata: Metadata = {
-  title: "Online Puja Categories | VedaTirth",
+  title: "Online Puja Categories | Veda Structure",
   description:
     "Explore sacred Vedic Puja categories across Kashi, Ayodhya, Vrindavan, and Haridwar with Gotra Sankalp, video proof, and prasad.",
   alternates: {
     canonical: "https://vedatirth.com/pujas/category",
   },
   openGraph: {
-    title: "Online Puja Categories | VedaTirth",
+    title: "Online Puja Categories | Veda Structure",
     description:
       "Daily Puja, Abhishek, Aarti & Havan, Gotra Sankalp, Dosh Nivaran, Pind Daan, and Festival Pujas.",
     url: "https://vedatirth.com/pujas/category",
-    siteName: "VedaTirth",
+    siteName: "Veda Structure",
     locale: "en_IN",
     type: "website",
   },
@@ -29,7 +28,7 @@ export default function PujaCategoriesIndexPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "VedaTirth Online Puja Categories",
+    name: "Veda Structure Online Puja Categories",
     url: "https://vedatirth.com/pujas/category",
     description:
       "Explore all sacred Vedic Puja categories across Kashi, Ayodhya, Vrindavan, and Haridwar.",
@@ -59,11 +58,12 @@ export default function PujaCategoriesIndexPage() {
           { label: "Categories", href: "/pujas/category" },
         ]}
         imageSrc="/banner_puja_hero.jpg"
+        compactImage
         imageAlt="Vedic Puja Categories"
-        primaryCta={{ label: "Browse All Pujas", href: "/all-pujas" }}
+        primaryCta={{ label: "Explore categories", href: "#puja-categories" }}
       />
 
-      <SectionShell className="flex-1">
+      <SectionShell id="puja-categories" className="flex-1">
         <OrnateHeading
           title="All Sacred Categories"
           subtitle="Select a category to view available temple pujas and packages."
@@ -115,7 +115,7 @@ export default function PujaCategoriesIndexPage() {
       </SectionShell>
 
       <VedicFooter />
-      <CartDrawer />
+
     </main>
   );
 }

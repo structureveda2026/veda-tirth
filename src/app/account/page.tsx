@@ -14,7 +14,6 @@ import {
   Package,
   Pencil,
   ShieldCheck,
-  ShoppingBag,
   Truck,
   User,
   Users,
@@ -67,56 +66,25 @@ export default function AccountOverviewPage() {
     { icon: MapPin, count: pad2(addresses.length), label: "Saved Addresses" },
   ];
 
-  const HUB_CARDS = [
-    {
-      title: "My Pujas",
-      icon: Landmark,
-      image: "/banner_puja_hero.jpg",
-      heading: "Booking History",
-      desc: "View your past and upcoming pujas.",
-      cta: "View All",
-      href: "/account/orders",
-    },
-    {
-      title: "My Orders",
-      icon: ShoppingBag,
-      image: "/prasad_kashi_annapurna.jpg",
-      heading: "Prasad Orders",
-      desc: "Track your prasad orders and delivery status.",
-      cta: "View All",
-      href: "/account/orders",
-    },
-    {
-      title: "Address Book",
-      icon: MapPin,
-      image: "/hero_haridwar_dham.jpg",
-      heading: "Delivery Addresses",
-      desc: "Manage your addresses for prasad delivery.",
-      cta: "Manage",
-      href: "/account/addresses",
-    },
-    {
-      title: "Family & Gotra",
-      icon: Users,
-      image: "/hero_pandit_aarti_source.jpg",
-      heading: "Sankalp Profiles",
-      desc: "Update your family members and Gotra.",
-      cta: "Update",
-      href: "/account/family-gotra",
-    },
-    {
-      title: "Support",
-      icon: Headphones,
-      image: "/hero_support_consultation.jpg",
-      heading: "Help & Support",
-      desc: "Raise a ticket or contact our seva desk.",
-      cta: "Get Help",
-      href: "/account/support",
-    },
-  ];
-
   return (
     <div className="space-y-6">
+      <nav aria-label="Manage your account" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          { href: "/account/orders", title: "My bookings and orders", description: "View status and ritual videos", icon: Package },
+          { href: "/account/family-gotra", title: "Family and Gotra", description: "Manage Sankalp details", icon: Users },
+          { href: "/account/addresses", title: "Saved addresses", description: "Manage delivery addresses", icon: MapPin },
+          { href: "/account/support", title: "Support", description: "Get help with a booking", icon: Headphones },
+        ].map(({ href, title, description, icon: Icon }) => (
+          <Link key={href} href={href} className="flex min-h-[68px] items-center gap-3 rounded-xl border border-[#E3D3B3] bg-[#FFFDF8] p-3.5 hover:border-[#D9A441] hover:bg-[#FBEFD6]">
+            <Icon className="size-5 shrink-0 text-[#7E0F15]" aria-hidden="true" />
+            <span className="flex-1">
+              <span className="block font-semibold text-[#7E0F15]">{title}</span>
+              <span className="block text-sm text-[#5A4634]">{description}</span>
+            </span>
+            <ArrowRight className="size-4 shrink-0 text-[#7E0F15]" aria-hidden="true" />
+          </Link>
+        ))}
+      </nav>
       {/* Top Row: Profile Card (left) + Stats & Upcoming Puja (right) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         {/* Left Profile Card */}
@@ -304,7 +272,7 @@ export default function AccountOverviewPage() {
               </div>
               <Link
                 href="/prasad"
-                className="shrink-0 min-h-[38px] px-4 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-xs font-semibold inline-flex items-center gap-1"
+                className="shrink-0 min-h-[44px] px-4 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-xs font-semibold inline-flex items-center gap-1"
               >
                 <span>Explore</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -336,40 +304,6 @@ export default function AccountOverviewPage() {
             ))}
           </div>
         </section>
-      </div>
-
-      {/* Bottom 5-Card Hub Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        {HUB_CARDS.map((card) => {
-          const Icon = card.icon;
-          return (
-            <div
-              key={card.title}
-              className="rounded-xl border border-[#EBD7B0] bg-gradient-to-b from-[#FFFDF8] to-[#FDF2DF] overflow-hidden flex flex-col shadow-[0_4px_14px_rgba(126,15,21,0.06)]"
-            >
-              <div className="bg-[#7E0F15] text-white px-3.5 py-2.5 flex items-center gap-2">
-                <Icon className="w-4 h-4 text-[#F3D58A] shrink-0" aria-hidden="true" />
-                <span className="font-veda-serif text-sm font-bold truncate">{card.title}</span>
-              </div>
-              <div className="h-24 overflow-hidden bg-[#FBEFD6]">
-                <img src={card.image} alt="" loading="lazy" className="w-full h-full object-cover" />
-              </div>
-              <div className="p-3.5 flex flex-col items-center text-center flex-1">
-                <h3 className="text-sm font-bold text-[#2A1A12]">{card.heading}</h3>
-                <p className="mt-1 text-xs text-[#5A4634] leading-snug">{card.desc}</p>
-                <Link
-                  href={card.href}
-                  className="mt-auto pt-3 w-full"
-                >
-                  <span className="w-full min-h-[34px] px-3 rounded-full border border-[#D9A441] bg-[#FCECD2] hover:bg-[#7E0F15] hover:text-white text-[#7E0F15] text-xs font-semibold inline-flex items-center justify-center gap-1 transition-colors">
-                    <span>{card.cta}</span>
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </span>
-                </Link>
-              </div>
-            </div>
-          );
-        })}
       </div>
 
       {/* 4-Item Trust Strip */}

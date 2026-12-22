@@ -13,10 +13,8 @@ import {
   ShoppingBag,
   Truck,
 } from "lucide-react";
-import { toast } from "sonner";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import CartDrawer from "@/components/CartDrawer";
 import { useCart } from "@/context/CartContext";
 import { PrasadItem, DESTINATIONS } from "@/data/tirthData";
 import { usePrasadProducts } from "@/hooks/usePrasadProducts";
@@ -40,7 +38,6 @@ interface PrasadDetailPageProps {
 export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
   const {
     addToCart,
-    setIsCheckoutOpen,
     pincode,
     pincodeCity,
     deliveryDays,
@@ -51,6 +48,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [pincodeInput, setPincodeInput] = useState(pincode || "");
+  const [pincodeError, setPincodeError] = useState("");
   const [isAdded, setIsAdded] = useState(false);
 
   const destinationInfo = DESTINATIONS.find((d) => d.id === product.destination);
@@ -60,20 +58,21 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
   const handleAddToCart = () => {
     addToCart(product, quantity);
     setIsAdded(true);
-    toast.success(`${product.name} added to your Thali`);
     setTimeout(() => setIsAdded(false), 1800);
   };
 
   const handleExpressOrder = () => {
     addToCart(product, quantity);
-    setIsCheckoutOpen(true);
   };
 
   const handlePincodeSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (pincodeInput.trim()) {
-      checkPincode(pincodeInput.trim());
+    if (!/^[1-9]\d{5}$/.test(pincodeInput.trim())) {
+      setPincodeError("Enter a valid 6-digit delivery PIN.");
+      return;
     }
+    setPincodeError("");
+    checkPincode(pincodeInput.trim());
   };
 
   const faqs: FAQItem[] = [
@@ -126,8 +125,6 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
           { label: "Prasad", href: "/prasad" },
           { label: product.name, href: `/prasad/${product.slug}` },
         ]}
-        imageSrc={product.images?.[0] || "/hero_prasad_box.jpg"}
-        imageAlt={`${product.name} from ${product.templeName}`}
         meta={
           <>
             <span className="inline-flex items-center gap-1.5">
@@ -144,7 +141,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
           {/* Gallery */}
           <div className="lg:col-span-6 space-y-3">
-            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#E3D3B3] bg-[#FBEFD6]">
+            <div className="relative aspect-[2/1] lg:aspect-[4/3] rounded-2xl overflow-hidden border border-[#E3D3B3] bg-[#FBEFD6]">
               <img
                 src={product.images[selectedImageIndex] || product.images[0]}
                 alt={`${product.name} from ${product.templeName}`}
@@ -227,6 +224,48 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                 </div>
               </div>
 
+              {/* Pincode Check */}
+              <form onSubmit={handlePincodeSubmit} className="pt-3 border-t border-[#F1DDBB] space-y-2">
+                <label htmlFor="detail-pincode" className="block text-sm font-semibold text-[#2A1A12]">
+                  Check Delivery Pincode
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    id="detail-pincode"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={6}
+                    value={pincodeInput}
+                    onChange={(e) => {
+                      setPincodeInput(e.target.value.replace(/\D/g, ""));
+                      setPincodeError("");
+                    }}
+                    aria-invalid={Boolean(pincodeError)}
+                    aria-describedby="detail-pincode-status"
+                    placeholder="Enter 6-digit PIN"
+                    className={inputBaseClass}
+                  />
+                  <button
+                    type="submit"
+                    className="shrink-0 min-h-[44px] px-5 rounded-full bg-[#FBEFD6] border border-[#E3D3B3] hover:border-[#B8893A] text-sm font-semibold text-[#7E0F15]"
+                  >
+                    Check
+                  </button>
+                </div>
+                <div id="detail-pincode-status" role="status" className="text-sm">
+                  {pincodeError ? (
+                    <p className="font-medium text-[#991B1B]">{pincodeError}</p>
+                  ) : pincode === pincodeInput && isServiceable === true ? (
+                    <p className="font-medium text-[#166534] flex items-center gap-1.5">
+                      <Truck className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Estimated delivery {pincodeCity ? `to ${pincodeCity} ` : ""}in {deliveryDays || "3–5 days"}</span>
+                    </p>
+                  ) : pincode === pincodeInput && isServiceable === false ? (
+                    <p className="font-medium text-[#991B1B]">Delivery is unavailable for this PIN.</p>
+                  ) : null}
+                </div>
+              </form>
+
               {/* CTAs */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
@@ -247,39 +286,6 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
                   Buy Now
                 </button>
               </div>
-
-              {/* Pincode Check */}
-              <form onSubmit={handlePincodeSubmit} className="pt-3 border-t border-[#F1DDBB] space-y-2">
-                <label htmlFor="detail-pincode" className="block text-sm font-semibold text-[#2A1A12]">
-                  Check Delivery Pincode
-                </label>
-                <div className="flex gap-2">
-                  <input
-                    id="detail-pincode"
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={6}
-                    value={pincodeInput}
-                    onChange={(e) => setPincodeInput(e.target.value.replace(/\D/g, ""))}
-                    placeholder="Enter 6-digit PIN"
-                    className={inputBaseClass}
-                  />
-                  <button
-                    type="submit"
-                    className="shrink-0 min-h-[44px] px-5 rounded-full bg-[#FBEFD6] border border-[#E3D3B3] hover:border-[#B8893A] text-sm font-semibold text-[#7E0F15]"
-                  >
-                    Check
-                  </button>
-                </div>
-                {isServiceable && (
-                  <p className="text-xs font-medium text-[#166534] flex items-center gap-1.5">
-                    <Truck className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>
-                      Deliverable {pincodeCity ? `to ${pincodeCity}` : ""} in {deliveryDays || "3–5 days"}
-                    </span>
-                  </p>
-                )}
-              </form>
             </div>
           </div>
         </div>
@@ -376,7 +382,7 @@ export default function PrasadDetailPage({ product }: PrasadDetailPageProps) {
       />
 
       <VedicFooter />
-      <CartDrawer />
+
     </main>
   );
 }

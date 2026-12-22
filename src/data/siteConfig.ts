@@ -1,7 +1,7 @@
 export const SHOW_UNVERIFIED_CLAIMS = false;
 
 export const SITE_CONFIG = {
-  brandName: "Veda Tirth",
+  brandName: "Veda Structure",
   legalName: "Veda Structure",
   features: {
     SHOW_UNVERIFIED_CLAIMS,

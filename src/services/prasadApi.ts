@@ -87,7 +87,7 @@ export const normalizePrasadItem = (raw: Record<string, unknown>): PrasadItem =>
     hindiName: String(raw.hindiName || raw.name || ""),
     slug: String(raw.slug || raw.id || ""),
     destination: normalizeDestination(raw.destination),
-    templeName: String(raw.templeName || "Veda Tirth Mandir"),
+    templeName: String(raw.templeName || "Veda Structure Mandir"),
     hindiTempleName: String(raw.hindiTempleName || raw.templeName || ""),
     shortDesc: String(raw.shortDesc || raw.shortDescription || ""),
     longDesc: String(raw.longDesc || raw.fullDescription || raw.shortDesc || raw.shortDescription || ""),

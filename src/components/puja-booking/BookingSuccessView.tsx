@@ -10,12 +10,14 @@ export function BookingSuccessView({
   templeName,
   devoteeName,
   totalDakshina,
+  usedTestPayment,
 }: {
   orderId: string;
   pujaTitle: string;
   templeName: string;
   devoteeName: string;
   totalDakshina: number;
+  usedTestPayment: boolean;
 }) {
   return (
     <div className="max-w-2xl mx-auto px-4 py-10 md:py-14">
@@ -28,13 +30,14 @@ export function BookingSuccessView({
           <p className="font-devanagari text-sm font-semibold text-[#9A6B16]">
             ॥ शुभ संकल्प स्वीकृत ॥
           </p>
-          <h1 className="font-veda-serif text-2xl md:text-3xl font-bold text-[#7E0F15] mt-1">
-            Puja Request Received
-          </h1>
+          <h2 id="booking-success-heading" tabIndex={-1} className="font-veda-serif text-2xl md:text-3xl font-bold text-[#7E0F15] mt-1">
+            {usedTestPayment ? "Test payment recorded" : "Awaiting temple confirmation"}
+          </h2>
           <p className="mt-2 text-sm text-[#6B5A4A]">
-            Thank you, <strong className="text-[#2A1A12]">{devoteeName}</strong>. Our temple seva
-            desk will confirm your preferred time and Sankalp details on WhatsApp. No payment has
-            been taken yet; they will share the next steps with you.
+            Thank you, <strong className="text-[#2A1A12]">{devoteeName}</strong>.{" "}
+            {usedTestPayment
+              ? "The sandbox recorded a simulated payment. No money was charged."
+              : "Use your booking ID to track your request. The seva desk will share the next steps on WhatsApp."}
           </p>
         </div>
 
@@ -52,7 +55,7 @@ export function BookingSuccessView({
             <span className="font-semibold text-[#2A1A12] text-right">{templeName}</span>
           </div>
           <div className="flex justify-between gap-2 pt-2 border-t border-[#F1DDBB]">
-            <span className="text-[#6B5A4A]">Amount due after confirmation</span>
+            <span className="text-[#6B5A4A]">{usedTestPayment ? "Test payment amount" : "Amount due after confirmation"}</span>
             <span className="font-bold text-[#7E0F15] tabular-nums">
               {formatINR(totalDakshina)}
             </span>

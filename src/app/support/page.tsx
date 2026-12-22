@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
-  Clock,
   Flame,
   HandHeart,
   HeartHandshake,
@@ -17,12 +16,10 @@ import {
   Send,
   ShieldCheck,
   Sparkles,
-  User,
 } from "lucide-react";
 import { toast } from "sonner";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import CartDrawer from "@/components/CartDrawer";
 import { HelpBand } from "@/components/home/HomeSections";
 import { SITE_CONFIG } from "@/data/siteConfig";
 import {
@@ -75,7 +72,7 @@ export default function SupportPage() {
   const [phone, setPhone] = useState("");
   const [orderId, setOrderId] = useState("");
   const [message, setMessage] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [messageLink, setMessageLink] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -83,34 +80,43 @@ export default function SupportPage() {
       toast.error("Please enter your name, 10-digit mobile number, and message.");
       return;
     }
-    setSubmitted(true);
-    toast.success("Support request submitted! Our seva desk will reach out shortly.");
+    const details = [
+      "Hello, I need help from the Veda Structure seva desk.",
+      `Name: ${name.trim()}`,
+      `Mobile: ${phone.trim()}`,
+      orderId.trim() && `Booking or order ID: ${orderId.trim()}`,
+      message.trim(),
+    ].filter(Boolean);
+    const link = new URL(SITE_CONFIG.contact.whatsappUrl);
+    link.searchParams.set("text", details.join("\n"));
+    setMessageLink(link.toString());
   };
 
   const inputCls =
-    "w-full min-h-[44px] pl-11 pr-3.5 rounded-xl border border-[#E3CCA6] bg-[#FFFDF8] text-sm text-[#2A1A12] placeholder:text-[#8A7864] focus:outline-none focus:border-[#7E0F15] focus:ring-2 focus:ring-[#D9A441]/35 transition-colors";
+    "w-full min-h-[44px] px-3.5 rounded-xl border border-[#E3CCA6] bg-[#FFFDF8] text-sm text-[#2A1A12] placeholder:text-[#8A7864] focus:outline-none focus:border-[#7E0F15] focus:ring-2 focus:ring-[#D9A441]/35 transition-colors";
 
   return (
     <main className="min-h-screen flex flex-col bg-[#FFF6E8] text-[#2A1A12]">
       <Navbar />
 
       <PageHero
-        eyebrow="Seva Desk & Devotee Support"
-        title="We're Here to Help with Your Seva"
+        title="Support"
         description="Get assistance for puja bookings, Sankalp details, prasad delivery, video updates and more."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Support", href: "/support" },
         ]}
-        imageSrc="/hero_support_consultation.jpg"
-        imageAlt="Devotee consulting with Vedic Acharya at the sacred ghat"
-        primaryCta={{ label: "Contact Us Today", href: "#support-form" }}
       />
 
-      {/* 3 Contact Channel Cards overlapping hero */}
-      <section className="relative z-10 -mt-7 sm:-mt-10">
+      {/* Support shortcuts */}
+      <section className="pt-5 sm:pt-7">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <Link href="/track-order" className="flex min-h-[68px] items-center justify-between gap-3 rounded-xl border border-[#E7CCA0] bg-[#FFFDF8] p-4 font-semibold text-[#7E0F15] hover:bg-[#FBEFD6]">
+              Track booking or order
+              <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+            </Link>
+
             <a
               href={SITE_CONFIG.contact.whatsappUrl}
               target="_blank"
@@ -186,37 +192,31 @@ export default function SupportPage() {
                   Send Us Your Query
                 </h2>
                 <p className="text-xs sm:text-sm text-white/85">
-                  Fill the form and we&apos;ll get back to you shortly.
+                  Prepare a message for the seva desk to send through WhatsApp.
                 </p>
               </div>
             </div>
 
             <div className="relative z-10 p-5 sm:p-6 flex-1">
-              {submitted ? (
+              {messageLink ? (
                 <div className="rounded-xl border border-[#BBF7D0] bg-[#ECFDF5] p-5 text-sm text-[#166534] space-y-2">
-                  <p className="font-bold text-base">Thank you, {name}!</p>
-                  <p>Your inquiry has been logged. Our seva coordinator will contact you on {phone}.</p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setMessage("");
-                    }}
-                    className="text-xs font-semibold underline"
-                  >
-                    Send another message
+                  <p className="font-bold text-base">Your message is ready</p>
+                  <p>Open WhatsApp to review and send it to the seva desk.</p>
+                  <a href={messageLink} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center rounded-lg bg-[#7E0F15] px-4 font-semibold text-white">
+                    Open WhatsApp
+                  </a>
+                  <button type="button" onClick={() => setMessageLink("")} className="ml-3 min-h-[44px] font-semibold underline">
+                    Edit message
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-3.5">
                   <div className="relative">
-                    <label htmlFor="sup-name" className="sr-only">Your Name</label>
-                    <User className="w-4 h-4 text-[#7E0F15] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+                    <label htmlFor="sup-name" className="mb-1.5 block text-sm font-semibold text-[#2A1A12]">Your Name</label>
                     <input
                       id="sup-name"
                       type="text"
                       autoComplete="name"
-                      placeholder="Your Name *"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       className={inputCls}
@@ -225,14 +225,12 @@ export default function SupportPage() {
                   </div>
 
                   <div className="relative">
-                    <label htmlFor="sup-phone" className="sr-only">WhatsApp or Mobile</label>
-                    <Phone className="w-4 h-4 text-[#7E0F15] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+                    <label htmlFor="sup-phone" className="mb-1.5 block text-sm font-semibold text-[#2A1A12]">WhatsApp or Mobile</label>
                     <input
                       id="sup-phone"
                       type="tel"
                       inputMode="numeric"
                       autoComplete="tel"
-                      placeholder="WhatsApp / Mobile *"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       className={inputCls}
@@ -241,12 +239,10 @@ export default function SupportPage() {
                   </div>
 
                   <div className="relative">
-                    <label htmlFor="sup-order" className="sr-only">Booking or Order ID</label>
-                    <Mail className="w-4 h-4 text-[#7E0F15] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+                    <label htmlFor="sup-order" className="mb-1.5 block text-sm font-semibold text-[#2A1A12]">Booking or order ID (optional)</label>
                     <input
                       id="sup-order"
                       type="text"
-                      placeholder="Booking / Order ID (Optional)"
                       value={orderId}
                       onChange={(e) => setOrderId(e.target.value)}
                       className={inputCls}
@@ -254,15 +250,13 @@ export default function SupportPage() {
                   </div>
 
                   <div className="relative">
-                    <label htmlFor="sup-msg" className="sr-only">How can we help</label>
-                    <MessageCircle className="w-4 h-4 text-[#7E0F15] absolute left-3.5 top-3.5 pointer-events-none" aria-hidden="true" />
+                    <label htmlFor="sup-msg" className="mb-1.5 block text-sm font-semibold text-[#2A1A12]">How can we help?</label>
                     <textarea
                       id="sup-msg"
                       rows={4}
-                      placeholder="How can we help? *"
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      className="w-full pl-11 pr-3.5 py-3 rounded-xl border border-[#E3CCA6] bg-[#FFFDF8] text-sm text-[#2A1A12] placeholder:text-[#8A7864] focus:outline-none focus:border-[#7E0F15] focus:ring-2 focus:ring-[#D9A441]/35 transition-colors"
+                      className="w-full px-3.5 py-3 rounded-xl border border-[#E3CCA6] bg-[#FFFDF8] text-sm text-[#2A1A12] placeholder:text-[#8A7864] focus:outline-none focus:border-[#7E0F15] focus:ring-2 focus:ring-[#D9A441]/35 transition-colors"
                       required
                     />
                   </div>
@@ -272,14 +266,10 @@ export default function SupportPage() {
                     className="w-full min-h-[48px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-[15px] font-semibold shadow-[0_6px_16px_rgba(126,15,21,0.25)] inline-flex items-center justify-center gap-2 transition-colors"
                   >
                     <Send className="w-4 h-4" aria-hidden="true" />
-                    <span>Submit Inquiry</span>
+                    <span>Prepare WhatsApp message</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
 
-                  <p className="flex items-center justify-center gap-1.5 text-xs text-[#6B5A4A] pt-1">
-                    <Clock className="w-3.5 h-3.5 text-[#7E0F15]" aria-hidden="true" />
-                    <span>We typically reply within 2 hours</span>
-                  </p>
                 </form>
               )}
             </div>
@@ -400,7 +390,7 @@ export default function SupportPage() {
       />
 
       <VedicFooter />
-      <CartDrawer />
+
     </main>
   );
 }

@@ -1,20 +1,19 @@
 "use client";
 
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { BadgeCheck, Check, Flame, Landmark, MapPin, Package, Search, ShieldCheck, ShoppingBag, Truck, X } from "lucide-react";
 import { FOUR_DHAMS } from "@/components/DhamSwitcher";
 import { HelpBand, HowItWorks } from "@/components/home/HomeSections";
-import { toast } from "sonner";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import CartDrawer from "@/components/CartDrawer";
 import PincodeDeliveryBar from "@/components/PincodeDeliveryBar";
 import { useCart } from "@/context/CartContext";
 import { PrasadItem } from "@/data/tirthData";
 import { usePrasadProducts } from "@/hooks/usePrasadProducts";
 import {
-  PageHero,
+  CompactPhotoHero,
   SectionShell,
   OrnateHeading,
   CardGridSkeleton,
@@ -25,6 +24,7 @@ import {
   inputBaseClass,
   cardBase,
   FilterPanel,
+  chipClass,
   TrustStrip,
 } from "@/components/page";
 
@@ -48,17 +48,16 @@ const PRASAD_FAQS: FAQItem[] = [
   },
 ];
 
-export default function PrasadStorePage() {
+function PrasadStoreContent() {
   const { products, isLoading } = usePrasadProducts();
-  const { addToCart, setIsCartOpen } = useCart();
+  const { addToCart } = useCart();
 
-  const [activeDham, setActiveDham] = useState<string>("all");
+  const destination = useSearchParams().get("destination");
+  const [activeDham, setActiveDham] = useState<string>(() =>
+    FOUR_DHAMS.find((dham) => dham.id === destination)?.id ?? "all"
+  );
 
   // Honour ?destination=kashi links from the navbar and footer
-  useEffect(() => {
-    const d = new URLSearchParams(window.location.search).get("destination");
-    if (d && ["kashi", "ayodhya", "vrindavan", "haridwar"].includes(d)) setActiveDham(d);
-  }, []);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [sortBy, setSortBy] = useState<SortOrder>("featured");
   const [addedId, setAddedId] = useState<string | null>(null);
@@ -83,30 +82,30 @@ export default function PrasadStorePage() {
   const handleAdd = (item: PrasadItem) => {
     addToCart(item, 1);
     setAddedId(item.id);
-    toast.success(`${item.name} added to your Thali`);
     setTimeout(() => setAddedId(null), 1500);
-    setIsCartOpen(true);
   };
 
   const dhamCount = (id: string) => products.filter((p) => p.destination === id).length;
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
+    <main id="main-content" className="min-h-screen flex flex-col bg-[#FFF8EC] text-[#2A1A12]">
       <Navbar />
 
-      <PageHero
-        eyebrow="Temple Prasad"
-        title="Sacred Prasad from the Holy Dhams"
-        description="Offered at the altar, vacuum-sealed and delivered home from Kashi Vishwanath, Ayodhya Ram Mandir, Banke Bihari and Har Ki Pauri."
+      <CompactPhotoHero
+        compactMobile
+        headingId="prasad-heading"
+        imageSrc="/banner_prasad_hero.jpg"
+        title="Temple Prasad"
+        description="Offered at the altar, vacuum-sealed, and delivered home from Kashi Vishwanath, Ayodhya Ram Mandir, Banke Bihari, and Har Ki Pauri."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Prasad", href: "/prasad" },
         ]}
-        imageSrc="/banner_prasad_hero.jpg"
-        imageAlt="Consecrated temple prasad thali"
       />
 
-      <FilterPanel>
+      <PincodeDeliveryBar />
+
+      <FilterPanel overlap={false}>
         <div className="grid grid-cols-[1fr_132px] sm:grid-cols-[1fr_200px] gap-2.5">
           <div className="relative">
             <Search
@@ -117,7 +116,7 @@ export default function PrasadStorePage() {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search prasad or temple…"
+              placeholder="Search prasad"
               aria-label="Search prasad"
               className={`${inputBaseClass} pl-10 pr-10 [&::-webkit-search-cancel-button]:appearance-none`}
             />
@@ -146,54 +145,23 @@ export default function PrasadStorePage() {
             </select>
           </div>
         </div>
-      </FilterPanel>
-
-      {/* Shop by Dham */}
-      <SectionShell className="!pb-0">
-        <OrnateHeading title="Prasad by Dham" />
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4" role="group" aria-label="Filter prasad by Dham">
-          <button
-            type="button"
-            onClick={() => setActiveDham("all")}
-            aria-pressed={activeDham === "all"}
-            className={`col-span-2 sm:col-span-1 flex flex-col items-center justify-center gap-1 rounded-xl border p-4 min-h-[96px] transition-all ${
-              activeDham === "all"
-                ? "border-[#7E0F15] bg-[#7E0F15] text-white shadow-[0_8px_20px_rgba(126,15,21,0.25)]"
-                : "border-[#EBD7B0] bg-[#FFFBF3] text-[#7E0F15] hover:border-[#D9A441]"
-            }`}
-          >
-            <Package className="w-6 h-6" aria-hidden="true" />
-            <span className="font-veda-serif text-base sm:text-lg font-bold">All Prasad</span>
-            <span className={`text-xs ${activeDham === "all" ? "text-white/80" : "text-[#6B5A4A]"}`}>{products.length} {products.length === 1 ? "item" : "items"}</span>
-          </button>
-          {FOUR_DHAMS.map((d) => {
-            const active = activeDham === d.id;
+        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filter prasad by Dham">
+          {[{ id: "all", label: "All Dhams" }, ...FOUR_DHAMS].map((dham) => {
+            const active = activeDham === dham.id;
+            const count = dham.id === "all" ? products.length : dhamCount(dham.id);
             return (
-              <button
-                key={d.id}
-                type="button"
-                onClick={() => setActiveDham(d.id)}
-                aria-pressed={active}
-                className={`group relative overflow-hidden rounded-xl border text-left transition-all ${
-                  active ? "border-[#7E0F15] ring-2 ring-[#7E0F15] ring-offset-2 ring-offset-[#FFF8EC]" : "border-[#EBD7B0] hover:border-[#D9A441]"
-                }`}
-              >
-                <img src={d.image} alt="" loading="lazy" className="h-[96px] sm:h-[110px] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                <span className="absolute inset-0 bg-gradient-to-t from-[#3A0609]/85 via-[#3A0609]/20 to-transparent" aria-hidden="true" />
-                <span className="absolute bottom-2 left-3 right-3">
-                  <span className="block font-veda-serif text-base sm:text-lg font-bold text-white leading-tight">{d.label}</span>
-                  <span className="block text-xs text-white/85">{dhamCount(d.id)} {dhamCount(d.id) === 1 ? "item" : "items"}</span>
-                </span>
+              <button key={dham.id} type="button" className={chipClass(active)} aria-pressed={active} onClick={() => setActiveDham(dham.id)}>
+                {dham.label} {!isLoading && <span>({count})</span>}
               </button>
             );
           })}
         </div>
-      </SectionShell>
+      </FilterPanel>
 
       <SectionShell className="flex-1">
         <OrnateHeading
           title={activeDham === "all" ? "Popular Prasad" : `Prasad from ${FOUR_DHAMS.find((d) => d.id === activeDham)?.label}`}
-          subtitle={`${filteredProducts.length} ${filteredProducts.length === 1 ? "item" : "items"}`}
+          subtitle={isLoading && products.length === 0 ? "Loading available prasad…" : `${filteredProducts.length} ${filteredProducts.length === 1 ? "item" : "items"}`}
         />
 
         {isLoading && products.length === 0 ? (
@@ -210,22 +178,22 @@ export default function PrasadStorePage() {
             }}
           />
         ) : (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {filteredProducts.map((item) => {
               const isAdded = addedId === item.id;
               const off =
                 item.originalPrice > item.price ? Math.round(((item.originalPrice - item.price) / item.originalPrice) * 100) : 0;
               return (
-                <article key={item.id} className={`${cardBase} overflow-hidden flex flex-col group`}>
-                  <Link href={`/prasad/${item.slug}`} className="relative h-32 sm:h-44 bg-[#FBEFD6] overflow-hidden block" tabIndex={-1} aria-hidden="true">
+                <article key={item.id} className={`${cardBase} overflow-hidden flex flex-row sm:flex-col group`}>
+                  <Link href={`/prasad/${item.slug}`} className="relative w-[32%] shrink-0 sm:w-full sm:h-44 bg-[#FBEFD6] overflow-hidden block" tabIndex={-1} aria-hidden="true">
                     <img
                       src={item.images[0]}
                       alt=""
                       loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     {off > 0 && (
-                      <span className="absolute top-2 left-2 rounded-full bg-[#7E0F15] px-2 py-0.5 text-[11px] sm:text-xs font-semibold text-white">
+                      <span className="absolute top-2 left-2 rounded-full bg-[#7E0F15] px-2 py-0.5 text-xs font-semibold text-white">
                         Save {off}%
                       </span>
                     )}
@@ -236,10 +204,10 @@ export default function PrasadStorePage() {
                     )}
                   </Link>
 
-                  <div className="p-3 sm:p-3.5 flex flex-col flex-1">
-                    <p className="text-[11px] sm:text-xs text-[#6B5A4A] flex items-center gap-1 min-w-0">
+                  <div className="min-w-0 p-3 sm:p-3.5 flex flex-col flex-1">
+                    <p className="text-sm text-[#6B5A4A] flex items-start gap-1 min-w-0">
                       <MapPin className="w-3.5 h-3.5 shrink-0 text-[#B8893A]" aria-hidden="true" />
-                      <span className="truncate">{item.templeName}</span>
+                      <span className="break-words">{item.templeName}</span>
                     </p>
                     <h3 className="mt-1 text-sm sm:text-[15px] font-bold text-[#2A1A12] leading-snug line-clamp-2">
                       <Link href={`/prasad/${item.slug}`} className="hover:text-[#7E0F15] focus-visible:outline-none focus-visible:underline">
@@ -259,7 +227,7 @@ export default function PrasadStorePage() {
                         type="button"
                         onClick={() => handleAdd(item)}
                         disabled={!item.inStock}
-                        className="min-h-[38px] px-3.5 rounded-lg bg-[#7E0F15] hover:bg-[#5A0A0F] disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                        className="min-h-[44px] px-3.5 rounded-lg bg-[#7E0F15] hover:bg-[#5A0A0F] disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
                       >
                         {isAdded ? (
                           <>
@@ -282,7 +250,6 @@ export default function PrasadStorePage() {
         )}
       </SectionShell>
 
-      <PincodeDeliveryBar />
 
       <TrustStrip
         items={[
@@ -313,7 +280,15 @@ export default function PrasadStorePage() {
       <HelpBand title="Questions about your prasad order?" subtitle="Our seva desk can help with delivery, gifting and bulk orders." />
 
       <VedicFooter />
-      <CartDrawer />
+
     </main>
+  );
+}
+
+export default function PrasadStorePage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#FFF6E8]" role="status">Loading prasad...</div>}>
+      <PrasadStoreContent />
+    </Suspense>
   );
 }

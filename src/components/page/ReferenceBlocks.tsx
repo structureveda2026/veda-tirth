@@ -10,10 +10,10 @@ export function chipClass(active: boolean) {
   }`;
 }
 
-/** Search/filter panel that overlaps the bottom of the page hero. */
-export function FilterPanel({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+/** Search and filter controls for listings. */
+export function FilterPanel({ children, className = "", overlap = true }: { children: React.ReactNode; className?: string; overlap?: boolean }) {
   return (
-    <div className={`relative z-10 w-full max-w-[1240px] mx-auto px-4 sm:px-6 -mt-5 sm:-mt-7 ${className}`}>
+    <div className={`relative z-10 w-full max-w-[1240px] mx-auto px-4 sm:px-6 ${overlap ? "mt-3 sm:mt-4 lg:-mt-7" : ""} ${className}`}>
       <div className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] shadow-[0_10px_28px_rgba(126,15,21,0.10)] p-3 sm:p-4">
         {children}
       </div>

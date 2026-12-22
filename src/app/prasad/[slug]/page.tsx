@@ -30,7 +30,7 @@ export async function generateMetadata({
   const product = await fetchPrasadBySlug(slug);
   if (!product) {
     return {
-      title: "Prasad Not Found | VedaTirth",
+      title: "Prasad Not Found | Veda Structure",
       description: "The requested consecrated temple prasad could not be found.",
     };
   }
@@ -42,10 +42,10 @@ export async function generateMetadata({
       canonical: `https://vedatirth.com/prasad/${product.slug}`,
     },
     openGraph: {
-      title: `${product.name} | VedaTirth Sacred Temple Prasad`,
+      title: `${product.name} | Veda Structure Sacred Temple Prasad`,
       description: product.shortDesc,
       url: `https://vedatirth.com/prasad/${product.slug}`,
-      siteName: "VedaTirth Seva",
+      siteName: "Veda Structure",
       images: [
         {
           url: product.images[0],

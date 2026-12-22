@@ -8,7 +8,7 @@ import { useCart } from "@/context/CartContext";
 
 export default function MobileStickyBar() {
   const pathname = usePathname();
-  const { totalItems, setIsCartOpen } = useCart();
+  const { totalItems, openCart } = useCart();
 
   if (
     pathname.startsWith("/pujas/") ||
@@ -16,7 +16,7 @@ export default function MobileStickyBar() {
     pathname.startsWith("/chadhava/") ||
     pathname.startsWith("/prasad/") ||
     pathname === "/cart" ||
-    pathname === "/checkout"
+    pathname.startsWith("/checkout")
   ) {
     return null;
   }
@@ -64,7 +64,7 @@ export default function MobileStickyBar() {
 
         <button
           type="button"
-          onClick={() => setIsCartOpen(true)}
+          onClick={openCart}
           className="flex flex-col items-center justify-center flex-1 py-1 text-xs font-semibold text-[#6B5A4A] hover:text-[#7E0F15]"
         >
           <div className="relative">

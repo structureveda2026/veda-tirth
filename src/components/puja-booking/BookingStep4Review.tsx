@@ -19,6 +19,25 @@ interface BookingStep4ReviewProps {
   totalDakshina: number;
   packageDakshina: number;
   chadhavaTotal: number;
+  onEdit: (step: 1 | 2 | 3) => void;
+}
+
+function ReviewSection({ title, onEdit, children }: {
+  title: string;
+  onEdit: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="rounded-xl border border-[#E3D3B3] bg-[#FFF9EF] px-4 pb-4 text-sm text-[#2A1A12]">
+      <div className="flex items-center justify-between gap-3">
+        <h3 className="font-veda-serif text-base font-bold text-[#7E0F15]">{title}</h3>
+        <button type="button" onClick={onEdit} aria-label={`Edit ${title}`} className="min-h-[44px] px-2 font-semibold text-[#7E0F15] underline underline-offset-4">
+          Edit
+        </button>
+      </div>
+      <div className="space-y-1">{children}</div>
+    </section>
+  );
 }
 
 export function BookingStep4Review({
@@ -37,58 +56,28 @@ export function BookingStep4Review({
   totalDakshina,
   packageDakshina,
   chadhavaTotal,
+  onEdit,
 }: BookingStep4ReviewProps) {
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border border-[#E3D3B3] bg-[#FFF9EF] p-5 space-y-3 text-sm">
-        <h2 className="font-veda-serif text-lg font-bold text-[#7E0F15]">
-          Review Your Sankalp &amp; Booking
-        </h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          <div>
-            <p className="text-xs text-[#6B5A4A]">Puja &amp; Temple</p>
-            <p className="font-semibold text-[#2A1A12]">{puja.title}</p>
-            <p className="text-xs text-[#6B5A4A]">{puja.temple}</p>
-          </div>
-          <div>
-            <p className="text-xs text-[#6B5A4A]">Package &amp; Mode</p>
-            <p className="font-semibold text-[#2A1A12]">
-              {selectedPackage?.name} ({mode === "in-person" ? "In-Person" : "Online"})
-            </p>
-          </div>
-          <div>
-            <p className="text-xs text-[#6B5A4A]">Date &amp; Muhurat</p>
-            <p className="font-semibold text-[#2A1A12]">
-              {formattedDate || "Festival Tithi"} · <span className="capitalize">{pujaSlot}</span>
-            </p>
-          </div>
-          <div>
-            <p className="text-xs text-[#6B5A4A]">Devotee &amp; Gotra</p>
-            <p className="font-semibold text-[#2A1A12]">
-              {devoteeName} ({gotra || "Kashyap"})
-            </p>
-            <p className="text-xs text-[#6B5A4A]">WhatsApp: {devoteePhone}</p>
-          </div>
-          <div>
-            <p className="text-xs text-[#6B5A4A]">Sankalp Purpose</p>
-            <p className="font-semibold text-[#2A1A12]">{sankalpWish}</p>
-          </div>
-          {familyList.length > 0 && (
-            <div>
-              <p className="text-xs text-[#6B5A4A]">Family Members</p>
-              <p className="font-semibold text-[#2A1A12]">{familyList.join(", ")}</p>
-            </div>
-          )}
-        </div>
-
-        {needsPrasadAddress && (
-          <div className="pt-2 border-t border-[#F1DDBB]">
-            <p className="text-xs text-[#6B5A4A]">Prasad Delivery Address</p>
-            <p className="font-semibold text-[#2A1A12]">{addressSummary}</p>
-          </div>
-        )}
-
+      <div className="space-y-3 text-sm">
+        <ReviewSection title="Puja and date" onEdit={() => onEdit(1)}>
+          <p className="font-semibold">{puja.title}</p>
+          <p>{puja.temple}</p>
+          <p>{selectedPackage?.name} / {mode === "in-person" ? "In person" : "Online"}</p>
+          <p>{formattedDate || "Festival Tithi"} / <span className="capitalize">{pujaSlot}</span></p>
+        </ReviewSection>
+        <ReviewSection title="Devotee details" onEdit={() => onEdit(2)}>
+          <p className="font-semibold">{devoteeName}</p>
+          <p>WhatsApp: {devoteePhone}</p>
+          {gotra && <p>Gotra: {gotra}</p>}
+          <p>Sankalp: {sankalpWish}</p>
+          {familyList.length > 0 && <p>Family members: {familyList.join(", ")}</p>}
+        </ReviewSection>
+        <ReviewSection title="Prasad and add-ons" onEdit={() => onEdit(3)}>
+          {needsPrasadAddress && <p>Prasad delivery: {addressSummary}</p>}
+          <p>Chadhava: {chadhavaTotal > 0 ? formatINR(chadhavaTotal) : "Not added"}</p>
+        </ReviewSection>
         <div className="pt-3 border-t border-[#F1DDBB] space-y-1.5">
           <div className="flex justify-between gap-3">
             <span className="text-[#6B5A4A]">Selected package</span>
@@ -112,9 +101,7 @@ export function BookingStep4Review({
       <div className="rounded-2xl border border-[#E3D3B3] bg-[#FBEFD6] p-4 flex items-start gap-3 text-sm text-[#2A1A12]">
         <ShieldCheck className="w-5 h-5 text-[#7E0F15] shrink-0 mt-0.5" aria-hidden="true" />
         <p>
-          Submitting sends a booking request; it does not charge you. Our temple seva desk will
-          confirm your preferred time and contact you on WhatsApp with next steps and payment
-          options. Your booking is confirmed after the seva desk completes that process.
+          The next step shows payment options. You can submit your booking request and pay later.
         </p>
       </div>
     </div>

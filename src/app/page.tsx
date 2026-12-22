@@ -3,7 +3,6 @@
 import React from "react";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import CartDrawer from "@/components/CartDrawer";
 import HomeHero from "@/components/home/HomeHero";
 import {
   ServiceDoors,
@@ -18,7 +17,7 @@ import {
 
 export default function Home() {
   return (
-    <main className="min-h-screen flex flex-col pb-0 bg-[#FFF6E8]">
+    <main id="main-content" className="min-h-screen flex flex-col pb-0 bg-[#FFF6E8]">
       <Navbar />
 
       {/* 1. Hero: headline, primary actions and the upcoming-puja card */}
@@ -49,7 +48,7 @@ export default function Home() {
       <HelpBand />
 
       <VedicFooter />
-      <CartDrawer />
+
     </main>
   );
 }

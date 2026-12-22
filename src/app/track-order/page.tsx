@@ -3,13 +3,13 @@ import { Suspense } from "react";
 import TrackOrderClient from "./TrackOrderClient";
 
 export const metadata: Metadata = {
-  title: "Track Sacred Prasad Order & Puja Video Status - VedaTirth",
+  title: "Track Sacred Prasad Order & Puja Video Status - Veda Structure",
   description:
     "Track your consecrated temple Prasad parcel from the Garbhagriha to your home altar, and watch your personalized Sanctum Puja Sankalp video proof in real time. 100% sacred, vacuum-sealed delivery across India.",
   keywords: [
     "Track Sacred Prasad Order",
     "Puja Video Proof Status",
-    "VedaTirth Order Tracking",
+    "Veda Structure Order Tracking",
     "Kashi Vishwanath Prasad Delivery Status",
     "Ayodhya Ram Mandir Prasad Tracking",
     "Vrindavan Banke Bihari Prasad Tracking",
@@ -17,18 +17,18 @@ export const metadata: Metadata = {
     "Vedic Mahaprasad Courier",
     "Online Puja Gotra Video Status",
   ],
-  authors: [{ name: "VedaTirth Seva Platform" }],
-  creator: "VedaTirth",
-  publisher: "VedaTirth Sacred Temple Network",
+  authors: [{ name: "Veda Structure" }],
+  creator: "Veda Structure",
+  publisher: "Veda Structure Sacred Temple Network",
   alternates: {
     canonical: "https://vedatirth.com/track-order",
   },
   openGraph: {
-    title: "Track Sacred Prasad Order & Puja Video Status - VedaTirth",
+    title: "Track Sacred Prasad Order & Puja Video Status - Veda Structure",
     description:
       "Direct temple-to-home dispatch tracking for Kashi Vishwanath, Ayodhya Ram Mandir, and Vrindavan. Watch your Garbhagriha Sankalp video proof online.",
     url: "https://vedatirth.com/track-order",
-    siteName: "VedaTirth Seva",
+    siteName: "Veda Structure",
     locale: "en_IN",
     type: "website",
     images: [
@@ -36,13 +36,13 @@ export const metadata: Metadata = {
         url: "/hero_prasad_box.jpg",
         width: 1200,
         height: 630,
-        alt: "VedaTirth Sacred Temple Dispatch & Live Order Tracking",
+        alt: "Veda Structure Sacred Temple Dispatch & Live Order Tracking",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Track Sacred Prasad Order & Puja Video Status - VedaTirth",
+    title: "Track Sacred Prasad Order & Puja Video Status - Veda Structure",
     description:
       "Track your consecrated Prasad parcel and watch your Sanctum Puja Sankalp video proof in real time.",
     images: ["/hero_prasad_box.jpg"],
@@ -63,7 +63,7 @@ export default function TrackOrderPage() {
     url: "https://vedatirth.com/track-order",
     provider: {
       "@type": "ReligiousOrganization",
-      name: "VedaTirth Seva",
+      name: "Veda Structure",
       url: "https://vedatirth.com",
       telephone: "+91-+91 96213 40116",
       areaServed: "India",

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { LegalPageTemplate, LegalSection } from "@/components/page";
 
 export const metadata: Metadata = {
-  title: "Refund & Cancellation Policy | VedaTirth",
+  title: "Refund & Cancellation Policy | Veda Structure",
   description:
-    "Guidelines for puja cancellation, Muhurat rescheduling, and damaged prasad parcel replacements on VedaTirth.",
+    "Guidelines for puja cancellation, Muhurat rescheduling, and damaged prasad parcel replacements on Veda Structure.",
   alternates: { canonical: "https://vedatirth.com/refund-policy" },
 };
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Sacred Tirth Dhaams of India | Kashi, Ayodhya, Vrindavan Pilgrimage - VedaTirth",
+  title: "Sacred Tirth Dhaams of India | Kashi, Ayodhya, Vrindavan Pilgrimage - Veda Structure",
   description:
     "Explore the eternal pilgrimage holy Dhaams of India: Shri Kashi Vishwanath Dham, Ayodhya Ram Janmabhoomi, Vrindavan Banke Bihari, and Haridwar-Rishikesh Ganga Dwar. View daily Aarti darshan schedules, order sanctified temple prasad with Gangajal, and book personalized online Vedic pujas with live WhatsApp video proof.",
   keywords: [
@@ -13,17 +13,17 @@ export const metadata: Metadata = {
     "Authentic Temple Prasad Delivery",
     "Online Vedic Puja Booking",
     "Char Dham Yatra India",
-    "VedaTirth Seva",
+    "Veda Structure",
     "Sanctified Gangajal and Prasad",
   ],
-  authors: [{ name: "VedaTirth Seva Platform" }],
-  creator: "VedaTirth",
+  authors: [{ name: "Veda Structure" }],
+  creator: "Veda Structure",
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: "https://vedatirth.com/tirthas",
-    siteName: "VedaTirth Seva - Sacred Temple Prasad & Pilgrimage",
-    title: "Sacred Tirth Dhaams of India | Kashi, Ayodhya, Vrindavan Pilgrimage - VedaTirth",
+    siteName: "Veda Structure - Sacred Temple Prasad & Pilgrimage",
+    title: "Sacred Tirth Dhaams of India | Kashi, Ayodhya, Vrindavan Pilgrimage - Veda Structure",
     description:
       "Journey through India's supreme holy Dhaams: Kashi Vishwanath, Ayodhya Ram Mandir, Vrindavan Dham, and Haridwar. Sanctified prasad delivery, daily aarti schedules, and online pujas.",
     images: [
@@ -31,13 +31,13 @@ export const metadata: Metadata = {
         url: "/hero_kashi_temple.jpg",
         width: 1200,
         height: 630,
-        alt: "Sacred Tirth Dhaams of India - VedaTirth Seva",
+        alt: "Sacred Tirth Dhaams of India - Veda Structure",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sacred Tirth Dhaams of India | VedaTirth",
+    title: "Sacred Tirth Dhaams of India | Veda Structure",
     description:
       "Daily Aarti schedules, sanctified prasad delivery & online puja booking from Kashi, Ayodhya, Vrindavan & Haridwar.",
     images: ["/hero_kashi_temple.jpg"],
@@ -88,7 +88,7 @@ export default function TirthasLayout({
                 "isPartOf": {
                   "@type": "WebSite",
                   "@id": "https://vedatirth.com/#website",
-                  "name": "VedaTirth Seva",
+                  "name": "Veda Structure",
                   "url": "https://vedatirth.com"
                 }
               },

@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { toast } from "sonner";
 import {
   ArrowRight,
   CalendarHeart,
@@ -51,7 +50,7 @@ const SERVICES = [
 
 export function ServiceDoors() {
   return (
-    <section id="services" className="relative z-10 -mt-10 sm:-mt-12 lg:-mt-14">
+    <section id="services" className="relative z-10 mt-4 sm:mt-5 lg:-mt-14">
       <h2 className="sr-only">Our services</h2>
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-5">
@@ -283,7 +282,6 @@ export function PrasadHighlights() {
   const handleAdd = (product: PrasadItem) => {
     addToCart(product, 1);
     setAddedId(product.id);
-    toast.success(`${product.name} added to cart`);
     setTimeout(() => setAddedId(null), 1500);
   };
 
@@ -311,10 +309,10 @@ export function PrasadHighlights() {
             Temple prasad, brought to your doorstep
           </h2>
           <p className="mt-2 text-[15px] text-[#3A2A1E] leading-relaxed max-w-[460px]">
-            Offered at the altar, vacuum-sealed and delivered home with devotion.
+            Offered at the altar, vacuum-sealed, and delivered home with devotion.
           </p>
           <Link href="/prasad" className={`${maroonBtn} mt-4 !rounded-full !px-5`}>
-            Explore Prasad
+            Explore prasad
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
@@ -392,10 +390,10 @@ export function PrasadHighlights() {
 /* 7. Your seva, in four simple steps                                  */
 /* ------------------------------------------------------------------ */
 const STEPS = [
-  { title: "Sankalp", desc: "Share name, Gotra and wish", icon: ScrollText },
-  { title: "Puja", desc: "Acharyas perform the ritual", icon: Flame },
+  { title: "Sankalp", desc: "Share your name, Gotra, and wish", icon: ScrollText },
+  { title: "Puja", desc: "Temple Acharyas perform your puja", icon: Flame },
   { title: "Video", desc: "HD video on WhatsApp within 24–48 hours", icon: Video },
-  { title: "Prasad", desc: "Prasad, Gangajal and Raksha Sutra delivered", icon: Gift },
+  { title: "Prasad", desc: "Prasad, Gangajal, and Raksha Sutra delivered", icon: Gift },
 ];
 
 export type SevaStep = { title: string; desc: string; icon: React.ComponentType<{ className?: string; strokeWidth?: number }> };
@@ -470,7 +468,7 @@ function WhatsAppGlyph({ className = "w-5 h-5" }: { className?: string }) {
 
 export function HelpBand({
   title = "Not sure which puja to choose?",
-  subtitle = "Ask our seva desk for guidance on occasion, Dham and muhurat.",
+  subtitle = "Ask our seva desk for guidance on occasion, Dham, and muhurat.",
 }: { title?: string; subtitle?: string } = {}) {
   const { contact } = SITE_CONFIG;
   return (

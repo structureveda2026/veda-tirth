@@ -39,7 +39,7 @@ const REVIEWS = [
     tirth: "Banke Bihari Chhappan Bhog & Mathura Peda",
     date: "Dec 5, 2025",
     comment:
-      "The Mathura Peda tastes exactly like what we receive at the temple gates of Vrindavan. The Brajraj dust vial and Radha Rani chandan smell wonderful. Thank you VedaTirth!",
+      "The Mathura Peda tastes exactly like what we receive at the temple gates of Vrindavan. The Brajraj dust vial and Radha Rani chandan smell wonderful. Thank you Veda Structure!",
   },
   {
     name: "Col. Sanjeev Bakshi (Retd.)",
@@ -120,7 +120,7 @@ export default function DevoteeReviews() {
                         .charAt(0)}
                     </span>
                     <div className="min-w-0">
-                      <h3 className="font-veda-serif text-base font-bold text-[#2A1A12] truncate">
+                      <h3 className="font-veda-serif text-base font-bold text-[#2A1A12] break-words">
                         {rev.name}
                       </h3>
                       <div className="flex items-center gap-0.5 mt-0.5" aria-label={`${rev.rating} out of 5 stars`}>

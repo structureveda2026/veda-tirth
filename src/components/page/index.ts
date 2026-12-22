@@ -1,6 +1,7 @@
 export { Breadcrumbs } from "./Breadcrumbs";
 export type { BreadcrumbItem } from "./Breadcrumbs";
 export { PageHero } from "./PageHero";
+export { CompactPhotoHero } from "./CompactPhotoHero";
 export { formatINR, PriceTag, VedaBadge } from "./PriceTag";
 export { CardGridSkeleton, EmptyState, ErrorState } from "./StateBlocks";
 export { FormField, inputBaseClass } from "./FormField";

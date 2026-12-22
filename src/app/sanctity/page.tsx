@@ -1,10 +1,10 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import SanctityClientView from "./SanctityClientView";
 
 export const metadata: Metadata = {
-  title: "Sanctity Guarantee & Vedic Purity Protocol - VedaTirth",
+  title: "Sanctity Guarantee & Vedic Purity Protocol - Veda Structure",
   description:
-    "Discover VedaTirth's uncompromised Vedic purity protocol: 100% Mandir Sourced from Kashi, Ayodhya & Vrindavan sanctum trusts, pure Bilona Desi cow ghee, certified Vedic Brahmin Gotra Sankalp, tamper-proof vacuum packaging, FSSAI certification & WhatsApp HD video video darshan proof.",
+    "Discover Veda Structure's uncompromised Vedic purity protocol: 100% Mandir Sourced from Kashi, Ayodhya & Vrindavan sanctum trusts, pure Bilona Desi cow ghee, certified Vedic Brahmin Gotra Sankalp, tamper-proof vacuum packaging, FSSAI certification & WhatsApp HD video video darshan proof.",
   keywords: [
     "Sanctity Guarantee",
     "Vedic Purity Protocol",
@@ -16,12 +16,12 @@ export const metadata: Metadata = {
     "FSSAI Certified Temple Prasad",
     "Holy Gangajal Crystal Vial",
     "WhatsApp Video Darshan Proof",
-    "VedaTirth Seva Purity Guarantee",
+    "Veda Structure Purity Guarantee",
     "Satvik Temple Offerings Delivery",
   ],
-  authors: [{ name: "VedaTirth Seva Council" }],
-  creator: "VedaTirth",
-  publisher: "VedaTirth Seva",
+  authors: [{ name: "Veda Structure Council" }],
+  creator: "Veda Structure",
+  publisher: "Veda Structure",
   metadataBase: new URL("https://vedatirth.com"),
   alternates: {
     canonical: "/sanctity",
@@ -30,8 +30,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: "https://vedatirth.com/sanctity",
-    siteName: "VedaTirth Seva - Sacred Temple Prasad",
-    title: "Sanctity Guarantee & Vedic Purity Protocol - VedaTirth",
+    siteName: "Veda Structure - Sacred Temple Prasad",
+    title: "Sanctity Guarantee & Vedic Purity Protocol - Veda Structure",
     description:
       "Every sacred offering is consecrated at the sanctum sanctorum during morning Mangala Aarti, crafted in pure A2 Bilona cow ghee, and vacuum-sealed with holy Kashi Gangajal & video proof.",
     images: [
@@ -39,13 +39,13 @@ export const metadata: Metadata = {
         url: "/hero_prasad_box.jpg",
         width: 1200,
         height: 630,
-        alt: "VedaTirth Sanctity Guarantee & Vedic Purity Protocol",
+        alt: "Veda Structure Sanctity Guarantee & Vedic Purity Protocol",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sanctity Guarantee & Vedic Purity Protocol - VedaTirth",
+    title: "Sanctity Guarantee & Vedic Purity Protocol - Veda Structure",
     description:
       "100% Mandir Sourced, Bilona Desi Cow Ghee, Certified Vedic Brahmins, FSSAI Lab Tested & WhatsApp Video Proof.",
     images: ["/hero_prasad_box.jpg"],
@@ -71,9 +71,9 @@ export default function SanctityPage() {
         "@type": "WebPage",
         "@id": "https://vedatirth.com/sanctity/#webpage",
         url: "https://vedatirth.com/sanctity",
-        name: "Sanctity Guarantee & Vedic Purity Protocol - VedaTirth",
+        name: "Sanctity Guarantee & Vedic Purity Protocol - Veda Structure",
         description:
-          "VedaTirth Vedic Purity Protocol: 100% Mandir Sourced, Bilona Desi Cow Ghee, Certified Vedic Brahmins, NABL Lab Reports, FSSAI License, and WhatsApp Video Proof.",
+          "Veda Structure Vedic Purity Protocol: 100% Mandir Sourced, Bilona Desi Cow Ghee, Certified Vedic Brahmins, NABL Lab Reports, FSSAI License, and WhatsApp Video Proof.",
         breadcrumb: {
           "@type": "BreadcrumbList",
           itemListElement: [
@@ -95,7 +95,7 @@ export default function SanctityPage() {
       {
         "@type": "ReligiousOrganization",
         "@id": "https://vedatirth.com/#organization",
-        name: "VedaTirth Seva",
+        name: "Veda Structure",
         url: "https://vedatirth.com",
         logo: "https://vedatirth.com/logo.png",
         contactPoint: {
@@ -155,7 +155,7 @@ export default function SanctityPage() {
             name: "क्या यह प्रसाद वास्तव में मुख्य मंदिर के गर्भगृह से ही अर्पण होता है?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "हाँ, शत-प्रतिशत। VedaTirth सीधे श्री काशी विश्वनाथ धाम, अयोध्या राम जन्मभूमि और वृन्दावन बांके बिहारी मंदिर न्यास के साथ समन्वय से कार्य करता है। प्रातःकालीन मंगला आरती के समय गर्भगृह में भोग लगाने के पश्चात ही प्रसाद प्राप्त कर उसी दिन डिस्पैच किया जाता है।",
+              text: "हाँ, शत-प्रतिशत। Veda Structure सीधे श्री काशी विश्वनाथ धाम, अयोध्या राम जन्मभूमि और वृन्दावन बांके बिहारी मंदिर न्यास के साथ समन्वय से कार्य करता है। प्रातःकालीन मंगला आरती के समय गर्भगृह में भोग लगाने के पश्चात ही प्रसाद प्राप्त कर उसी दिन डिस्पैच किया जाता है।",
             },
           },
           {

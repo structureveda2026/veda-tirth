@@ -65,7 +65,7 @@ export default function AccountOrdersPage() {
               key={tab.id}
               type="button"
               onClick={() => setFilter(tab.id)}
-              className={`min-h-[38px] px-4 rounded-xl text-sm font-semibold border transition-colors ${
+              className={`min-h-[44px] px-4 rounded-xl text-sm font-semibold border transition-colors ${
                 filter === tab.id
                   ? "bg-[#7E0F15] text-white border-[#7E0F15] shadow-sm"
                   : "bg-[#FFFBF3] text-[#2A1A12] border-[#E7CCA0] hover:border-[#D9A441]"

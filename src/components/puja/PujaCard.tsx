@@ -12,7 +12,7 @@ const DESTINATION_LABELS: Record<TirthDestination, string> = {
   haridwar: "Haridwar",
 };
 
-export function PujaCard({ puja }: { puja: PujaOffering }) {
+export function PujaCard({ puja, compactOnMobile = false }: { puja: PujaOffering; compactOnMobile?: boolean }) {
   const online = getPujaStartingDakshina(puja, "online");
   const inPerson = getPujaStartingDakshina(puja, "in-person");
   const dham = DESTINATION_LABELS[puja.destination] || "Tirth Dham";
@@ -20,26 +20,26 @@ export function PujaCard({ puja }: { puja: PujaOffering }) {
   const detailHref = `/pujas/${puja.slug || puja.id}`;
 
   return (
-    <article className={`${cardBase} relative flex flex-col overflow-hidden group`}>
-      <div className="relative h-44 overflow-hidden bg-[#FBEFD6]">
+    <article className={`${cardBase} relative flex overflow-hidden group ${compactOnMobile ? "flex-row sm:flex-col" : "flex-col"}`}>
+      <div className={`relative overflow-hidden bg-[#FBEFD6] ${compactOnMobile ? "w-[31%] shrink-0 sm:w-full sm:h-44" : "h-44"}`}>
         <img
           src={puja.image}
           alt=""
           loading="lazy"
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
         />
         {tagText && (
-          <span className="absolute top-2.5 left-2.5 rounded-full bg-[#7E0F15] px-2.5 py-0.5 text-xs font-semibold text-white">
+          <span className={`absolute top-2.5 left-2.5 rounded-full bg-[#7E0F15] px-2.5 py-0.5 text-xs font-semibold text-white ${compactOnMobile ? "hidden sm:inline" : ""}`}>
             {tagText}
           </span>
         )}
-        <span className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-full bg-[#FFFBF3]/95 px-2.5 py-0.5 text-xs font-semibold text-[#7E0F15]">
+        <span className={`absolute bottom-2.5 left-2.5 items-center gap-1 rounded-full bg-[#FFFBF3]/95 px-2.5 py-0.5 text-xs font-semibold text-[#7E0F15] ${compactOnMobile ? "hidden sm:inline-flex" : "inline-flex"}`}>
           <MapPin className="w-3 h-3" aria-hidden="true" />
           {dham}
         </span>
       </div>
 
-      <div className="p-3.5 flex flex-col flex-1">
+      <div className="p-3.5 flex min-w-0 flex-col flex-1">
         <p className="text-xs font-semibold text-[#9A6B16] line-clamp-1">{puja.temple}</p>
         <h3 className="mt-0.5 text-[15px] font-bold text-[#2A1A12] leading-snug line-clamp-2 min-h-[40px]">
           <Link href={detailHref} className="hover:text-[#7E0F15] focus-visible:outline-none focus-visible:underline">
@@ -47,7 +47,10 @@ export function PujaCard({ puja }: { puja: PujaOffering }) {
           </Link>
         </h3>
 
-        <dl className="mt-3 grid grid-cols-[1fr_1fr_auto] items-center gap-2 rounded-lg border border-[#F1DDBB] bg-[#FFF6E6] px-2.5 py-2">
+        {compactOnMobile && (
+          <p className="mt-1 text-sm text-[#5A4634] sm:hidden">Online from <strong className="text-[#7E0F15]">{formatINR(online)}</strong></p>
+        )}
+        <dl className={`mt-3 grid-cols-[1fr_1fr_auto] items-center gap-2 rounded-lg border border-[#F1DDBB] bg-[#FFF6E6] px-2.5 py-2 ${compactOnMobile ? "hidden sm:grid" : "grid"}`}>
           <div>
             <dt className="text-xs text-[#6B5A4A]">Online</dt>
             <dd className="text-[15px] font-bold text-[#2A1A12] tabular-nums">{formatINR(online)}</dd>
@@ -63,16 +66,16 @@ export function PujaCard({ puja }: { puja: PujaOffering }) {
           </div>
         </dl>
 
-        <div className="grid grid-cols-2 gap-2 mt-auto pt-3">
+        <div className={`grid gap-2 mt-auto pt-3 ${compactOnMobile ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2"}`}>
           <Link
             href={detailHref}
             className="inline-flex items-center justify-center min-h-[42px] px-3 rounded-lg border border-[#7E0F15]/35 text-[#7E0F15] text-sm font-semibold hover:bg-[#FBEFD6] transition-colors"
           >
-            Details
+            View details
           </Link>
           <Link
             href={`/puja-booking?puja=${puja.id}`}
-            className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3 rounded-lg bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441] focus-visible:ring-offset-2"
+            className={`items-center justify-center gap-1.5 min-h-[42px] px-3 rounded-lg bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441] focus-visible:ring-offset-2 ${compactOnMobile ? "hidden sm:inline-flex" : "inline-flex"}`}
           >
             Book Puja
             <ArrowRight className="w-4 h-4" aria-hidden="true" />

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Devotee Support & Temple Trust Helpdesk - VedaTirth",
+  title: "Devotee Support & Temple Trust Helpdesk - Veda Structure",
   description:
     "Dedicated Devotee Satsang & Seva Support. Connect directly via WhatsApp (+91 96213 40116), +91 96213 40116 Toll-Free helpline, or visit our sanctum seva offices at Kashi Vishwanath Corridor, Ayodhya Ram Janmabhoomi Path, and Vrindavan Raman Reti.",
   keywords: [
     "Devotee Support",
     "Temple Trust Helpdesk",
-    "VedaTirth Support",
+    "Veda Structure Support",
     "Prasad Delivery Help",
     "Online Puja Support",
     "Gotra Sankalp Assistance",
@@ -21,11 +21,11 @@ export const metadata: Metadata = {
     canonical: "https://vedatirth.com/support",
   },
   openGraph: {
-    title: "Devotee Support & Temple Trust Helpdesk - VedaTirth",
+    title: "Devotee Support & Temple Trust Helpdesk - Veda Structure",
     description:
       "॥ देवो भव ॥ Dedicated Devotee Satsang & Seva Support. WhatsApp helpline, +91 96213 40116 toll-free assistance, sanctum temple offices & instant answers.",
     url: "https://vedatirth.com/support",
-    siteName: "VedaTirth Seva",
+    siteName: "Veda Structure",
     locale: "en_IN",
     type: "website",
     images: [
@@ -33,13 +33,13 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "VedaTirth Devotee Support and Sanctum Temple Helpdesk",
+        alt: "Veda Structure Devotee Support and Sanctum Temple Helpdesk",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Devotee Support & Temple Trust Helpdesk - VedaTirth",
+    title: "Devotee Support & Temple Trust Helpdesk - Veda Structure",
     description:
       "Dedicated Devotee Seva Kendra. Toll-Free +91 96213 40116, WhatsApp Support & Sanctum Seva Offices.",
     images: ["/og-image.jpg"],

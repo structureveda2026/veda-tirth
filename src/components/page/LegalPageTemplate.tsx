@@ -16,7 +16,6 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import CartDrawer from "@/components/CartDrawer";
 import { PageHero } from "./PageHero";
 import { SITE_CONFIG } from "@/data/siteConfig";
 
@@ -58,12 +57,10 @@ export function LegalPageTemplate({
           { label: "Home", href: "/" },
           { label: title, href: canonicalPath },
         ]}
-        imageSrc="/hero_kashi_temple.jpg"
-        imageAlt="Sacred Kashi Vishwanath temple architecture"
         meta={<span>Last updated: {lastUpdated}</span>}
       />
 
-      <div className="max-w-4xl mx-auto w-full px-4 sm:px-6 py-8 md:py-12 flex-1">
+      <div className="mx-auto w-full max-w-[1240px] px-4 sm:px-6 py-8 md:py-12 flex-1">
         <div className="rounded-2xl border border-[#EBD7B0] bg-gradient-to-b from-[#FFFDF8] to-[#FDF2DF] p-5 sm:p-8 shadow-[0_8px_24px_rgba(126,15,21,0.06)] space-y-5">
           {introTitle && (
             <div className="pb-2 border-b border-[#EFE0C4]">
@@ -98,7 +95,7 @@ export function LegalPageTemplate({
                     <h2 className="font-veda-serif text-lg sm:text-xl font-bold text-[#7E0F15] leading-snug">
                       {section.title}
                     </h2>
-                    <div className="space-y-2.5 text-sm sm:text-[15px] text-[#3A2A1E] leading-relaxed">
+                    <div className="space-y-3 text-[15px] sm:text-base text-[#3A2A1E] leading-relaxed">
                       {section.paragraphs.map((p, i) => (
                         <p key={i}>{p}</p>
                       ))}
@@ -160,7 +157,7 @@ export function LegalPageTemplate({
       </div>
 
       <VedicFooter />
-      <CartDrawer />
+
     </main>
   );
 }

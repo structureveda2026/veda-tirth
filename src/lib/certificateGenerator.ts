@@ -79,7 +79,7 @@ export function generateSankalpCertificateBlob(
       // 4. Main Certificate Header
       ctx.fillStyle = "#E65100";
       ctx.font = "bold 34px 'Marcellus', 'Cinzel', serif";
-      ctx.fillText("VEDATIRTH SEVA • पावन संकल्प आशीर्वाद पत्र", 600, 145);
+      ctx.fillText("VEDA STRUCTURE • पावन संकल्प आशीर्वाद पत्र", 600, 145);
 
       ctx.fillStyle = "#6E1515";
       ctx.font = "italic 16px 'Plus Jakarta Sans', sans-serif";
@@ -187,7 +187,7 @@ export function generateSankalpCertificateBlob(
 
       ctx.fillStyle = "#8B0000";
       ctx.font = "bold 10px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText("VEDATIRTH", sealX, sealY - 18);
+      ctx.fillText("VEDA STRUCTURE", sealX, sealY - 18);
       ctx.font = "bold 14px serif";
       ctx.fillText("ॐ", sealX, sealY);
       ctx.font = "bold 9px 'Plus Jakarta Sans', sans-serif";
@@ -209,7 +209,7 @@ export function downloadSankalpCertificate(
 ): Promise<void> {
   return generateSankalpCertificateBlob(data).then((dataUrl) => {
     const link = document.createElement("a");
-    link.download = `VedaTirth-Sankalp-Patra-${data.sankalpId || "Aashirwad"}.png`;
+    link.download = `VedaStructure-Sankalp-Patra-${data.sankalpId || "Aashirwad"}.png`;
     link.href = dataUrl;
     document.body.appendChild(link);
     link.click();

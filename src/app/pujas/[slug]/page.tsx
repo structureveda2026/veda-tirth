@@ -45,12 +45,12 @@ export async function generateMetadata({
 
   if (!offering) {
     return {
-      title: "Puja Offering Not Found | VedaTirth",
+      title: "Puja Offering Not Found | Veda Structure",
       description: "The requested sacred Vedic puja offering could not be located.",
     };
   }
 
-  const title = `${offering.title} (${offering.hindiTitle}) | VedaTirth Online Puja`;
+  const title = `${offering.title} (${offering.hindiTitle}) | Veda Structure Online Puja`;
   const description = `${offering.description} Book live Vedic puja in your Gotra with HD video proof and doorstep prasad delivery from ${offering.temple}.`;
 
   return {
@@ -63,7 +63,7 @@ export async function generateMetadata({
       title,
       description,
       url: `https://vedatirth.com/pujas/${offering.id}`,
-      siteName: "VedaTirth",
+      siteName: "Veda Structure",
       locale: "en_IN",
       type: "website",
       images: [
@@ -110,7 +110,7 @@ export default async function Page({
         serviceType: "Vedic Puja & Temple Ritual",
         provider: {
           "@type": "Organization",
-          name: "VedaTirth",
+          name: "Veda Structure",
           url: "https://vedatirth.com",
         },
         areaServed: {
