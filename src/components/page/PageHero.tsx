@@ -131,15 +131,15 @@ export function PageHero({
         <Breadcrumbs items={breadcrumbs} darkBelow="lg" className="mb-2 sm:mb-3" />
         <div className="max-w-[560px]">
           {eyebrow && (
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#F3D58A] lg:text-[#9A6B16] mb-1.5">{eyebrow}</p>
+            <p className="hidden sm:block text-xs font-bold uppercase tracking-[0.14em] text-[#F3D58A] lg:text-[#9A6B16] mb-1.5">{eyebrow}</p>
           )}
           <h1 className={`font-veda-serif font-bold leading-[1.12] text-white lg:text-[#7E0F15] tracking-normal ${compactImage ? "text-[25px] sm:text-[32px]" : "text-[26px] sm:text-[36px] lg:text-[44px]"}`}>
             {title}
           </h1>
           {description && (
-            <p className="mt-2 text-[14px] sm:text-base text-white/90 lg:text-[#3E2E22] leading-snug sm:leading-relaxed">{description}</p>
+            <p className="mt-1.5 sm:mt-2 text-[14px] sm:text-base text-white/90 lg:text-[#3E2E22] leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">{description}</p>
           )}
-          {meta && <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-[#FFF3DA] lg:text-[#7E0F15]">{meta}</div>}
+          {meta && <div className="mt-2 sm:mt-3 flex flex-wrap items-center gap-3 text-xs sm:text-sm text-[#FFF3DA] lg:text-[#7E0F15]">{meta}</div>}
           {(primaryCta || secondaryCta) && (
             <div className="mt-4 sm:mt-5 flex flex-wrap gap-3">
               {primaryCta && <Cta cta={primaryCta} primary />}

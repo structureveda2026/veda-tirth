@@ -347,7 +347,7 @@ export default function Navbar() {
                   alt="Veda Structure"
                   width={500}
                   height={138}
-                  className="h-9 sm:h-10 lg:h-[44px] w-auto object-contain mix-blend-multiply"
+                  className="h-11 w-auto object-contain mix-blend-multiply"
                 />
               </Link>
 
@@ -437,7 +437,7 @@ export default function Navbar() {
 
             <div ref={drawerRef} className="relative ml-auto w-full sm:max-w-md h-full bg-[#FFF9EF] shadow-2xl flex flex-col z-10 overflow-y-auto">
               <div className="shrink-0 flex items-center justify-between px-4 h-16 border-b border-[#F1DDBB]">
-                <img src="/veda-structure-logo.avif" alt="Veda Structure" width={500} height={138} className="h-10 w-auto object-contain mix-blend-multiply" />
+                <img src="/veda-structure-logo.avif" alt="Veda Structure" width={500} height={138} className="h-11 w-auto object-contain mix-blend-multiply" />
                 <button
                   type="button"
                   onClick={closeMobileMenu}

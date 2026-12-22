@@ -42,7 +42,7 @@ export default function HomeHero() {
         </div>
       </div>
 
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-4 sm:py-6 lg:pt-12 lg:pb-24">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 min-h-[270px] flex items-center py-7 sm:py-9 lg:min-h-0 lg:block lg:pt-12 lg:pb-24">
         <div className="max-w-[540px] mx-auto lg:mx-0 text-center lg:text-left">
           <p className="hidden sm:inline-flex items-center px-3.5 h-7 rounded-full border border-[#F3D58A]/60 bg-black/35 text-[11.5px] sm:text-[12.5px] font-semibold tracking-[0.08em] uppercase text-[#FFF3DA] lg:border-[#D9A441]/70 lg:bg-[#FFF9EF]/80 lg:text-[#5A0A0F]">
             Your devotion, our seva
