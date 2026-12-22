@@ -17,7 +17,7 @@ export function CompactPhotoHero({
   compactMobile?: boolean;
 }) {
   return (
-    <section aria-labelledby={headingId} className={`relative isolate grid content-center overflow-hidden border-b border-[#EBD7B0] bg-[#140A06] sm:bg-gradient-to-r sm:from-[#FBEBD3] sm:via-[#FCEFDB] sm:to-[#F8E2C2] sm:min-h-[168px] ${compactMobile ? "min-h-[112px]" : "min-h-[132px]"}`}>
+    <section aria-labelledby={headingId} className={`relative isolate grid content-center overflow-hidden border-b border-[#EBD7B0] bg-[#140A06] sm:bg-gradient-to-r sm:from-[#FBEBD3] sm:via-[#FCEFDB] sm:to-[#F8E2C2] ${compactMobile ? "min-h-[112px] sm:min-h-[168px]" : "min-h-[164px] sm:min-h-[192px]"}`}>
       {/* Mobile background photo with light black scrim */}
       <div aria-hidden="true" className="sm:hidden absolute inset-0 -z-10">
         <Image

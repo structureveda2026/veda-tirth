@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import TrackOrderClient from "./TrackOrderClient";
+import VedaLoader from "@/components/VedaLoader";
 
 export const metadata: Metadata = {
   title: "Track Sacred Prasad Order & Puja Video Status - Veda Structure",
@@ -90,15 +91,11 @@ export default function TrackOrderPage() {
       />
       <Suspense
         fallback={
-          <div className="min-h-screen bg-[#FFFFFF] flex flex-col items-center justify-center p-6 text-center space-y-3">
-            <div className="w-12 h-12 rounded-[8px] border-4 border-[#D9A441] border-t-transparent animate-spin" />
-            <p className="font-sans text-lg font-bold text-[#4A0E0E]">
-              ॥ श्री गणेशाय नमः ॥
-            </p>
-            <p className="font-devanagari text-sm text-[#555555]">
-              पवित्र तीर्थ महाप्रसाद एवं पूजा संकल्प ट्रैकिंग लोड हो रहा है...
-            </p>
-          </div>
+          <VedaLoader
+            fullPage
+            label="॥ श्री गणेशाय नमः ॥"
+            sublabel="पवित्र तीर्थ महाप्रसाद एवं पूजा संकल्प ट्रैकिंग लोड हो रहा है..."
+          />
         }
       >
         <TrackOrderClient />

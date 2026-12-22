@@ -110,7 +110,6 @@ export default function TirthasPage() {
       <Navbar />
 
       <CompactPhotoHero
-        compactMobile
         headingId="tirthas-heading"
         title="Explore the Tirthas"
         description="Darshan timings, aarti schedules and travel details for Kashi, Ayodhya, Vrindavan and Haridwar, with puja, chadhava and prasad from each Dham."

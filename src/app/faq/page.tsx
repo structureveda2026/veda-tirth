@@ -93,9 +93,14 @@ export default function FaqPage() {
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
+            onFocus={(e) => {
+              if (window.innerWidth < 768) {
+                e.currentTarget.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            }}
             placeholder="Search FAQs..."
             aria-label="Search FAQs"
-            className={`${inputBaseClass} pl-10 pr-8 bg-[#FFFDF8]`}
+            className={`${inputBaseClass} scroll-mt-20 pl-10 pr-10 bg-[#FFFDF8] [&::-webkit-search-cancel-button]:appearance-none`}
           />
           {search && (
             <button

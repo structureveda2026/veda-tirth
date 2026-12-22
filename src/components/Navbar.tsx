@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import { useAccount } from "@/context/AccountContext";
@@ -114,7 +115,7 @@ function DropdownPanel({ menu, onNavigate }: { menu: (typeof MENUS)[MenuKey]; on
             onClick={onNavigate}
             className="group flex items-center gap-3 p-2 rounded-lg hover:bg-[#FBEFD6] transition-colors"
           >
-            <img src={it.img} alt="" className="w-11 h-11 rounded-lg object-cover border border-[#F1DDBB] shrink-0" />
+            <Image src={it.img} alt="" width={44} height={44} sizes="44px" className="w-11 h-11 rounded-lg object-cover border border-[#F1DDBB] shrink-0" />
             <span className="flex-1 min-w-0">
               <span className="block text-sm font-semibold text-[#2A1A12] group-hover:text-[#7E0F15] truncate">{it.title}</span>
               <span className="block text-[13px] text-[#6B5A4A] truncate">{it.desc}</span>
@@ -482,7 +483,7 @@ export default function Navbar() {
                         <div className="ml-5 pl-3 border-l-2 border-[#D9A441]/60 space-y-0.5 pb-1">
                           {menu.items.map((it) => (
                             <Link key={it.href} href={it.href} onClick={closeMobileMenu} className="flex items-center gap-3 p-2 min-h-[48px] rounded-lg hover:bg-[#FBEFD6]">
-                              <img src={it.img} alt="" className="w-10 h-10 rounded-lg object-cover border border-[#F1DDBB] shrink-0" />
+                              <Image src={it.img} alt="" width={40} height={40} sizes="40px" className="w-10 h-10 rounded-lg object-cover border border-[#F1DDBB] shrink-0" />
                               <span className="min-w-0">
                                 <span className="block text-sm font-semibold text-[#2A1A12] truncate">{it.title}</span>
                                 <span className="block text-[13px] text-[#6B5A4A] truncate">{it.desc}</span>

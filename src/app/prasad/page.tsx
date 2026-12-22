@@ -7,6 +7,7 @@ import { BadgeCheck, Check, Flame, Landmark, MapPin, Package, Search, ShieldChec
 import { FOUR_DHAMS } from "@/components/DhamSwitcher";
 import { HelpBand, HowItWorks } from "@/components/home/HomeSections";
 import Navbar from "@/components/Navbar";
+import VedaLoader from "@/components/VedaLoader";
 import VedicFooter from "@/components/VedicFooter";
 import PincodeDeliveryBar from "@/components/PincodeDeliveryBar";
 import { useCart } from "@/context/CartContext";
@@ -92,7 +93,6 @@ function PrasadStoreContent() {
       <Navbar />
 
       <CompactPhotoHero
-        compactMobile
         headingId="prasad-heading"
         imageSrc="/banner_prasad_hero.jpg"
         title="Temple Prasad"
@@ -287,7 +287,7 @@ function PrasadStoreContent() {
 
 export default function PrasadStorePage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#FFF6E8]" role="status">Loading prasad...</div>}>
+    <Suspense fallback={<VedaLoader fullPage label="Loading sacred prasad..." />}>
       <PrasadStoreContent />
     </Suspense>
   );

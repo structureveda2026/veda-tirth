@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import TrackOrderClient from "../track-order/TrackOrderClient";
+import VedaLoader from "@/components/VedaLoader";
 
 export const metadata: Metadata = {
   title: "Track Order - Veda Structure",
@@ -9,13 +10,7 @@ export const metadata: Metadata = {
 
 export default function TrackPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-[#FFFFFF] flex items-center justify-center p-8 text-center font-sans text-[#111111]">
-          Loading order tracker...
-        </div>
-      }
-    >
+    <Suspense fallback={<VedaLoader fullPage label="Loading order tracker..." />}>
       <TrackOrderClient />
     </Suspense>
   );

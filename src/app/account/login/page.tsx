@@ -6,6 +6,7 @@ import { ArrowRight, CheckCircle2, Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 import { useAuthStore } from "@/store/useAuthStore";
 import { FormField, inputBaseClass } from "@/components/page";
+import VedaLoader from "@/components/VedaLoader";
 
 function DevoteeLoginContent() {
   const router = useRouter();
@@ -245,7 +246,7 @@ function DevoteeLoginContent() {
 
 export default function DevoteeLoginPage() {
   return (
-    <Suspense fallback={<div className="py-12 text-center text-sm text-[#6B5A4A]">Loading...</div>}>
+    <Suspense fallback={<VedaLoader size="md" label="Loading devotee account..." />}>
       <DevoteeLoginContent />
     </Suspense>
   );
