@@ -10,15 +10,44 @@ export interface BreadcrumbItem {
 interface BreadcrumbsProps {
   items: BreadcrumbItem[];
   variant?: "dark" | "light";
+  darkBelow?: "sm" | "lg";
   className?: string;
 }
 
-export function Breadcrumbs({ items, variant = "light", className = "" }: BreadcrumbsProps) {
+export function Breadcrumbs({ items, variant = "light", darkBelow, className = "" }: BreadcrumbsProps) {
   const isDark = variant === "dark";
-  const textBase = isDark ? "text-[#FFF9EF]/80" : "text-[#6B5A4A]";
-  const linkHover = isDark ? "hover:text-[#F3D58A]" : "hover:text-[#7E0F15]";
-  const activeText = isDark ? "text-[#F3D58A] font-semibold" : "text-[#7E0F15] font-semibold";
-  const sepColor = isDark ? "text-[#F3D58A]/60" : "text-[#9A6B16]";
+  const textBase =
+    darkBelow === "sm"
+      ? "text-[#FFF9EF]/85 sm:text-[#6B5A4A]"
+      : darkBelow === "lg"
+        ? "text-[#FFF9EF]/85 lg:text-[#6B5A4A]"
+        : isDark
+          ? "text-[#FFF9EF]/80"
+          : "text-[#6B5A4A]";
+  const linkHover =
+    darkBelow === "sm"
+      ? "hover:text-[#F3D58A] sm:hover:text-[#7E0F15]"
+      : darkBelow === "lg"
+        ? "hover:text-[#F3D58A] lg:hover:text-[#7E0F15]"
+        : isDark
+          ? "hover:text-[#F3D58A]"
+          : "hover:text-[#7E0F15]";
+  const activeText =
+    darkBelow === "sm"
+      ? "text-[#F3D58A] sm:text-[#7E0F15] font-semibold"
+      : darkBelow === "lg"
+        ? "text-[#F3D58A] lg:text-[#7E0F15] font-semibold"
+        : isDark
+          ? "text-[#F3D58A] font-semibold"
+          : "text-[#7E0F15] font-semibold";
+  const sepColor =
+    darkBelow === "sm"
+      ? "text-[#F3D58A]/70 sm:text-[#9A6B16]"
+      : darkBelow === "lg"
+        ? "text-[#F3D58A]/70 lg:text-[#9A6B16]"
+        : isDark
+          ? "text-[#F3D58A]/60"
+          : "text-[#9A6B16]";
   const parentIndex = items.length - 2;
   const compactOnMobile = parentIndex > 0 && Boolean(items[parentIndex]?.href);
 

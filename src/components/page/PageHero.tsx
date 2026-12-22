@@ -74,8 +74,8 @@ export function PageHero({
   if (!hasImage) {
     return (
       <section className="bg-gradient-to-b from-[#FBEBD3] to-[#FFF8EC] border-b border-[#EBD7B0]">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-5 sm:py-7">
-          <Breadcrumbs items={breadcrumbs} className="mb-2" />
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-3 sm:py-7">
+          <Breadcrumbs items={breadcrumbs} className="mb-1 sm:mb-2" />
           {eyebrow && (
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#9A6B16] mb-1">{eyebrow}</p>
           )}
@@ -99,7 +99,21 @@ export function PageHero({
   }
 
   return (
-    <section className="relative isolate overflow-hidden bg-gradient-to-r from-[#FBEBD3] via-[#FCEFDB] to-[#F8E2C2] border-b border-[#EBD7B0]">
+    <section className="relative isolate overflow-hidden bg-[#140A06] lg:bg-gradient-to-r lg:from-[#FBEBD3] lg:via-[#FCEFDB] lg:to-[#F8E2C2] border-b border-[#EBD7B0]">
+      {/* Mobile / tablet background photo with light black scrim */}
+      <div className="lg:hidden absolute inset-0 -z-10" aria-hidden="true">
+        <Image
+          src={imageSrc!}
+          alt={imageAlt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-black/50" />
+      </div>
+
+      {/* Desktop photo: sits on the right and dissolves into parchment on the left */}
       <div className="hidden lg:block absolute inset-0 -z-10" aria-hidden="true">
         <div className="absolute inset-y-0 right-0 h-full w-[80%]">
           <Image
@@ -113,38 +127,27 @@ export function PageHero({
         </div>
       </div>
 
-      <div className={`max-w-[1240px] mx-auto px-4 sm:px-6 ${compactImage ? "pt-3 lg:py-6" : "pt-4 sm:pt-6 lg:py-12"}`}>
-        <Breadcrumbs items={breadcrumbs} className="mb-3" />
+      <div className={`max-w-[1240px] mx-auto px-4 sm:px-6 ${compactImage ? "py-4 lg:py-6" : "py-5 sm:py-6 lg:py-12"}`}>
+        <Breadcrumbs items={breadcrumbs} darkBelow="lg" className="mb-2 sm:mb-3" />
         <div className="max-w-[560px]">
           {eyebrow && (
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#9A6B16] mb-1.5">{eyebrow}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#F3D58A] lg:text-[#9A6B16] mb-1.5">{eyebrow}</p>
           )}
-          <h1 className={`font-veda-serif font-bold leading-[1.1] text-[#7E0F15] tracking-normal ${compactImage ? "text-[26px] sm:text-[34px]" : "text-[28px] sm:text-[38px] lg:text-[44px]"}`}>
+          <h1 className={`font-veda-serif font-bold leading-[1.12] text-white lg:text-[#7E0F15] tracking-normal ${compactImage ? "text-[25px] sm:text-[32px]" : "text-[26px] sm:text-[36px] lg:text-[44px]"}`}>
             {title}
           </h1>
           {description && (
-            <p className="mt-2.5 text-[15px] sm:text-base text-[#3E2E22] leading-relaxed">{description}</p>
+            <p className="mt-2 text-[14px] sm:text-base text-white/90 lg:text-[#3E2E22] leading-snug sm:leading-relaxed">{description}</p>
           )}
-          {meta && <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-[#7E0F15]">{meta}</div>}
+          {meta && <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-[#FFF3DA] lg:text-[#7E0F15]">{meta}</div>}
           {(primaryCta || secondaryCta) && (
-            <div className="mt-5 flex flex-wrap gap-3">
+            <div className="mt-4 sm:mt-5 flex flex-wrap gap-3">
               {primaryCta && <Cta cta={primaryCta} primary />}
               {secondaryCta && <Cta cta={secondaryCta} primary={false} />}
             </div>
           )}
-          {children && <div className="mt-5">{children}</div>}
+          {children && <div className="mt-4 sm:mt-5">{children}</div>}
         </div>
-      </div>
-
-      <div className={`lg:hidden relative w-full ${compactImage ? "mt-2 h-16 sm:h-24" : "mt-3 h-[108px] sm:h-[168px]"}`}>
-        <Image
-          src={imageSrc!}
-          alt={imageAlt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center [mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.2)_12%,rgba(0,0,0,0.65)_24%,black_36%)]"
-        />
       </div>
     </section>
   );

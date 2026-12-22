@@ -13,8 +13,8 @@ export function chipClass(active: boolean) {
 /** Search and filter controls for listings. */
 export function FilterPanel({ children, className = "", overlap = true }: { children: React.ReactNode; className?: string; overlap?: boolean }) {
   return (
-    <div className={`relative z-10 w-full max-w-[1240px] mx-auto px-4 sm:px-6 ${overlap ? "mt-3 sm:mt-4 lg:-mt-7" : ""} ${className}`}>
-      <div className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] shadow-[0_10px_28px_rgba(126,15,21,0.10)] p-3 sm:p-4">
+    <div className={`relative z-10 w-full max-w-[1240px] mx-auto px-4 sm:px-6 ${overlap ? "mt-2 sm:mt-4 lg:-mt-7" : ""} ${className}`}>
+      <div className="rounded-xl border border-[#EBD7B0] bg-[#FFFBF3] shadow-[0_10px_28px_rgba(126,15,21,0.10)] p-2.5 sm:p-4">
         {children}
       </div>
     </div>

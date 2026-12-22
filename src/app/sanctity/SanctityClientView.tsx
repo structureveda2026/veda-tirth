@@ -170,7 +170,17 @@ export default function SanctityClientView() {
 
       {/* Tradition meets thoughtful service split banner */}
       <section className="max-w-[1240px] mx-auto w-full px-4 sm:px-6 pb-8">
-        <div className="relative overflow-hidden rounded-2xl border border-[#EBD7B0] bg-gradient-to-r from-[#FBE3C4] via-[#FCEBD3] to-[#F9E1BE] grid md:grid-cols-[1.05fr_0.95fr] items-center">
+        <div className="relative overflow-hidden rounded-2xl border border-[#EBD7B0] bg-[#140A06] md:bg-gradient-to-r md:from-[#FBE3C4] md:via-[#FCEBD3] md:to-[#F9E1BE] grid md:grid-cols-[1.05fr_0.95fr] items-center">
+          {/* Mobile background photo with light black scrim */}
+          <div className="md:hidden absolute inset-0 z-0" aria-hidden="true">
+            <img
+              src="/hero_pandit_aarti_source.jpg"
+              alt=""
+              loading="lazy"
+              className="w-full h-full object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-black/50" />
+          </div>
           <img
             src="/prasad_banner_temple_art.jpg"
             alt=""
@@ -182,25 +192,25 @@ export default function SanctityClientView() {
             src="/hero_pandit_aarti_source.jpg"
             alt="Priest performing aarti with devotees praying"
             loading="lazy"
-            className="relative z-10 w-full h-56 sm:h-64 md:h-full md:min-h-[260px] object-cover [mask-image:linear-gradient(to_bottom,black_70%,transparent)] md:[mask-image:linear-gradient(to_right,black_72%,transparent)]"
+            className="hidden md:block relative z-10 w-full md:h-full md:min-h-[260px] object-cover [mask-image:linear-gradient(to_right,black_72%,transparent)]"
           />
-          <div className="relative z-10 p-6 sm:p-8 lg:p-10">
-            <h2 className="font-veda-serif text-2xl sm:text-[30px] font-bold text-[#7E0F15] leading-tight">
+          <div className="relative z-10 p-5 sm:p-8 lg:p-10 text-center md:text-left">
+            <h2 className="font-veda-serif text-xl sm:text-[30px] font-bold text-white md:text-[#7E0F15] leading-tight">
               Tradition meets thoughtful service
             </h2>
-            <p className="mt-3 text-[15px] text-[#3A2A1E] leading-relaxed">
+            <p className="mt-2.5 sm:mt-3 text-sm sm:text-[15px] text-white/90 md:text-[#3A2A1E] leading-relaxed">
               At Veda Structure, we blend the timeless wisdom of Sanatan Dharma with modern convenience. Our aim is to bring you closer to the divine, with services rooted in tradition, guided by faith, and delivered with care.
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+            <div className="mt-4 sm:mt-5 flex flex-wrap items-center justify-center md:justify-start gap-3">
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 min-h-[44px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold shadow-[0_6px_16px_rgba(126,15,21,0.25)] transition-colors"
+                className="inline-flex items-center gap-2 min-h-[42px] sm:min-h-[44px] px-5 sm:px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold shadow-[0_6px_16px_rgba(126,15,21,0.25)] transition-colors"
               >
                 <span>Know More About Us</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#7E0F15]">
-                <BadgeCheck className="w-4 h-4 text-[#B8893A]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F3D58A] md:text-[#7E0F15]">
+                <BadgeCheck className="w-4 h-4 text-[#F3D58A] md:text-[#B8893A]" aria-hidden="true" />
                 FSSAI &amp; Temple Trust Verified
               </span>
             </div>

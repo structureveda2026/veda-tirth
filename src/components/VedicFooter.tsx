@@ -85,8 +85,8 @@ export default function VedicFooter() {
         className="pointer-events-none select-none absolute right-0 bottom-12 h-28 sm:h-36 w-auto opacity-[0.22] mix-blend-screen"
       />
 
-      <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-6 pt-9 sm:pt-11">
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-[1.5fr_repeat(4,1fr)] gap-x-6 gap-y-7 pb-8">
+      <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-6 pt-6 sm:pt-11">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-[1.5fr_repeat(4,1fr)] gap-x-5 gap-y-5 sm:gap-x-6 sm:gap-y-7 pb-4 sm:pb-8">
           {/* Brand + contact */}
           <div className="col-span-2 sm:col-span-4 lg:col-span-1 lg:pr-4 space-y-4">
             <Link href="/" className="inline-flex items-center" aria-label="Veda Structure home">
@@ -146,7 +146,7 @@ export default function VedicFooter() {
               <ul>
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="inline-flex items-center min-h-[40px] text-[#F6E3C2]/90 hover:text-white transition-colors">
+                    <Link href={l.href} className="inline-flex items-center min-h-[36px] sm:min-h-[40px] text-[#F6E3C2]/90 hover:text-white transition-colors">
                       {l.label}
                     </Link>
                   </li>
@@ -158,7 +158,7 @@ export default function VedicFooter() {
       </div>
 
       <div className="relative z-10 bg-[#650A10] border-t border-[#D9A441]/35">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-12 flex items-center justify-center">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-10 sm:h-12 flex items-center justify-center">
           <p className="text-[13px] text-[#F6E3C2]/85 whitespace-nowrap">
             © {new Date().getFullYear()} Veda Structure. All rights reserved.
           </p>

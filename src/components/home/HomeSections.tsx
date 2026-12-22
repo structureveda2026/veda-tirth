@@ -287,7 +287,18 @@ export function PrasadHighlights() {
 
   return (
     <HomeSection id="prasad-store">
-      <div className="relative overflow-hidden rounded-xl border border-[#EBD7B0] bg-gradient-to-r from-[#FBE3C4] via-[#FCEBD3] to-[#F9E1BE] grid sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center">
+      <div className="relative overflow-hidden rounded-xl border border-[#EBD7B0] bg-[#140A06] sm:bg-gradient-to-r sm:from-[#FBE3C4] sm:via-[#FCEBD3] sm:to-[#F9E1BE] grid sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center">
+        {/* Mobile background photo with light black scrim */}
+        <div className="sm:hidden absolute inset-0 z-0" aria-hidden="true">
+          <Image
+            src="/hero_prasad_box_banner.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-black/50" />
+        </div>
         {/* Intricate Nagara temple line-art on the right edge matching the reference */}
         <Image
           src="/prasad_banner_temple_art.jpg"
@@ -302,16 +313,16 @@ export function PrasadHighlights() {
           alt="Veda Structure temple prasad box"
           width={560}
           height={320}
-          className="relative z-10 w-full h-40 sm:h-full sm:min-h-[180px] object-cover [mask-image:linear-gradient(to_bottom,black_70%,transparent)] sm:[mask-image:linear-gradient(to_right,black_70%,transparent)]"
+          className="hidden sm:block relative z-10 w-full sm:h-full sm:min-h-[180px] object-cover [mask-image:linear-gradient(to_right,black_70%,transparent)]"
         />
-        <div className="relative z-10 p-5 sm:p-7">
-          <h2 className="font-veda-serif text-2xl sm:text-[28px] font-bold text-[#7E0F15] leading-tight">
+        <div className="relative z-10 p-4 sm:p-7 text-center sm:text-left">
+          <h2 className="font-veda-serif text-xl sm:text-[28px] font-bold text-white sm:text-[#7E0F15] leading-tight">
             Temple prasad, brought to your doorstep
           </h2>
-          <p className="mt-2 text-[15px] text-[#3A2A1E] leading-relaxed max-w-[460px]">
+          <p className="mt-1.5 sm:mt-2 text-sm sm:text-[15px] text-white/90 sm:text-[#3A2A1E] leading-relaxed max-w-[460px] mx-auto sm:mx-0">
             Offered at the altar, vacuum-sealed, and delivered home with devotion.
           </p>
-          <Link href="/prasad" className={`${maroonBtn} mt-4 !rounded-full !px-5`}>
+          <Link href="/prasad" className={`${maroonBtn} mt-3 sm:mt-4 !rounded-full !px-5`}>
             Explore prasad
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
@@ -473,8 +484,8 @@ export function HelpBand({
   const { contact } = SITE_CONFIG;
   return (
     <section className="w-full max-w-[1240px] mx-auto px-4 sm:px-6 pt-2 pb-8 sm:pb-10">
-      <div className="overflow-hidden rounded-xl bg-[#7E0F15] text-white grid grid-cols-[88px_1fr] sm:grid-cols-[150px_1fr] lg:grid-cols-[170px_1fr_auto] items-center shadow-[0_10px_28px_rgba(126,15,21,0.22)]">
-        <div className="relative h-full w-full min-h-[96px] row-span-2 lg:row-span-1">
+      <div className="relative overflow-hidden rounded-xl bg-[#7E0F15] text-white grid grid-cols-1 sm:grid-cols-[150px_1fr] lg:grid-cols-[170px_1fr_auto] items-center shadow-[0_10px_28px_rgba(126,15,21,0.22)]">
+        <div className="hidden sm:block relative h-full w-full min-h-[96px] row-span-2 lg:row-span-1">
           <Image
             src="/help_diya_hands.jpg"
             alt=""
@@ -484,23 +495,23 @@ export function HelpBand({
             className="object-cover [mask-image:linear-gradient(to_right,black_65%,transparent)]"
           />
         </div>
-        <div className="py-4 pr-4 pl-3 sm:pl-5">
+        <div className="p-4 pb-2.5 sm:py-4 sm:pr-4 sm:pl-5 text-center sm:text-left">
           <h2 className="font-veda-serif text-lg sm:text-2xl font-bold leading-tight text-white">{title}</h2>
           <p className="mt-1 text-sm text-white/85">{subtitle}</p>
         </div>
-        <div className="col-start-2 lg:col-start-3 flex flex-wrap items-center gap-2 sm:gap-4 pb-4 pr-4 pl-3 sm:pl-5 lg:p-0 lg:pr-6">
+        <div className="sm:col-start-2 lg:col-start-3 flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-4 px-4 pb-4 sm:pl-5 lg:p-0 lg:pr-6">
           <a
             href={contact.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full bg-white hover:bg-[#FFF3DA] text-[#2A1A12] text-sm font-semibold transition-colors"
+            className="inline-flex items-center justify-center gap-2 min-h-[42px] sm:min-h-[44px] px-4 sm:px-5 rounded-full bg-white hover:bg-[#FFF3DA] text-[#2A1A12] text-sm font-semibold transition-colors"
           >
             <WhatsAppGlyph className="w-5 h-5 text-[#1F8F4E]" />
             Chat on WhatsApp
           </a>
           <span className="hidden lg:block w-px h-9 bg-white/30" aria-hidden="true" />
-          <a href={`tel:+${contact.phoneRaw}`} className="inline-flex items-center gap-2 min-h-[44px] px-1 text-base sm:text-lg font-semibold hover:text-[#F3D58A]">
-            <PhoneCall className="w-5 h-5 text-[#F3D58A]" aria-hidden="true" />
+          <a href={`tel:+${contact.phoneRaw}`} className="inline-flex items-center gap-2 min-h-[42px] sm:min-h-[44px] px-1 text-sm sm:text-lg font-semibold hover:text-[#F3D58A]">
+            <PhoneCall className="w-4 h-4 sm:w-5 sm:h-5 text-[#F3D58A]" aria-hidden="true" />
             {contact.phoneDisplay}
           </a>
         </div>

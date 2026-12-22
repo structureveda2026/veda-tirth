@@ -98,7 +98,7 @@ function AllPujasContent() {
       />
 
       <FilterPanel>
-        <div className="grid grid-cols-2 lg:grid-cols-[1fr_200px_200px] items-end gap-2.5">
+        <div className="grid grid-cols-2 lg:grid-cols-[1fr_200px_200px] items-end gap-2 sm:gap-2.5">
           <div className="relative col-span-2 lg:col-span-1">
             <Search
               className="w-4 h-4 text-[#6B5A4A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -124,7 +124,7 @@ function AllPujasContent() {
             )}
           </div>
           <div>
-            <label htmlFor="puja-dham" className="mb-1 block text-sm font-semibold">Temple destination</label>
+            <label htmlFor="puja-dham" className="sr-only sm:not-sr-only sm:mb-1 sm:block text-sm font-semibold">Temple destination</label>
             <select id="puja-dham" value={activeDham} onChange={(e) => setActiveDham(e.target.value)} className={selectCls}>
               {DHAM_OPTIONS.map((d) => {
                 const count = d.id === "all" ? ALL_PUJAS.length : ALL_PUJAS.filter((p) => p.destination === d.id).length;
@@ -137,7 +137,7 @@ function AllPujasContent() {
             </select>
           </div>
           <div>
-            <label htmlFor="puja-sort" className="mb-1 block text-sm font-semibold">Sort pujas</label>
+            <label htmlFor="puja-sort" className="sr-only sm:not-sr-only sm:mb-1 sm:block text-sm font-semibold">Sort pujas</label>
             <select id="puja-sort" value={sortBy} onChange={(e) => setSortBy(e.target.value as SortKey)} className={selectCls}>
               <option value="featured">Featured</option>
               <option value="price-asc">Price: Low to High</option>
@@ -160,7 +160,7 @@ function AllPujasContent() {
           </div>
         )}
 
-        <div className="mt-3 -mx-3 sm:-mx-4 px-3 sm:px-4 flex items-center gap-2 overflow-x-auto veda-noscroll" role="group" aria-label="Filter by purpose">
+        <div className="mt-2 sm:mt-3 -mx-2.5 sm:-mx-4 px-2.5 sm:px-4 flex items-center gap-2 overflow-x-auto veda-noscroll" role="group" aria-label="Filter by purpose">
           <button type="button" onClick={() => setActiveCategory("all")} aria-pressed={activeCategory === "all"} className={chipClass(activeCategory === "all")}>
             <Flame className="w-4 h-4" aria-hidden="true" />
             All Pujas

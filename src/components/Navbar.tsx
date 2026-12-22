@@ -498,30 +498,23 @@ export default function Navbar() {
                   );
                 })}
 
-                <Link href="/sanctity" onClick={closeMobileMenu} className={mobileLink}>
-                  <ShieldCheck className="w-5 h-5 text-[#B8893A]" aria-hidden="true" /> Our Sanctity
-                </Link>
-                <Link href="/reviews" onClick={closeMobileMenu} className={mobileLink}>
-                  <Star className="w-5 h-5 text-[#B8893A]" aria-hidden="true" /> Devotee Reviews
-                </Link>
-                <Link href="/support" onClick={closeMobileMenu} className={mobileLink}>
-                  <PhoneCall className="w-5 h-5 text-[#B8893A]" aria-hidden="true" /> Support
-                </Link>
-
                 <div className="h-px bg-[#F1DDBB] my-2" />
 
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-3 gap-2">
                   {isAuthenticated && devotee ? (
-                    <Link href="/account" onClick={closeMobileMenu} className="flex items-center justify-center gap-2 min-h-[48px] rounded-lg border border-[#EBD7B0] bg-white text-sm font-semibold text-[#2A1A12]">
-                      <User className="w-4 h-4 text-[#7E0F15]" aria-hidden="true" /> My Account
+                    <Link href="/account" onClick={closeMobileMenu} className="flex items-center justify-center gap-1.5 min-h-[44px] rounded-lg border border-[#EBD7B0] bg-white text-xs sm:text-sm font-semibold text-[#2A1A12]">
+                      <User className="w-4 h-4 text-[#7E0F15]" aria-hidden="true" /> Account
                     </Link>
                   ) : (
-                    <Link href="/account/login" onClick={closeMobileMenu} className="flex items-center justify-center gap-2 min-h-[48px] rounded-lg border border-[#EBD7B0] bg-white text-sm font-semibold text-[#2A1A12]">
+                    <Link href="/account/login" onClick={closeMobileMenu} className="flex items-center justify-center gap-1.5 min-h-[44px] rounded-lg border border-[#EBD7B0] bg-white text-xs sm:text-sm font-semibold text-[#2A1A12]">
                       <LogIn className="w-4 h-4 text-[#7E0F15]" aria-hidden="true" /> Login
                     </Link>
                   )}
-                  <Link href="/track-order" onClick={closeMobileMenu} className="flex items-center justify-center gap-2 min-h-[48px] rounded-lg border border-[#EBD7B0] bg-white text-sm font-semibold text-[#2A1A12]">
-                    <Clock className="w-4 h-4 text-[#7E0F15]" aria-hidden="true" /> Track Order
+                  <Link href="/track-order" onClick={closeMobileMenu} className="flex items-center justify-center gap-1.5 min-h-[44px] rounded-lg border border-[#EBD7B0] bg-white text-xs sm:text-sm font-semibold text-[#2A1A12]">
+                    <Clock className="w-4 h-4 text-[#7E0F15]" aria-hidden="true" /> Track
+                  </Link>
+                  <Link href="/support" onClick={closeMobileMenu} className="flex items-center justify-center gap-1.5 min-h-[44px] rounded-lg border border-[#EBD7B0] bg-white text-xs sm:text-sm font-semibold text-[#2A1A12]">
+                    <PhoneCall className="w-4 h-4 text-[#7E0F15]" aria-hidden="true" /> Support
                   </Link>
                 </div>
                 {isAuthenticated && devotee && (

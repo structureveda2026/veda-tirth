@@ -54,19 +54,28 @@ export default function AboutPage() {
 
       {/* Our Sacred Mission Split Card */}
       <SectionShell>
-        <div className="rounded-2xl border border-[#EBD7B0] bg-gradient-to-r from-[#FFFDF8] via-[#FDF2DF] to-[#FCECD2] overflow-hidden grid md:grid-cols-[1.1fr_0.9fr] items-center shadow-[0_6px_20px_rgba(126,15,21,0.06)]">
-          <div className="p-6 sm:p-8 space-y-3">
-            <h2 className="font-veda-serif text-2xl sm:text-[28px] font-bold text-[#7E0F15]">
+        <div className="relative rounded-2xl border border-[#EBD7B0] bg-[#140A06] md:bg-gradient-to-r md:from-[#FFFDF8] md:via-[#FDF2DF] md:to-[#FCECD2] overflow-hidden grid md:grid-cols-[1.1fr_0.9fr] items-center shadow-[0_6px_20px_rgba(126,15,21,0.06)]">
+          {/* Mobile background photo with light black scrim */}
+          <div className="md:hidden absolute inset-0 z-0" aria-hidden="true">
+            <img
+              src="/hero_pandit_aarti_source.jpg"
+              alt=""
+              className="w-full h-full object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-black/50" />
+          </div>
+          <div className="relative z-10 p-5 sm:p-8 space-y-2.5 sm:space-y-3 text-center md:text-left">
+            <h2 className="font-veda-serif text-xl sm:text-[28px] font-bold text-white md:text-[#7E0F15]">
               Our Sacred Mission
             </h2>
-            <p className="text-sm sm:text-base text-[#3A2A1E] leading-7">
+            <p className="text-sm sm:text-base text-white/90 md:text-[#3A2A1E] leading-relaxed sm:leading-7">
               Veda Structure enables devotees everywhere to participate in authentic Vedic Pujas, offer Chadhava, and receive consecrated temple Prasad with complete transparency and devotion.
             </p>
           </div>
           <img
             src="/hero_pandit_aarti_source.jpg"
             alt="Priest performing Vedic Aarti"
-            className="w-full h-32 sm:h-40 md:h-full object-cover [mask-image:linear-gradient(to_bottom,black_70%,transparent)] md:[mask-image:linear-gradient(to_left,black_72%,transparent)]"
+            className="hidden md:block w-full md:h-full object-cover [mask-image:linear-gradient(to_left,black_72%,transparent)]"
           />
         </div>
       </SectionShell>
