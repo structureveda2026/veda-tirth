@@ -56,7 +56,7 @@ export default function ChadhavaPage() {
       <CompactPhotoHero
         compactMobile
         headingId="chadhava-heading"
-        imageSrc="/banner_chadhava_hero.jpg"
+        imageSrc="/banner_puja_hero.jpg"
         title="Temple Chadhava"
         description="Bilva Patra, Sindoor Chola, Ganga Deep Daan, or Shani Tel Abhishek, offered in your name and Gotra at India's revered temples."
         breadcrumbs={[
@@ -71,6 +71,7 @@ export default function ChadhavaPage() {
           {TEMPLE_FILTERS.map((tab) => {
             const active = selectedFilter === tab.id;
             const count = tab.id === "all" ? offerings.length : offerings.filter((i) => i.destination === tab.id).length;
+            if (offerings.length > 0 && tab.id !== "all" && count === 0) return null;
             return (
               <button
                 key={tab.id}
@@ -80,7 +81,7 @@ export default function ChadhavaPage() {
                 className={chipClass(active)}
               >
                 {tab.label}
-                {offerings.length > 0 && <span className={active ? "text-white/80" : "text-[#8A7864]"}>({count})</span>}
+                {offerings.length > 0 && <span className={active ? "text-white/85" : "text-[#6B5A4A]"}>({count})</span>}
               </button>
             );
           })}
@@ -124,7 +125,7 @@ export default function ChadhavaPage() {
                             src={item.image}
                             alt=""
                             loading="lazy"
-                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
                           />
                         </div>
 

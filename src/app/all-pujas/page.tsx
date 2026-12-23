@@ -91,6 +91,9 @@ function AllPujasContent() {
 
       <PageHero
         title="Find a puja"
+        description="Book authentic Vedic pujas in your family Gotra at Kashi, Ayodhya, Vrindavan, and Haridwar."
+        imageSrc="/banner_all_pujas_hero.jpg"
+        imageAlt="Sacred Vedic temple courtyard with lit brass diya, copper kalash, marigold and lotus flowers"
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "All Pujas", href: "/all-pujas" },
@@ -160,7 +163,7 @@ function AllPujasContent() {
           </div>
         )}
 
-        <div className="mt-2 sm:mt-3 -mx-2.5 sm:-mx-4 px-2.5 sm:px-4 flex items-center gap-2 overflow-x-auto veda-noscroll" role="group" aria-label="Filter by purpose">
+        <div className="mt-2 sm:mt-3 -mx-2.5 sm:mx-0 px-2.5 sm:px-0 flex items-center gap-2 overflow-x-auto sm:overflow-visible sm:flex-wrap veda-noscroll [mask-image:linear-gradient(to_right,black_90%,transparent)] sm:[mask-image:none]" role="group" aria-label="Filter by purpose">
           <button type="button" onClick={() => setActiveCategory("all")} aria-pressed={activeCategory === "all"} className={chipClass(activeCategory === "all")}>
             <Flame className="w-4 h-4" aria-hidden="true" />
             All Pujas

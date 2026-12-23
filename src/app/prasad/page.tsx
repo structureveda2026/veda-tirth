@@ -149,6 +149,7 @@ function PrasadStoreContent() {
           {[{ id: "all", label: "All Dhams" }, ...FOUR_DHAMS].map((dham) => {
             const active = activeDham === dham.id;
             const count = dham.id === "all" ? products.length : dhamCount(dham.id);
+            if (!isLoading && dham.id !== "all" && count === 0) return null;
             return (
               <button key={dham.id} type="button" className={chipClass(active)} aria-pressed={active} onClick={() => setActiveDham(dham.id)}>
                 {dham.label} {!isLoading && <span>({count})</span>}
@@ -178,7 +179,7 @@ function PrasadStoreContent() {
             }}
           />
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+          <div className={`grid grid-cols-1 sm:grid-cols-2 ${filteredProducts.length <= 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"} gap-3 sm:gap-5`}>
             {filteredProducts.map((item) => {
               const isAdded = addedId === item.id;
               const off =
@@ -190,7 +191,7 @@ function PrasadStoreContent() {
                       src={item.images[0]}
                       alt=""
                       loading="lazy"
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
                     />
                     {off > 0 && (
                       <span className="absolute top-2 left-2 rounded-full bg-[#7E0F15] px-2 py-0.5 text-xs font-semibold text-white">
@@ -220,7 +221,7 @@ function PrasadStoreContent() {
                       <div className="flex items-baseline gap-1.5">
                         <span className="text-base sm:text-lg font-bold text-[#7E0F15] tabular-nums">{formatINR(item.price)}</span>
                         {off > 0 && (
-                          <span className="text-xs text-[#8A7864] line-through tabular-nums">{formatINR(item.originalPrice)}</span>
+                          <span className="text-xs text-[#6B5A4A] line-through tabular-nums">{formatINR(item.originalPrice)}</span>
                         )}
                       </div>
                       <button
