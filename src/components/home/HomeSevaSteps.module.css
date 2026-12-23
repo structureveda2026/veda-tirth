@@ -1,0 +1,40 @@
+@media (prefers-reduced-motion: no-preference) {
+  .step {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--step-delay, 0ms),
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--step-delay, 0ms);
+  }
+
+  .step:nth-child(1) { --step-delay: 0ms; }
+  .step:nth-child(2) { --step-delay: 110ms; }
+  .step:nth-child(3) { --step-delay: 220ms; }
+  .step:nth-child(4) { --step-delay: 330ms; }
+
+  .list[data-seva-entered] .step {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .rail {
+    transform: scaleY(0);
+    transform-origin: top center;
+    transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+  }
+
+  .list[data-seva-entered] .rail {
+    transform: scaleY(1);
+  }
+
+  @media (min-width: 1024px) {
+    .rail {
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+
+    .list[data-seva-entered] .rail {
+      transform: scaleX(1);
+    }
+  }
+}

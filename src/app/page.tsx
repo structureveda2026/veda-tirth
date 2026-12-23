@@ -4,6 +4,7 @@ import React from "react";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import HomeHero from "@/components/home/HomeHero";
+import HomeSevaSteps from "@/components/home/HomeSevaSteps";
 import {
   ServiceDoors,
   PopularPujas,
@@ -11,7 +12,6 @@ import {
   ChadhavaHighlights,
   DhamGrid,
   PrasadHighlights,
-  HowItWorks,
   HelpBand,
 } from "@/components/home/HomeSections";
 
@@ -42,7 +42,7 @@ export default function Home() {
       <PrasadHighlights />
 
       {/* 8. Sankalp → Puja → Video → Prasad */}
-      <HowItWorks />
+      <HomeSevaSteps />
 
       {/* 9. Seva desk help */}
       <HelpBand />

@@ -15,31 +15,17 @@ export default function HomeHero() {
   return (
     <>
     <section id="hero-section" className="relative isolate overflow-hidden bg-[#140A06] lg:bg-[#FBEBD3]">
-      {/* Mobile / tablet background photo with light black scrim */}
-      <div className="lg:hidden absolute inset-0 -z-10" aria-hidden="true">
+      {/* The photo fills the hero until the desktop layout shifts it to the right. */}
+      <div className="absolute inset-y-0 right-0 -z-10 w-full lg:w-[84%]" aria-hidden="true">
         <Image
           src="/hero_home_ghat_aarti.jpg"
-          alt="Priest performing Ganga aarti at the Kashi ghats"
+          alt=""
           fill
           priority
-          sizes="100vw"
-          className="object-cover object-[78%_center]"
+          sizes="(min-width: 1024px) 84vw, 100vw"
+          className="object-cover object-[78%_center] lg:object-[100%_center] lg:[mask-image:linear-gradient(to_right,transparent_0%,transparent_6%,rgba(0,0,0,0.1)_14%,rgba(0,0,0,0.35)_24%,rgba(0,0,0,0.72)_36%,black_48%)]"
         />
-        <div className="absolute inset-0 bg-black/45" />
-      </div>
-
-      {/* Desktop photo: sits on the right and dissolves seamlessly into the parchment on the left */}
-      <div className="hidden lg:block absolute inset-0 -z-10" aria-hidden="true">
-        <div className="absolute inset-y-0 right-0 h-full w-[84%]">
-          <Image
-            src="/hero_home_ghat_aarti.jpg"
-            alt=""
-            fill
-            priority
-            sizes="(min-width: 1024px) 84vw, 100vw"
-            className="object-cover object-[100%_center] [mask-image:linear-gradient(to_right,transparent_0%,transparent_6%,rgba(0,0,0,0.1)_14%,rgba(0,0,0,0.35)_24%,rgba(0,0,0,0.72)_36%,black_48%)]"
-          />
-        </div>
+        <div className="absolute inset-0 bg-black/45 lg:hidden" />
       </div>
 
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 min-h-[270px] flex items-center py-7 sm:py-9 lg:min-h-0 lg:block lg:pt-12 lg:pb-24">
