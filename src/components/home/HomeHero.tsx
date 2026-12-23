@@ -8,7 +8,7 @@ import { ArrowRight, ShieldCheck, Video, House, PlayCircle } from "lucide-react"
 const TRUST = [
   { icon: ShieldCheck, label: "Verified", sub: "Temple Seva" },
   { icon: Video, label: "Video", sub: "Updates" },
-  { icon: House, label: "Home-Delivered", sub: "Prasad" },
+  { icon: House, label: "Home Delivery", sub: "Prasad" },
 ];
 
 export default function HomeHero() {
@@ -30,7 +30,7 @@ export default function HomeHero() {
 
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 min-h-[270px] flex items-center py-7 sm:py-9 lg:min-h-0 lg:block lg:pt-12 lg:pb-24">
         <div className="max-w-[540px] mx-auto lg:mx-0 text-center lg:text-left">
-          <p className="hidden sm:inline-flex items-center px-3.5 h-7 rounded-full border border-[#F3D58A]/60 bg-black/35 text-[11.5px] sm:text-[12.5px] font-semibold tracking-[0.08em] uppercase text-[#FFF3DA] lg:border-[#D9A441]/70 lg:bg-[#FFF9EF]/80 lg:text-[#5A0A0F]">
+          <p className="hidden sm:inline-flex items-center px-3.5 h-7 rounded-full border border-[#F3D58A]/60 bg-black/35 text-[12px] sm:text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#FFF3DA] lg:border-[#D9A441]/70 lg:bg-[#FFF9EF]/80 lg:text-[#5A0A0F]">
             Your devotion, our seva
           </p>
 
@@ -46,14 +46,14 @@ export default function HomeHero() {
           <div className="mt-3.5 sm:mt-5 flex items-center justify-center lg:justify-start gap-2.5 sm:gap-3">
             <Link
               href="/all-pujas"
-              className="inline-flex items-center justify-center gap-2 min-h-[42px] sm:min-h-[44px] px-4 sm:px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm sm:text-[15px] font-semibold shadow-[0_6px_16px_rgba(126,15,21,0.28)] transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 sm:px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm sm:text-[15px] font-semibold shadow-[0_6px_16px_rgba(126,15,21,0.28)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441] focus-visible:ring-offset-2"
             >
               Explore pujas
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <Link
               href="#how-it-works"
-              className="inline-flex items-center justify-center gap-2 min-h-[42px] sm:min-h-[44px] px-4 sm:px-5 rounded-full border border-white/45 bg-black/30 hover:bg-black/45 text-white lg:border-[#7E0F15]/35 lg:bg-[#FFF9EF]/90 lg:hover:bg-white lg:text-[#2A1A12] text-sm sm:text-[15px] font-semibold transition-colors"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 sm:px-5 rounded-full border border-white/45 bg-black/30 hover:bg-black/45 text-white lg:border-[#7E0F15]/35 lg:bg-[#FFF9EF]/90 lg:hover:bg-white lg:text-[#2A1A12] text-sm sm:text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441]"
             >
               <PlayCircle className="w-4 h-4 text-[#F3D58A] lg:text-[#7E0F15]" aria-hidden="true" />
               How it works
@@ -80,14 +80,14 @@ export default function HomeHero() {
 
     {/* Mobile / tablet trust bar below the hero banner */}
     <div className="lg:hidden bg-[#FFF9EF] border-b border-[#EBD7B0]">
-      <ul className="max-w-[1240px] mx-auto px-4 sm:px-6 py-2.5 grid grid-cols-3 items-center">
+      <ul className="max-w-[1240px] mx-auto px-4 sm:px-6 py-2.5 grid grid-cols-3 items-stretch">
         {TRUST.map(({ icon: Icon, label, sub }, i) => (
           <li
             key={label}
             className={`flex items-center gap-1.5 sm:gap-2 pr-1.5 ${i > 0 ? "pl-2 sm:pl-3 border-l border-[#D9A441]/60" : ""}`}
           >
             <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-[#7E0F15] shrink-0" aria-hidden="true" />
-            <span className="text-[11px] sm:text-[12.5px] leading-tight font-semibold text-[#2A1A12]">
+            <span className="text-[12px] sm:text-[13px] leading-tight font-semibold text-[#2A1A12]">
               {label}
               <span className="block font-normal text-[#5A4634]">{sub}</span>
             </span>

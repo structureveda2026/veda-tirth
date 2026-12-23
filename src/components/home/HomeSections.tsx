@@ -34,10 +34,9 @@ import { HomeSection, TempleHeading, maroonBtn, parchmentCard } from "./shared";
 
 const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
-/* Horizontal swipe row on mobile, grid from md up */
-const scrollRow =
-  "flex gap-3.5 overflow-x-auto snap-x snap-mandatory pb-2 -mx-4 px-4 veda-noscroll md:mx-0 md:px-0 md:grid md:overflow-visible md:pb-0 md:gap-5";
-const scrollItem = "w-[78vw] max-w-[290px] shrink-0 snap-start md:w-auto md:max-w-none";
+/* Responsive card grid: 1–2 cols on mobile (no horizontal scroll), 2–4 cols on tablet/desktop */
+const cardGrid = "grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-5";
+const cardGridItem = "";
 
 /* ------------------------------------------------------------------ */
 /* 1. Service cards (overlap the bottom of the hero)                    */
@@ -50,30 +49,30 @@ const SERVICES = [
 
 export function ServiceDoors() {
   return (
-    <section id="services" className="relative z-10 mt-4 sm:mt-5 lg:-mt-14">
+    <section id="services" className="relative z-10 mt-4 sm:mt-5 lg:-mt-12">
       <h2 className="sr-only">Our services</h2>
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-5">
+        <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-5 items-stretch">
           {SERVICES.map((s) => (
             <Link
               key={s.href}
               href={s.href}
-              className="group flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-3.5 p-1.5 lg:p-2 bg-gradient-to-br from-[#FFF9ED] via-[#FDF0D7] to-[#F9E3BE] rounded-xl border border-[#E7CCA0] shadow-[0_10px_24px_rgba(126,15,21,0.13)] hover:border-[#D9A441] hover:-translate-y-0.5 transition-all"
+              className="group flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-3.5 p-1.5 lg:p-2.5 h-full bg-gradient-to-br from-[#FFF9ED] via-[#FDF0D7] to-[#F9E3BE] rounded-xl border border-[#E7CCA0] shadow-[0_10px_24px_rgba(126,15,21,0.13)] hover:border-[#D9A441] hover:-translate-y-0.5 transition-all"
             >
-              <span className="relative block w-full aspect-[4/3] lg:w-[100px] lg:h-[75px] rounded-lg overflow-hidden shrink-0">
+              <span className="relative block w-full aspect-[4/3] lg:w-[96px] lg:h-[72px] rounded-lg overflow-hidden shrink-0">
                 <Image
                   src={s.image}
                   alt=""
                   fill
-                  sizes="(min-width: 1024px) 100px, 33vw"
+                  sizes="(min-width: 1024px) 96px, 33vw"
                   className="object-cover"
                 />
               </span>
               <span className="flex-1 min-w-0 px-1 pb-1 sm:px-2 sm:pb-1.5 lg:p-0">
-                <span className="block font-veda-serif text-[13px] sm:text-[15px] lg:text-[17px] font-bold text-[#2A1A12] leading-tight group-hover:text-[#7E0F15]">
+                <span className="block font-veda-serif text-[13px] sm:text-[15px] lg:text-[15.5px] xl:text-[17px] font-bold text-[#2A1A12] leading-tight group-hover:text-[#7E0F15]">
                   {s.title}
                 </span>
-                <span className="block mt-0.5 text-xs sm:text-sm font-semibold text-[#7E0F15]">{s.price}</span>
+                <span className="block mt-0.5 text-[12px] sm:text-sm font-semibold text-[#7E0F15]">{s.price}</span>
               </span>
               <span className="hidden lg:flex w-7 h-7 mr-1 rounded-full border border-[#7E0F15]/40 text-[#7E0F15] items-center justify-center shrink-0 group-hover:bg-[#7E0F15] group-hover:text-white transition-colors">
                 <ChevronRight className="w-4 h-4" aria-hidden="true" />
@@ -111,46 +110,52 @@ export function PopularPujas() {
   return (
     <HomeSection id="popular-pujas" className="pt-4 sm:pt-6">
       <TempleHeading title="Popular Temple Pujas" action={{ href: "/all-pujas", label: "View all pujas" }} />
-      <div className={`${scrollRow} md:grid-cols-2 lg:grid-cols-4`}>
-        {pujas.map((puja) => {
+      <div className={`${cardGrid} lg:grid-cols-4`}>
+        {pujas.map((puja, idx) => {
           const online = getPujaStartingDakshina(puja, "online");
           const inPerson = getPujaStartingDakshina(puja, "in-person");
           return (
-            <article key={puja.id} className={`${scrollItem} group relative overflow-hidden flex flex-col ${parchmentCard}`}>
-              <div className="relative aspect-video overflow-hidden bg-[#FBEFD6]">
+            <article key={puja.id} className={`${cardGridItem} group relative overflow-hidden flex-row sm:flex-col ${idx >= 2 ? "hidden sm:flex" : "flex"} ${parchmentCard}`}>
+              <div className="relative w-[32%] shrink-0 sm:w-full sm:aspect-video overflow-hidden bg-[#FBEFD6]">
                 <Image
                   src={FEATURED_TEMPLE_IMAGES[puja.id] ?? puja.image}
                   alt=""
                   fill
-                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 290px"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 32vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
                 />
               </div>
-              <div className="p-3.5 flex flex-col flex-1">
-                <h3 className="text-[15px] font-bold text-[#2A1A12] leading-snug line-clamp-1">
+              <div className="p-3 sm:p-3.5 flex min-w-0 flex-col flex-1">
+                <h3 className="text-[14px] sm:text-[15px] font-bold text-[#2A1A12] leading-snug line-clamp-2">
                   <Link href={`/pujas/${puja.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none">
                     {puja.temple}
                   </Link>
                 </h3>
-                <p className="mt-0.5 text-sm text-[#5A4634] leading-snug line-clamp-2 min-h-[40px]">{puja.title}</p>
+                <p className="mt-0.5 text-[13px] sm:text-sm text-[#5A4634] leading-snug line-clamp-2 sm:line-clamp-3">{puja.title}</p>
 
-                <dl className="mt-3 grid grid-cols-[1fr_1fr_auto] items-center gap-2 rounded-lg border border-[#F1DDBB] bg-[#FFF6E6] px-2.5 py-2">
-                  <div>
-                    <dt className="text-xs text-[#6B5A4A]">Online</dt>
-                    <dd className="text-[15px] font-bold text-[#2A1A12]">{inr(online)}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs text-[#6B5A4A] whitespace-nowrap">In-person</dt>
-                    <dd className="text-[15px] font-bold text-[#2A1A12]">{inr(inPerson)}</dd>
-                  </div>
-                  <div className="flex items-center gap-1 text-xs text-[#5A4634] border-l border-[#F1DDBB] pl-2">
-                    <Clock className="w-4 h-4 text-[#7E0F15] shrink-0" aria-hidden="true" />
-                    <dt className="sr-only">Duration</dt>
-                    <dd className="leading-tight">{puja.duration}</dd>
+                <p className="mt-1.5 text-sm text-[#5A4634] sm:hidden">
+                  Online from <strong className="text-[#7E0F15] tabular-nums">{inr(online)}</strong>
+                </p>
+
+                <dl className="hidden sm:block mt-auto pt-3">
+                  <div className="grid grid-cols-[1fr_1fr_auto] items-center gap-2 rounded-lg border border-[#F1DDBB] bg-[#FFF6E6] px-2.5 py-2">
+                    <div>
+                      <dt className="text-[13px] text-[#6B5A4A]">Online</dt>
+                      <dd className="text-[15px] font-bold text-[#2A1A12] tabular-nums">{inr(online)}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[13px] text-[#6B5A4A] whitespace-nowrap">In-person</dt>
+                      <dd className="text-[15px] font-bold text-[#2A1A12] tabular-nums">{inr(inPerson)}</dd>
+                    </div>
+                    <div className="flex items-center gap-1 text-[13px] text-[#5A4634] border-l border-[#F1DDBB] pl-2">
+                      <Clock className="w-4 h-4 text-[#7E0F15] shrink-0" aria-hidden="true" />
+                      <dt className="sr-only">Duration</dt>
+                      <dd className="leading-tight">{puja.duration}</dd>
+                    </div>
                   </div>
                 </dl>
 
-                <span className={`${maroonBtn} mt-3 w-full`} aria-hidden="true">
+                <span className={`${maroonBtn} mt-2.5 sm:mt-3 w-full !min-h-[38px] sm:!min-h-[40px]`} aria-hidden="true">
                   View details
                   <ArrowRight className="w-4 h-4" />
                 </span>
@@ -158,6 +163,15 @@ export function PopularPujas() {
             </article>
           );
         })}
+      </div>
+      <div className="mt-4 flex justify-center sm:hidden">
+        <Link
+          href="/all-pujas"
+          className="inline-flex items-center justify-center gap-2 min-h-[44px] w-full rounded-full border border-[#7E0F15]/40 bg-[#FFFBF3] hover:bg-[#FBEFD6] text-[#7E0F15] text-sm font-semibold transition-colors"
+        >
+          View all pujas
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </Link>
       </div>
     </HomeSection>
   );
@@ -180,14 +194,17 @@ export function PujaCategories() {
   return (
     <HomeSection id="puja-categories">
       <TempleHeading title="Find a Puja by Purpose" />
-      <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 sm:gap-3">
-        {PUJA_CATEGORIES.map((cat) => {
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 sm:gap-3">
+        {PUJA_CATEGORIES.map((cat, idx) => {
           const Icon = CATEGORY_ICONS[cat.slug] ?? Flame;
+          const isLastOdd = idx === PUJA_CATEGORIES.length - 1;
           return (
             <Link
               key={cat.slug}
               href={`/pujas/category/${cat.slug}`}
-              className="group flex flex-col items-center justify-center gap-2 px-2 py-3.5 sm:py-4 text-center rounded-xl border border-[#EBD1A7] bg-gradient-to-b from-[#FCECD2] to-[#F8E0BA] shadow-[0_4px_12px_rgba(126,15,21,0.06)] hover:border-[#D9A441] hover:shadow-[0_8px_20px_rgba(126,15,21,0.12)] hover:-translate-y-0.5 transition-all duration-200"
+              className={`group flex flex-col items-center justify-center gap-2 px-2.5 py-3.5 sm:py-4 text-center rounded-xl border border-[#EBD1A7] bg-gradient-to-b from-[#FCECD2] to-[#F8E0BA] shadow-[0_4px_12px_rgba(126,15,21,0.06)] hover:border-[#D9A441] hover:shadow-[0_8px_20px_rgba(126,15,21,0.12)] hover:-translate-y-0.5 transition-all duration-200 ${
+                isLastOdd ? "col-span-2 sm:col-span-1" : ""
+              }`}
             >
               <Icon className="w-7 h-7 text-[#C0571B] group-hover:text-[#7E0F15] transition-colors" strokeWidth={1.6} aria-hidden="true" />
               <span className="text-[13px] sm:text-sm font-semibold text-[#2A1A12] leading-tight">{cat.title}</span>
@@ -330,14 +347,14 @@ export function PrasadHighlights() {
       </div>
 
       {isLoading ? (
-        <div className={`mt-5 ${scrollRow} md:grid-cols-2 lg:grid-cols-4`} aria-busy="true">
+        <div className={`mt-5 ${cardGrid} lg:grid-cols-4`} aria-busy="true">
           {[0, 1, 2, 3].map((i) => (
-            <div key={i} className={`${scrollItem} h-[250px] rounded-xl bg-[#FBEFD6] animate-pulse`} />
+            <div key={i} className="h-[250px] rounded-xl bg-[#FBEFD6] animate-pulse" />
           ))}
         </div>
       ) : (
         items.length > 0 && (
-          <div className={`mt-5 ${scrollRow} md:grid-cols-2 ${items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
+          <div className={`mt-5 ${cardGrid} ${items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
             {items.map((product) => {
               const added = addedId === product.id;
               const save =
@@ -345,14 +362,14 @@ export function PrasadHighlights() {
                   ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
                   : 0;
               return (
-                <article key={product.id} className={`${scrollItem} group overflow-hidden flex flex-col ${parchmentCard}`}>
+                <article key={product.id} className={`group overflow-hidden flex flex-col ${parchmentCard}`}>
                   <Link href={`/prasad/${product.slug}`} className="relative block h-40 overflow-hidden bg-[#FBEFD6]">
                     {product.images?.[0] && (
                       <img
                         src={product.images[0]}
                         alt={product.name}
                         loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
                       />
                     )}
                     {save > 0 && (
@@ -362,24 +379,24 @@ export function PrasadHighlights() {
                     )}
                   </Link>
                   <div className="p-3.5 flex flex-col flex-1">
-                    <p className="flex items-center gap-1 text-[13px] text-[#6B5A4A] min-w-0">
-                      <MapPin className="w-3.5 h-3.5 text-[#B8893A] shrink-0" aria-hidden="true" />
-                      <span className="truncate">{product.templeName}</span>
+                    <p className="flex items-start gap-1 text-[13px] text-[#6B5A4A] min-w-0">
+                      <MapPin className="w-3.5 h-3.5 text-[#82560C] shrink-0 mt-0.5" aria-hidden="true" />
+                      <span className="line-clamp-2">{product.templeName}</span>
                     </p>
-                    <h3 className="mt-0.5 text-[15px] font-bold text-[#2A1A12] leading-snug line-clamp-2">
+                    <h3 className="mt-0.5 text-[15px] font-bold text-[#2A1A12] leading-snug line-clamp-3">
                       <Link href={`/prasad/${product.slug}`} className="hover:text-[#7E0F15]">
                         {product.name}
                       </Link>
                     </h3>
                     <div className="mt-auto pt-3 flex items-center justify-between gap-2">
                       <span className="flex items-baseline gap-1.5">
-                        <span className="text-base font-bold text-[#7E0F15]">{inr(product.price)}</span>
-                        {save > 0 && <span className="text-[13px] text-[#8A7864] line-through">{inr(product.originalPrice)}</span>}
+                        <span className="text-base font-bold text-[#7E0F15] tabular-nums">{inr(product.price)}</span>
+                        {save > 0 && <span className="text-[13px] text-[#6B5A4A] line-through tabular-nums">{inr(product.originalPrice)}</span>}
                       </span>
                       <button
                         type="button"
                         onClick={() => handleAdd(product)}
-                        className={`${maroonBtn} !min-h-[38px] !px-3.5`}
+                        className={`${maroonBtn} !min-h-[44px] !px-3.5`}
                         aria-label={`Add ${product.name} to cart`}
                       >
                         {added ? <Check className="w-4 h-4" aria-hidden="true" /> : <ShoppingBag className="w-4 h-4" aria-hidden="true" />}
@@ -392,6 +409,17 @@ export function PrasadHighlights() {
             })}
           </div>
         )
+      )}
+      {products.length > items.length && (
+        <div className="mt-4 flex justify-center sm:hidden">
+          <Link
+            href="/prasad"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] w-full rounded-full border border-[#7E0F15]/40 bg-[#FFFBF3] hover:bg-[#FBEFD6] text-[#7E0F15] text-sm font-semibold transition-colors"
+          >
+            View all prasad
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+        </div>
       )}
     </HomeSection>
   );

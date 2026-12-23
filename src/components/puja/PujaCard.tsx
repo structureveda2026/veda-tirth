@@ -40,8 +40,8 @@ export function PujaCard({ puja, compactOnMobile = false }: { puja: PujaOffering
       </div>
 
       <div className="p-3.5 flex min-w-0 flex-col flex-1">
-        <p className="text-xs font-semibold text-[#9A6B16] line-clamp-1">{puja.temple}</p>
-        <h3 className="mt-0.5 text-[15px] font-bold text-[#2A1A12] leading-snug line-clamp-2 min-h-[40px]">
+        <p className="text-[13px] font-semibold text-[#82560C] line-clamp-2 leading-snug">{puja.temple}</p>
+        <h3 className="mt-1 text-[15px] font-bold text-[#2A1A12] leading-snug line-clamp-3">
           <Link href={detailHref} className="hover:text-[#7E0F15] focus-visible:outline-none focus-visible:underline">
             {puja.title}
           </Link>

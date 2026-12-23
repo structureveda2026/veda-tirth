@@ -107,7 +107,7 @@ export function TempleHeading({
           {action && (
             <Link
               href={action.href}
-              className="inline-flex items-center gap-1 font-semibold text-[#7E0F15] hover:underline underline-offset-4"
+              className="inline-flex items-center gap-1 min-h-[36px] px-2 -mx-2 py-1 font-semibold text-[#7E0F15] hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441] rounded"
             >
               {action.label}
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -138,7 +138,7 @@ export function HomeSection({
 }) {
   return (
     <section id={id} className={`scroll-mt-28 ${className}`}>
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-7 sm:py-9">{children}</div>
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-6 sm:py-9 lg:py-10">{children}</div>
     </section>
   );
 }

@@ -107,7 +107,7 @@ export default function HomeSevaSteps() {
         <ol
           ref={listRef}
           role="list"
-          className={`${styles.list} relative mx-auto mt-8 max-w-xl space-y-4 lg:mt-11 lg:grid lg:max-w-none lg:grid-cols-4 lg:gap-6 lg:space-y-0`}
+          className={`${styles.list} relative mx-auto mt-6 max-w-xl space-y-3.5 lg:mt-10 lg:grid lg:max-w-none lg:grid-cols-4 lg:gap-6 lg:space-y-0`}
         >
           {/* Desktop continuous horizontal connector rail aligned to node centers */}
           <span
@@ -132,7 +132,7 @@ export default function HomeSevaSteps() {
               <div className="relative z-10 flex shrink-0 flex-col items-center lg:mb-5">
                 <div className="relative grid size-12 place-items-center rounded-full border-2 border-[#D9A441] bg-[#FFFBF3] text-[#7E0F15] shadow-[0_4px_12px_rgba(126,15,21,0.12)] ring-4 ring-[#FFF6E8] transition-transform duration-200 group-hover:scale-105 lg:size-14">
                   <Icon className="size-5 lg:size-6" strokeWidth={1.7} aria-hidden="true" />
-                  <span className="absolute -top-1.5 -right-1.5 grid size-5 place-items-center rounded-full bg-[#7E0F15] text-[11px] font-bold text-white ring-2 ring-[#FFF6E8]">
+                  <span className="absolute -top-1.5 -right-1.5 grid size-5 place-items-center rounded-full bg-[#7E0F15] text-[12px] font-bold text-white ring-2 ring-[#FFF6E8]">
                     {index + 1}
                   </span>
                 </div>
@@ -148,15 +148,15 @@ export default function HomeSevaSteps() {
                 </span>
               )}
 
-              {/* Step content card */}
-              <div className="flex-1 rounded-2xl border border-[#EBD7B0] bg-[#FFFBF3] px-4 py-3.5 shadow-[0_4px_14px_rgba(126,15,21,0.06)] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-[#D9A441] group-hover:shadow-[0_10px_24px_rgba(126,15,21,0.11)] lg:flex lg:w-full lg:flex-1 lg:flex-col lg:items-center lg:px-5 lg:py-5 lg:text-center">
-                <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#7D5318]">
+              {/* Step content: compact timeline on mobile, full card on desktop */}
+              <div className="flex-1 py-0.5 lg:rounded-2xl lg:border lg:border-[#EBD7B0] lg:bg-[#FFFBF3] lg:px-5 lg:py-5 lg:shadow-[0_4px_14px_rgba(126,15,21,0.06)] lg:transition-all lg:duration-200 lg:group-hover:-translate-y-0.5 lg:group-hover:border-[#D9A441] lg:group-hover:shadow-[0_10px_24px_rgba(126,15,21,0.11)] lg:flex lg:w-full lg:flex-col lg:items-center lg:text-center">
+                <span className="text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#7D5318]">
                   Step {step}
                 </span>
-                <h3 className="mt-0.5 font-veda-serif text-[18px] leading-snug font-bold text-[#7E0F15] lg:mt-1 lg:text-[20px]">
+                <h3 className="mt-0.5 font-veda-serif text-[17px] leading-snug font-bold text-[#7E0F15] lg:mt-1 lg:text-[20px]">
                   {title}
                 </h3>
-                <p className="mt-1 text-sm leading-relaxed text-[#3E2E22]">
+                <p className="mt-0.5 text-[14px] leading-snug text-[#3E2E22] lg:mt-1 lg:leading-relaxed">
                   {description}
                 </p>
               </div>
@@ -164,15 +164,15 @@ export default function HomeSevaSteps() {
           ))}
         </ol>
 
-        <div className="mt-8 flex justify-center sm:mt-9">
-          <div className="inline-flex flex-col items-center rounded-2xl border border-[#EBD7B0] bg-[#FFFBF3] p-1 shadow-[0_2px_10px_rgba(126,15,21,0.05)] sm:flex-row sm:rounded-full">
+        <div className="mt-6 flex justify-center sm:mt-8">
+          <div className="flex w-full sm:w-auto flex-col items-stretch sm:flex-row sm:items-center rounded-2xl border border-[#EBD7B0] bg-[#FFFBF3] p-1.5 shadow-[0_2px_10px_rgba(126,15,21,0.05)] sm:rounded-full">
             <Link href="/sanctity" className={stepLinkClass}>
               <MandirIcon aria-hidden="true" className="size-5 shrink-0" />
               See our sanctity process
             </Link>
             <span
               aria-hidden="true"
-              className="h-px w-4/5 bg-[#EBD7B0] sm:h-5 sm:w-px"
+              className="mx-3 h-px bg-[#EBD7B0] sm:mx-0 sm:h-5 sm:w-px"
             />
             <Link href="/track-order" className={stepLinkClass}>
               <MapPin aria-hidden="true" className="size-4 shrink-0" />
