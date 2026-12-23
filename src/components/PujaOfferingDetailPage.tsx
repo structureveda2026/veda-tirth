@@ -69,9 +69,15 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
     (props.slug ? getPujaById(props.slug) : undefined) ||
     (props.id ? getPujaById(props.id) : undefined);
 
+  const cheapestPackage =
+    offering?.packages && offering.packages.length > 0
+      ? offering.packages.reduce((min, pkg) =>
+          getPackagePrice(pkg, "online") < getPackagePrice(min, "online") ? pkg : min
+        )
+      : undefined;
+
   const defaultPackage = offering
-    ? offering.packages?.find((p) => p.recommended) ||
-      offering.packages?.[0] || {
+    ? cheapestPackage || {
         id: "individual",
         name: "Single Devotee Seva",
         price: offering.startingPrice || offering.onlinePrice,

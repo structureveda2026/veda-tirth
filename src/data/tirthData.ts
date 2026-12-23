@@ -66,7 +66,7 @@ export const DESTINATIONS: DestinationInfo[] = [
     mantra: "ॐ नमः शिवाय",
     tagline: "The Eternal City of Lord Shiva & Moksha",
     description:
-      "Perched on the sacred crescent of Maa Ganga, Kashi is the eternal abode of Mahadev. Receive sacred Bhasma, Belpatra, Lal Peda, and Holy Gangajal blessed at the Jyotirlinga sanctum.",
+      "The eternal abode of Mahadev on the sacred banks of Maa Ganga. Receive Bhasma, Belpatra, Lal Peda, and Gangajal blessed at the Jyotirlinga sanctum.",
     mainDeity: "Lord Shiva (Kashi Vishwanath)",
     heroImage: "/hero_kashi_temple.jpg",
     templesCount: 3000,
