@@ -326,9 +326,9 @@ export default function Navbar() {
               {contact.phoneDisplay}
             </a>
           </p>
-          <span className="hidden lg:flex items-center justify-end gap-4 w-[160px] text-[#FFF3DA]/90">
-            <Link href="/track-order" className="hover:text-white">Track Order</Link>
-            <Link href="/support" className="hover:text-white">Support</Link>
+          <span className="hidden lg:flex items-center justify-end gap-3 w-[180px] text-[#FFF3DA]">
+            <Link href="/track-order" className="inline-flex items-center min-h-[32px] px-1 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D58A] rounded">Track Order</Link>
+            <Link href="/support" className="inline-flex items-center min-h-[32px] px-1 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D58A] rounded">Support</Link>
           </span>
         </div>
       </div>
@@ -398,7 +398,7 @@ export default function Navbar() {
                 >
                   <ShoppingBag className="w-5 h-5" aria-hidden="true" />
                   {totalItems > 0 && (
-                    <span className="absolute top-0 right-0 min-w-[18px] h-[18px] px-1 rounded-full bg-[#7E0F15] text-white text-[11px] font-bold flex items-center justify-center ring-2 ring-[#FFF9EF]">
+                    <span className="absolute top-0 right-0 min-w-[18px] h-[18px] px-1 rounded-full bg-[#7E0F15] text-white text-[12px] font-bold flex items-center justify-center ring-2 ring-[#FFF9EF]">
                       {totalItems}
                     </span>
                   )}

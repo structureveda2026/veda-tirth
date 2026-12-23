@@ -18,12 +18,12 @@ export function Breadcrumbs({ items, variant = "light", darkBelow, className = "
   const isDark = variant === "dark";
   const textBase =
     darkBelow === "sm"
-      ? "text-[#FFF9EF]/85 sm:text-[#6B5A4A]"
+      ? "text-[#FFF3DA] sm:text-[#5A4634]"
       : darkBelow === "lg"
-        ? "text-[#FFF9EF]/85 lg:text-[#6B5A4A]"
+        ? "text-[#FFF3DA] lg:text-[#5A4634]"
         : isDark
-          ? "text-[#FFF9EF]/80"
-          : "text-[#6B5A4A]";
+          ? "text-[#FFF3DA]"
+          : "text-[#5A4634]";
   const linkHover =
     darkBelow === "sm"
       ? "hover:text-[#F3D58A] sm:hover:text-[#7E0F15]"
@@ -42,14 +42,13 @@ export function Breadcrumbs({ items, variant = "light", darkBelow, className = "
           : "text-[#7E0F15] font-semibold";
   const sepColor =
     darkBelow === "sm"
-      ? "text-[#F3D58A]/70 sm:text-[#9A6B16]"
+      ? "text-[#F3D58A]/80 sm:text-[#82560C]"
       : darkBelow === "lg"
-        ? "text-[#F3D58A]/70 lg:text-[#9A6B16]"
+        ? "text-[#F3D58A]/80 lg:text-[#82560C]"
         : isDark
-          ? "text-[#F3D58A]/60"
-          : "text-[#9A6B16]";
-  const parentIndex = items.length - 2;
-  const compactOnMobile = parentIndex > 0 && Boolean(items[parentIndex]?.href);
+          ? "text-[#F3D58A]/80"
+          : "text-[#82560C]";
+  const collapseMiddleOnMobile = items.length > 3;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -69,27 +68,44 @@ export function Breadcrumbs({ items, variant = "light", darkBelow, className = "
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <nav aria-label="Breadcrumb" className={`text-sm ${textBase} ${className}`}>
-        <ol className="flex flex-wrap items-center gap-1.5">
+        <ol className="flex flex-nowrap sm:flex-wrap items-center gap-1 min-w-0">
           {items.map((item, index) => {
+            const isFirst = index === 0;
             const isLast = index === items.length - 1;
-            const hideOnMobile = compactOnMobile && index < parentIndex;
-            const isMobileParent = compactOnMobile && index === parentIndex;
+            const isMiddle = !isFirst && !isLast;
+            const hideMiddleMobile = collapseMiddleOnMobile && isMiddle;
             return (
-              <li key={`${item.label}-${index}`} className={`min-w-0 max-w-full items-center gap-1.5 ${hideOnMobile ? "hidden sm:inline-flex" : "inline-flex"}`}>
-                {index > 0 && <ChevronRight className={`w-3.5 h-3.5 shrink-0 ${sepColor} ${isMobileParent ? "hidden sm:block" : ""}`} aria-hidden="true" />}
-                {isLast || !item.href ? (
-                  <span aria-current={isLast ? "page" : undefined} className={`min-w-0 break-words ${activeText}`}>
-                    {item.label}
-                  </span>
-                ) : (
-                  <Link
-                    href={item.href}
-                    className={`min-w-0 truncate transition-colors underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8893A] rounded ${linkHover}`}
-                  >
-                    {item.label}
-                  </Link>
+              <React.Fragment key={`${item.label}-${index}`}>
+                {collapseMiddleOnMobile && index === 1 && (
+                  <li className="inline-flex sm:hidden items-center gap-1 shrink-0" aria-hidden="true">
+                    <ChevronRight className={`w-3.5 h-3.5 shrink-0 ${sepColor}`} />
+                    <span className="px-1">…</span>
+                  </li>
                 )}
-              </li>
+                <li
+                  className={`items-center gap-1 ${
+                    isLast
+                      ? "inline-flex min-w-0 flex-1 sm:flex-initial"
+                      : hideMiddleMobile
+                        ? "hidden sm:inline-flex shrink-0"
+                        : "inline-flex shrink-0"
+                  }`}
+                >
+                  {index > 0 && <ChevronRight className={`w-3.5 h-3.5 shrink-0 ${sepColor}`} aria-hidden="true" />}
+                  {isLast || !item.href ? (
+                    <span aria-current={isLast ? "page" : undefined} className={`min-w-0 truncate sm:whitespace-normal sm:break-words py-1 ${activeText}`}>
+                      {item.label}
+                    </span>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      className={`inline-flex items-center min-h-[32px] px-1 -mx-0.5 whitespace-nowrap transition-colors underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441] rounded ${linkHover}`}
+                    >
+                      {item.label}
+                    </Link>
+                  )}
+                </li>
+              </React.Fragment>
             );
           })}
         </ol>

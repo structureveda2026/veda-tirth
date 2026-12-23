@@ -98,26 +98,26 @@ export default function VedicFooter() {
                 className="h-12 sm:h-14 w-auto object-contain"
               />
             </Link>
-            <ul className="space-y-2">
+            <ul className="space-y-1">
               <li>
-                <a href={`tel:+${SITE_CONFIG.contact.phoneRaw}`} className="inline-flex items-center gap-2.5 text-white hover:text-[#F3D58A]">
+                <a href={`tel:+${SITE_CONFIG.contact.phoneRaw}`} className="inline-flex items-center gap-2.5 min-h-[36px] sm:min-h-[40px] text-white hover:text-[#F3D58A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D58A] rounded">
                   <PhoneCall className="w-4 h-4 text-[#F3D58A] shrink-0" aria-hidden="true" />
                   {SITE_CONFIG.contact.phoneDisplay}
                 </a>
               </li>
               <li>
-                <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 text-white hover:text-[#F3D58A]">
+                <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 min-h-[36px] sm:min-h-[40px] text-white hover:text-[#F3D58A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D58A] rounded">
                   <WhatsAppIcon className="w-4 h-4 text-[#F3D58A] shrink-0" />
                   WhatsApp us
                 </a>
               </li>
               <li>
-                <a href={`mailto:${SITE_CONFIG.contact.email}`} className="inline-flex items-center gap-2.5 hover:text-[#F3D58A] break-all">
+                <a href={`mailto:${SITE_CONFIG.contact.email}`} className="inline-flex items-center gap-2.5 min-h-[36px] sm:min-h-[40px] text-[#FFF3DA] hover:text-[#F3D58A] break-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D58A] rounded">
                   <Mail className="w-4 h-4 text-[#F3D58A] shrink-0" aria-hidden="true" />
                   {SITE_CONFIG.contact.email}
                 </a>
               </li>
-              <li className="flex items-start gap-2.5">
+              <li className="flex items-start gap-2.5 pt-1 text-[#FFF3DA]">
                 <MapPin className="w-4 h-4 text-[#F3D58A] shrink-0 mt-0.5" aria-hidden="true" />
                 Kashi (Varanasi), Uttar Pradesh, India
               </li>
@@ -146,7 +146,7 @@ export default function VedicFooter() {
               <ul>
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="inline-flex items-center min-h-[36px] sm:min-h-[40px] text-[#F6E3C2]/90 hover:text-white transition-colors">
+                    <Link href={l.href} className="inline-flex items-center min-h-[36px] sm:min-h-[40px] text-[#FFF3DA] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D58A] rounded">
                       {l.label}
                     </Link>
                   </li>
@@ -159,7 +159,7 @@ export default function VedicFooter() {
 
       <div className="relative z-10 bg-[#650A10] border-t border-[#D9A441]/35">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-10 sm:h-12 flex items-center justify-center">
-          <p className="text-[13px] text-[#F6E3C2]/85 whitespace-nowrap">
+          <p className="text-[13px] text-[#FFF3DA] whitespace-nowrap">
             © {new Date().getFullYear()} Veda Structure. All rights reserved.
           </p>
         </div>

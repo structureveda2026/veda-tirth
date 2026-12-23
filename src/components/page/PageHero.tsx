@@ -100,7 +100,7 @@ export function PageHero({
 
   return (
     <section className="relative isolate overflow-hidden bg-[#140A06] lg:bg-gradient-to-r lg:from-[#FBEBD3] lg:via-[#FCEFDB] lg:to-[#F8E2C2] border-b border-[#EBD7B0]">
-      {/* Mobile / tablet background photo with light black scrim */}
+      {/* Mobile / tablet background photo with dark scrim */}
       <div className="lg:hidden absolute inset-0 -z-10" aria-hidden="true">
         <Image
           src={imageSrc!}
@@ -127,17 +127,17 @@ export function PageHero({
         </div>
       </div>
 
-      <div className={`max-w-[1240px] mx-auto px-4 sm:px-6 ${compactImage ? "py-4 lg:py-6" : "py-5 sm:py-6 lg:py-12"}`}>
-        <Breadcrumbs items={breadcrumbs} darkBelow="lg" className="mb-2 sm:mb-3" />
+      <div className={`max-w-[1240px] mx-auto px-4 sm:px-6 ${compactImage ? "pt-2.5 pb-5 lg:pt-3.5 lg:pb-7" : "pt-3.5 pb-7 sm:pt-5 sm:pb-9 lg:pt-7 lg:pb-14"}`}>
+        <Breadcrumbs items={breadcrumbs} darkBelow="lg" className="mb-1 sm:mb-1.5" />
         <div className="max-w-[560px]">
           {eyebrow && (
-            <p className="hidden sm:block text-xs font-bold uppercase tracking-[0.14em] text-[#F3D58A] lg:text-[#9A6B16] mb-1.5">{eyebrow}</p>
+            <p className="hidden sm:block text-xs font-bold uppercase tracking-[0.14em] text-[#F3D58A] lg:text-[#82560C] mb-1.5">{eyebrow}</p>
           )}
           <h1 className={`font-veda-serif font-bold leading-[1.12] text-white lg:text-[#7E0F15] tracking-normal ${compactImage ? "text-[25px] sm:text-[32px]" : "text-[26px] sm:text-[36px] lg:text-[44px]"}`}>
             {title}
           </h1>
           {description && (
-            <p className="mt-1.5 sm:mt-2 text-[14px] sm:text-base text-white/90 lg:text-[#3E2E22] leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">{description}</p>
+            <p className="mt-1.5 sm:mt-2 text-[14px] sm:text-base text-white/90 lg:text-[#3E2E22] leading-snug sm:leading-relaxed">{description}</p>
           )}
           {meta && <div className="mt-2 sm:mt-3 flex flex-wrap items-center gap-3 text-xs sm:text-sm text-[#FFF3DA] lg:text-[#7E0F15]">{meta}</div>}
           {(primaryCta || secondaryCta) && (

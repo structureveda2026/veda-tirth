@@ -304,12 +304,12 @@ export default function ChadhavaDetailPage({ offering }: ChadhavaDetailPageProps
                   placeholder="e.g. Kashyap, Bharadwaj"
                   className={inputBaseClass}
                 />
-                <label className="mt-2 inline-flex items-center gap-2 text-xs text-[#6B5A4A] cursor-pointer">
+                <label className="mt-1.5 flex items-center gap-2.5 min-h-[44px] py-1.5 text-[13px] text-[#5A4634] cursor-pointer select-none">
                   <input
                     type="checkbox"
                     checked={effectiveGotraUnknown}
                     onChange={(e) => setGotraUnknown(e.target.checked)}
-                    className="w-4 h-4 accent-[#7E0F15]"
+                    className="w-5 h-5 shrink-0 accent-[#7E0F15] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441]"
                   />
                   <span>Gotra nahi pata (Use Kashyap Gotra)</span>
                 </label>

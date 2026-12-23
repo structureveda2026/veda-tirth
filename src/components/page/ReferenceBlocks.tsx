@@ -3,7 +3,7 @@ import type { LucideIcon } from "lucide-react";
 
 /** Pill-shaped filter chip used on listing pages. */
 export function chipClass(active: boolean) {
-  return `inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full text-sm font-semibold whitespace-nowrap border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441] ${
+  return `inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full text-sm font-semibold whitespace-nowrap border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441] ${
     active
       ? "bg-[#7E0F15] text-white border-[#7E0F15] shadow-[0_4px_12px_rgba(126,15,21,0.22)]"
       : "bg-[#FFFBF3] text-[#2A1A12] border-[#EBD7B0] hover:border-[#D9A441] hover:text-[#7E0F15]"
