@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { PujaEnquiryLink } from "@/components/PujaEnquiryProvider";
 import { SITE_CONFIG } from "@/data/siteConfig";
 import { PhoneCall, Mail, MapPin } from "lucide-react";
 
@@ -144,13 +145,16 @@ export default function VedicFooter() {
             <nav key={col.title} aria-label={col.title}>
               <h2 className="text-[15px] font-bold text-white mb-2">{col.title}</h2>
               <ul>
-                {col.links.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href} className="inline-flex items-center min-h-[36px] sm:min-h-[40px] text-[#FFF3DA] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D58A] rounded">
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
+                  {col.links.map((l) => {
+                    const FooterLink = l.href === "/puja-booking" ? PujaEnquiryLink : Link;
+                    return (
+                      <li key={l.href}>
+                        <FooterLink href={l.href} className="inline-flex items-center min-h-[36px] sm:min-h-[40px] text-[#FFF3DA] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3D58A] rounded">
+                          {l.label}
+                        </FooterLink>
+                      </li>
+                    );
+                  })}
               </ul>
             </nav>
           ))}

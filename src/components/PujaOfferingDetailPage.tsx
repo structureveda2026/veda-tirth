@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import Image from "next/image";
+import { PujaEnquiryLink, useOpenPujaEnquiry, usePujaEnquiryReady } from "@/components/PujaEnquiryProvider";
 import {
   ArrowRight,
   Check,
@@ -62,7 +62,8 @@ const PROCESS_STEPS = [
 ];
 
 export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProps) {
-  const router = useRouter();
+  const openPujaEnquiry = useOpenPujaEnquiry();
+  const isPujaEnquiryReady = usePujaEnquiryReady();
 
   const offering =
     props.offering ||
@@ -242,10 +243,13 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
           {/* Left Column: Image, Mode, Packages, Chadhava Add-ons */}
           <div className="lg:col-span-7 space-y-8 min-w-0 scroll-mt-24">
             <div className="relative h-36 sm:h-56 rounded-2xl overflow-hidden border border-[#EBD7B0] bg-[#FBEFD6] shadow-[0_6px_20px_rgba(126,15,21,0.08)]">
-              <img
+              <Image
                 src={offering.image}
                 alt={`${offering.title} at ${offering.temple}`}
-                className="w-full h-full object-cover"
+                fill
+                priority
+                sizes="(min-width: 1024px) 58vw, 100vw"
+                className="object-cover"
               />
               <button
                 type="button"
@@ -489,13 +493,13 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
                 </div>
               </div>
 
-              <Link
+              <PujaEnquiryLink pujaSlug={offering.slug}
                 href={bookingHref}
                 className="w-full min-h-[48px] px-6 rounded-full bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-base font-semibold flex items-center justify-center gap-2 transition-colors"
               >
                 <span>Continue to booking</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
+              </PujaEnquiryLink>
 
               <a
                 href={`tel:+${SITE_CONFIG.contact.phoneRaw}`}
@@ -555,9 +559,10 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
 
       <StickyCTA
         label="Continue to booking"
+        disabled={!isPujaEnquiryReady}
         price={currentPrice}
         priceLabel={selectedPackage.name}
-        onAction={() => router.push(bookingHref)}
+        onAction={() => openPujaEnquiry(offering.slug)}
       />
 
       <VedicFooter />

@@ -4,6 +4,7 @@ import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import { AccountProvider } from "@/context/AccountContext";
 import SmoothScroll from "@/components/SmoothScroll";
+import { PujaEnquiryProvider } from "@/components/PujaEnquiryProvider";
 import { Toaster } from "sonner";
 
 
@@ -130,7 +131,7 @@ export default function RootLayout({
         <AccountProvider>
           <CartProvider>
             <SmoothScroll>
-              {children}
+              <PujaEnquiryProvider>{children}</PujaEnquiryProvider>
             </SmoothScroll>
             <Toaster
               position="top-center"

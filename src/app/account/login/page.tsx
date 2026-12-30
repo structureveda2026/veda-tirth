@@ -8,13 +8,18 @@ import { useAuthStore } from "@/store/useAuthStore";
 import { FormField, inputBaseClass } from "@/components/page";
 import VedaLoader from "@/components/VedaLoader";
 
+function getLoginDestination(requestedPath: string | null): string {
+  if (requestedPath && /^\/account\/(orders|addresses|family-gotra|support)$/.test(requestedPath)) return requestedPath;
+  const pujaRoute = requestedPath?.match(/^\/puja-booking(?:\?puja=([a-z0-9]+(?:-[a-z0-9]+)*))?$/);
+  if (pujaRoute) return pujaRoute[1] ? `/puja-booking?puja=${pujaRoute[1]}` : "/puja-booking";
+  return "/account";
+}
+
 function DevoteeLoginContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const requestedPath = searchParams.get("redirect");
-  const redirectTarget = requestedPath && /^\/account\/(orders|addresses|family-gotra|support)$/.test(requestedPath)
-    ? requestedPath
-    : "/account";
+  const redirectTarget = getLoginDestination(searchParams.get("redirect"));
+  const returningToPuja = redirectTarget.startsWith("/puja-booking");
 
   const { user, isAuthenticated, isLoading, error, login, signup, hydrate, clearError } =
     useAuthStore();
@@ -48,7 +53,6 @@ function DevoteeLoginContent() {
       try {
         const loggedInUser = await login({ email: email.trim(), password });
         toast.success(`Welcome back, ${loggedInUser.fullName}!`);
-        router.push(redirectTarget);
       } catch (err) {
         toast.error(err instanceof Error ? err.message : "Unable to login");
       }
@@ -67,7 +71,6 @@ function DevoteeLoginContent() {
         password,
       });
       toast.success("Account created successfully!");
-      router.push(redirectTarget);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Unable to create account");
     }
@@ -81,13 +84,13 @@ function DevoteeLoginContent() {
           <p className="font-veda-serif text-lg font-bold text-[#2A1A12]">
             Signed in as {user.fullName}
           </p>
-          <p className="text-sm text-[#6B5A4A]">Redirecting to your dashboard...</p>
+          <p className="text-sm text-[#6B5A4A]">{returningToPuja ? "Returning to your puja enquiry…" : "Opening your account…"}</p>
           <button
             type="button"
             onClick={() => router.replace(redirectTarget)}
             className="min-h-[44px] px-5 rounded-full bg-[#7E0F15] text-white text-sm font-semibold"
           >
-            Go to Dashboard
+            {returningToPuja ? "Return to Puja Enquiry" : "Go to Dashboard"}
           </button>
         </div>
       </div>
@@ -238,6 +241,18 @@ function DevoteeLoginContent() {
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </form>
+          <div className="space-y-2 border-t border-[#EBD7B0] pt-4 text-center">
+            <button
+              type="button"
+              disabled
+              aria-describedby="google-sign-in-status"
+              className="inline-flex min-h-[44px] w-full max-w-xs items-center justify-center gap-2 rounded-lg border border-[#EBD7B0] bg-[#FFFDF9] px-4 text-sm font-semibold text-[#5A4634]"
+            >
+              <span aria-hidden="true" className="text-base font-bold text-[#1759AC]">G</span>
+              Continue with Google
+            </button>
+            <p id="google-sign-in-status" className="text-xs text-[#6B5A4A]">Google sign-in is unavailable.</p>
+          </div>
         </div>
       </div>
     </div>

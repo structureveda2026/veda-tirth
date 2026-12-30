@@ -1,9 +1,11 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Clock, MapPin } from "lucide-react";
 import { PujaOffering, TirthDestination, getPujaStartingDakshina } from "@/data/pujaData";
 import { formatINR } from "@/components/page";
 import { cardBase } from "@/components/home/shared";
+import { PujaEnquiryLink } from "@/components/PujaEnquiryProvider";
 
 const DESTINATION_LABELS: Record<TirthDestination, string> = {
   kashi: "Kashi",
@@ -22,11 +24,12 @@ export function PujaCard({ puja, compactOnMobile = false }: { puja: PujaOffering
   return (
     <article className={`${cardBase} relative flex overflow-hidden group ${compactOnMobile ? "flex-row sm:flex-col" : "flex-col"}`}>
       <div className={`relative overflow-hidden bg-[#FBEFD6] ${compactOnMobile ? "w-[31%] shrink-0 sm:w-full sm:h-44" : "h-44"}`}>
-        <img
+        <Image
           src={puja.image}
           alt=""
-          loading="lazy"
-          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
+          fill
+          sizes={compactOnMobile ? "(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 31vw" : "(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
+          className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
         />
         {tagText && (
           <span className={`absolute top-2.5 left-2.5 rounded-full bg-[#7E0F15] px-2.5 py-0.5 text-xs font-semibold text-white ${compactOnMobile ? "hidden sm:inline" : ""}`}>
@@ -73,13 +76,13 @@ export function PujaCard({ puja, compactOnMobile = false }: { puja: PujaOffering
           >
             View details
           </Link>
-          <Link
+          <PujaEnquiryLink pujaSlug={puja.slug}
             href={`/puja-booking?puja=${puja.id}`}
             className={`items-center justify-center gap-1.5 min-h-[42px] px-3 rounded-lg bg-[#7E0F15] hover:bg-[#5A0A0F] text-white text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A441] focus-visible:ring-offset-2 ${compactOnMobile ? "hidden sm:inline-flex" : "inline-flex"}`}
           >
             Book Puja
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
+          </PujaEnquiryLink>
         </div>
       </div>
     </article>

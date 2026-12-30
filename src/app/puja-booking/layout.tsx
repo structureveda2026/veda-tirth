@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Vedic Puja & Gotra Sankalp Booking | Veda Structure",
+  title: "Puja Enquiry | Veda Structure",
   description:
-    "Book individualized Vedic Puja & Gotra Sankalp at Shri Kashi Vishwanath, Ayodhya Janmabhoomi, and Vrindavan Banke Bihari. 100% WhatsApp video proof and consecrated prasad delivery to your home.",
+    "Send a puja enquiry for Kashi, Ayodhya, Vrindavan or Haridwar. The seva desk will confirm availability and share the next steps on WhatsApp.",
   keywords: [
     "Vedic Puja Booking",
     "Gotra Sankalp",
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
     canonical: "https://vedatirth.com/puja-booking",
   },
   openGraph: {
-    title: "Vedic Puja & Gotra Sankalp Booking | Veda Structure",
+    title: "Puja Enquiry | Veda Structure",
     description:
-      "Individualized Gotra Sankalp chanted before sanctum sanctorum by authorized Matha priests with 100% WhatsApp video proof.",
+      "Share your preferred puja and contact details. The seva desk will follow up on WhatsApp.",
     url: "https://vedatirth.com/puja-booking",
     siteName: "Veda Structure",
     locale: "en_IN",
@@ -31,15 +31,15 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Veda Structure Sacred Puja Booking",
+        alt: "Veda Structure Puja Enquiry",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vedic Puja & Gotra Sankalp Booking | Veda Structure",
+    title: "Puja Enquiry | Veda Structure",
     description:
-      "Authorized Vedic Puja at Kashi, Ayodhya, and Vrindavan with personal Gotra Archana & WhatsApp video proof.",
+      "Send a puja enquiry and get availability and next steps from the seva desk.",
   },
 };
 

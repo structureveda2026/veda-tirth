@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Flame, HandHeart, Landmark, MapPin, ScrollText, ShieldCheck, Sparkles, Video } from "lucide-react";
 import { HelpBand, HowItWorks } from "@/components/home/HomeSections";
 import Navbar from "@/components/Navbar";
@@ -121,11 +122,12 @@ export default function ChadhavaPage() {
                     {groupItems.map((item) => (
                       <article key={item.id} className={`${cardBase} relative overflow-hidden flex flex-row sm:flex-col group`}>
                         <div className="relative w-[32%] shrink-0 sm:w-full sm:h-44 bg-[#FBEFD6] overflow-hidden">
-                          <img
+                          <Image
                             src={item.image}
                             alt=""
-                            loading="lazy"
-                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
+                            fill
+                            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 32vw"
+                            className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
                           />
                         </div>
 

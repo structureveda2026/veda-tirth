@@ -3,6 +3,7 @@
 import React, { useState, useMemo, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { BadgeCheck, Check, Flame, Landmark, MapPin, Package, Search, ShieldCheck, ShoppingBag, Truck, X } from "lucide-react";
 import { FOUR_DHAMS } from "@/components/DhamSwitcher";
 import { HelpBand, HowItWorks } from "@/components/home/HomeSections";
@@ -187,11 +188,13 @@ function PrasadStoreContent() {
               return (
                 <article key={item.id} className={`${cardBase} overflow-hidden flex flex-row sm:flex-col group`}>
                   <Link href={`/prasad/${item.slug}`} className="relative w-[32%] shrink-0 sm:w-full sm:h-44 bg-[#FBEFD6] overflow-hidden block" tabIndex={-1} aria-hidden="true">
-                    <img
+                    <Image
                       src={item.images[0]}
                       alt=""
-                      loading="lazy"
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
+                      fill
+                      unoptimized={!item.images[0].startsWith("/") && !item.images[0].includes("res.cloudinary.com")}
+                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 32vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
                     />
                     {off > 0 && (
                       <span className="absolute top-2 left-2 rounded-full bg-[#7E0F15] px-2 py-0.5 text-xs font-semibold text-white">

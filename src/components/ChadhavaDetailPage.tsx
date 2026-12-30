@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Check, MapPin, ShieldCheck, Video } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
@@ -202,10 +203,13 @@ export default function ChadhavaDetailPage({ offering }: ChadhavaDetailPageProps
           {/* Left Column: Image & Offering Details */}
           <div className="lg:col-span-7 space-y-6 min-w-0">
             <div className="relative aspect-[2/1] lg:aspect-[16/10] rounded-2xl overflow-hidden border border-[#EBD7B0] bg-[#FBEFD6] shadow-[0_6px_20px_rgba(126,15,21,0.08)]">
-              <img
+              <Image
                 src={offering.image}
                 alt={`${offering.name} at ${offering.templeName}`}
-                className="w-full h-full object-cover"
+                fill
+                priority
+                sizes="(min-width: 1024px) 58vw, 100vw"
+                className="object-cover"
               />
               <div className="absolute top-3 left-3">
                 <VedaBadge tone="parchment">{offering.deityName || offering.category}</VedaBadge>
@@ -377,11 +381,12 @@ export default function ChadhavaDetailPage({ offering }: ChadhavaDetailPageProps
                 className={`${cardBase} overflow-hidden flex flex-col group`}
               >
                 <div className="relative aspect-[16/10] bg-[#FBEFD6] overflow-hidden">
-                  <img
+                  <Image
                     src={item.image}
                     alt={item.name}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    fill
+                    sizes="(min-width: 640px) 33vw, 100vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-300 motion-reduce:transform-none"
                   />
                 </div>
                 <div className="p-4 flex items-center justify-between gap-2">

@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { PujaEnquiryLink } from "@/components/PujaEnquiryProvider";
 import {
   ALL_PUJAS,
   getPujaStartingDakshina,
@@ -114,19 +115,19 @@ export default function PujaPreviewSection() {
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">
-                    <Link
+                    <PujaEnquiryLink pujaSlug={puja.id}
                       href={`/puja-booking?puja=${puja.id}&mode=online`}
                       className="inline-flex items-center justify-center gap-1.5 text-base font-semibold min-h-[44px] px-2.5 rounded-2xl bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] transition-colors text-center whitespace-nowrap"
                     >
                       <Video className="w-4 h-4 shrink-0" />
                       <span>Online</span>
-                    </Link>
-                    <Link
+                    </PujaEnquiryLink>
+                    <PujaEnquiryLink pujaSlug={puja.id}
                       href={`/puja-booking?puja=${puja.id}&mode=in-person`}
                       className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold min-h-[44px] px-2.5 rounded-2xl bg-[#FFFFFF] hover:bg-[#FFF8DB] border border-[#111111] text-[#111111] transition-colors text-center whitespace-nowrap"
                     >
                       <span>In-Person</span>
-                    </Link>
+                    </PujaEnquiryLink>
                   </div>
                 </div>
               </div>

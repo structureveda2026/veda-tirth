@@ -17,6 +17,8 @@ export interface AuthResponse {
   accessToken?: string;
 }
 
+type UserResponse = AuthResponse & { data?: AuthUser };
+
 const getStoredToken = (): string | null => {
   if (typeof window === "undefined") return null;
   return localStorage.getItem("accessToken");
@@ -54,17 +56,18 @@ export const authService = {
     return data;
   },
 
-  async getCurrentUser(): Promise<AuthResponse> {
-    const token = getStoredToken();
+  async getCurrentUser(token = getStoredToken()): Promise<AuthResponse> {
     const response = await fetch(`${getApiBaseUrl()}/auth/me`, {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
       cache: "no-store",
     });
-    const data = (await response.json()) as AuthResponse;
+    const data = (await response.json()) as UserResponse;
     if (!response.ok || !data?.success) {
       throw new Error(data?.message || "Session expired");
     }
-    return data;
+    const user = data.data ?? data.user;
+    if (!user?.id) throw new Error("Session returned no profile");
+    return { ...data, user };
   },
 
   async logout(): Promise<void> {
