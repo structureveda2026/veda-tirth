@@ -46,7 +46,7 @@ test("sends a Puja enquiry without checkout and preserves a failed submission fo
 
   await submit.click();
   await expect(page.getByRole("heading", { name: "Enquiry received" })).toBeVisible();
-  await expect(page.getByText(enquiryId, { exact: true })).toBeVisible();
+  await expect(page.getByText("VT-48D86623", { exact: true })).toBeVisible();
   expect(requests).toHaveLength(2);
   expect(requests[0].key).toMatch(/^[0-9a-f-]{36}$/i);
   expect(requests[1]).toEqual(requests[0]);

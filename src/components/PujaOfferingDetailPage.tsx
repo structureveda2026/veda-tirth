@@ -69,9 +69,9 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
   const targetSlug = props.slug || props.id;
   const offering =
     props.offering ||
-    (targetSlug ? allPujas.find((item) => item.slug === targetSlug || item.id === targetSlug) : undefined) ||
     (props.slug ? getPujaById(props.slug) : undefined) ||
-    (props.id ? getPujaById(props.id) : undefined);
+    (props.id ? getPujaById(props.id) : undefined) ||
+    (targetSlug ? allPujas.find((item) => item.slug === targetSlug || item.id === targetSlug) : undefined);
 
   const cheapestPackage =
     offering?.packages && offering.packages.length > 0

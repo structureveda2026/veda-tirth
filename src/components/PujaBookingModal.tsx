@@ -2,12 +2,18 @@
 
 import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowRight, CheckCircle2, X } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, Copy, X } from "lucide-react";
 import { FormField, inputBaseClass } from "@/components/page";
 import { ALL_PUJAS } from "@/data/pujaData";
 import { SITE_CONFIG } from "@/data/siteConfig";
 import { fetchPujaEnquiryOptions, submitPujaEnquiry } from "@/services/pujaBookingApi";
 import { useAuthStore } from "@/store/useAuthStore";
+
+function formatEnquiryRef(id: string): string {
+  const trimmed = id.trim();
+  const uuidMatch = /^([0-9a-f]{8})-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.exec(trimmed);
+  return uuidMatch ? `VT-${uuidMatch[1].toUpperCase()}` : trimmed;
+}
 
 function todayInIndia() {
   const parts = new Intl.DateTimeFormat("en-CA", {
@@ -29,6 +35,7 @@ function PujaEnquiry({ pujaSlug, onDismiss }: { pujaSlug?: string; onDismiss?: (
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [enquiryId, setEnquiryId] = useState("");
+  const [copied, setCopied] = useState(false);
   const inFlight = useRef(false);
   const errorRef = useRef<HTMLParagraphElement>(null);
   const receiptRef = useRef<HTMLHeadingElement>(null);
@@ -120,9 +127,24 @@ function PujaEnquiry({ pujaSlug, onDismiss }: { pujaSlug?: string; onDismiss?: (
             <CheckCircle2 aria-hidden="true" className="size-8 text-green-700" />
             <h2 ref={receiptRef} tabIndex={-1} className="font-veda-serif text-2xl font-semibold text-[#7E0F15]">Enquiry received</h2>
             <p className="text-sm leading-relaxed text-[#5A4634]">The seva desk will contact you on WhatsApp to confirm availability and share the next steps.</p>
-            <dl className="rounded-lg bg-[#FFF4DF] px-3 py-2 text-sm">
-              <dt className="font-semibold">Enquiry reference</dt>
-              <dd className="break-all tabular-nums">{enquiryId}</dd>
+            <dl className="flex items-center justify-between gap-3 rounded-lg bg-[#FFF4DF] px-3 py-2.5 text-sm">
+              <div>
+                <dt className="font-semibold text-[#5A4634]">Enquiry reference</dt>
+                <dd className="mt-0.5 text-base font-bold tracking-wider text-[#7E0F15] tabular-nums">{formatEnquiryRef(enquiryId)}</dd>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.clipboard?.writeText(formatEnquiryRef(enquiryId)).then(() => {
+                    setCopied(true);
+                    setTimeout(() => setCopied(false), 2000);
+                  }).catch(() => {});
+                }}
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-[#EBD7B0] bg-white px-2.5 py-1 text-xs font-semibold text-[#7E0F15] hover:bg-[#FFF0D4]"
+              >
+                {copied ? <Check aria-hidden="true" className="size-3.5" /> : <Copy aria-hidden="true" className="size-3.5" />}
+                {copied ? "Copied" : "Copy"}
+              </button>
             </dl>
           </section>
         ) : (
