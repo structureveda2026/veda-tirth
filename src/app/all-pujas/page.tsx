@@ -5,7 +5,8 @@ import { useSearchParams } from "next/navigation";
 import { Flame, Package, ScrollText, Search, ShieldCheck, Video, X } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
-import { ALL_PUJAS, PUJA_CATEGORIES, getPujaStartingDakshina } from "@/data/pujaData";
+import { PUJA_CATEGORIES, getPujaStartingDakshina } from "@/data/pujaData";
+import { usePujas } from "@/hooks/usePujas";
 import {
   PageHero,
   EmptyState,
@@ -29,6 +30,7 @@ const DHAM_OPTIONS = [
 type SortKey = "featured" | "price-asc" | "price-desc";
 
 function AllPujasContent() {
+  const { pujas: allPujas } = usePujas();
   const destination = useSearchParams().get("destination");
   const [activeDham, setActiveDham] = useState(() =>
     DHAM_OPTIONS.find((dham) => dham.id === destination)?.id ?? "all"
@@ -44,7 +46,7 @@ function AllPujasContent() {
 
   const filteredPujas = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    const list = ALL_PUJAS.filter((puja) => {
+    const list = allPujas.filter((puja) => {
       const matchesDham = activeDham === "all" || puja.destination === activeDham;
       const matchesCategory =
         activeCategory === "all" ||
@@ -72,7 +74,7 @@ function AllPujasContent() {
       );
     }
     return list;
-  }, [activeDham, activeCategory, searchQuery, sortBy]);
+  }, [allPujas, activeDham, activeCategory, searchQuery, sortBy]);
 
   const clearAll = () => {
     setActiveDham("all");
@@ -130,7 +132,7 @@ function AllPujasContent() {
             <label htmlFor="puja-dham" className="sr-only sm:not-sr-only sm:mb-1 sm:block text-sm font-semibold">Temple destination</label>
             <select id="puja-dham" value={activeDham} onChange={(e) => setActiveDham(e.target.value)} className={selectCls}>
               {DHAM_OPTIONS.map((d) => {
-                const count = d.id === "all" ? ALL_PUJAS.length : ALL_PUJAS.filter((p) => p.destination === d.id).length;
+                const count = d.id === "all" ? allPujas.length : allPujas.filter((p) => p.destination === d.id).length;
                 return (
                   <option key={d.id} value={d.id}>
                     {d.label} ({count})

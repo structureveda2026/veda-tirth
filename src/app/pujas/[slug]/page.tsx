@@ -93,7 +93,7 @@ export default async function Page({
   const offering = getPujaById(slug);
 
   if (!offering) {
-    notFound();
+    return <PujaOfferingDetailPage slug={slug} />;
   }
 
   const category = getCategoryBySlug(offering.categorySlug);

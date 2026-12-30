@@ -11,7 +11,8 @@ import DevoteeReviews from "@/components/DevoteeReviews";
 import { DESTINATIONS } from "@/data/tirthData";
 import { usePrasadProducts } from "@/hooks/usePrasadProducts";
 import { useTirthDestinations } from "@/hooks/useTirthDestinations";
-import { ALL_PUJAS, TirthDestination } from "@/data/pujaData";
+import { usePujas } from "@/hooks/usePujas";
+import { TirthDestination } from "@/data/pujaData";
 import { getChadhavaByDestination } from "@/data/chadhavaData";
 import {
   PageHero,
@@ -66,6 +67,7 @@ const DHAM_TIMINGS: Record<string, { state: string; timings: { name: string; tim
 export function TirthDetailPage({ id }: { id: string }) {
   const { destinations } = useTirthDestinations();
   const { products: allPrasadProducts } = usePrasadProducts();
+  const { pujas: allPujas } = usePujas();
   const destination =
     destinations.find((item) => item.id === id) || DESTINATIONS.find((item) => item.id === id);
 
@@ -88,7 +90,7 @@ export function TirthDetailPage({ id }: { id: string }) {
     );
   }
 
-  const pujas = ALL_PUJAS.filter((item) => item.destination === id);
+  const pujas = allPujas.filter((item) => item.destination === id);
   const chadhavaList = getChadhavaByDestination(id as TirthDestination);
   const prasadList = allPrasadProducts.filter((item) => item.destination === id);
   const otherDhams = DESTINATIONS.filter((d) => d.id !== id);

@@ -21,11 +21,11 @@ import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import {
   PujaOffering,
-  ALL_PUJAS,
   getCategoryBySlug,
   getPujaById,
   getPackagePrice,
 } from "@/data/pujaData";
+import { usePujas } from "@/hooks/usePujas";
 import { getChadhavaByDestination } from "@/data/chadhavaData";
 import { SITE_CONFIG } from "@/data/siteConfig";
 import {
@@ -64,9 +64,12 @@ const PROCESS_STEPS = [
 export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProps) {
   const openPujaEnquiry = useOpenPujaEnquiry();
   const isPujaEnquiryReady = usePujaEnquiryReady();
+  const { pujas: allPujas, isLoading } = usePujas();
 
+  const targetSlug = props.slug || props.id;
   const offering =
     props.offering ||
+    (targetSlug ? allPujas.find((item) => item.slug === targetSlug || item.id === targetSlug) : undefined) ||
     (props.slug ? getPujaById(props.slug) : undefined) ||
     (props.id ? getPujaById(props.id) : undefined);
 
@@ -90,6 +93,18 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
   const [selectedPackageId, setSelectedPackageId] = useState<string>(defaultPackage.id);
   const [selectedMode, setSelectedMode] = useState<"online" | "in-person">("online");
   const [selectedChadhavaIds, setSelectedChadhavaIds] = useState<string[]>([]);
+
+  if (!offering && isLoading) {
+    return (
+      <main className="min-h-screen flex flex-col bg-[#FFF6E8] text-[#2A1A12]">
+        <Navbar />
+        <div className="flex-1 flex items-center justify-center px-4 py-12">
+          <p className="text-sm font-medium text-[#5A4634]">Loading puja details…</p>
+        </div>
+        <VedicFooter />
+      </main>
+    );
+  }
 
   if (!offering) {
     return (
@@ -136,7 +151,7 @@ export default function PujaOfferingDetailPage(props: PujaOfferingDetailPageProp
       : "";
   const bookingHref = `/puja-booking?puja=${offering.id}&mode=${selectedMode}&package=${selectedPackage.id}${chadhavaQuery}`;
 
-  const relatedOfferings = ALL_PUJAS.filter(
+  const relatedOfferings = allPujas.filter(
     (p) =>
       p.id !== offering.id &&
       (p.categorySlug === offering.categorySlug || p.destination === offering.destination)

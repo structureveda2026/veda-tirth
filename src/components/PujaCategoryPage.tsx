@@ -6,6 +6,7 @@ import { ArrowRight, Package, ShieldCheck, Video, Flame } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import VedicFooter from "@/components/VedicFooter";
 import { PujaCategory, PujaOffering, PUJA_CATEGORIES } from "@/data/pujaData";
+import { usePujas } from "@/hooks/usePujas";
 import {
   PageHero,
   SectionShell,
@@ -51,7 +52,11 @@ const INCLUDED = [
   { icon: Package, title: "Prasad at Home", desc: "Vacuum-sealed temple prasad delivered across India." },
 ];
 
-export default function PujaCategoryPage({ category, offerings }: PujaCategoryPageProps) {
+export default function PujaCategoryPage({ category, offerings: initialOfferings }: PujaCategoryPageProps) {
+  const { pujas, isFromBackend } = usePujas();
+  const offerings = isFromBackend
+    ? pujas.filter((item) => item.categorySlug === category.slug || item.category === category.slug)
+    : initialOfferings;
   const otherCategories = PUJA_CATEGORIES.filter((c) => c.slug !== category.slug).slice(0, 3);
 
   return (

@@ -3,10 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import { PujaEnquiryLink } from "@/components/PujaEnquiryProvider";
-import {
-  ALL_PUJAS,
-  getPujaStartingDakshina,
-} from "@/data/pujaData";
+import { getPujaStartingDakshina } from "@/data/pujaData";
+import { usePujas } from "@/hooks/usePujas";
 import {
   Clock,
   Video,
@@ -22,9 +20,12 @@ const FEATURED_PUJA_IDS = [
 ];
 
 export default function PujaPreviewSection() {
-  const featuredPujas = FEATURED_PUJA_IDS.map((id) =>
-    ALL_PUJAS.find((p) => p.id === id)
-  ).filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const { pujas, isFromBackend } = usePujas();
+  const featuredPujas = isFromBackend
+    ? pujas.slice(0, 4)
+    : FEATURED_PUJA_IDS.map((id) => pujas.find((p) => p.id === id)).filter(
+        (p): p is NonNullable<typeof p> => Boolean(p)
+      );
 
   return (
     <section
@@ -115,15 +116,15 @@ export default function PujaPreviewSection() {
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">
-                    <PujaEnquiryLink pujaSlug={puja.id}
-                      href={`/puja-booking?puja=${puja.id}&mode=online`}
+                    <PujaEnquiryLink pujaSlug={puja.slug}
+                      href={`/puja-booking?puja=${puja.slug}&mode=online`}
                       className="inline-flex items-center justify-center gap-1.5 text-base font-semibold min-h-[44px] px-2.5 rounded-2xl bg-[#FFD21F] hover:bg-[#D9A441] text-[#111111] transition-colors text-center whitespace-nowrap"
                     >
                       <Video className="w-4 h-4 shrink-0" />
                       <span>Online</span>
                     </PujaEnquiryLink>
-                    <PujaEnquiryLink pujaSlug={puja.id}
-                      href={`/puja-booking?puja=${puja.id}&mode=in-person`}
+                    <PujaEnquiryLink pujaSlug={puja.slug}
+                      href={`/puja-booking?puja=${puja.slug}&mode=in-person`}
                       className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold min-h-[44px] px-2.5 rounded-2xl bg-[#FFFFFF] hover:bg-[#FFF8DB] border border-[#111111] text-[#111111] transition-colors text-center whitespace-nowrap"
                     >
                       <span>In-Person</span>
